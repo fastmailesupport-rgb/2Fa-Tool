@@ -3,39 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fast Mail Shop - 2FA, Fake Identity, USA Professional Photos & Notepad</title>
+    <title>Fast Mail Shop - 3D 2FA, Fake Identity, Photos & Notepad</title>
     <!-- OTPAuth Library for Real 2FA Code Generation -->
     <script src="https://unpkg.com/otpauth/dist/otpauth.umd.min.js"></script>
     <!-- jsPDF Library for PDF Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    
+
     <style>
         :root {
-            --bg-body: #f4f3ef;
+            --bg-body: #eef1ff;
             --bg-card: #ffffff;
-            --bg-input: #eae8e1;
-            --bg-subcard: #f8f7f4;
-            --tab-bg: #dedcd4;
-            --text-main: #1c1c1a;
-            --text-muted: #6b6960;
-            --border-color: #d1cfc5;
-            --teal-primary: #8c8574;
-            --teal-hover: #736d5f;
-            --teal-light: #f0eeeb;
-            --shadow: 0 4px 20px rgba(140, 133, 116, 0.12);
+            --bg-input: #f3f5ff;
+            --bg-subcard: #f8f9ff;
+            --tab-bg: #e0e5ff;
+            --text-main: #181b34;
+            --text-muted: #5c628a;
+            --border-color: #cfd6ff;
+            --primary: #5b52f5;
+            --primary-hover: #463de0;
+            --primary-dark-3d: #372fc2;
+            --accent-glow: #06b6d4;
+            --primary-light: rgba(91, 82, 245, 0.11);
+            --card-3d-shadow: 0 10px 25px rgba(55, 47, 194, 0.14), 0 4px 0 #d5dcff, inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            --btn-3d-shadow: 0 5px 0 var(--primary-dark-3d), 0 8px 16px rgba(91, 82, 245, 0.3);
         }
 
         body.dark-mode {
-            --bg-body: #090d16;
-            --bg-card: #111827;
-            --bg-input: #090d16;
-            --bg-subcard: #090d16;
-            --tab-bg: #090d16;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #1f2937;
-            --teal-light: rgba(140, 133, 116, 0.2);
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            --bg-body: #070914;
+            --bg-card: #10152b;
+            --bg-input: #090d1d;
+            --bg-subcard: #0c1124;
+            --tab-bg: #161d3b;
+            --text-main: #f4f6ff;
+            --text-muted: #98a2d4;
+            --border-color: #232d59;
+            --primary: #736bff;
+            --primary-hover: #5e55f5;
+            --primary-dark-3d: #3c34b8;
+            --accent-glow: #22d3ee;
+            --primary-light: rgba(115, 107, 255, 0.18);
+            --card-3d-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 4px 0 #050711, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            --btn-3d-shadow: 0 5px 0 var(--primary-dark-3d), 0 10px 20px rgba(0, 0, 0, 0.5);
         }
 
         * {
@@ -46,7 +54,7 @@
         }
 
         body {
-            background-color: var(--bg-body);
+            background: radial-gradient(circle at top, var(--primary-light), transparent 60%), var(--bg-body);
             color: var(--text-main);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             display: flex;
@@ -54,8 +62,42 @@
             align-items: center;
             min-height: 100vh;
             transition: background-color 0.3s, color 0.3s;
-            border-top: 3px solid var(--teal-primary);
-            padding-bottom: 24px;
+            border-top: 4px solid var(--primary);
+            padding-bottom: 28px;
+            perspective: 1100px;
+            overflow-x: hidden;
+        }
+
+        /* Soft Colored Click Glow / Ripple */
+        .click-glow-spot {
+            position: fixed;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%) scale(0.2);
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.45) 0%, rgba(91, 82, 245, 0.25) 45%, transparent 72%);
+            animation: softClickGlow 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes softClickGlow {
+            0% {
+                opacity: 0.95;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+            60% {
+                opacity: 0.65;
+                transform: translate(-50%, -50%) scale(1.15);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.55);
+            }
+        }
+
+        .glow-active-tap {
+            box-shadow: 0 0 18px rgba(6, 182, 212, 0.55), 0 0 8px rgba(91, 82, 245, 0.45) !important;
         }
 
         /* Top Navbar */
@@ -69,17 +111,6 @@
             margin-bottom: 6px;
         }
 
-        @keyframes neonBoxGlow {
-            0%, 100% {
-                border-color: rgba(140, 133, 116, 0.5);
-                box-shadow: 0 0 8px rgba(140, 133, 116, 0.2);
-            }
-            50% {
-                border-color: rgba(200, 192, 172, 0.9);
-                box-shadow: 0 0 16px rgba(140, 133, 116, 0.4);
-            }
-        }
-
         .brand-container {
             display: flex;
             align-items: center;
@@ -87,43 +118,38 @@
             cursor: pointer;
             text-decoration: none;
             background-color: var(--bg-card);
-            border: 2px solid var(--teal-primary);
+            border: 1.5px solid var(--border-color);
             padding: 6px 12px 6px 6px;
-            border-radius: 14px;
-            animation: neonBoxGlow 3s infinite ease-in-out;
-            transition: transform 0.2s ease;
+            border-radius: 15px;
+            box-shadow: 0 4px 0 var(--border-color), 0 8px 16px rgba(91, 82, 245, 0.14);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
         .brand-container:active {
-            transform: scale(0.96);
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--border-color), 0 0 16px rgba(6, 182, 212, 0.5);
         }
 
         .brand-logo {
-            background: linear-gradient(135deg, #8c8574, #a8a08c);
-            color: white;
+            background: linear-gradient(145deg, var(--primary), var(--accent-glow));
+            color: #ffffff;
             width: 34px;
             height: 34px;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 6px rgba(140, 133, 116, 0.3);
+            box-shadow: 0 3px 8px rgba(91, 82, 245, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
         }
 
         .brand-name {
             font-size: 0.88rem;
             font-weight: 800;
             letter-spacing: -0.3px;
-            background: linear-gradient(135deg, #5c574c, #8c8574);
+            background: linear-gradient(135deg, var(--primary), var(--accent-glow));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             text-transform: uppercase;
-        }
-
-        body.dark-mode .brand-name {
-            background: linear-gradient(135deg, #d1cfc5, #f4f3ef);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
 
         .nav-controls {
@@ -134,24 +160,29 @@
 
         .nav-pill {
             background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
             border-radius: 999px;
             height: 36px;
-            padding: 0 11px;
+            padding: 0 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 5px;
-            font-size: 0.85rem;
-            font-weight: 600;
+            font-size: 0.82rem;
+            font-weight: 700;
             color: var(--text-main);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            box-shadow: 0 3px 0 var(--border-color), 0 5px 10px rgba(0, 0, 0, 0.06);
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.2s;
         }
 
         .nav-pill:hover {
-            border-color: var(--teal-primary);
+            border-color: var(--primary);
+        }
+
+        .nav-pill:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--border-color), 0 0 14px rgba(6, 182, 212, 0.55);
         }
 
         .nav-circle {
@@ -159,8 +190,8 @@
             padding: 0;
         }
 
-        .icon-teal {
-            color: var(--teal-primary);
+        .icon-3d {
+            color: var(--primary);
             display: flex;
             align-items: center;
         }
@@ -169,8 +200,8 @@
             background: transparent;
             border: none;
             color: var(--text-main);
-            font-weight: 600;
-            font-size: 0.85rem;
+            font-weight: 700;
+            font-size: 0.82rem;
             outline: none;
             cursor: pointer;
         }
@@ -180,57 +211,64 @@
             color: var(--text-main);
         }
 
-        /* 5-Tab Switcher Layout */
+        /* 4-Tab 3D Switcher */
         .tab-wrapper {
             width: calc(100% - 32px);
             max-width: 408px;
             background-color: var(--tab-bg);
-            padding: 4px;
-            border-radius: 14px;
+            padding: 5px;
+            border-radius: 16px;
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 3px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
             margin-bottom: 14px;
-            border: 1px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(91, 82, 245, 0.08);
         }
 
         .tab-btn {
-            border: none;
+            border: 1px solid transparent;
             background: transparent;
-            padding: 7px 2px;
-            border-radius: 10px;
-            font-size: 0.62rem;
-            font-weight: 600;
+            padding: 8px 4px;
+            border-radius: 12px;
+            font-size: 0.68rem;
+            font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2px;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            gap: 3px;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .tab-btn:active {
-            transform: scale(0.96);
+            transform: translateY(2px) scale(0.96);
+            box-shadow: 0 0 14px rgba(6, 182, 212, 0.5);
         }
 
         .tab-btn.active {
-            background-color: var(--bg-card);
-            color: var(--teal-primary);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-            transform: scale(1);
+            background: linear-gradient(180deg, var(--bg-card), var(--bg-subcard));
+            color: var(--primary);
+            border-color: var(--border-color);
+            box-shadow: 0 3px 0 var(--border-color), 0 6px 14px rgba(91, 82, 245, 0.18);
+            transform: translateY(-1px);
         }
 
-        /* Main Card Container */
+        /* Main 3D Card Container */
         .container {
             background-color: var(--bg-card);
-            padding: 1.4rem;
-            border-radius: 18px;
-            box-shadow: var(--shadow);
+            padding: 1.45rem;
+            border-radius: 22px;
+            box-shadow: var(--card-3d-shadow);
             width: calc(100% - 32px);
             max-width: 408px;
-            border: 1px solid var(--border-color);
-            transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
+            border: 1.5px solid var(--border-color);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s, border-color 0.3s;
+        }
+
+        .container:hover {
+            transform: translateY(-2px);
         }
 
         .tab-content {
@@ -239,463 +277,260 @@
 
         .tab-content.active {
             display: block;
-            animation: fadeIn 0.3s ease-in-out;
+            animation: card3dEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes card3dEnter {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .header-title {
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.55rem;
         }
 
         .header-icon {
-            background-color: var(--teal-primary);
+            background: linear-gradient(145deg, var(--primary), var(--accent-glow));
             color: #ffffff;
-            width: 32px;
-            height: 32px;
-            border-radius: 9px;
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 4px 0 var(--primary-dark-3d), 0 6px 12px rgba(91, 82, 245, 0.28);
         }
 
         .header-icon.soft {
-            background-color: var(--teal-light);
-            color: var(--teal-primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            box-shadow: 0 3px 0 var(--border-color);
         }
 
         h2 {
-            font-size: 1.05rem;
+            font-size: 1.06rem;
             color: var(--text-main);
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: -0.2px;
         }
 
         .sub-desc {
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
             margin-bottom: 1rem;
-            line-height: 1.4;
-        }
-
-        @keyframes pulseBorder {
-            0% {
-                border-color: var(--teal-primary);
-                box-shadow: 0 0 0 0 rgba(140, 133, 116, 0.4);
-            }
-            70% {
-                border-color: #a8a08c;
-                box-shadow: 0 0 0 6px rgba(140, 133, 116, 0);
-            }
-            100% {
-                border-color: var(--teal-primary);
-                box-shadow: 0 0 0 0 rgba(140, 133, 116, 0);
-            }
-        }
-
-        #secret {
-            width: 100%;
-            height: 95px;
-            background-color: var(--bg-input);
-            border: 2px solid var(--teal-primary);
-            border-radius: 12px;
-            color: var(--text-main);
-            padding: 12px;
-            resize: none;
-            font-family: monospace;
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
-            animation: pulseBorder 3s infinite;
-            transition: all 0.2s;
             line-height: 1.45;
         }
 
-        #secret:focus {
-            outline: none;
-            border-color: #736d5f;
-            box-shadow: 0 0 0 4px rgba(140, 133, 116, 0.25);
-            animation: none;
+        /* 3D Recessed Inputs */
+        #secret, #noteArea, .custom-format-textarea, .dotted-output-box {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: 13px;
+            color: var(--text-main);
+            padding: 12px;
+            font-family: monospace;
+            line-height: 1.5;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        /* Top Interface Switcher inside Notepad */
-        .note-mode-switch-bar {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            background-color: var(--tab-bg);
-            padding: 4px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 12px;
-        }
-
-        .note-mode-btn {
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            padding: 8px 10px;
-            border-radius: 9px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: all 0.2s;
-        }
-
-        .note-mode-btn.active {
-            background-color: var(--bg-card);
-            color: var(--teal-primary);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-        }
-
-        .note-sub-view {
-            display: none;
-        }
-
-        .note-sub-view.active {
-            display: block;
-            animation: fadeIn 0.25s ease-in-out;
+        #secret {
+            height: 95px;
+            resize: none;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
         }
 
         #noteArea {
-            width: 100%;
-            height: 205px;
-            background-color: var(--bg-input);
-            border: 2px solid var(--teal-primary);
-            border-radius: 12px;
-            color: var(--text-main);
-            padding: 12px;
+            height: 195px;
             resize: vertical;
-            font-family: monospace;
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            animation: pulseBorder 3s infinite;
-            transition: all 0.2s;
-            line-height: 1.5;
-        }
-
-        #noteArea:focus {
-            outline: none;
-            border-color: #736d5f;
-            box-shadow: 0 0 0 4px rgba(140, 133, 116, 0.25);
-            animation: none;
-        }
-
-        /* Second Interface: Custom Format / Auto Space Remove Box */
-        .custom-format-panel {
-            background-color: var(--bg-subcard);
-            border: 1.5px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px;
+            font-size: 0.88rem;
             margin-bottom: 1rem;
         }
 
         .custom-format-textarea {
-            width: 100%;
-            height: 130px;
-            background-color: var(--bg-input);
-            border: 1.5px solid var(--teal-primary);
-            border-radius: 10px;
-            color: var(--text-main);
-            padding: 10px;
-            font-family: monospace;
-            font-size: 0.82rem;
-            line-height: 1.45;
+            height: 120px;
             resize: vertical;
-            outline: none;
+            font-size: 0.82rem;
             margin-bottom: 10px;
             white-space: pre;
             overflow-x: auto;
         }
 
-        .custom-format-output {
-            width: 100%;
-            height: 125px;
-            background-color: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            color: var(--text-main);
-            padding: 10px;
-            font-family: monospace;
-            font-size: 0.82rem;
-            line-height: 1.45;
+        .dotted-output-box {
+            height: 145px;
             resize: vertical;
-            outline: none;
+            font-size: 0.82rem;
             margin-bottom: 10px;
-            white-space: pre;
-            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
         }
 
-        .custom-format-btn-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 6px;
+        #secret:focus, #noteArea:focus, .custom-format-textarea:focus, .dotted-output-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08), 0 0 0 3px var(--primary-light), 0 0 14px rgba(6, 182, 212, 0.28);
         }
 
-        .fmt-action-btn {
+        /* 3D Buttons */
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1.2rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            background: linear-gradient(180deg, var(--primary), var(--primary-hover));
+            color: #ffffff;
             border: none;
-            padding: 9px 8px;
-            border-radius: 9px;
-            font-size: 0.78rem;
+            padding: 11px;
+            border-radius: 13px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            box-shadow: var(--btn-3d-shadow);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .action-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 var(--primary-dark-3d), 0 0 18px rgba(6, 182, 212, 0.65);
+        }
+
+        .clear-btn {
+            background: linear-gradient(180deg, #fee2e2, #fecaca);
+            color: #dc2626;
+            border: 1.5px solid #fca5a5;
+            padding: 11px 15px;
+            border-radius: 13px;
+            font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
-            justify-content: center;
             gap: 5px;
-            transition: all 0.2s;
+            box-shadow: 0 4px 0 #f87171, 0 6px 12px rgba(220, 38, 38, 0.18);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
-        .fmt-btn-primary {
-            background-color: var(--teal-primary);
-            color: #ffffff;
+        .clear-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #f87171, 0 0 14px rgba(248, 113, 113, 0.7);
         }
 
-        .fmt-btn-primary:hover {
-            background-color: var(--teal-hover);
-        }
-
-        .fmt-btn-copy {
-            background-color: var(--teal-light);
-            color: var(--teal-primary);
-            border: 1px solid var(--teal-primary);
-        }
-
-        .fmt-btn-copy:hover {
-            background-color: var(--teal-primary);
-            color: #ffffff;
-        }
-
-        .fmt-btn-download {
-            background-color: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-        }
-
-        .fmt-btn-download:hover {
-            border-color: var(--teal-primary);
-            color: var(--teal-primary);
-        }
-
-        /* Bulk User & Password Generator Styles */
-        .gen-grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        .gen-input-box {
+        /* 2FA Card */
+        .token-card {
             background-color: var(--bg-subcard);
+            border-radius: 15px;
+            padding: 1.15rem;
+            text-align: center;
             border: 1.5px solid var(--border-color);
-            border-radius: 10px;
-            padding: 7px 9px;
+            box-shadow: 0 5px 0 var(--border-color), 0 8px 18px rgba(0, 0, 0, 0.08);
         }
 
-        .gen-input-box:focus-within {
-            border-color: var(--teal-primary);
+        .token-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.45rem;
         }
 
-        .gen-label {
-            display: block;
-            font-size: 0.63rem;
-            font-weight: 700;
+        .token-label {
+            font-size: 0.72rem;
             color: var(--text-muted);
             text-transform: uppercase;
-            margin-bottom: 3px;
+            letter-spacing: 0.6px;
+            font-weight: 800;
         }
 
-        .gen-control {
-            width: 100%;
-            background: transparent;
-            border: none;
-            color: var(--text-main);
-            font-family: monospace;
-            font-size: 0.82rem;
-            font-weight: 600;
-            outline: none;
-        }
-
-        .gen-control option {
-            background-color: var(--bg-card);
-            color: var(--text-main);
-        }
-
-        .gen-output-card {
-            margin-top: 1rem;
-            background-color: var(--bg-subcard);
+        .timer-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--primary-light);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px;
-            display: none;
-        }
-
-        .gen-textarea {
-            width: 100%;
-            height: 125px;
-            background-color: var(--bg-input);
-            border: 1.5px solid var(--border-color);
-            border-radius: 10px;
-            color: var(--text-main);
-            padding: 10px;
+            padding: 2px 8px;
+            border-radius: 7px;
             font-family: monospace;
-            font-size: 0.78rem;
-            resize: vertical;
-            outline: none;
-            margin-bottom: 10px;
-            line-height: 1.4;
         }
 
-        .gen-textarea:focus {
-            border-color: var(--teal-primary);
-        }
-
-        .gen-download-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .modal-overlay {
+        .progress-container {
+            width: 100%;
+            height: 5px;
+            background-color: var(--border-color);
+            border-radius: 999px;
+            margin-bottom: 12px;
+            overflow: hidden;
             display: none;
-            position: fixed;
-            z-index: 9999;
-            left: 0;
-            top: 0;
+        }
+
+        .progress-bar {
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(2px);
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
+            background: linear-gradient(90deg, var(--primary), var(--accent-glow));
+            transition: width 1s linear;
         }
 
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.95) translateY(10px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .custom-confirm-card {
-            background-color: var(--bg-card);
-            color: var(--text-main);
-            width: 100%;
-            max-width: 350px;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
-            border: 1px solid var(--border-color);
-            padding: 24px 20px;
-            text-align: center;
-            animation: modalFadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .confirm-icon-circle {
-            width: 56px;
-            height: 56px;
-            background-color: #fee2e2;
-            color: #dc2626;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 14px auto;
-            border: 2px solid #fecaca;
-        }
-
-        .confirm-title {
-            font-size: 1.05rem;
+        #code-display {
+            font-size: 2.3rem;
             font-weight: 800;
             color: var(--text-main);
-            margin-bottom: 6px;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            font-family: monospace;
+            text-shadow: 0 2px 8px rgba(91, 82, 245, 0.22);
         }
 
-        .confirm-message-box {
-            background-color: var(--bg-subcard);
-            border: 1.5px solid var(--border-color);
+        .copy-btn {
+            background-color: var(--bg-card);
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            padding: 10px 12px;
             border-radius: 12px;
-            padding: 12px;
+            cursor: pointer;
             font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 18px;
-            line-height: 1.45;
-            font-weight: 600;
-        }
-
-        .confirm-btn-row {
-            display: flex;
-            gap: 10px;
-        }
-
-        .confirm-cancel-btn {
-            flex: 1;
-            background-color: var(--bg-subcard);
-            color: var(--text-main);
-            border: 1.5px solid var(--border-color);
-            padding: 10px;
-            border-radius: 12px;
-            font-size: 0.88rem;
+            width: 100%;
             font-weight: 700;
-            cursor: pointer;
             display: flex;
-            align-items: center;
             justify-content: center;
-            gap: 6px;
-            transition: all 0.2s;
-        }
-
-        .confirm-cancel-btn:hover {
-            border-color: var(--teal-primary);
-            color: var(--teal-primary);
-            background-color: var(--teal-light);
-        }
-
-        .confirm-ok-btn {
-            flex: 1;
-            background-color: #dc2626;
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 12px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
             align-items: center;
-            justify-content: center;
             gap: 6px;
-            box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
-            transition: all 0.2s;
+            box-shadow: 0 3px 0 var(--border-color);
+            transition: transform 0.12s ease, background-color 0.2s, box-shadow 0.12s;
         }
 
-        .confirm-ok-btn:hover {
-            background-color: #b91c1c;
+        .copy-btn:hover {
+            background-color: var(--primary-light);
         }
 
+        .copy-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--border-color), 0 0 16px rgba(6, 182, 212, 0.55);
+        }
+
+        /* Fake Name Controls */
         .fake-row-wrapper {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 5px;
+            gap: 6px;
             margin-bottom: 1rem;
         }
 
         .fake-field-box {
             background-color: var(--bg-subcard);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 5px 6px;
-            transition: border-color 0.2s;
-        }
-
-        .fake-field-box:focus-within {
-            border-color: var(--teal-primary);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 6px 7px;
+            box-shadow: 0 3px 0 var(--border-color);
         }
 
         .fake-label-row {
@@ -703,15 +538,14 @@
             align-items: center;
             gap: 3px;
             font-size: 0.62rem;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--text-muted);
             margin-bottom: 2px;
             text-transform: uppercase;
-            letter-spacing: 0.2px;
         }
 
         .fake-label-row svg {
-            color: var(--teal-primary);
+            color: var(--primary);
             flex-shrink: 0;
         }
 
@@ -727,12 +561,11 @@
             border: none;
             color: var(--text-main);
             font-size: 0.74rem;
-            font-weight: 600;
+            font-weight: 700;
             outline: none;
             cursor: pointer;
             appearance: none;
             padding-right: 14px;
-            text-overflow: ellipsis;
         }
 
         .fake-select option {
@@ -744,18 +577,17 @@
             position: absolute;
             right: 0;
             pointer-events: none;
-            color: var(--teal-primary);
+            color: var(--primary);
             display: flex;
-            align-items: center;
         }
 
         .generate-id-btn {
             width: 100%;
-            background-color: var(--teal-primary);
-            color: white;
+            background: linear-gradient(180deg, var(--primary), var(--primary-hover));
+            color: #ffffff;
             border: none;
             padding: 11px;
-            border-radius: 12px;
+            border-radius: 13px;
             font-size: 0.9rem;
             font-weight: 700;
             cursor: pointer;
@@ -763,37 +595,34 @@
             justify-content: center;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 3px 8px rgba(140, 133, 116, 0.25);
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .generate-id-btn:hover {
-            background-color: var(--teal-hover);
+            box-shadow: var(--btn-3d-shadow);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
         .generate-id-btn:active {
-            transform: scale(0.97);
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 var(--primary-dark-3d), 0 0 18px rgba(6, 182, 212, 0.65);
         }
 
         .result-card {
             margin-top: 1.2rem;
             background-color: var(--bg-subcard);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 15px;
             padding: 1rem;
             text-align: center;
-            display: block;
+            box-shadow: 0 5px 0 var(--border-color);
         }
 
         .avatar-img-container {
-            width: 88px;
-            height: 88px;
+            width: 86px;
+            height: 86px;
             border-radius: 50%;
             overflow: hidden;
             margin: 0 auto 10px auto;
-            border: 3px solid var(--teal-primary);
-            box-shadow: 0 4px 12px rgba(140, 133, 116, 0.25);
-            background-color: var(--teal-light);
+            border: 3px solid var(--primary);
+            box-shadow: 0 6px 16px rgba(91, 82, 245, 0.35);
+            background-color: var(--primary-light);
         }
 
         .avatar-img-container img {
@@ -809,7 +638,7 @@
             color: var(--text-muted);
             letter-spacing: 0.6px;
             margin-bottom: 8px;
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .field-box {
@@ -818,25 +647,18 @@
             align-items: center;
             background: var(--bg-card);
             border: 1.5px solid var(--border-color);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 2px 0 var(--border-color);
             padding: 7px 10px;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 6px;
             font-size: 0.8rem;
             text-align: left;
-            transition: border-color 0.2s;
-        }
-
-        .field-box:hover {
-            border-color: var(--teal-primary);
         }
 
         .field-box.name-highlight-box {
-            background: var(--teal-light);
-            border: 2px solid var(--teal-primary);
+            background: var(--primary-light);
+            border: 1.5px solid var(--primary);
             padding: 10px 12px;
-            box-shadow: 0 3px 10px rgba(140, 133, 116, 0.1);
-            align-items: center;
         }
 
         .field-info {
@@ -852,197 +674,67 @@
         .field-label {
             font-size: 0.63rem;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .field-value {
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-main);
             word-break: break-all;
         }
 
         .field-value.large-name-text {
-            font-size: 1.35rem;
+            font-size: 1.25rem;
             font-weight: 800;
             color: var(--text-main);
-            letter-spacing: -0.5px;
             margin-top: 2px;
-            line-height: 1.25;
-        }
-
-        body.dark-mode .field-value.large-name-text {
-            color: #f8fafc;
         }
 
         .copy-icon-btn {
             background: var(--bg-card);
             border: 1.5px solid var(--border-color);
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
             cursor: pointer;
-            color: var(--text-muted);
+            color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s;
             flex-shrink: 0;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 0 var(--border-color);
+            transition: transform 0.12s ease;
         }
 
-        .copy-icon-btn:hover {
-            border-color: var(--teal-primary);
-            color: var(--teal-primary);
-            background-color: var(--teal-light);
+        .copy-icon-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
         }
 
         .copy-sm-btn {
-            background: var(--teal-light);
-            border: 1px solid var(--teal-primary);
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
             padding: 4px 8px;
-            border-radius: 6px;
+            border-radius: 7px;
             cursor: pointer;
-            color: var(--teal-primary);
+            color: var(--primary);
             font-size: 0.72rem;
-            font-weight: 700;
-            transition: all 0.2s;
+            font-weight: 800;
             flex-shrink: 0;
+            transition: all 0.15s ease;
         }
 
         .copy-sm-btn:hover {
-            background-color: var(--teal-primary);
-            color: #fff;
+            background-color: var(--primary);
+            color: #ffffff;
         }
 
-        .btn-row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 1.25rem;
+        .copy-sm-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
         }
 
-        .action-btn {
-            flex: 1;
-            background-color: var(--teal-primary);
-            color: white;
-            border: none;
-            padding: 11px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 3px 8px rgba(140, 133, 116, 0.25);
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .action-btn:hover {
-            background-color: var(--teal-hover);
-        }
-
-        .clear-btn {
-            background-color: #fee2e2;
-            color: #dc2626;
-            border: 1px solid #fecaca;
-            padding: 11px 16px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .clear-btn:hover {
-            background-color: #fca5a5;
-            color: #991b1b;
-        }
-
-        .token-card {
-            background-color: var(--bg-subcard);
-            border-radius: 12px;
-            padding: 1.15rem;
-            text-align: center;
-            border: 1px solid var(--border-color);
-        }
-
-        .token-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.4rem;
-        }
-
-        .token-label {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            font-weight: 700;
-        }
-
-        .timer-badge {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--teal-primary);
-            background: var(--teal-light);
-            padding: 2px 8px;
-            border-radius: 6px;
-            font-family: monospace;
-        }
-
-        .progress-container {
-            width: 100%;
-            height: 4px;
-            background-color: var(--border-color);
-            border-radius: 999px;
-            margin-bottom: 12px;
-            overflow: hidden;
-            display: none;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 100%;
-            background-color: var(--teal-primary);
-            transition: width 1s linear;
-        }
-
-        #code-display {
-            font-size: 2.3rem;
-            font-weight: 700;
-            color: var(--text-main);
-            letter-spacing: 4px;
-            margin-bottom: 1rem;
-            font-family: monospace;
-            transition: transform 0.2s ease;
-        }
-
-        .copy-btn {
-            background-color: var(--bg-card);
-            color: var(--teal-primary);
-            border: 1px solid var(--teal-primary);
-            padding: 10px 12px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            width: 100%;
-            font-weight: 600;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .copy-btn:hover {
-            background-color: var(--teal-light);
-        }
-
+        /* Photos Gallery */
         .gallery-filter-row {
             display: flex;
             gap: 6px;
@@ -1052,20 +744,27 @@
         .filter-btn {
             flex: 1;
             background: var(--bg-subcard);
-            border: 1px solid var(--border-color);
-            padding: 6px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 600;
+            border: 1.5px solid var(--border-color);
+            padding: 7px 6px;
+            border-radius: 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
-            transition: all 0.2s;
+            box-shadow: 0 2px 0 var(--border-color);
+            transition: all 0.15s ease;
         }
 
         .filter-btn.active {
-            background: var(--teal-primary);
-            color: white;
-            border-color: var(--teal-primary);
+            background: linear-gradient(180deg, var(--primary), var(--primary-hover));
+            color: #ffffff;
+            border-color: var(--primary-dark-3d);
+            box-shadow: 0 3px 0 var(--primary-dark-3d);
+        }
+
+        .filter-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 14px rgba(6, 182, 212, 0.6);
         }
 
         .gallery-grid {
@@ -1080,26 +779,30 @@
         .gallery-item {
             background: var(--bg-subcard);
             border: 1.5px solid var(--border-color);
-            border-radius: 10px;
+            border-radius: 12px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            position: relative;
             cursor: pointer;
-            transition: all 0.25s ease;
+            box-shadow: 0 4px 0 var(--border-color), 0 6px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-2px);
         }
 
         .gallery-item.clicked {
-            border-color: #a8a08c !important;
-            box-shadow: 0 0 16px rgba(168, 160, 140, 0.95), 0 0 6px rgba(140, 133, 116, 0.9);
+            border-color: var(--accent-glow) !important;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.8), 0 0 10px rgba(91, 82, 245, 0.7) !important;
             transform: scale(0.96);
         }
 
         .gallery-img-wrapper {
             position: relative;
             width: 100%;
-            height: 125px;
-            background: #dedcd4;
+            height: 122px;
+            background: var(--tab-bg);
         }
 
         .gallery-img {
@@ -1113,11 +816,11 @@
             position: absolute;
             top: 6px;
             left: 6px;
-            font-size: 0.6rem;
-            font-weight: 700;
+            font-size: 0.58rem;
+            font-weight: 800;
             padding: 2px 6px;
-            border-radius: 4px;
-            color: white;
+            border-radius: 5px;
+            color: #ffffff;
             text-transform: uppercase;
         }
 
@@ -1125,37 +828,80 @@
         .badge-female { background-color: #db2777; }
 
         .download-img-btn {
-            background-color: var(--teal-light);
-            color: var(--teal-primary);
+            background-color: var(--primary-light);
+            color: var(--primary);
             border: none;
             padding: 7px;
             font-size: 0.72rem;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
-            text-align: center;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 4px;
-            transition: background 0.2s;
+            transition: background 0.2s, color 0.2s;
         }
 
         .download-img-btn:hover {
-            background-color: var(--teal-primary);
-            color: white;
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Notepad Two Interfaces */
+        .note-mode-switch-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background-color: var(--tab-bg);
+            padding: 4px;
+            border-radius: 13px;
+            border: 1.5px solid var(--border-color);
+            margin-bottom: 12px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+
+        .note-mode-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 8px 8px;
+            border-radius: 10px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+
+        .note-mode-btn.active {
+            background-color: var(--bg-card);
+            color: var(--primary);
+            box-shadow: 0 2px 0 var(--border-color), 0 4px 10px rgba(91, 82, 245, 0.15);
+        }
+
+        .note-sub-view {
+            display: none;
+        }
+
+        .note-sub-view.active {
+            display: block;
+            animation: card3dEnter 0.24s ease;
         }
 
         .notepad-toolbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .char-count {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .format-selector {
@@ -1163,8 +909,8 @@
         }
 
         .format-label {
-            font-size: 0.8rem;
-            font-weight: 600;
+            font-size: 0.78rem;
+            font-weight: 700;
             color: var(--text-muted);
             margin-bottom: 6px;
             display: block;
@@ -1177,27 +923,28 @@
         }
 
         .format-option {
-            border: 1px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
             background-color: var(--bg-subcard);
             padding: 8px;
-            border-radius: 10px;
+            border-radius: 11px;
             text-align: center;
             cursor: pointer;
-            font-size: 0.82rem;
-            font-weight: 600;
+            font-size: 0.8rem;
+            font-weight: 700;
             color: var(--text-main);
-            transition: all 0.2s;
+            box-shadow: 0 2px 0 var(--border-color);
+            transition: all 0.15s ease;
         }
 
         .format-option input {
-            accent-color: var(--teal-primary);
+            accent-color: var(--primary);
             margin-right: 4px;
         }
 
         .format-option:has(input:checked) {
-            border-color: var(--teal-primary);
-            background-color: var(--teal-light);
-            color: var(--teal-primary);
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+            color: var(--primary);
         }
 
         .notepad-btn-row {
@@ -1207,70 +954,253 @@
 
         .notepad-download-btn {
             flex: 2;
-            background-color: var(--teal-primary);
-            color: white;
+            background: linear-gradient(180deg, var(--primary), var(--primary-hover));
+            color: #ffffff;
             border: none;
-            padding: 12px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 600;
+            padding: 11px;
+            border-radius: 13px;
+            font-size: 0.88rem;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 3px 8px rgba(140, 133, 116, 0.25);
-            transition: all 0.2s;
+            gap: 7px;
+            box-shadow: var(--btn-3d-shadow);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
-        .notepad-download-btn:hover {
-            background-color: var(--teal-hover);
+        .notepad-download-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 var(--primary-dark-3d), 0 0 18px rgba(6, 182, 212, 0.65);
         }
 
         .notepad-clear-btn {
             flex: 1;
-            background-color: #fee2e2;
+            background: linear-gradient(180deg, #fee2e2, #fecaca);
             color: #dc2626;
-            border: 1px solid #fecaca;
-            padding: 12px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 600;
+            border: 1.5px solid #fca5a5;
+            padding: 11px;
+            border-radius: 13px;
+            font-size: 0.88rem;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 0 #f87171;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .notepad-clear-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #f87171, 0 0 14px rgba(248, 113, 113, 0.7);
+        }
+
+        /* Custom Format / Post Panel */
+        .custom-format-panel {
+            background-color: var(--bg-subcard);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px;
+            box-shadow: 0 4px 0 var(--border-color);
+        }
+
+        .panel-mini-label {
+            display: block;
+            font-size: 0.66rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 5px;
+        }
+
+        .post-format-btn {
+            width: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--primary-hover));
+            color: #ffffff;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             gap: 6px;
-            transition: all 0.2s;
+            margin-bottom: 10px;
+            box-shadow: var(--btn-3d-shadow);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
-        .notepad-clear-btn:hover {
-            background-color: #fca5a5;
-            color: #991b1b;
+        .post-format-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 var(--primary-dark-3d), 0 0 18px rgba(6, 182, 212, 0.7);
         }
 
+        .post-action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .fmt-action-btn {
+            padding: 9px 8px;
+            border-radius: 11px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: transform 0.12s ease, background-color 0.2s, box-shadow 0.12s;
+        }
+
+        .fmt-action-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.65);
+        }
+
+        .fmt-btn-copy {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            box-shadow: 0 3px 0 var(--border-color);
+        }
+
+        .fmt-btn-copy:hover {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .fmt-btn-download {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 3px 0 var(--border-color);
+        }
+
+        .fmt-btn-download:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Footer */
         .site-footer {
             width: calc(100% - 32px);
             max-width: 408px;
             margin-top: 14px;
             padding: 12px;
             background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
             text-align: center;
-            box-shadow: var(--shadow);
+            box-shadow: 0 4px 0 var(--border-color), 0 8px 18px rgba(0, 0, 0, 0.06);
         }
 
         .footer-text {
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
             line-height: 1.45;
         }
 
         .footer-text a {
-            color: var(--teal-primary);
+            color: var(--primary);
             text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Confirm Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(7, 9, 20, 0.65);
+            backdrop-filter: blur(3px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .custom-confirm-card {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            width: 100%;
+            max-width: 340px;
+            border-radius: 20px;
+            box-shadow: var(--card-3d-shadow);
+            border: 1.5px solid var(--border-color);
+            padding: 22px 18px;
+            text-align: center;
+            animation: card3dEnter 0.22s ease;
+        }
+
+        .confirm-icon-circle {
+            width: 52px;
+            height: 52px;
+            background-color: #fee2e2;
+            color: #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px auto;
+            border: 2px solid #fecaca;
+        }
+
+        .confirm-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .confirm-message-box {
+            background-color: var(--bg-subcard);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
             font-weight: 600;
+        }
+
+        .confirm-btn-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .confirm-cancel-btn {
+            flex: 1;
+            background-color: var(--bg-subcard);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            padding: 9px;
+            border-radius: 11px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .confirm-ok-btn {
+            flex: 1;
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 9px;
+            border-radius: 11px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #991b1b;
         }
     </style>
 </head>
@@ -1281,9 +1211,9 @@
         <a href="https://fastmailshop.com" target="_blank" class="brand-container">
             <div class="brand-logo">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 10.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h12.5"/>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                    <path d="m16 19 2 2 4-4"/>
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
                 </svg>
             </div>
             <span class="brand-name">Fast Mail Shop</span>
@@ -1291,13 +1221,21 @@
 
         <div class="nav-controls">
             <div class="nav-pill" title="Active Users">
-                <span class="icon-teal">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <span class="icon-3d">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
                     </svg>
                 </span>
                 <span id="active-users" style="color: var(--text-muted);">26052</span>
             </div>
+
+            <button class="nav-pill nav-circle" id="soundToggleBtn" onclick="toggleSoundEffect()" title="Toggle Tap Sound">
+                <svg id="soundIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--primary);">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+            </button>
 
             <div class="nav-pill">
                 <select class="lang-select" id="langSelect" onchange="changeLanguage()">
@@ -1314,60 +1252,55 @@
         </div>
     </div>
 
-    <!-- 5-Tab Switcher Layout -->
+    <!-- 4-Tab Switcher (2FA, Fake Name, Photos, Note) -->
     <div class="tab-wrapper">
         <button class="tab-btn active" id="tabBtn2fa" onclick="switchTab('2fa')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
             <span id="tabText2fa">2FA Key</span>
         </button>
 
         <button class="tab-btn" id="tabBtnFake" onclick="switchTab('fake')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             <span id="tabTextFake">Fake Name</span>
         </button>
 
-        <button class="tab-btn" id="tabBtnGen" onclick="switchTab('gen')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            <span id="tabTextGen">User/Pass</span>
-        </button>
-
         <button class="tab-btn" id="tabBtnPhotos" onclick="switchTab('photos')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             <span id="tabTextPhotos">Photos</span>
         </button>
 
         <button class="tab-btn" id="tabBtnNote" onclick="switchTab('note')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             <span id="tabTextNote">Note</span>
         </button>
     </div>
 
-    <!-- Main Container -->
+    <!-- Main 3D Container -->
     <div class="container">
 
-        <!-- TAB 1: 2FA KEY GENERATOR -->
+        <!-- 1. 2FA KEY GENERATOR -->
         <div id="section2fa" class="tab-content active">
             <div class="header-title">
                 <div class="header-icon soft">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
                 </div>
-                <h2 id="title2fa">Secret Key</h2>
+                <h2 id="title2fa">2FA Secret Key</h2>
             </div>
-            <p class="sub-desc" id="desc2fa">Enter your Base32 secret key and click Get Code to generate your 2FA token.</p>
-            
+            <p class="sub-desc" id="desc2fa">Enter your Base32 secret key and click Get Code to generate your live 2FA token.</p>
+
             <textarea id="secret" placeholder="Paste your Secret Key here..."></textarea>
-            
+
             <div class="btn-row">
-                <button class="action-btn" onclick="start2FA()">
+                <button type="button" class="action-btn" onclick="start2FA()">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                     <span id="btn2fa">Get Code</span>
                 </button>
-                <button class="clear-btn" onclick="clear2FA()">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                <button type="button" class="clear-btn" onclick="clear2FA()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                     <span id="btnClear">Clear</span>
                 </button>
             </div>
-            
+
             <div class="token-card">
                 <div class="token-header-row">
                     <div class="token-label" id="activeTokenText">Active Token</div>
@@ -1377,27 +1310,26 @@
                     <div class="progress-bar" id="progressBar"></div>
                 </div>
                 <div id="code-display">000000</div>
-                <button class="copy-btn" onclick="copyCode()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <button type="button" class="copy-btn" onclick="copyCode()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                     <span id="copyText">Copy Code</span>
                 </button>
             </div>
         </div>
 
-        <!-- TAB 2: FAKE NAME -->
+        <!-- 2. FAKE NAME GENERATOR -->
         <div id="sectionFake" class="tab-content">
             <div class="header-title">
                 <div class="header-icon soft">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                 </div>
                 <h2 id="titleFake">Fake Identity Generator</h2>
             </div>
-            <p class="sub-desc" id="descFake">Generate random names, dates of birth, and comprehensive international addresses instantly.</p>
-            
+            <p class="sub-desc" id="descFake">Generate random names, dates of birth, and international addresses instantly.</p>
+
             <div class="fake-row-wrapper">
                 <div class="fake-field-box">
                     <div class="fake-label-row">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                         <span id="labelGender">Gender</span>
                     </div>
                     <div class="fake-select-wrapper">
@@ -1407,14 +1339,13 @@
                             <option value="female" selected>Female</option>
                         </select>
                         <div class="select-arrow">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                     </div>
                 </div>
 
                 <div class="fake-field-box">
                     <div class="fake-label-row">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                         <span id="labelNameSet">Name Set</span>
                     </div>
                     <div class="fake-select-wrapper">
@@ -1430,14 +1361,13 @@
                             <option value="bangladeshi">Bangladeshi</option>
                         </select>
                         <div class="select-arrow">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                     </div>
                 </div>
 
                 <div class="fake-field-box">
                     <div class="fake-label-row">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
                         <span id="labelCountry">Country</span>
                     </div>
                     <div class="fake-select-wrapper">
@@ -1453,30 +1383,30 @@
                             <option value="Bangladesh">Bangladesh</option>
                         </select>
                         <div class="select-arrow">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <button class="generate-id-btn" onclick="generateFakeIdentity()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            <button type="button" class="generate-id-btn" onclick="generateFakeIdentity()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
                 <span id="btnGenerateFake">Generate Identity</span>
             </button>
 
             <div class="result-card" id="fakeResultCard">
-                <div class="avatar-img-container" id="fakeAvatarContainer">
+                <div class="avatar-img-container">
                     <img id="fakeAvatarImg" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" alt="Avatar">
                 </div>
                 <div class="identity-title" id="resIdentityTitle">Your Randomly Generated Identity</div>
-                
+
                 <div class="field-box name-highlight-box">
                     <div class="field-info">
                         <span class="field-label" id="resLabelName">Full Name</span>
                         <span class="field-value large-name-text" id="resName">Mary L. Davis</span>
                     </div>
-                    <button class="copy-icon-btn" onclick="copyFakeText('resName', this)" title="Copy Name">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <button type="button" class="copy-icon-btn" onclick="copyFakeText('resName', this)" title="Copy Name">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                     </button>
                 </div>
 
@@ -1485,7 +1415,7 @@
                         <span class="field-label" id="resLabelDob">Date of Birth</span>
                         <span class="field-value" id="resDob">15 July 1995</span>
                     </div>
-                    <button class="copy-sm-btn" onclick="copyFakeText('resDob', this)">Copy</button>
+                    <button type="button" class="copy-sm-btn" onclick="copyFakeText('resDob', this)">Copy</button>
                 </div>
 
                 <div class="field-box">
@@ -1493,7 +1423,7 @@
                         <span class="field-label">Street</span>
                         <span class="field-value" id="resStreet">1483 Better Street</span>
                     </div>
-                    <button class="copy-sm-btn" onclick="copyFakeText('resStreet', this)">Copy</button>
+                    <button type="button" class="copy-sm-btn" onclick="copyFakeText('resStreet', this)">Copy</button>
                 </div>
 
                 <div class="field-box">
@@ -1501,7 +1431,7 @@
                         <span class="field-label">City/Town</span>
                         <span class="field-value" id="resCity">Overland Park</span>
                     </div>
-                    <button class="copy-sm-btn" onclick="copyFakeText('resCity', this)">Copy</button>
+                    <button type="button" class="copy-sm-btn" onclick="copyFakeText('resCity', this)">Copy</button>
                 </div>
 
                 <div class="field-box">
@@ -1509,7 +1439,7 @@
                         <span class="field-label">State/Province/Region</span>
                         <span class="field-value" id="resState">Kansas (KS)</span>
                     </div>
-                    <button class="copy-sm-btn" onclick="copyFakeText('resState', this)">Copy</button>
+                    <button type="button" class="copy-sm-btn" onclick="copyFakeText('resState', this)">Copy</button>
                 </div>
 
                 <div class="field-box">
@@ -1517,7 +1447,7 @@
                         <span class="field-label">Zip/Postal Code</span>
                         <span class="field-value" id="resZip">66210</span>
                     </div>
-                    <button class="copy-sm-btn" onclick="copyFakeText('resZip', this)">Copy</button>
+                    <button type="button" class="copy-sm-btn" onclick="copyFakeText('resZip', this)">Copy</button>
                 </div>
 
                 <div class="field-box">
@@ -1525,7 +1455,7 @@
                         <span class="field-label">Phone Number</span>
                         <span class="field-value" id="resPhone">+1 913-555-0148</span>
                     </div>
-                    <button class="copy-sm-btn" onclick="copyFakeText('resPhone', this)">Copy</button>
+                    <button type="button" class="copy-sm-btn" onclick="copyFakeText('resPhone', this)">Copy</button>
                 </div>
 
                 <div class="field-box">
@@ -1533,7 +1463,7 @@
                         <span class="field-label">Country</span>
                         <span class="field-value" id="resCountry">United States</span>
                     </div>
-                    <button class="copy-sm-btn" onclick="copyFakeText('resCountry', this)">Copy</button>
+                    <button type="button" class="copy-sm-btn" onclick="copyFakeText('resCountry', this)">Copy</button>
                 </div>
 
                 <div class="field-box">
@@ -1541,7 +1471,7 @@
                         <span class="field-label">Latitude</span>
                         <span class="field-value" id="resLat">38.9822</span>
                     </div>
-                    <button class="copy-sm-btn" onclick="copyFakeText('resLat', this)">Copy</button>
+                    <button type="button" class="copy-sm-btn" onclick="copyFakeText('resLat', this)">Copy</button>
                 </div>
 
                 <div class="field-box">
@@ -1549,120 +1479,39 @@
                         <span class="field-label">Longitude</span>
                         <span class="field-value" id="resLng">-94.6708</span>
                     </div>
-                    <button class="copy-sm-btn" onclick="copyFakeText('resLng', this)">Copy</button>
+                    <button type="button" class="copy-sm-btn" onclick="copyFakeText('resLng', this)">Copy</button>
                 </div>
             </div>
         </div>
 
-        <!-- TAB 3: BULK FAKE USER & PASSWORD GENERATOR -->
-        <div id="sectionGen" class="tab-content">
-            <div class="header-title">
-                <div class="header-icon soft">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                </div>
-                <h2 id="titleGen">Fake User & Password Gen</h2>
-            </div>
-            <p class="sub-desc" id="descGen">Default 1 pc (up to 200). Username is a 2–8 letter name + number; password is name + day only.</p>
-
-            <div class="gen-grid-2">
-                <div class="gen-input-box">
-                    <label class="gen-label" for="genCount" id="labelGenCount">Count (1–200)</label>
-                    <input type="number" id="genCount" class="gen-control" min="1" max="200" value="1">
-                </div>
-                <div class="gen-input-box">
-                    <label class="gen-label" for="genMode" id="labelGenMode">Mode</label>
-                    <select id="genMode" class="gen-control" onchange="toggleCustomGenInput()">
-                        <option value="random" selected>Random</option>
-                        <option value="custom">Custom</option>
-                    </select>
-                </div>
-            </div>
-
-            <div id="genCustomRow" class="gen-input-box" style="display: none; margin-bottom: 10px;">
-                <label class="gen-label" for="genCustomPrefix" id="labelGenCustom">Custom Name (2–8 letters)</label>
-                <input type="text" id="genCustomPrefix" class="gen-control" maxlength="8" placeholder="e.g. antor, rian, mina">
-            </div>
-
-            <div class="gen-grid-2">
-                <div class="gen-input-box">
-                    <label class="gen-label" for="genDateType" id="labelGenDateType">Password Day</label>
-                    <select id="genDateType" class="gen-control" onchange="toggleGenDatePicker()">
-                        <option value="today_day" selected>Today Day (DD)</option>
-                        <option value="pick_date">Choose Date (Day)</option>
-                    </select>
-                </div>
-                <div id="genDatePickerBox" class="gen-input-box" style="display: none;">
-                    <label class="gen-label" for="genDateValue" id="labelGenDateVal">Pick Date</label>
-                    <input type="date" id="genDateValue" class="gen-control">
-                </div>
-            </div>
-
-            <div class="btn-row">
-                <button class="action-btn" onclick="generateBulkUserPass()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-                    <span id="btnGenBulk">Generate</span>
-                </button>
-                <button class="clear-btn" onclick="clearBulkUserPass()">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                    <span id="btnClearBulk">Clear</span>
-                </button>
-            </div>
-
-            <div class="gen-output-card" id="genOutputCard">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                    <span class="gen-label" style="margin: 0;">Users (<span id="genUserTotal">0</span>)</span>
-                    <button class="copy-sm-btn" onclick="copyGenField('genUsersList', this)">Copy Users</button>
-                </div>
-                <textarea id="genUsersList" class="gen-textarea" readonly></textarea>
-
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                    <span class="gen-label" style="margin: 0;">Passwords (<span id="genPassTotal">0</span>)</span>
-                    <button class="copy-sm-btn" onclick="copyGenField('genPassList', this)">Copy Passwords</button>
-                </div>
-                <textarea id="genPassList" class="gen-textarea" readonly></textarea>
-
-                <div class="gen-download-grid">
-                    <button class="copy-btn" onclick="downloadBulkUserPassCsv()">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        <span>Download (.CSV)</span>
-                    </button>
-                    <button class="copy-btn" onclick="downloadBulkUserPassTxt()">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        <span>Download (.TXT)</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 4: PHOTOS -->
+        <!-- 3. PHOTOS GALLERY -->
         <div id="sectionPhotos" class="tab-content">
             <div class="header-title">
                 <div class="header-icon soft">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                 </div>
                 <h2 id="titlePhotos">USA Professional Photos</h2>
             </div>
-            <p class="sub-desc" id="descPhotos">Browse official American professional corporate headshots with tap lighting and instant download.</p>
-            
+            <p class="sub-desc" id="descPhotos">Tap any photo or download button to trigger lighting glow and instant download.</p>
+
             <div class="gallery-filter-row">
-                <button class="filter-btn active" onclick="filterGallery('all', this)" id="filterAll">All Photos</button>
-                <button class="filter-btn" onclick="filterGallery('male', this)" id="filterMale">👨 USA Pro Man</button>
-                <button class="filter-btn" onclick="filterGallery('female', this)" id="filterFemale">👩 USA Pro Woman</button>
+                <button type="button" class="filter-btn active" onclick="filterGallery('all', this)" id="filterAll">All Photos</button>
+                <button type="button" class="filter-btn" onclick="filterGallery('male', this)" id="filterMale">👨 Pro Man</button>
+                <button type="button" class="filter-btn" onclick="filterGallery('female', this)" id="filterFemale">👩 Pro Woman</button>
             </div>
 
             <div class="gallery-grid" id="galleryGrid"></div>
         </div>
 
-        <!-- TAB 5: NOTEPAD (WITH 2 INTERFACES) -->
+        <!-- 4. NOTEPAD (2 INTERFACES + POST + AUTO SPACE REMOVE + DOTS + COPY & DOWNLOAD) -->
         <div id="sectionNote" class="tab-content">
             <div class="header-title">
                 <div class="header-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                 </div>
                 <h2 id="titleNote">Smart Notepad</h2>
             </div>
 
-            <!-- Two Interfaces Switcher Inside Notepad -->
             <div class="note-mode-switch-bar">
                 <button type="button" class="note-mode-btn active" id="btnInterfaceText" onclick="switchNoteInterface('text')">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -1670,14 +1519,14 @@
                 </button>
                 <button type="button" class="note-mode-btn" id="btnInterfaceFormat" onclick="switchNoteInterface('format')">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                    <span id="fmtModeLabel">Format & Copy</span>
+                    <span id="fmtModeLabel">Format & Post</span>
                 </button>
             </div>
 
-            <!-- INTERFACE 1: TEXT / FILE SELECT & DOWNLOAD -->
+            <!-- Interface 1: Text / File Format Download -->
             <div id="noteInterfaceText" class="note-sub-view active">
                 <p class="sub-desc" id="descNote">Write or paste your notes and select TXT, PDF, or DOCX file format to download.</p>
-                
+
                 <div class="notepad-toolbar">
                     <span id="wordCount" class="char-count">0 Characters</span>
                 </div>
@@ -1701,38 +1550,39 @@
 
                 <div class="notepad-btn-row">
                     <button type="button" class="notepad-download-btn" onclick="downloadNoteFile()">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                         <span id="btnDownload">Download</span>
                     </button>
                     <button type="button" class="notepad-clear-btn" onclick="clearNote()">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                         <span id="btnClearNote">Clear</span>
                     </button>
                 </div>
             </div>
 
-            <!-- INTERFACE 2: EMAIL:PASSWORD:2FA_CODE FORMAT + AUTO SPACE REMOVE + COPY & DOWNLOAD -->
+            <!-- Interface 2: Paste -> Click Post -> Auto Space Remove + Dots -> Copy & Download -->
             <div id="noteInterfaceFormat" class="note-sub-view">
-                <p class="sub-desc" id="descFormatInterface">Paste accounts in <code>EMAIL:PASSWORD:2FA_CODE</code> format. All spaces are auto-removed and kept on one line.</p>
+                <p class="sub-desc" id="descFormatInterface">Paste your data, then click <b>Post</b> to remove all spaces and add dots before User, Password, and 2FA.</p>
 
                 <div class="custom-format-panel">
-                    <label class="gen-label" for="credRawInput" id="labelCredRawInput">Input (EMAIL:PASSWORD:2FA_CODE)</label>
-                    <textarea id="credRawInput" class="custom-format-textarea" oninput="autoFormatCredentials()" placeholder="user1@mail.com : Pass123 : abcd efgh ijkl mnop&#10;user2@mail.com : Pass456 : 1234 5678"></textarea>
+                    <label class="panel-mini-label" for="credRawInput" id="labelCredRawInput">Paste Data Here</label>
+                    <textarea id="credRawInput" class="custom-format-textarea" placeholder="user@mail.com : Pass123 : ABCD EFGH IJKL MNOP"></textarea>
 
-                    <label class="gen-label" for="credCleanOutput" id="labelCredCleanOutput">Formatted Output (Spaces Removed)</label>
-                    <textarea id="credCleanOutput" class="custom-format-output" readonly placeholder="user1@mail.com:Pass123:abcdefghijklmnop"></textarea>
+                    <button type="button" class="post-format-btn" id="btnPostFormat" onclick="postFormattedData()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        <span id="btnPostLabel">Post</span>
+                    </button>
 
-                    <div class="custom-format-btn-row">
-                        <button type="button" class="fmt-action-btn fmt-btn-primary" onclick="autoFormatCredentials()">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-                            <span id="btnApplyFormat">Format</span>
-                        </button>
+                    <label class="panel-mini-label" for="credCleanOutput" id="labelCredCleanOutput">Posted Output (Spaces Removed + Dots)</label>
+                    <textarea id="credCleanOutput" class="dotted-output-box" readonly placeholder="• User: user@mail.com&#10;• Pass: Pass123&#10;• 2FA: ABCDEFGHIJKLMNOP"></textarea>
+
+                    <div class="post-action-grid">
                         <button type="button" class="fmt-action-btn fmt-btn-copy" onclick="copyCleanFormat(this)">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                             <span id="btnCopyFormat">Copy</span>
                         </button>
                         <button type="button" class="fmt-action-btn fmt-btn-download" onclick="downloadCleanFormatTxt()">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                             <span id="btnDownloadFormat">Download</span>
                         </button>
                     </div>
@@ -1742,10 +1592,10 @@
 
     </div>
 
-    <!-- Footer SEO Information Box -->
+    <!-- Footer -->
     <div class="site-footer">
         <p class="footer-text" id="footerText">
-            Use <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> online tools to enhance account security and productivity. Search "fastmailshop.com 2FA tools".
+            Use <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> 3D tools for 2FA, identity, photos & notes.
         </p>
     </div>
 
@@ -1753,44 +1603,96 @@
     <div id="customConfirmModal" class="modal-overlay">
         <div class="custom-confirm-card">
             <div class="confirm-icon-circle">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
             </div>
             <div class="confirm-title" id="confirmTitleText">Clear Notes?</div>
             <div class="confirm-message-box" id="confirmMsgText">
                 Are you sure you want to clear all text from the notepad?
             </div>
             <div class="confirm-btn-row">
-                <button class="confirm-cancel-btn" onclick="closeCustomConfirm(false)">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    <span id="confirmCancelBtnText">Cancel</span>
-                </button>
-                <button class="confirm-ok-btn" onclick="closeCustomConfirm(true)">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                    <span id="confirmOkBtnText">Clear All</span>
-                </button>
+                <button type="button" class="confirm-cancel-btn" onclick="closeCustomConfirm(false)" id="confirmCancelBtnText">Cancel</button>
+                <button type="button" class="confirm-ok-btn" onclick="closeCustomConfirm(true)" id="confirmOkBtnText">Clear All</button>
             </div>
         </div>
     </div>
 
 <script>
-    let globalGeneratedPairs = [];
+    // TAP SOUND EFFECT (Web Audio API) + SOFT COLORING CLICK GLOW
+    let soundEnabled = true;
+    let audioCtx = null;
 
-    function switchTab(tab) {
-        const tabs = ['2fa', 'fake', 'gen', 'photos', 'note'];
-        tabs.forEach(t => {
-            const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
-            const sec = document.getElementById(`section${t.charAt(0).toUpperCase() + t.slice(1)}`);
-            if(btn) btn.classList.remove('active');
-            if(sec) sec.classList.remove('active');
-        });
-        
-        const activeBtn = document.getElementById(`tabBtn${tab.charAt(0).toUpperCase() + tab.slice(1)}`);
-        const activeSec = document.getElementById(`section${tab.charAt(0).toUpperCase() + tab.slice(1)}`);
-        if(activeBtn) activeBtn.classList.add('active');
-        if(activeSec) activeSec.classList.add('active');
+    function playTapSound(freqStart = 620, freqEnd = 260, duration = 0.065) {
+        if (!soundEnabled) return;
+        try {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (!audioCtx) return;
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freqStart, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(freqEnd, audioCtx.currentTime + duration);
+
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        } catch (_) {}
     }
 
-    // SWITCH BETWEEN THE TWO INTERFACES INSIDE NOTEPAD
+    function toggleSoundEffect() {
+        soundEnabled = !soundEnabled;
+        const icon = document.getElementById('soundIcon');
+        if (icon) {
+            icon.style.opacity = soundEnabled ? '1' : '0.35';
+        }
+        if (soundEnabled) playTapSound(760, 420, 0.07);
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+        const spot = document.createElement('div');
+        spot.className = 'click-glow-spot';
+        spot.style.left = `${e.clientX}px`;
+        spot.style.top = `${e.clientY}px`;
+        document.body.appendChild(spot);
+        setTimeout(() => spot.remove(), 580);
+
+        const interactive = e.target.closest('button, a, select, .gallery-item, .format-option');
+        if (interactive) {
+            interactive.classList.add('glow-active-tap');
+            setTimeout(() => interactive.classList.remove('glow-active-tap'), 260);
+            playTapSound(640, 270, 0.065);
+        }
+    });
+
+    // 4-TAB SWITCHER
+    function switchTab(tab) {
+        const tabs = ['2fa', 'fake', 'photos', 'note'];
+        tabs.forEach(t => {
+            const cap = t.charAt(0).toUpperCase() + t.slice(1);
+            const btn = document.getElementById(`tabBtn${cap}`);
+            const sec = document.getElementById(`section${cap}`);
+            if (btn) btn.classList.remove('active');
+            if (sec) sec.classList.remove('active');
+        });
+
+        const activeCap = tab.charAt(0).toUpperCase() + tab.slice(1);
+        const activeBtn = document.getElementById(`tabBtn${activeCap}`);
+        const activeSec = document.getElementById(`section${activeCap}`);
+        if (activeBtn) activeBtn.classList.add('active');
+        if (activeSec) activeSec.classList.add('active');
+    }
+
+    // NOTEPAD TWO INTERFACES
     function switchNoteInterface(mode) {
         const btnText = document.getElementById('btnInterfaceText');
         const btnFormat = document.getElementById('btnInterfaceFormat');
@@ -1810,58 +1712,56 @@
         }
     }
 
-    // EMAIL:PASSWORD:2FA_CODE WITH AUTO SPACE REMOVAL
-    function parseNoSpaceAccountLine(rawLine) {
-        if (!rawLine) return null;
-        // Remove all spaces and line breaks on the line
-        const noSpaceLine = rawLine.replace(/\s+/g, '');
-        if (!noSpaceLine) return null;
+    // AUTO SPACE REMOVE + DOTS BEFORE USER / PASS / 2FA ON "POST" CLICK
+    function formatLineWithDots(rawLine) {
+        const noSpace = (rawLine || '').replace(/\s+/g, '');
+        if (!noSpace) return '';
 
-        const firstColon = noSpaceLine.indexOf(':');
-        if (firstColon === -1) return null;
-
-        const secondColon = noSpaceLine.indexOf(':', firstColon + 1);
-        if (secondColon === -1) return null;
-
-        const email = noSpaceLine.slice(0, firstColon);
-        const password = noSpaceLine.slice(firstColon + 1, secondColon);
-        const twoFA = noSpaceLine.slice(secondColon + 1);
-
-        if (!email || !password || !twoFA) return null;
-
-        return `${email}:${password}:${twoFA}`;
+        const parts = noSpace.split(':');
+        if (parts.length >= 3) {
+            const user = parts[0];
+            const pass = parts[1];
+            const twoFA = parts.slice(2).join(':');
+            return `• User: ${user}\n• Pass: ${pass}\n• 2FA: ${twoFA}`;
+        }
+        if (parts.length === 2) {
+            return `• User: ${parts[0]}\n• Pass: ${parts[1]}`;
+        }
+        return `• ${noSpace}`;
     }
 
-    function autoFormatCredentials() {
+    function postFormattedData() {
         const rawInput = document.getElementById('credRawInput');
         const cleanOutput = document.getElementById('credCleanOutput');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!rawInput || !cleanOutput) return;
 
         const lines = rawInput.value.split(/\r?\n/);
-        const results = [];
+        const formattedBlocks = [];
 
         for (const line of lines) {
-            const formatted = parseNoSpaceAccountLine(line);
-            if (formatted) {
-                results.push(formatted);
+            const block = formatLineWithDots(line);
+            if (block) {
+                formattedBlocks.push(block);
             }
         }
 
-        cleanOutput.value = results.join('\n');
+        if (formattedBlocks.length === 0) {
+            alert(lang === 'bn' ? 'আগে ডেটা পেস্ট করুন বা লিখুন!' : 'Please paste or enter data first!');
+            return;
+        }
+
+        cleanOutput.value = formattedBlocks.join('\n\n');
+        playTapSound(820, 520, 0.09);
         localStorage.setItem('smart_notepad_cred_raw', rawInput.value);
         localStorage.setItem('smart_notepad_cred_clean', cleanOutput.value);
     }
 
     function copyCleanFormat(btnElement) {
         const cleanOutput = document.getElementById('credCleanOutput');
-        if (!cleanOutput) return;
-        if (!cleanOutput.value.trim()) {
-            autoFormatCredentials();
-        }
-        const text = cleanOutput.value;
-        if (!text.trim()) return;
+        if (!cleanOutput || !cleanOutput.value.trim()) return;
 
-        navigator.clipboard.writeText(text);
+        navigator.clipboard.writeText(cleanOutput.value);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         const labelSpan = btnElement.querySelector('span');
         const orig = labelSpan ? labelSpan.innerText : btnElement.innerText;
@@ -1874,159 +1774,16 @@
     function downloadCleanFormatTxt() {
         const cleanOutput = document.getElementById('credCleanOutput');
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!cleanOutput) return;
-        if (!cleanOutput.value.trim()) {
-            autoFormatCredentials();
-        }
-        const text = cleanOutput.value.trim();
-        if (!text) {
-            alert(lang === 'bn' ? 'ডাউনলোড করার আগে ফরম্যাট করার মতো ডেটা দিন!' : 'Please enter account data to format before downloading!');
+        if (!cleanOutput || !cleanOutput.value.trim()) {
+            alert(lang === 'bn' ? 'ডাউনলোড করার আগে Post বাটনে ক্লিক করে ডেটা তৈরি করুন!' : 'Please click Post first to generate formatted output!');
             return;
         }
-        const fileName = `Formatted_Accounts_${new Date().toISOString().slice(0,10)}.txt`;
-        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const fileName = `Posted_Accounts_${new Date().toISOString().slice(0, 10)}.txt`;
+        const blob = new Blob([cleanOutput.value.trim()], { type: 'text/plain;charset=utf-8' });
         triggerDownload(URL.createObjectURL(blob), fileName);
     }
 
-    // BULK FAKE USER & PASSWORD GENERATOR METHODS
-    window.addEventListener('DOMContentLoaded', () => {
-        const dateInput = document.getElementById('genDateValue');
-        if (dateInput) {
-            dateInput.value = new Date().toISOString().slice(0, 10);
-        }
-    });
-
-    function toggleCustomGenInput() {
-        const mode = document.getElementById('genMode').value;
-        document.getElementById('genCustomRow').style.display = mode === 'custom' ? 'block' : 'none';
-    }
-
-    function toggleGenDatePicker() {
-        const dateType = document.getElementById('genDateType').value;
-        document.getElementById('genDatePickerBox').style.display = dateType === 'pick_date' ? 'block' : 'none';
-    }
-
-    function getOnlyDayNumber() {
-        const dateType = document.getElementById('genDateType').value;
-        let target = new Date();
-
-        if (dateType === 'pick_date') {
-            const val = document.getElementById('genDateValue').value;
-            if (val) {
-                const parts = val.split('-');
-                if (parts.length === 3) {
-                    target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-                }
-            }
-        }
-
-        return String(target.getDate()).padStart(2, '0');
-    }
-
-    function clampName2To8(rawName) {
-        const cleaned = (rawName || "").replace(/[^a-zA-Z]/g, '');
-        if (cleaned.length < 2) return "alex";
-        if (cleaned.length > 8) return cleaned.slice(0, 8);
-        return cleaned;
-    }
-
-    function capitalizeFirst(str) {
-        if (!str) return "";
-        return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
-    }
-
-    function generateBulkUserPass() {
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        let count = parseInt(document.getElementById('genCount').value, 10);
-        if (isNaN(count) || count < 1) count = 1;
-        if (count > 200) count = 200;
-        document.getElementById('genCount').value = count;
-
-        const mode = document.getElementById('genMode').value;
-        const customRaw = document.getElementById('genCustomPrefix').value.trim().replace(/[^a-zA-Z]/g, '');
-
-        if (mode === 'custom' && customRaw.length < 2) {
-            alert(lang === 'bn' ? 'Custom মোডের জন্য কমপক্ষে ২ অক্ষরের একটি নাম দিন (সর্বোচ্চ ৮ অক্ষর)!' : 'Please enter a name with 2 to 8 letters for Custom mode!');
-            return;
-        }
-
-        const dayOnly = getOnlyDayNumber();
-        const namePool2To8 = [
-            "ana", "mia", "leo", "max", "zoe", "ian", "ava", "eli",
-            "alex", "ryan", "liam", "noah", "emma", "olivia", "lucas", "ethan", "mason", "logan", "aria", "chloe", "jack",
-            "daniel", "henry", "grace", "sophia", "sadia", "tanvir", "nusrat", "rakib", "arafat", "farhan", "mahi", "tisha"
-        ];
-
-        const users = [];
-        const passwords = [];
-        globalGeneratedPairs = [];
-
-        for (let i = 0; i < count; i++) {
-            let baseName = "";
-            if (mode === 'custom') {
-                baseName = clampName2To8(customRaw).toLowerCase();
-            } else {
-                const picked = namePool2To8[Math.floor(Math.random() * namePool2To8.length)];
-                baseName = clampName2To8(picked).toLowerCase();
-            }
-
-            const num = Math.floor(Math.random() * 99) + 1;
-            const username = `${baseName}${num}`;
-
-            const passName = capitalizeFirst(baseName);
-            const password = `${passName}${dayOnly}`;
-
-            users.push(username);
-            passwords.push(password);
-            globalGeneratedPairs.push({ username, password });
-        }
-
-        document.getElementById('genUsersList').value = users.join('\n');
-        document.getElementById('genPassList').value = passwords.join('\n');
-        document.getElementById('genUserTotal').innerText = users.length;
-        document.getElementById('genPassTotal').innerText = passwords.length;
-        document.getElementById('genOutputCard').style.display = 'block';
-    }
-
-    function clearBulkUserPass() {
-        document.getElementById('genUsersList').value = '';
-        document.getElementById('genPassList').value = '';
-        document.getElementById('genUserTotal').innerText = '0';
-        document.getElementById('genPassTotal').innerText = '0';
-        globalGeneratedPairs = [];
-        document.getElementById('genOutputCard').style.display = 'none';
-    }
-
-    function copyGenField(elementId, btnElement) {
-        const val = document.getElementById(elementId).value;
-        if (!val) return;
-        navigator.clipboard.writeText(val);
-        const orig = btnElement.innerText;
-        btnElement.innerText = 'Copied!';
-        setTimeout(() => { btnElement.innerText = orig; }, 1500);
-    }
-
-    function downloadBulkUserPassCsv() {
-        if (!globalGeneratedPairs || globalGeneratedPairs.length === 0) return;
-        let csv = "Username,Password\n";
-        globalGeneratedPairs.forEach(item => {
-            const safeUser = `"${item.username.replace(/"/g, '""')}"`;
-            const safePass = `"${item.password.replace(/"/g, '""')}"`;
-            csv += `${safeUser},${safePass}\n`;
-        });
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        triggerDownload(URL.createObjectURL(blob), `Users_Passwords_${new Date().toISOString().slice(0,10)}.csv`);
-    }
-
-    function downloadBulkUserPassTxt() {
-        const u = document.getElementById('genUsersList').value.trim();
-        const p = document.getElementById('genPassList').value.trim();
-        if (!u || !p) return;
-        const content = `=== USERNAMES ===\n${u}\n\n=== PASSWORDS ===\n${p}\n`;
-        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-        triggerDownload(URL.createObjectURL(blob), `Users_Passwords_${new Date().toISOString().slice(0,10)}.txt`);
-    }
-
+    // PHOTOS GALLERY
     document.addEventListener("DOMContentLoaded", () => {
         const galleryGrid = document.getElementById('galleryGrid');
         if (galleryGrid) {
@@ -2034,16 +1791,16 @@
             const usaMaleIds = ["1507003211169-0a1dd7228f2d", "1500648767791-00dcc994a43e", "1492562080023-ab3db95bfbce", "1519085360753-af0119f7cbe7", "1506794778202-cad84cf45f1d", "1534528741775-53994a69daeb"];
             const usaFemaleIds = ["1534528741775-53994a69daeb", "1494790108377-be9c29b29330", "1517841905240-472988babdf9", "1544005313-94ddf0286df2", "1573496359142-b8d87734a5a2", "1580489944761-15a19d654956"];
 
-            for (let i = 1; i <= 30; i++) {
+            for (let i = 1; i <= 24; i++) {
                 const isMale = i % 2 === 0;
                 const gender = isMale ? 'male' : 'female';
                 const idArray = isMale ? usaMaleIds : usaFemaleIds;
                 const unsplashId = idArray[(i - 1) % idArray.length];
                 const imageUrl = `https://images.unsplash.com/photo-${unsplashId}?auto=format&fit=crop&w=400&q=80`;
-                
+
                 const item = document.createElement('div');
                 item.className = `gallery-item ${gender}`;
-                
+
                 item.addEventListener('click', (e) => {
                     if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
                     item.classList.add('clicked');
@@ -2053,10 +1810,10 @@
 
                 item.innerHTML = `
                     <div class="gallery-img-wrapper">
-                        <span class="gender-badge ${isMale ? 'badge-male' : 'badge-female'}">${isMale ? 'USA Pro Man' : 'USA Pro Woman'}</span>
+                        <span class="gender-badge ${isMale ? 'badge-male' : 'badge-female'}">${isMale ? 'Pro Man' : 'Pro Woman'}</span>
                         <img src="${imageUrl}" alt="USA Professional photo ${i}" class="gallery-img" loading="lazy">
                     </div>
-                    <button class="download-img-btn" onclick="triggerGlowAndDownload(this, '${imageUrl}', 'USA_Professional_${gender}_${i}.jpg')">
+                    <button type="button" class="download-img-btn" onclick="triggerGlowAndDownload(this, '${imageUrl}', 'USA_Professional_${gender}_${i}.jpg')">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                         Download
                     </button>
@@ -2112,12 +1869,13 @@
         });
     }
 
+    // DARK MODE & LANGUAGE
     function toggleDarkMode() {
         document.body.classList.toggle('dark-mode');
         const isDark = document.body.classList.contains('dark-mode');
         const moonIcon = document.getElementById('moonIcon');
         if (!moonIcon) return;
-        
+
         if (isDark) {
             moonIcon.innerHTML = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>';
             moonIcon.style.color = '#facc15';
@@ -2131,104 +1889,65 @@
         const langSelect = document.getElementById('langSelect');
         if (!langSelect) return;
         const lang = langSelect.value;
-        
-        const setTxt = (id, text) => { const el = document.getElementById(id); if(el) el.innerText = text; };
-        const setHtml = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
+        const setTxt = (id, text) => { const el = document.getElementById(id); if (el) el.innerText = text; };
+        const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
         if (lang === 'bn') {
             setTxt('tabText2fa', '২এফএ কি');
             setTxt('tabTextFake', 'ফেক নেম');
-            setTxt('tabTextGen', 'ইউজার/পাস');
             setTxt('tabTextPhotos', 'ফটোস');
             setTxt('tabTextNote', 'নোটপ্যাড');
-            setTxt('title2fa', 'সিক্রেট কি');
+            setTxt('title2fa', '২এফএ সিক্রেট কি');
             setTxt('desc2fa', 'সিক্রেট কি দিয়ে গেট কোড বাটনে ক্লিক করলে লাইভ 2FA কোড দেখতে পাবেন।');
             setTxt('btn2fa', 'গেট কোড');
             setTxt('btnClear', 'ক্লিয়ার');
             setTxt('activeTokenText', 'অ্যাক্টিভ টোকেন');
             setTxt('copyText', 'কোড কপি করুন');
-            setTxt('titleGen', 'ফেক ইউজার ও পাসওয়ার্ড জেনারেটর');
-            setTxt('descGen', 'শুরুতে ১ পিস (সর্বোচ্চ ২০০ পিস)। ইউজার ২–৮ অক্ষরের নাম + সংখ্যা; পাসওয়ার্ড নাম + শুধু তারিখ।');
-            setTxt('btnGenBulk', 'জেনারেট করুন');
-            setTxt('btnClearBulk', 'ক্লিয়ার');
+            setTxt('titleFake', 'ফেক আইডি জেনারেটর');
+            setTxt('descFake', 'সহজেই রেন্ডম নাম, জন্মতারিখ এবং আন্তর্জাতিক ঠিকানা জেনারেট করুন।');
+            setTxt('labelGender', 'লিঙ্গ');
+            setTxt('labelNameSet', 'সেট');
+            setTxt('labelCountry', 'দেশ');
+            setTxt('btnGenerateFake', 'আইডেন্টিটি জেনারেট করুন');
+            setTxt('resIdentityTitle', 'আপনার জেনারেটেড আইডি');
+            setTxt('resLabelName', 'পূর্ণ নাম');
+            setTxt('resLabelDob', 'জন্মতারিখ');
             setTxt('titlePhotos', 'ইউএসএ প্রফেশনাল ফটোস');
-            setTxt('descPhotos', 'আমেরিকান কর্পোরেট প্রফেশনাল পোর্ট্রেট ছবি ব্রাউজ করুন।');
+            setTxt('descPhotos', 'যেকোনো ছবিতে ট্যাপ বা ডাউনলোড করলে আলো জ্বলে উঠে ডাউনলোড হবে।');
             setTxt('filterAll', 'সব ছবি');
-            setTxt('filterMale', '👨 ইউএসএ প্রফেশনাল ম্যান');
-            setTxt('filterFemale', '👩 ইউএসএ প্রফেশনাল উইম্যান');
+            setTxt('filterMale', '👨 প্রো ম্যান');
+            setTxt('filterFemale', '👩 প্রো উইম্যান');
             setTxt('titleNote', 'স্মার্ট নোটপ্যাড');
             setTxt('txtModeLabel', 'টেক্সট / ফাইল');
-            setTxt('fmtModeLabel', 'ফরম্যাট ও কপি');
-            setTxt('descNote', 'আপনার নোট লিখে TXT, PDF বা DOCX ফাইল সিলেক্ট করে ডাউনলোড করুন।');
-            setHtml('descFormatInterface', '<code>EMAIL:PASSWORD:2FA_CODE</code> ফরম্যাটে ডেটা দিন। ভেতরের সব স্পেস অটো রিমুভ হয়ে এক লাইনে আসবে।');
-            setTxt('btnApplyFormat', 'ফরম্যাট');
+            setTxt('fmtModeLabel', 'ফরম্যাট ও পোস্ট');
+            setTxt('descNote', 'নোট লিখে TXT, PDF বা DOCX ফাইল সিলেক্ট করে ডাউনলোড করুন।');
+            setHtml('descFormatInterface', 'ডেটা পেস্ট করে <b>Post</b> বাটনে ক্লিক করলে সব স্পেস রিমুভ হয়ে User, Pass ও 2FA-এর সামনে ডট বসবে।');
+            setTxt('btnPostLabel', 'পোস্ট');
             setTxt('btnCopyFormat', 'কপি');
             setTxt('btnDownloadFormat', 'ডাউনলোড');
             setTxt('formatLabel', 'ফাইল ফরম্যাট সিলেক্ট করুন:');
             setTxt('btnDownload', 'ডাউনলোড');
             setTxt('btnClearNote', 'ক্লিয়ার');
-            
             setTxt('confirmTitleText', 'নোট মুছে ফেলতে চান?');
-            setTxt('confirmMsgText', 'আপনি কি নিশ্চিত যে আপনি নোটপ্যাডের সমস্ত লেখা মুছে ফেলতে চান?');
+            setTxt('confirmMsgText', 'আপনি কি নিশ্চিত যে আপনি নোটপ্যাডের লেখা মুছে ফেলতে চান?');
             setTxt('confirmCancelBtnText', 'বাতিল');
             setTxt('confirmOkBtnText', 'সব মুছুন');
-
             document.getElementById('secret').placeholder = 'এখানে আপনার সিক্রেট কি পেস্ট করুন...';
             document.getElementById('noteArea').placeholder = 'এখানে আপনার নোট পেস্ট বা টাইপ করুন...';
-            
-            setTxt('titleFake', 'ফেক আইডি জেনারেটর');
-            setTxt('descFake', 'খুব সহজেই রেন্ডম নাম, জন্মতারিখ এবং পূর্ণাঙ্গ আন্তর্জাতিক ঠিকানা জেনারেট করুন।');
-            setTxt('labelGender', 'লিঙ্গ');
-            setTxt('labelNameSet', 'সেট');
-            setTxt('labelCountry', 'দেশ');
-            setTxt('btnGenerateFake', 'আইডেন্টিটি জেনারেট করুন');
-            setTxt('resIdentityTitle', 'আপনার রেন্ডমলি জেনারেটেড আইডি');
-            setTxt('resLabelName', 'পূর্ণ নাম');
-            setTxt('resLabelDob', 'জন্মতারিখ');
-            setHtml('footerText', 'অ্যাকাউন্টের নিরাপত্তা বাড়াতে <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a>-এর অনলাইন টুলস ব্যবহার করুন।');
+            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a>-এর 3D টুলস ব্যবহার করুন।');
         } else {
             setTxt('tabText2fa', '2FA Key');
             setTxt('tabTextFake', 'Fake Name');
-            setTxt('tabTextGen', 'User/Pass');
             setTxt('tabTextPhotos', 'Photos');
             setTxt('tabTextNote', 'Note');
-            setTxt('title2fa', 'Secret Key');
-            setTxt('desc2fa', 'Enter your Base32 secret key and click Get Code to generate your 2FA token.');
+            setTxt('title2fa', '2FA Secret Key');
+            setTxt('desc2fa', 'Enter your Base32 secret key and click Get Code to generate your live 2FA token.');
             setTxt('btn2fa', 'Get Code');
             setTxt('btnClear', 'Clear');
             setTxt('activeTokenText', 'Active Token');
             setTxt('copyText', 'Copy Code');
-            setTxt('titleGen', 'Fake User & Password Gen');
-            setTxt('descGen', 'Default 1 pc (up to 200). Username is a 2–8 letter name + number; password is name + day only.');
-            setTxt('btnGenBulk', 'Generate');
-            setTxt('btnClearBulk', 'Clear');
-            setTxt('titlePhotos', 'USA Professional Photos');
-            setTxt('descPhotos', 'Browse official American professional corporate headshots with tap lighting and instant download.');
-            setTxt('filterAll', 'All Photos');
-            setTxt('filterMale', '👨 USA Pro Man');
-            setTxt('filterFemale', '👩 USA Pro Woman');
-            setTxt('titleNote', 'Smart Notepad');
-            setTxt('txtModeLabel', 'Text / File');
-            setTxt('fmtModeLabel', 'Format & Copy');
-            setTxt('descNote', 'Write or paste your notes and select TXT, PDF, or DOCX file format to download.');
-            setHtml('descFormatInterface', 'Paste accounts in <code>EMAIL:PASSWORD:2FA_CODE</code> format. All spaces are auto-removed and kept on one line.');
-            setTxt('btnApplyFormat', 'Format');
-            setTxt('btnCopyFormat', 'Copy');
-            setTxt('btnDownloadFormat', 'Download');
-            setTxt('formatLabel', 'Select File Format:');
-            setTxt('btnDownload', 'Download');
-            setTxt('btnClearNote', 'Clear');
-
-            setTxt('confirmTitleText', 'Clear Notes?');
-            setTxt('confirmMsgText', 'Are you sure you want to clear all text from the notepad?');
-            setTxt('confirmCancelBtnText', 'Cancel');
-            setTxt('confirmOkBtnText', 'Clear All');
-            
-            document.getElementById('secret').placeholder = 'Paste your Secret Key here...';
-            document.getElementById('noteArea').placeholder = 'Paste or type your notes here...';
-            
             setTxt('titleFake', 'Fake Identity Generator');
-            setTxt('descFake', 'Generate random names, dates of birth, and comprehensive international addresses instantly.');
+            setTxt('descFake', 'Generate random names, dates of birth, and international addresses instantly.');
             setTxt('labelGender', 'Gender');
             setTxt('labelNameSet', 'Name Set');
             setTxt('labelCountry', 'Country');
@@ -2236,7 +1955,29 @@
             setTxt('resIdentityTitle', 'Your Randomly Generated Identity');
             setTxt('resLabelName', 'Full Name');
             setTxt('resLabelDob', 'Date of Birth');
-            setHtml('footerText', 'Use <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> online tools to enhance account security and productivity.');
+            setTxt('titlePhotos', 'USA Professional Photos');
+            setTxt('descPhotos', 'Tap any photo or download button to trigger lighting glow and instant download.');
+            setTxt('filterAll', 'All Photos');
+            setTxt('filterMale', '👨 Pro Man');
+            setTxt('filterFemale', '👩 Pro Woman');
+            setTxt('titleNote', 'Smart Notepad');
+            setTxt('txtModeLabel', 'Text / File');
+            setTxt('fmtModeLabel', 'Format & Post');
+            setTxt('descNote', 'Write or paste your notes and select TXT, PDF, or DOCX file format to download.');
+            setHtml('descFormatInterface', 'Paste your data, then click <b>Post</b> to remove all spaces and add dots before User, Password, and 2FA.');
+            setTxt('btnPostLabel', 'Post');
+            setTxt('btnCopyFormat', 'Copy');
+            setTxt('btnDownloadFormat', 'Download');
+            setTxt('formatLabel', 'Select File Format:');
+            setTxt('btnDownload', 'Download');
+            setTxt('btnClearNote', 'Clear');
+            setTxt('confirmTitleText', 'Clear Notes?');
+            setTxt('confirmMsgText', 'Are you sure you want to clear all text from the notepad?');
+            setTxt('confirmCancelBtnText', 'Cancel');
+            setTxt('confirmOkBtnText', 'Clear All');
+            document.getElementById('secret').placeholder = 'Paste your Secret Key here...';
+            document.getElementById('noteArea').placeholder = 'Paste or type your notes here...';
+            setHtml('footerText', 'Use <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> 3D tools for 2FA, identity, photos & notes.');
         }
         updateNoteStats();
     }
@@ -2244,11 +1985,12 @@
     setInterval(() => {
         const userEl = document.getElementById('active-users');
         if (userEl) {
-            let current = parseInt(userEl.innerText);
+            let current = parseInt(userEl.innerText, 10);
             userEl.innerText = current + (Math.floor(Math.random() * 5) - 2);
         }
     }, 4000);
 
+    // 2FA TOTP LOGIC
     let totpInterval = null;
     let currentSecret = "";
 
@@ -2295,7 +2037,7 @@
         if (!display || !timerDisplay || !progressBar) return;
 
         try {
-            let totp = new OTPAuth.TOTP({
+            const totp = new OTPAuth.TOTP({
                 issuer: "ACME",
                 label: "User",
                 algorithm: "SHA1",
@@ -2309,7 +2051,7 @@
             const remaining = 15 - (epoch % 15);
             timerDisplay.innerText = `${remaining}s`;
             progressBar.style.width = `${(remaining / 15) * 100}%`;
-        } catch (e) {
+        } catch (_) {
             display.innerText = "Error";
             timerDisplay.innerText = "--";
         }
@@ -2321,18 +2063,17 @@
         const code = codeDisplay.innerText;
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
 
-        if(code !== "000000" && code !== "Error") {
+        if (code !== "000000" && code !== "Error") {
             navigator.clipboard.writeText(code);
             const copyText = document.getElementById('copyText');
             if (copyText) copyText.innerText = lang === 'bn' ? "কপি হয়েছে!" : "Copied!";
-            codeDisplay.style.transform = 'scale(1.08)';
-            setTimeout(() => codeDisplay.style.transform = 'none', 200);
             setTimeout(() => {
                 if (copyText) copyText.innerText = lang === 'bn' ? "কোড কপি করুন" : "Copy Code";
             }, 1500);
         }
     }
 
+    // NOTEPAD STORAGE & DOWNLOAD
     const noteArea = document.getElementById('noteArea');
     const wordCount = document.getElementById('wordCount');
 
@@ -2367,12 +2108,11 @@
         if (!noteArea) return;
         const text = noteArea.value.trim();
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        
+
         if (!text) {
             alert(lang === 'bn' ? 'নোটপ্যাড ইতিমধ্যে খালি রয়েছে!' : 'Notepad is already empty!');
             return;
         }
-
         document.getElementById('customConfirmModal').style.display = 'flex';
     }
 
@@ -2390,14 +2130,14 @@
         if (!noteArea) return;
         const text = noteArea.value.trim();
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        
+
         if (!text) {
             alert(lang === 'bn' ? 'ডাউনলোড করার আগে নোটপ্যাডে কিছু লিখুন!' : 'Please write something in the notepad before downloading!');
             return;
         }
 
         const format = document.querySelector('input[name="fileFormat"]:checked').value;
-        const fileName = `Note_${new Date().toISOString().slice(0,10)}`;
+        const fileName = `Note_${new Date().toISOString().slice(0, 10)}`;
 
         if (format === 'txt') {
             const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
@@ -2423,42 +2163,43 @@
         document.body.removeChild(a);
     }
 
+    // FAKE IDENTITY GENERATOR
     const nameDatabase = {
-        american: { 
-            male: ["James A. Smith", "Robert J. Johnson", "William D. Brown"], 
-            female: ["Mary L. Davis", "Patricia K. Wilson", "Rebecca D. Munsey"] 
+        american: {
+            male: ["James A. Smith", "Robert J. Johnson", "William D. Brown"],
+            female: ["Mary L. Davis", "Patricia K. Wilson", "Rebecca D. Munsey"]
         },
-        british: { 
-            male: ["Oliver T. Clarke", "George H. Smith"], 
-            female: ["Olivia S. Roberts", "Amelia L. Jones"] 
+        british: {
+            male: ["Oliver T. Clarke", "George H. Smith"],
+            female: ["Olivia S. Roberts", "Amelia L. Jones"]
         },
-        australian: { 
-            male: ["Lachlan M. Kelly", "Oliver J. O'Connor"], 
-            female: ["Charlotte E. Smith", "Olivia M. Kelly"] 
+        australian: {
+            male: ["Lachlan M. Kelly", "Oliver J. O'Connor"],
+            female: ["Charlotte E. Smith", "Olivia M. Kelly"]
         },
-        canadian: { 
-            male: ["Liam T. Tremblay", "Noah M. Gagnon"], 
-            female: ["Emma S. Gagnon", "Olivia L. Roy"] 
+        canadian: {
+            male: ["Liam T. Tremblay", "Noah M. Gagnon"],
+            female: ["Emma S. Gagnon", "Olivia L. Roy"]
         },
-        german: { 
-            male: ["Maximilian H. Müller", "Alexander K. Schmidt"], 
-            female: ["Mia A. Wagner", "Emma S. Becker"] 
+        german: {
+            male: ["Maximilian H. Müller", "Alexander K. Schmidt"],
+            female: ["Mia A. Wagner", "Emma S. Becker"]
         },
-        french: { 
-            male: ["Gabriel L. Martin", "Léo M. Bernard"], 
-            female: ["Jade A. Durand", "Louise S. Leroy"] 
+        french: {
+            male: ["Gabriel L. Martin", "Léo M. Bernard"],
+            female: ["Jade A. Durand", "Louise S. Leroy"]
         },
-        japanese: { 
-            male: ["Hiroshi T. Tanaka", "Kenji M. Sato"], 
-            female: ["Hina A. Yamamoto", "Yui S. Nakamura"] 
+        japanese: {
+            male: ["Hiroshi T. Tanaka", "Kenji M. Sato"],
+            female: ["Hina A. Yamamoto", "Yui S. Nakamura"]
         },
-        indian: { 
-            male: ["Aarav M. Sharma", "Vivaan R. Verma"], 
-            female: ["Diya A. Joshi", "Saanvi S. Mehta"] 
+        indian: {
+            male: ["Aarav M. Sharma", "Vivaan R. Verma"],
+            female: ["Diya A. Joshi", "Saanvi S. Mehta"]
         },
-        bangladeshi: { 
-            male: ["Tanvir A. Rahman", "Rakibul S. Islam"], 
-            female: ["Nusrat J. Mim", "Sadia K. Akter"] 
+        bangladeshi: {
+            male: ["Tanvir A. Rahman", "Rakibul S. Islam"],
+            female: ["Nusrat J. Mim", "Sadia K. Akter"]
         }
     };
 
@@ -2488,15 +2229,14 @@
     };
 
     function generateFakeIdentity() {
-        const gender = document.getElementById('fakeGender').value === 'random' ? (Math.random() > 0.5 ? 'male' : 'female') : document.getElementById('fakeGender').value;
+        const rawGender = document.getElementById('fakeGender').value;
+        const gender = rawGender === 'random' ? (Math.random() > 0.5 ? 'male' : 'female') : rawGender;
         const nameSet = document.getElementById('fakeNameSet').value;
         const country = document.getElementById('fakeCountry').value;
-        
+
         const names = (nameDatabase[nameSet] || nameDatabase['american'])[gender];
         const addr = (detailedAddressDatabase[country] || detailedAddressDatabase["United States"])[0];
-        
         const avatars = avatarPool[gender];
-        const randomAvatar = avatars[Math.floor(Math.random() * avatars.length)];
 
         document.getElementById('resName').innerText = names[Math.floor(Math.random() * names.length)];
         document.getElementById('resDob').innerText = `${Math.floor(Math.random() * 28) + 1} July 1995`;
@@ -2508,18 +2248,16 @@
         document.getElementById('resCountry').innerText = country;
         document.getElementById('resLat').innerText = addr.lat;
         document.getElementById('resLng').innerText = addr.lng;
-        
-        document.getElementById('fakeAvatarImg').src = randomAvatar;
-        document.getElementById('fakeResultCard').style.display = 'block';
+        document.getElementById('fakeAvatarImg').src = avatars[Math.floor(Math.random() * avatars.length)];
     }
 
     function copyFakeText(elementId, btnElement) {
         const textToCopy = document.getElementById(elementId).innerText;
         navigator.clipboard.writeText(textToCopy);
-        
-        if(btnElement.classList.contains('copy-icon-btn')) {
+
+        if (btnElement.classList.contains('copy-icon-btn')) {
             const originalHTML = btnElement.innerHTML;
-            btnElement.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8c8574" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+            btnElement.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
             setTimeout(() => { btnElement.innerHTML = originalHTML; }, 1500);
         } else {
             const originalText = btnElement.innerText;
