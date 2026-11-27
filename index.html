@@ -244,7 +244,7 @@
 
         .lang-select option { background-color: var(--bg-card); color: var(--text-main); }
 
-        /* 3D 4-Tab Bar (Matching Screenshot Category Pills) */
+        /* 3D 4-Tab Bar */
         .tab-wrapper {
             width: calc(100% - 32px);
             max-width: 408px;
@@ -452,7 +452,7 @@
                 0 0 14px rgba(117, 174, 182, 0.35);
         }
 
-        /* 3D Buttons (Matching Screenshot "Buy now" Slate-Teal Pill Buttons) */
+        /* 3D Buttons */
         .btn-row { display: flex; gap: 8px; margin-bottom: 1.2rem; }
 
         .action-btn {
@@ -733,6 +733,7 @@
             margin-bottom: 7px;
             font-size: 0.8rem;
             text-align: left;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         body.dark-mode .field-box {
@@ -748,6 +749,12 @@
 
         body.dark-mode .field-box.name-highlight-box {
             background: linear-gradient(180deg, var(--tab-bg), var(--bg-card));
+        }
+
+        /* Highlight box softly when copied */
+        .field-box.copied-highlight {
+            border-color: #16a34a !important;
+            box-shadow: 0 4px 0 #15803d, 0 0 14px rgba(22, 163, 74, 0.3) !important;
         }
 
         .field-info { flex-grow: 1; overflow: hidden; padding-right: 8px; }
@@ -769,12 +776,21 @@
             justify-content: center;
             flex-shrink: 0;
             box-shadow: 0 3px 0 var(--primary-dark-3d), 0 5px 10px rgba(57, 94, 100, 0.25);
-            transition: transform 0.12s ease;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .copy-icon-btn:active {
             transform: translateY(2px);
             box-shadow: 0 1px 0 var(--primary-dark-3d), 0 0 12px rgba(117, 174, 182, 0.6);
+        }
+
+        /* Green Checkmark State */
+        .copy-icon-btn.copied-success,
+        .copy-sm-btn.copied-success {
+            background: linear-gradient(180deg, #22c55e, #16a34a) !important;
+            border-color: #15803d !important;
+            box-shadow: 0 3px 0 #15803d, 0 5px 12px rgba(22, 163, 74, 0.4) !important;
+            transform: scale(1.06);
         }
 
         .copy-sm-btn {
@@ -787,12 +803,25 @@
             font-size: 0.72rem;
             font-weight: 800;
             flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
             box-shadow: 0 2.5px 0 var(--primary-dark-3d);
-            transition: all 0.15s ease;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .copy-sm-btn:hover { filter: brightness(1.06); }
         .copy-sm-btn:active { transform: translateY(2px); box-shadow: 0 0 12px rgba(117, 174, 182, 0.6); }
+
+        @keyframes checkPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .check-pop-icon {
+            animation: checkPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
 
         /* 3D Photos Gallery */
         .gallery-filter-row { display: flex; gap: 6px; margin-bottom: 10px; }
@@ -1439,7 +1468,7 @@
                 <div class="field-box name-highlight-box">
                     <div class="field-info">
                         <span class="field-label" id="resLabelName">Full Name</span>
-                        <span class="field-value large-name-text" id="resName">Mary L. Davis</span>
+                        <span class="field-value large-name-text" id="resName">Mary Davis</span>
                     </div>
                     <button type="button" class="copy-icon-btn" onclick="copyFakeText('resName', this)" title="Copy Name">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -2183,16 +2212,44 @@
         document.body.removeChild(a);
     }
 
+    /* Clean First Name & Last Name Only (No middle initials, dots, or numbers) */
     const nameDatabase = {
-        american: { male: ["James A. Smith", "Robert J. Johnson", "William D. Brown"], female: ["Mary L. Davis", "Patricia K. Wilson", "Rebecca D. Munsey"] },
-        british: { male: ["Oliver T. Clarke", "George H. Smith"], female: ["Olivia S. Roberts", "Amelia L. Jones"] },
-        australian: { male: ["Lachlan M. Kelly", "Oliver J. O'Connor"], female: ["Charlotte E. Smith", "Olivia M. Kelly"] },
-        canadian: { male: ["Liam T. Tremblay", "Noah M. Gagnon"], female: ["Emma S. Gagnon", "Olivia L. Roy"] },
-        german: { male: ["Maximilian H. Müller", "Alexander K. Schmidt"], female: ["Mia A. Wagner", "Emma S. Becker"] },
-        french: { male: ["Gabriel L. Martin", "Léo M. Bernard"], female: ["Jade A. Durand", "Louise S. Leroy"] },
-        japanese: { male: ["Hiroshi T. Tanaka", "Kenji M. Sato"], female: ["Hina A. Yamamoto", "Yui S. Nakamura"] },
-        indian: { male: ["Aarav M. Sharma", "Vivaan R. Verma"], female: ["Diya A. Joshi", "Saanvi S. Mehta"] },
-        bangladeshi: { male: ["Tanvir A. Rahman", "Rakibul S. Islam"], female: ["Nusrat J. Mim", "Sadia K. Akter"] }
+        american: {
+            male: ["James Smith", "Robert Johnson", "William Brown", "Michael Miller", "David Wilson", "Daniel Taylor", "Matthew Anderson", "Christopher Thomas"],
+            female: ["Mary Davis", "Patricia Wilson", "Rebecca Munsey", "Jennifer Taylor", "Emily Anderson", "Jessica Moore", "Sarah Jackson", "Ashley White"]
+        },
+        british: {
+            male: ["Oliver Clarke", "George Smith", "Harry Davies", "Jack Evans", "Charlie Wright", "Thomas Roberts"],
+            female: ["Olivia Roberts", "Amelia Jones", "Isla Taylor", "Emily Brown", "Sophie Walker", "Grace Edwards"]
+        },
+        australian: {
+            male: ["Lachlan Kelly", "Oliver O'Connor", "Jack Williams", "Noah Ryan", "Ethan Walsh", "Lucas Murphy"],
+            female: ["Charlotte Smith", "Olivia Kelly", "Chloe Mitchell", "Mia Campbell", "Ruby Stewart", "Zoe Collins"]
+        },
+        canadian: {
+            male: ["Liam Tremblay", "Noah Gagnon", "Lucas Roy", "Ethan Bouchard", "Logan Pelletier", "Benjamin Leblanc"],
+            female: ["Emma Gagnon", "Olivia Roy", "Chloe Bouchard", "Sophia Lefebvre", "Hannah Cote", "Mia Gauthier"]
+        },
+        german: {
+            male: ["Maximilian Müller", "Alexander Schmidt", "Lukas Schneider", "Leon Fischer", "Paul Weber", "Jonas Meyer"],
+            female: ["Mia Wagner", "Emma Becker", "Hannah Hoffmann", "Sofia Schäfer", "Anna Koch", "Lina Bauer"]
+        },
+        french: {
+            male: ["Gabriel Martin", "Léo Bernard", "Raphaël Dubois", "Arthur Moreau", "Louis Laurent", "Lucas Simon"],
+            female: ["Jade Durand", "Louise Leroy", "Emma Roux", "Chloé Fournier", "Alice Girard", "Manon Bonnet"]
+        },
+        japanese: {
+            male: ["Hiroshi Tanaka", "Kenji Sato", "Takumi Suzuki", "Ren Takahashi", "Haruto Watanabe", "Kaito Ito"],
+            female: ["Hina Yamamoto", "Yui Nakamura", "Aoi Kobayashi", "Sakura Kato", "Mei Yoshida", "Rin Matsumoto"]
+        },
+        indian: {
+            male: ["Aarav Sharma", "Vivaan Verma", "Rohan Patel", "Aditya Singh", "Arjun Nair", "Kabir Gupta"],
+            female: ["Diya Joshi", "Saanvi Mehta", "Ananya Reddy", "Priya Iyer", "Kavya Menon", "Riya Kapoor"]
+        },
+        bangladeshi: {
+            male: ["Tanvir Rahman", "Rakibul Islam", "Nafis Ahmed", "Tariqul Hasan", "Sajid Hossain", "Mehedi Chowdhury"],
+            female: ["Nusrat Mim", "Sadia Akter", "Farhana Yasmin", "Tania Sultana", "Jannatul Ferdous", "Sumaiya Khan"]
+        }
     };
 
     const avatarPool = {
@@ -2246,15 +2303,39 @@
     function copyFakeText(elementId, btnElement) {
         const textToCopy = document.getElementById(elementId).innerText;
         navigator.clipboard.writeText(textToCopy);
+        playTapSound(850, 560, 0.08);
+
+        const parentBox = btnElement.closest('.field-box');
+        if (parentBox) {
+            parentBox.classList.add('copied-highlight');
+        }
 
         if (btnElement.classList.contains('copy-icon-btn')) {
-            const originalHTML = btnElement.innerHTML;
-            btnElement.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
-            setTimeout(() => { btnElement.innerHTML = originalHTML; }, 1500);
+            if (!btnElement.dataset.origHtml) {
+                btnElement.dataset.origHtml = btnElement.innerHTML;
+            }
+            btnElement.classList.add('copied-success');
+            btnElement.innerHTML = `<svg class="check-pop-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+            clearTimeout(btnElement._copyTimer);
+            btnElement._copyTimer = setTimeout(() => {
+                btnElement.classList.remove('copied-success');
+                btnElement.innerHTML = btnElement.dataset.origHtml;
+                if (parentBox) parentBox.classList.remove('copied-highlight');
+            }, 1500);
         } else {
-            const originalText = btnElement.innerText;
-            btnElement.innerText = 'Copied!';
-            setTimeout(() => { btnElement.innerText = originalText; }, 1500);
+            if (!btnElement.dataset.origText) {
+                btnElement.dataset.origText = btnElement.innerText;
+            }
+            btnElement.classList.add('copied-success');
+            btnElement.innerHTML = `<svg class="check-pop-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied`;
+
+            clearTimeout(btnElement._copyTimer);
+            btnElement._copyTimer = setTimeout(() => {
+                btnElement.classList.remove('copied-success');
+                btnElement.innerText = btnElement.dataset.origText;
+                if (parentBox) parentBox.classList.remove('copied-highlight');
+            }, 1500);
         }
     }
 </script>
