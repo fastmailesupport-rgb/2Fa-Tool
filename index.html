@@ -322,9 +322,52 @@
             animation: none;
         }
 
+        /* Top Interface Switcher inside Notepad */
+        .note-mode-switch-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background-color: var(--tab-bg);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 12px;
+        }
+
+        .note-mode-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 8px 10px;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .note-mode-btn.active {
+            background-color: var(--bg-card);
+            color: var(--teal-primary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        .note-sub-view {
+            display: none;
+        }
+
+        .note-sub-view.active {
+            display: block;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
         #noteArea {
             width: 100%;
-            height: 210px;
+            height: 205px;
             background-color: var(--bg-input);
             border: 2px solid var(--teal-primary);
             border-radius: 12px;
@@ -346,88 +389,100 @@
             animation: none;
         }
 
-        /* Email:Password:2FA Formatter Box inside Notepad */
-        .cred-formatter-box {
+        /* Second Interface: Custom Format / Auto Space Remove Box */
+        .custom-format-panel {
             background-color: var(--bg-subcard);
             border: 1.5px solid var(--border-color);
             border-radius: 12px;
-            padding: 11px;
+            padding: 12px;
             margin-bottom: 1rem;
         }
 
-        .cred-formatter-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
-            gap: 8px;
-        }
-
-        .cred-formatter-title {
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: var(--teal-primary);
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-        }
-
-        .cred-formatter-actions {
-            display: flex;
-            gap: 6px;
-        }
-
-        .cred-mini-btn {
-            background-color: var(--teal-light);
-            color: var(--teal-primary);
-            border: 1px solid var(--teal-primary);
-            padding: 4px 9px;
-            border-radius: 7px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .cred-mini-btn:hover {
-            background-color: var(--teal-primary);
-            color: #ffffff;
-        }
-
-        .cred-mini-btn.solid {
-            background-color: var(--teal-primary);
-            color: #ffffff;
-        }
-
-        .cred-mini-btn.solid:hover {
-            background-color: var(--teal-hover);
-        }
-
-        .cred-output-textarea {
+        .custom-format-textarea {
             width: 100%;
-            height: 92px;
+            height: 130px;
             background-color: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 9px;
+            border: 1.5px solid var(--teal-primary);
+            border-radius: 10px;
             color: var(--text-main);
-            padding: 9px;
+            padding: 10px;
             font-family: monospace;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             line-height: 1.45;
             resize: vertical;
             outline: none;
+            margin-bottom: 10px;
             white-space: pre;
             overflow-x: auto;
         }
 
-        .cred-output-textarea:focus {
-            border-color: var(--teal-primary);
+        .custom-format-output {
+            width: 100%;
+            height: 125px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-main);
+            padding: 10px;
+            font-family: monospace;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 10px;
+            white-space: pre;
+            overflow-x: auto;
         }
 
-        .cred-hint-text {
-            font-size: 0.68rem;
-            color: var(--text-muted);
-            margin-top: 5px;
-            line-height: 1.35;
+        .custom-format-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+        }
+
+        .fmt-action-btn {
+            border: none;
+            padding: 9px 8px;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .fmt-btn-primary {
+            background-color: var(--teal-primary);
+            color: #ffffff;
+        }
+
+        .fmt-btn-primary:hover {
+            background-color: var(--teal-hover);
+        }
+
+        .fmt-btn-copy {
+            background-color: var(--teal-light);
+            color: var(--teal-primary);
+            border: 1px solid var(--teal-primary);
+        }
+
+        .fmt-btn-copy:hover {
+            background-color: var(--teal-primary);
+            color: #ffffff;
+        }
+
+        .fmt-btn-download {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .fmt-btn-download:hover {
+            border-color: var(--teal-primary);
+            color: var(--teal-primary);
         }
 
         /* Bulk User & Password Generator Styles */
@@ -1598,7 +1653,7 @@
             <div class="gallery-grid" id="galleryGrid"></div>
         </div>
 
-        <!-- TAB 5: NOTEPAD -->
+        <!-- TAB 5: NOTEPAD (WITH 2 INTERFACES) -->
         <div id="sectionNote" class="tab-content">
             <div class="header-title">
                 <div class="header-icon">
@@ -1606,53 +1661,82 @@
                 </div>
                 <h2 id="titleNote">Smart Notepad</h2>
             </div>
-            <p class="sub-desc" id="descNote">Write or paste your notes, codes, or credentials and format/download them instantly.</p>
-            
-            <div class="notepad-toolbar">
-                <span id="wordCount" class="char-count">0 Characters</span>
+
+            <!-- Two Interfaces Switcher Inside Notepad -->
+            <div class="note-mode-switch-bar">
+                <button type="button" class="note-mode-btn active" id="btnInterfaceText" onclick="switchNoteInterface('text')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span id="txtModeLabel">Text / File</span>
+                </button>
+                <button type="button" class="note-mode-btn" id="btnInterfaceFormat" onclick="switchNoteInterface('format')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <span id="fmtModeLabel">Format & Copy</span>
+                </button>
             </div>
 
-            <textarea id="noteArea" oninput="updateNoteStats()" placeholder="Paste or type accounts here (e.g. user@mail.com:Pass123:abcd efgh ijkl mnop)..."></textarea>
+            <!-- INTERFACE 1: TEXT / FILE SELECT & DOWNLOAD -->
+            <div id="noteInterfaceText" class="note-sub-view active">
+                <p class="sub-desc" id="descNote">Write or paste your notes and select TXT, PDF, or DOCX file format to download.</p>
+                
+                <div class="notepad-toolbar">
+                    <span id="wordCount" class="char-count">0 Characters</span>
+                </div>
 
-            <!-- EMAIL:PASSWORD:2FA_CODE Formatter & Direct Copy Box -->
-            <div class="cred-formatter-box">
-                <div class="cred-formatter-header">
-                    <span class="cred-formatter-title" id="credFormatterTitle">EMAIL:PASSWORD:2FA_CODE</span>
-                    <div class="cred-formatter-actions">
-                        <button type="button" class="cred-mini-btn solid" onclick="formatEmailPass2FA()" id="btnFormatCred">Format</button>
-                        <button type="button" class="cred-mini-btn" onclick="copyFormattedCred(this)" id="btnCopyCred">Copy</button>
+                <textarea id="noteArea" oninput="updateNoteStats()" placeholder="Paste or type your notes here..."></textarea>
+
+                <div class="format-selector">
+                    <span class="format-label" id="formatLabel">Select File Format:</span>
+                    <div class="format-options">
+                        <label class="format-option">
+                            <input type="radio" name="fileFormat" value="txt" checked> TXT
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="fileFormat" value="pdf"> PDF
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="fileFormat" value="docx"> DOCX
+                        </label>
                     </div>
                 </div>
-                <textarea id="credFormattedOutput" class="cred-output-textarea" placeholder="EMAIL:PASSWORD:2FA_CODE (each account on a single line, spaces inside 2FA preserved)"></textarea>
-                <div class="cred-hint-text" id="credFormatterHint">
-                    One account per line as <code>EMAIL:PASSWORD:2FA_CODE</code>. Spaces inside 2FA codes are kept intact.
+
+                <div class="notepad-btn-row">
+                    <button type="button" class="notepad-download-btn" onclick="downloadNoteFile()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span id="btnDownload">Download</span>
+                    </button>
+                    <button type="button" class="notepad-clear-btn" onclick="clearNote()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        <span id="btnClearNote">Clear</span>
+                    </button>
                 </div>
             </div>
 
-            <div class="format-selector">
-                <span class="format-label" id="formatLabel">Select Format:</span>
-                <div class="format-options">
-                    <label class="format-option">
-                        <input type="radio" name="fileFormat" value="txt" checked> TXT
-                    </label>
-                    <label class="format-option">
-                        <input type="radio" name="fileFormat" value="pdf"> PDF
-                    </label>
-                    <label class="format-option">
-                        <input type="radio" name="fileFormat" value="docx"> DOCX
-                    </label>
-                </div>
-            </div>
+            <!-- INTERFACE 2: EMAIL:PASSWORD:2FA_CODE FORMAT + AUTO SPACE REMOVE + COPY & DOWNLOAD -->
+            <div id="noteInterfaceFormat" class="note-sub-view">
+                <p class="sub-desc" id="descFormatInterface">Paste accounts in <code>EMAIL:PASSWORD:2FA_CODE</code> format. All spaces are auto-removed and kept on one line.</p>
 
-            <div class="notepad-btn-row">
-                <button class="notepad-download-btn" onclick="downloadNoteFile()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span id="btnDownload">Download</span>
-                </button>
-                <button class="notepad-clear-btn" onclick="clearNote()">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                    <span id="btnClearNote">Clear</span>
-                </button>
+                <div class="custom-format-panel">
+                    <label class="gen-label" for="credRawInput" id="labelCredRawInput">Input (EMAIL:PASSWORD:2FA_CODE)</label>
+                    <textarea id="credRawInput" class="custom-format-textarea" oninput="autoFormatCredentials()" placeholder="user1@mail.com : Pass123 : abcd efgh ijkl mnop&#10;user2@mail.com : Pass456 : 1234 5678"></textarea>
+
+                    <label class="gen-label" for="credCleanOutput" id="labelCredCleanOutput">Formatted Output (Spaces Removed)</label>
+                    <textarea id="credCleanOutput" class="custom-format-output" readonly placeholder="user1@mail.com:Pass123:abcdefghijklmnop"></textarea>
+
+                    <div class="custom-format-btn-row">
+                        <button type="button" class="fmt-action-btn fmt-btn-primary" onclick="autoFormatCredentials()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                            <span id="btnApplyFormat">Format</span>
+                        </button>
+                        <button type="button" class="fmt-action-btn fmt-btn-copy" onclick="copyCleanFormat(this)">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span id="btnCopyFormat">Copy</span>
+                        </button>
+                        <button type="button" class="fmt-action-btn fmt-btn-download" onclick="downloadCleanFormatTxt()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span id="btnDownloadFormat">Download</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -1706,67 +1790,102 @@
         if(activeSec) activeSec.classList.add('active');
     }
 
-    // EMAIL:PASSWORD:2FA_CODE FORMATTER IN NOTEPAD
-    function formatAccountLine(rawLine) {
-        if (!rawLine) return null;
-        // Keep everything on a single line without removing internal spaces inside 2FA code
-        const singleLine = rawLine.replace(/[\r\n]+/g, ' ').trim();
-        if (!singleLine) return null;
+    // SWITCH BETWEEN THE TWO INTERFACES INSIDE NOTEPAD
+    function switchNoteInterface(mode) {
+        const btnText = document.getElementById('btnInterfaceText');
+        const btnFormat = document.getElementById('btnInterfaceFormat');
+        const viewText = document.getElementById('noteInterfaceText');
+        const viewFormat = document.getElementById('noteInterfaceFormat');
 
-        const firstColon = singleLine.indexOf(':');
+        if (mode === 'format') {
+            if (btnText) btnText.classList.remove('active');
+            if (btnFormat) btnFormat.classList.add('active');
+            if (viewText) viewText.classList.remove('active');
+            if (viewFormat) viewFormat.classList.add('active');
+        } else {
+            if (btnFormat) btnFormat.classList.remove('active');
+            if (btnText) btnText.classList.add('active');
+            if (viewFormat) viewFormat.classList.remove('active');
+            if (viewText) viewText.classList.add('active');
+        }
+    }
+
+    // EMAIL:PASSWORD:2FA_CODE WITH AUTO SPACE REMOVAL
+    function parseNoSpaceAccountLine(rawLine) {
+        if (!rawLine) return null;
+        // Remove all spaces and line breaks on the line
+        const noSpaceLine = rawLine.replace(/\s+/g, '');
+        if (!noSpaceLine) return null;
+
+        const firstColon = noSpaceLine.indexOf(':');
         if (firstColon === -1) return null;
 
-        const secondColon = singleLine.indexOf(':', firstColon + 1);
+        const secondColon = noSpaceLine.indexOf(':', firstColon + 1);
         if (secondColon === -1) return null;
 
-        const email = singleLine.slice(0, firstColon).trim();
-        const password = singleLine.slice(firstColon + 1, secondColon).trim();
-        // Preserve spaces inside 2FA code; only strip leading whitespace right after second colon
-        const twoFA = singleLine.slice(secondColon + 1).replace(/^\s+/, '').replace(/\s+$/, '');
+        const email = noSpaceLine.slice(0, firstColon);
+        const password = noSpaceLine.slice(firstColon + 1, secondColon);
+        const twoFA = noSpaceLine.slice(secondColon + 1);
 
         if (!email || !password || !twoFA) return null;
 
         return `${email}:${password}:${twoFA}`;
     }
 
-    function formatEmailPass2FA() {
-        const noteInput = document.getElementById('noteArea');
-        const credOut = document.getElementById('credFormattedOutput');
-        if (!noteInput || !credOut) return;
+    function autoFormatCredentials() {
+        const rawInput = document.getElementById('credRawInput');
+        const cleanOutput = document.getElementById('credCleanOutput');
+        if (!rawInput || !cleanOutput) return;
 
-        const lines = noteInput.value.split(/\r?\n/);
-        const formattedLines = [];
+        const lines = rawInput.value.split(/\r?\n/);
+        const results = [];
 
         for (const line of lines) {
-            const parsed = formatAccountLine(line);
-            if (parsed) {
-                formattedLines.push(parsed);
+            const formatted = parseNoSpaceAccountLine(line);
+            if (formatted) {
+                results.push(formatted);
             }
         }
 
-        credOut.value = formattedLines.join('\n');
-        localStorage.setItem('smart_notepad_cred_formatted', credOut.value);
+        cleanOutput.value = results.join('\n');
+        localStorage.setItem('smart_notepad_cred_raw', rawInput.value);
+        localStorage.setItem('smart_notepad_cred_clean', cleanOutput.value);
     }
 
-    function copyFormattedCred(btnElement) {
-        const credOut = document.getElementById('credFormattedOutput');
-        if (!credOut) return;
-
-        // If output is empty, try formatting from noteArea first
-        if (!credOut.value.trim()) {
-            formatEmailPass2FA();
+    function copyCleanFormat(btnElement) {
+        const cleanOutput = document.getElementById('credCleanOutput');
+        if (!cleanOutput) return;
+        if (!cleanOutput.value.trim()) {
+            autoFormatCredentials();
         }
+        const text = cleanOutput.value;
+        if (!text.trim()) return;
 
-        const textToCopy = credOut.value;
-        if (!textToCopy.trim()) return;
-
-        navigator.clipboard.writeText(textToCopy);
+        navigator.clipboard.writeText(text);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const origText = btnElement.innerText;
-        btnElement.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
+        const labelSpan = btnElement.querySelector('span');
+        const orig = labelSpan ? labelSpan.innerText : btnElement.innerText;
+        if (labelSpan) labelSpan.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
         setTimeout(() => {
-            btnElement.innerText = origText;
+            if (labelSpan) labelSpan.innerText = orig;
         }, 1500);
+    }
+
+    function downloadCleanFormatTxt() {
+        const cleanOutput = document.getElementById('credCleanOutput');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!cleanOutput) return;
+        if (!cleanOutput.value.trim()) {
+            autoFormatCredentials();
+        }
+        const text = cleanOutput.value.trim();
+        if (!text) {
+            alert(lang === 'bn' ? 'ডাউনলোড করার আগে ফরম্যাট করার মতো ডেটা দিন!' : 'Please enter account data to format before downloading!');
+            return;
+        }
+        const fileName = `Formatted_Accounts_${new Date().toISOString().slice(0,10)}.txt`;
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        triggerDownload(URL.createObjectURL(blob), fileName);
     }
 
     // BULK FAKE USER & PASSWORD GENERATOR METHODS
@@ -2038,11 +2157,14 @@
             setTxt('filterMale', '👨 ইউএসএ প্রফেশনাল ম্যান');
             setTxt('filterFemale', '👩 ইউএসএ প্রফেশনাল উইম্যান');
             setTxt('titleNote', 'স্মার্ট নোটপ্যাড');
-            setTxt('descNote', 'আপনার নোট বা অ্যাকাউন্ট তথ্য লিখে ফরম্যাট ও সরাসরি কপি বা ডাউনলোড করুন।');
-            setTxt('btnFormatCred', 'ফরম্যাট');
-            setTxt('btnCopyCred', 'কপি');
-            setHtml('credFormatterHint', 'প্রতিটি অ্যাকাউন্ট এক লাইনে <code>EMAIL:PASSWORD:2FA_CODE</code> ফরম্যাটে থাকবে। 2FA কোডের ভেতরের স্পেস অক্ষুণ্ণ থাকবে।');
-            setTxt('formatLabel', 'ফরম্যাট সিলেক্ট করুন:');
+            setTxt('txtModeLabel', 'টেক্সট / ফাইল');
+            setTxt('fmtModeLabel', 'ফরম্যাট ও কপি');
+            setTxt('descNote', 'আপনার নোট লিখে TXT, PDF বা DOCX ফাইল সিলেক্ট করে ডাউনলোড করুন।');
+            setHtml('descFormatInterface', '<code>EMAIL:PASSWORD:2FA_CODE</code> ফরম্যাটে ডেটা দিন। ভেতরের সব স্পেস অটো রিমুভ হয়ে এক লাইনে আসবে।');
+            setTxt('btnApplyFormat', 'ফরম্যাট');
+            setTxt('btnCopyFormat', 'কপি');
+            setTxt('btnDownloadFormat', 'ডাউনলোড');
+            setTxt('formatLabel', 'ফাইল ফরম্যাট সিলেক্ট করুন:');
             setTxt('btnDownload', 'ডাউনলোড');
             setTxt('btnClearNote', 'ক্লিয়ার');
             
@@ -2052,7 +2174,7 @@
             setTxt('confirmOkBtnText', 'সব মুছুন');
 
             document.getElementById('secret').placeholder = 'এখানে আপনার সিক্রেট কি পেস্ট করুন...';
-            document.getElementById('noteArea').placeholder = 'এখানে অ্যাকাউন্ট বা নোট পেস্ট করুন (যেমন: user@mail.com:Pass123:abcd efgh ijkl mnop)...';
+            document.getElementById('noteArea').placeholder = 'এখানে আপনার নোট পেস্ট বা টাইপ করুন...';
             
             setTxt('titleFake', 'ফেক আইডি জেনারেটর');
             setTxt('descFake', 'খুব সহজেই রেন্ডম নাম, জন্মতারিখ এবং পূর্ণাঙ্গ আন্তর্জাতিক ঠিকানা জেনারেট করুন।');
@@ -2086,11 +2208,14 @@
             setTxt('filterMale', '👨 USA Pro Man');
             setTxt('filterFemale', '👩 USA Pro Woman');
             setTxt('titleNote', 'Smart Notepad');
-            setTxt('descNote', 'Write or paste your notes, codes, or credentials and format/download them instantly.');
-            setTxt('btnFormatCred', 'Format');
-            setTxt('btnCopyCred', 'Copy');
-            setHtml('credFormatterHint', 'One account per line as <code>EMAIL:PASSWORD:2FA_CODE</code>. Spaces inside 2FA codes are kept intact.');
-            setTxt('formatLabel', 'Select Format:');
+            setTxt('txtModeLabel', 'Text / File');
+            setTxt('fmtModeLabel', 'Format & Copy');
+            setTxt('descNote', 'Write or paste your notes and select TXT, PDF, or DOCX file format to download.');
+            setHtml('descFormatInterface', 'Paste accounts in <code>EMAIL:PASSWORD:2FA_CODE</code> format. All spaces are auto-removed and kept on one line.');
+            setTxt('btnApplyFormat', 'Format');
+            setTxt('btnCopyFormat', 'Copy');
+            setTxt('btnDownloadFormat', 'Download');
+            setTxt('formatLabel', 'Select File Format:');
             setTxt('btnDownload', 'Download');
             setTxt('btnClearNote', 'Clear');
 
@@ -2100,7 +2225,7 @@
             setTxt('confirmOkBtnText', 'Clear All');
             
             document.getElementById('secret').placeholder = 'Paste your Secret Key here...';
-            document.getElementById('noteArea').placeholder = 'Paste or type accounts here (e.g. user@mail.com:Pass123:abcd efgh ijkl mnop)...';
+            document.getElementById('noteArea').placeholder = 'Paste or type your notes here...';
             
             setTxt('titleFake', 'Fake Identity Generator');
             setTxt('descFake', 'Generate random names, dates of birth, and comprehensive international addresses instantly.');
@@ -2219,12 +2344,15 @@
                 updateNoteStats();
             }
         }
-        const credOut = document.getElementById('credFormattedOutput');
-        if (credOut) {
-            const savedCred = localStorage.getItem('smart_notepad_cred_formatted');
-            if (savedCred) {
-                credOut.value = savedCred;
-            }
+        const credRaw = document.getElementById('credRawInput');
+        const credClean = document.getElementById('credCleanOutput');
+        if (credRaw) {
+            const savedRaw = localStorage.getItem('smart_notepad_cred_raw');
+            if (savedRaw) credRaw.value = savedRaw;
+        }
+        if (credClean) {
+            const savedClean = localStorage.getItem('smart_notepad_cred_clean');
+            if (savedClean) credClean.value = savedClean;
         }
     });
 
@@ -2237,8 +2365,7 @@
 
     function clearNote() {
         if (!noteArea) return;
-        const credOut = document.getElementById('credFormattedOutput');
-        const text = noteArea.value.trim() || (credOut ? credOut.value.trim() : '');
+        const text = noteArea.value.trim();
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         
         if (!text) {
@@ -2254,11 +2381,6 @@
         if (isConfirmed && noteArea) {
             noteArea.value = '';
             localStorage.removeItem('smart_notepad_data');
-            const credOut = document.getElementById('credFormattedOutput');
-            if (credOut) {
-                credOut.value = '';
-                localStorage.removeItem('smart_notepad_cred_formatted');
-            }
             updateNoteStats();
             noteArea.focus();
         }
@@ -2266,8 +2388,7 @@
 
     function downloadNoteFile() {
         if (!noteArea) return;
-        const credOut = document.getElementById('credFormattedOutput');
-        const text = (credOut && credOut.value.trim()) ? credOut.value.trim() : noteArea.value.trim();
+        const text = noteArea.value.trim();
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         
         if (!text) {
