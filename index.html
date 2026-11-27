@@ -1505,7 +1505,7 @@
         .footer-text { font-size: 0.75rem; color: var(--text-muted); line-height: 1.45; font-weight: 600; }
         .footer-text a { color: var(--primary); text-decoration: none; font-weight: 800; }
 
-        /* 3D Confirm Modal */
+        /* 3D Confirm & Premium Theme-Matched Alert Modal */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -1515,14 +1515,14 @@
             width: 100%;
             height: 100%;
             background-color: rgba(11, 18, 20, 0.65);
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(5px);
             align-items: center;
             justify-content: center;
             padding: 16px;
         }
 
         .custom-confirm-card {
-            background: linear-gradient(180deg, var(--bg-card), var(--bg-subcard));
+            background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-subcard) 100%);
             color: var(--text-main);
             width: 100%;
             max-width: 340px;
@@ -1548,18 +1548,41 @@
             box-shadow: 0 4px 0 #e07a74;
         }
 
-        .confirm-title { font-size: 1.02rem; font-weight: 800; margin-bottom: 6px; }
+        /* Theme-Matched 3D Info/Warning Icon */
+        .alert-icon-3d {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(145deg, var(--accent-glow), var(--primary), var(--primary-dark-3d));
+            color: #ffffff;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px auto;
+            border: 1.5px solid var(--primary-dark-3d);
+            box-shadow:
+                0 5px 0 var(--primary-dark-3d),
+                0 9px 18px rgba(57, 94, 100, 0.35),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .confirm-title { font-size: 1.02rem; font-weight: 800; margin-bottom: 6px; color: var(--text-main); }
 
         .confirm-message-box {
             background-color: var(--bg-input);
             border: 1.5px solid var(--border-color);
             border-radius: 13px;
-            padding: 10px;
+            padding: 11px 12px;
             font-size: 0.83rem;
-            color: var(--text-muted);
+            color: var(--text-main);
             margin-bottom: 16px;
-            font-weight: 600;
-            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.08);
+            font-weight: 700;
+            line-height: 1.45;
+            box-shadow: inset 0 2px 6px rgba(24, 35, 37, 0.09);
+        }
+
+        body.dark-mode .confirm-message-box {
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
         }
 
         .confirm-btn-row { display: flex; gap: 10px; }
@@ -1588,6 +1611,28 @@
             font-weight: 800;
             cursor: pointer;
             box-shadow: 0 4px 0 #96211c;
+        }
+
+        .theme-alert-ok-btn {
+            width: 100%;
+            background: linear-gradient(180deg, var(--accent-glow) 0%, var(--primary) 55%, var(--primary-hover) 100%);
+            color: #ffffff;
+            border: 1px solid var(--primary-dark-3d);
+            padding: 10px 14px;
+            border-radius: 13px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-shadow: 0 1px 2px rgba(24, 35, 37, 0.35);
+            box-shadow: var(--btn-3d-shadow);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .theme-alert-ok-btn:hover { transform: translateY(-1.5px); }
+
+        .theme-alert-ok-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--primary-dark-3d), 0 0 16px rgba(117, 174, 182, 0.7);
         }
     </style>
 </head>
@@ -1994,6 +2039,22 @@
         </p>
     </div>
 
+    <!-- 3D Theme-Matched Alert Popup Modal -->
+    <div id="customThemeAlertModal" class="modal-overlay" onclick="if(event.target===this) closeThemeAlert()">
+        <div class="custom-confirm-card">
+            <div class="alert-icon-3d">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+            </div>
+            <div class="confirm-title" id="themeAlertTitleText">Notice</div>
+            <div class="confirm-message-box" id="themeAlertMsgText">Please paste your VPN or order post first!</div>
+            <button type="button" class="theme-alert-ok-btn" onclick="closeThemeAlert()" id="themeAlertOkBtnText">OK</button>
+        </div>
+    </div>
+
     <div id="customConfirmModal" class="modal-overlay">
         <div class="custom-confirm-card">
             <div class="confirm-icon-circle">
@@ -2012,6 +2073,29 @@
     let soundEnabled = true;
     let audioCtx = null;
     let latestFormattedLines = [];
+
+    function showThemeAlert(message, customTitle = null) {
+        const modal = document.getElementById('customThemeAlertModal');
+        const titleEl = document.getElementById('themeAlertTitleText');
+        const msgEl = document.getElementById('themeAlertMsgText');
+        const okBtn = document.getElementById('themeAlertOkBtnText');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+
+        if (titleEl) {
+            titleEl.innerText = customTitle || (lang === 'bn' ? 'সতর্কতা / তথ্য' : 'Fast Mail Shop Notice');
+        }
+        if (msgEl) msgEl.innerText = message;
+        if (okBtn) okBtn.innerText = lang === 'bn' ? 'ঠিক আছে' : 'OK';
+        if (modal) {
+            modal.style.display = 'flex';
+            playTapSound(560, 380, 0.08);
+        }
+    }
+
+    function closeThemeAlert() {
+        const modal = document.getElementById('customThemeAlertModal');
+        if (modal) modal.style.display = 'none';
+    }
 
     function playTapSound(freqStart = 620, freqEnd = 260, duration = 0.065) {
         if (!soundEnabled) return;
@@ -2361,7 +2445,10 @@
             localStorage.removeItem('smart_acct_extractor_raw');
             localStorage.removeItem('smart_acct_extractor_out');
             if (!silent) {
-                alert(lang === 'bn' ? 'আগে ফাঁকা ঘরে ভিপিএন বা অর্ডার পোস্ট পেস্ট করুন!' : 'Please paste your VPN or order post first!');
+                showThemeAlert(
+                    lang === 'bn' ? 'আগে ফাঁকা ঘরে ভিপিএন বা অর্ডার পোস্ট পেস্ট করুন!' : 'Please paste your VPN or order post first!',
+                    lang === 'bn' ? 'ডেটা পাওয়া যায়নি' : 'Empty Input'
+                );
             }
             return;
         }
@@ -2382,7 +2469,10 @@
     function copyAllSmartAccounts(btnElement) {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!latestFormattedLines.length) {
-            alert(lang === 'bn' ? 'কপি করার মতো কোনো অ্যাকাউন্ট নেই!' : 'No formatted accounts to copy yet!');
+            showThemeAlert(
+                lang === 'bn' ? 'কপি করার মতো কোনো অ্যাকাউন্ট নেই! আগে Format চাপুন।' : 'No formatted accounts to copy yet! Please click Format first.',
+                lang === 'bn' ? 'কোনো অ্যাকাউন্ট নেই' : 'No Accounts Available'
+            );
             return;
         }
 
@@ -2402,7 +2492,10 @@
     function downloadSmartAccountsTxt() {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!latestFormattedLines.length) {
-            alert(lang === 'bn' ? 'ডাউনলোড করার আগে Format বাটনে ক্লিক করুন!' : 'Please click Format first to generate output!');
+            showThemeAlert(
+                lang === 'bn' ? 'ডাউনলোড করার আগে Format বাটনে ক্লিক করে আউটপুট তৈরি করুন!' : 'Please click Format first to generate output!',
+                lang === 'bn' ? 'আউটপুট তৈরি হয়নি' : 'Output Not Generated'
+            );
             return;
         }
 
@@ -2489,7 +2582,10 @@
 
         if (formattedLines.length === 0) {
             if (!silent) {
-                alert(lang === 'bn' ? 'আগে ফাঁকা ঘরে ডেটা পেস্ট করুন!' : 'Please paste data from Google Sheet or text first!');
+                showThemeAlert(
+                    lang === 'bn' ? 'আগে ফাঁকা ঘরে ডেটা পেস্ট করুন!' : 'Please paste data from Google Sheet or text first!',
+                    lang === 'bn' ? 'ডেটা পাওয়া যায়নি' : 'Empty Input'
+                );
             }
             return;
         }
@@ -2516,7 +2612,10 @@
         const cleanOutput = document.getElementById('credCleanOutput');
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!cleanOutput || !cleanOutput.value.trim()) {
-            alert(lang === 'bn' ? 'ডাউনলোড করার আগে Post বাটনে ক্লিক করে ডেটা তৈরি করুন!' : 'Please click Post first to generate formatted output!');
+            showThemeAlert(
+                lang === 'bn' ? 'ডাউনলোড করার আগে Post বাটনে ক্লিক করে ডেটা তৈরি করুন!' : 'Please click Post first to generate formatted output!',
+                lang === 'bn' ? 'আউটপুট তৈরি হয়নি' : 'Output Not Generated'
+            );
             return;
         }
         const fileName = `Posted_Accounts_${new Date().toISOString().slice(0, 10)}.txt`;
@@ -2687,6 +2786,7 @@
             setTxt('confirmMsgText', 'আপনি কি নিশ্চিত যে আপনি নোটপ্যাডের লেখা মুছে ফেলতে চান?');
             setTxt('confirmCancelBtnText', 'বাতিল');
             setTxt('confirmOkBtnText', 'সব মুছুন');
+            setTxt('themeAlertOkBtnText', 'ঠিক আছে');
             document.getElementById('secret').placeholder = 'এখানে আপনার সিক্রেট কি পেস্ট করুন...';
             document.getElementById('noteArea').placeholder = 'এখানে আপনার নোট পেস্ট বা টাইপ করুন...';
             setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a>-এর 3D টুলস ব্যবহার করুন।');
@@ -2740,6 +2840,7 @@
             setTxt('confirmMsgText', 'Are you sure you want to clear all text from the notepad?');
             setTxt('confirmCancelBtnText', 'Cancel');
             setTxt('confirmOkBtnText', 'Clear All');
+            setTxt('themeAlertOkBtnText', 'OK');
             document.getElementById('secret').placeholder = 'Paste your Secret Key here...';
             document.getElementById('noteArea').placeholder = 'Paste or type your notes here...';
             setHtml('footerText', 'Use <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> 3D tools for 2FA, identity, photos & notes.');
@@ -2767,7 +2868,10 @@
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
 
         if (!secretInput) {
-            alert(lang === 'bn' ? 'দয়া করে আগে সিক্রেট কি (Secret Key) দিন!' : 'Please enter your Secret Key first!');
+            showThemeAlert(
+                lang === 'bn' ? 'দয়া করে আগে সিক্রেট কি (Secret Key) দিন!' : 'Please enter your Secret Key first!',
+                lang === 'bn' ? 'সিক্রেট কি প্রয়োজন' : 'Secret Key Required'
+            );
             return;
         }
 
@@ -2884,7 +2988,10 @@
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
 
         if (!text) {
-            alert(lang === 'bn' ? 'নোটপ্যাড ইতিমধ্যে খালি রয়েছে!' : 'Notepad is already empty!');
+            showThemeAlert(
+                lang === 'bn' ? 'নোটপ্যাড ইতিমধ্যে খালি রয়েছে!' : 'Notepad is already empty!',
+                lang === 'bn' ? 'নোটপ্যাড খালি' : 'Empty Notepad'
+            );
             return;
         }
         document.getElementById('customConfirmModal').style.display = 'flex';
@@ -2906,7 +3013,10 @@
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
 
         if (!text) {
-            alert(lang === 'bn' ? 'ডাউনলোড করার আগে নোটপ্যাডে কিছু লিখুন!' : 'Please write something in the notepad before downloading!');
+            showThemeAlert(
+                lang === 'bn' ? 'ডাউনলোড করার আগে নোটপ্যাডে কিছু লিখুন!' : 'Please write something in the notepad before downloading!',
+                lang === 'bn' ? 'নোট পাওয়া যায়নি' : 'Empty Note'
+            );
             return;
         }
 
