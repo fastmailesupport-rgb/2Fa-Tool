@@ -454,7 +454,7 @@
         }
 
         .smart-acct-output-list {
-            max-height: 175px;
+            max-height: 185px;
             overflow-y: auto;
             background-color: var(--bg-input);
             border: 1.5px solid var(--border-color);
@@ -488,15 +488,15 @@
             gap: 8px;
             background: linear-gradient(180deg, var(--bg-card), var(--bg-subcard));
             border: 1.5px solid var(--border-color);
-            border-radius: 10px;
+            border-radius: 11px;
             padding: 7px 9px;
             cursor: pointer;
-            box-shadow: 0 2.5px 0 #bfd4d1;
+            box-shadow: 0 3px 0 #bfd4d1, 0 4px 8px rgba(34, 62, 66, 0.06);
             transition: transform 0.12s ease, border-color 0.2s, box-shadow 0.2s;
         }
 
         body.dark-mode .smart-line-card {
-            box-shadow: 0 2.5px 0 #091012;
+            box-shadow: 0 3px 0 #091012;
         }
 
         .smart-line-card:hover {
@@ -508,14 +508,44 @@
             transform: translateY(2px);
         }
 
+        /* 3D Serial Number Badge on Left */
+        .smart-serial-badge {
+            min-width: 26px;
+            height: 24px;
+            padding: 0 6px;
+            border-radius: 8px;
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 65%, #0369a1 100%);
+            color: #ffffff;
+            border: 1px solid #075985;
+            font-family: monospace;
+            font-size: 0.72rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+            box-shadow:
+                0 2.5px 0 #075985,
+                0 3px 6px rgba(2, 132, 199, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: all 0.2s ease;
+        }
+
         .smart-line-card.line-copied {
             border-color: #16a34a !important;
             background: linear-gradient(180deg, #ecfdf5, #d1fae5);
-            box-shadow: 0 2.5px 0 #15803d;
+            box-shadow: 0 3px 0 #15803d;
         }
 
         body.dark-mode .smart-line-card.line-copied {
             background: linear-gradient(180deg, #064e3b, #022c22);
+        }
+
+        .smart-line-card.line-copied .smart-serial-badge {
+            background: linear-gradient(180deg, #34d399, #059669);
+            border-color: #047857;
+            box-shadow: 0 2.5px 0 #047857;
         }
 
         .smart-line-text {
@@ -531,12 +561,12 @@
             font-size: 0.66rem;
             font-weight: 800;
             color: #ffffff;
-            background: linear-gradient(180deg, #38bdf8, #0284c7);
-            border: 1px solid #075985;
+            background: linear-gradient(180deg, var(--accent-glow), var(--primary));
+            border: 1px solid var(--primary-dark-3d);
             padding: 3px 7px;
             border-radius: 7px;
             flex-shrink: 0;
-            box-shadow: 0 2px 0 #075985;
+            box-shadow: 0 2px 0 var(--primary-dark-3d);
         }
 
         .smart-line-card.line-copied .smart-line-badge {
@@ -2110,15 +2140,12 @@
         val = val.replace(/^["'`]+|["'`]+$/g, '').trim();
 
         if (type === 'mail') {
-            // Take the first clean token (handles email or username like p4927354)
             const firstTok = val.split(/\s+/)[0] || '';
             return firstTok.replace(/[,;]+$/g, '').trim();
         }
 
         if (type === 'pass') {
-            // Stop before any subsequent known label/metadata word if on same line
             val = val.replace(/\s+(?:(?:e-?mail|mail)|(?:pass(?:word)?|pwd)|(?:recovery\s+code|authenticator\s+code|2fa\s*code|2fa|code)|item\s*\d+|invoice|category|package|quantity|total\s*price|total|balance|time|order\s*id|product|duration|this\s+delivery|remaining|delivery|save\s+this\s+info)\b[\s\S]*$/i, '').trim();
-            // If trailing single-word labels appear, trim them
             val = val.replace(/\s+(?:MAIL|PASS|CODE|EMAIL|PWD)$/i, '').trim();
             return val;
         }
@@ -2147,12 +2174,10 @@
             const cleanLine = stripEmojisAndDecor(rawLine);
             if (!cleanLine) continue;
 
-            // Skip known non-credential receipt/order lines
             if (/^(?:DELIVERY\s+SUCCESSFUL!?|Purchase\s+Successful!?|Order\s+Delivery|Item\s+\d+\s*:|Invoice\s*:|Category\s*:|Package\s*:|Quantity\s*:|Total\s*Price\s*:|Total\s*:|Time\s*:|Order\s*ID\s*:|Product\s*:|Duration\s*:|This\s+delivery\s*:|Remaining\s*:|Delivery\s*:|Save\s+this\s+info!?|Express\s+VPN\b|Surfshark\b|Proton\s+VPN\b|PIA\s+VPN\b|Nord\s+VPN\b|Bitdefender\s+VPN\b)/i.test(cleanLine)) {
                 continue;
             }
 
-            // 1. Check inline or line-start MAIL / E-MAIL / EMAIL
             const mailMatch = cleanLine.match(/(?:^|[\s|;,-])(?:e-?mail|mail)\s*[:=]\s*([^\s|;,]+)/i);
             const passMatch = cleanLine.match(/(?:^|[\s|;,-])(?:pass(?:word)?|pwd)\s*[:=]\s*(.+)$/i);
             const codeOnlyLine = /^(?:2fa\s*code|2fa|recovery\s*code|code)\s*[:=]\s*.+$/i.test(cleanLine);
@@ -2185,7 +2210,6 @@
                 continue;
             }
 
-            // 2. Check standalone Email line (e.g., "Arthur473@euploading.com")
             const emailOnlyMatch = cleanLine.match(/^([^\s@:|]+@[^\s@:|]+\.[^\s@:|]{2,})$/);
             if (emailOnlyMatch) {
                 if (pendingMail && !pendingPass) {
@@ -2198,9 +2222,7 @@
                 continue;
             }
 
-            // 3. Check standalone Password line right after a Mail (e.g., "QMX%gtr5nB")
             if (pendingMail && !pendingPass) {
-                // Avoid treating obvious sentences as passwords
                 const wordCount = cleanLine.trim().split(/\s+/).length;
                 if (wordCount <= 3 && !/[.!?]$/.test(cleanLine.trim())) {
                     pendingPass = cleanAccountFieldValue(cleanLine, 'pass');
@@ -2209,7 +2231,6 @@
                 }
             }
 
-            // 4. Check direct "mail:pass" or "mail:pass:code" line
             if (cleanLine.includes(':') && !/^(?:https?:\/\/|INV\d+|#\d+)/i.test(cleanLine)) {
                 const parts = cleanLine.split(':').map(p => p.trim()).filter(Boolean);
                 if (parts.length >= 2) {
@@ -2239,7 +2260,6 @@
         const text = (rawText || '').trim();
         if (!text) return { pairs: allPairs, formattedLines: [], warnings: allWarnings };
 
-        // Split by major receipt/order/purchase blocks while preserving order
         const normalized = text.replace(/\r\n/g, '\n');
         const blocks = normalized.split(/(?=(?:✅\s*)?(?:DELIVERY\s+SUCCESSFUL!?|Purchase\s+Successful!?|Order\s+Delivery))/i);
 
@@ -2247,7 +2267,6 @@
             const trimmed = block.trim();
             if (!trimmed) continue;
 
-            // If a receipt has multiple "Item N:" sections, process each item separately
             if (/\bItem\s+\d+\s*:/i.test(trimmed)) {
                 const itemChunks = trimmed.split(/(?=(?:🏷\s*|🛒\s*)?\bItem\s+\d+\s*:)/i);
                 for (const chunk of itemChunks) {
@@ -2284,16 +2303,21 @@
             const hint = document.createElement('div');
             hint.className = 'smart-empty-placeholder';
             hint.innerText = lang === 'bn'
-                ? 'mail:password এখানে দেখাবে।\nকপি করতে যেকোনো লাইনে ট্যাপ করুন অথবা Copy All / Download চাপুন।'
-                : 'example@gmail.com:Password123\nTap any extracted line to copy or click Copy All / Download.';
+                ? '1, 2, 3... সিরিয়ালসহ mail:password এখানে দেখাবে।\nকপি করতে যেকোনো লাইনে ট্যাপ করুন অথবা Copy All / Download চাপুন।'
+                : '1. example@gmail.com:Password123\nTap any extracted line to copy or click Copy All / Download.';
             listEl.appendChild(hint);
             return;
         }
 
-        latestFormattedLines.forEach((lineStr) => {
+        latestFormattedLines.forEach((lineStr, idx) => {
+            const serialNum = idx + 1;
             const card = document.createElement('div');
             card.className = 'smart-line-card';
-            card.title = lang === 'bn' ? 'কপি করতে ট্যাপ করুন' : 'Tap to copy';
+            card.title = lang === 'bn' ? `#${serialNum} — কপি করতে ট্যাপ করুন` : `#${serialNum} — Tap to copy`;
+
+            const serialBadge = document.createElement('span');
+            serialBadge.className = 'smart-serial-badge';
+            serialBadge.innerText = `${serialNum}`;
 
             const txtSpan = document.createElement('span');
             txtSpan.className = 'smart-line-text';
@@ -2303,6 +2327,7 @@
             badgeSpan.className = 'smart-line-badge';
             badgeSpan.innerText = lang === 'bn' ? 'কপি' : 'Copy';
 
+            card.appendChild(serialBadge);
             card.appendChild(txtSpan);
             card.appendChild(badgeSpan);
 
@@ -2643,7 +2668,7 @@
             setTxt('smartFmtTabLabel', 'ফরম্যাট');
             setTxt('descNote', 'নোট লিখে TXT, PDF বা DOCX ফাইল সিলেক্ট করে ডাউনলোড করুন।');
             setHtml('descFormatInterface', 'গুগল শিট থেকে কলাম পেস্ট করে <b>Post</b> চাপলে স্পেস রিমুভ হয়ে <b>:</b> দিয়ে সাজবে। মাঝের চিহ্ন বদলাতে পাশের ছোট্ট বাটন চাপুন।');
-            setHtml('descSmartExtractor', 'যেকোনো VPN রিসিট, অর্ডার বা অ্যাকাউন্ট পোস্ট পেস্ট করে <b>Format</b> চাপলে <b>mail:password</b> আলাদা হবে। যেকোনো লাইনে ট্যাপ করে কপি বা ডাউনলোড করুন।');
+            setHtml('descSmartExtractor', 'যেকোনো VPN রিসিট, অর্ডার বা অ্যাকাউন্ট পোস্ট পেস্ট করে <b>Format</b> চাপলে <b>1, 2, 3...</b> সিরিয়ালসহ <b>mail:password</b> আলাদা হবে। যেকোনো লাইনে ট্যাপ করে কপি বা ডাউনলোড করুন।');
             setTxt('labelSmartRawInput', 'ভিপিএন / অর্ডার / অ্যাকাউন্ট পোস্ট');
             setTxt('btnSmartFormatText', 'ফরম্যাট');
             setTxt('labelSmartOutput', 'আলাদা করা Email:Password (কপি করতে ট্যাপ করুন)');
@@ -2696,7 +2721,7 @@
             setTxt('smartFmtTabLabel', 'Format');
             setTxt('descNote', 'Write or paste your notes and select TXT, PDF, or DOCX file format to download.');
             setHtml('descFormatInterface', 'Paste columns from Google Sheet and click <b>Post</b> to remove inner spaces and join with <b>:</b>. Toggle the small button to add/remove middle symbols.');
-            setHtml('descSmartExtractor', 'Paste any VPN delivery receipt, order message, or account post and click <b>Format</b> to extract <b>mail:password</b> cleanly. Tap any line to copy or download as a file.');
+            setHtml('descSmartExtractor', 'Paste any VPN delivery receipt, order message, or account post and click <b>Format</b> to extract <b>mail:password</b> with <b>1, 2, 3...</b> numbers. Tap any line to copy or download as a file.');
             setTxt('labelSmartRawInput', 'Paste VPN / Order / Account Post');
             setTxt('btnSmartFormatText', 'Format');
             setTxt('labelSmartOutput', 'Extracted Email:Password (Tap Line to Copy)');
