@@ -397,7 +397,7 @@
         }
 
         /* 3D Recessed Inputs */
-        #secret, #noteArea, .custom-format-textarea, .dotted-output-box {
+        #secret, #noteArea, .custom-format-textarea, .dotted-output-box, .smart-acct-textarea {
             width: 100%;
             background-color: var(--bg-input);
             border: 1.5px solid var(--border-color);
@@ -416,7 +416,8 @@
         body.dark-mode #secret,
         body.dark-mode #noteArea,
         body.dark-mode .custom-format-textarea,
-        body.dark-mode .dotted-output-box {
+        body.dark-mode .dotted-output-box,
+        body.dark-mode .smart-acct-textarea {
             box-shadow:
                 inset 0 3px 8px rgba(0, 0, 0, 0.55),
                 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -443,7 +444,25 @@
             word-break: break-all;
         }
 
-        #secret:focus, #noteArea:focus, .custom-format-textarea:focus, .dotted-output-box:focus {
+        .smart-acct-textarea {
+            height: 132px;
+            resize: vertical;
+            font-size: 0.8rem;
+            margin-bottom: 9px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .smart-acct-output {
+            height: 140px;
+            resize: vertical;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        #secret:focus, #noteArea:focus, .custom-format-textarea:focus, .dotted-output-box:focus, .smart-acct-textarea:focus {
             outline: none;
             border-color: var(--primary);
             box-shadow:
@@ -751,7 +770,6 @@
             background: linear-gradient(180deg, var(--tab-bg), var(--bg-card));
         }
 
-        /* Highlight box softly when copied */
         .field-box.copied-highlight {
             border-color: #16a34a !important;
             box-shadow: 0 4px 0 #15803d, 0 0 14px rgba(22, 163, 74, 0.3) !important;
@@ -784,7 +802,6 @@
             box-shadow: 0 1px 0 var(--primary-dark-3d), 0 0 12px rgba(117, 174, 182, 0.6);
         }
 
-        /* Green Checkmark State */
         .copy-icon-btn.copied-success,
         .copy-sm-btn.copied-success {
             background: linear-gradient(180deg, #22c55e, #16a34a) !important;
@@ -921,11 +938,11 @@
 
         .download-img-btn:hover { filter: brightness(1.07); }
 
-        /* 3D Notepad Switcher & Panels */
+        /* 3D Notepad Switcher & Panels (3 Modes: Text / File, Format & Post, Format) */
         .note-mode-switch-bar {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
             background: linear-gradient(180deg, var(--tab-bg), var(--mint-accent-bg));
             padding: 5px;
             border-radius: 14px;
@@ -940,18 +957,25 @@
 
         .note-mode-btn {
             border: 1px solid transparent;
-            background: transparent;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.15));
             color: var(--text-muted);
-            padding: 8px 8px;
+            padding: 7px 5px;
             border-radius: 10px;
-            font-size: 0.76rem;
+            font-size: 0.7rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 4px;
+            box-shadow: 0 2px 0 rgba(191, 212, 209, 0.65);
             transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        body.dark-mode .note-mode-btn {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
         }
 
         .note-mode-btn.active {
@@ -959,6 +983,24 @@
             color: #ffffff;
             border-color: var(--primary-dark-3d);
             box-shadow: 0 3px 0 var(--primary-dark-3d), 0 5px 10px rgba(57, 94, 100, 0.28);
+            transform: translateY(-1px);
+        }
+
+        /* Colorful 3D Format Mode Button */
+        #btnInterfaceFormatMode {
+            background: linear-gradient(180deg, #34d399 0%, #10b981 60%, #059669 100%);
+            color: #ffffff;
+            border-color: #047857;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 3px 0 #047857, 0 5px 10px rgba(5, 150, 105, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        #btnInterfaceFormatMode.active {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
+            color: #ffffff;
+            border-color: #075985;
+            box-shadow: 0 3px 0 #075985, 0 6px 14px rgba(2, 132, 199, 0.4), inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+            transform: translateY(-1.5px);
         }
 
         .note-sub-view { display: none; }
@@ -1056,6 +1098,164 @@
             border-radius: 16px;
             padding: 12px;
             box-shadow: var(--subcard-3d-shadow);
+        }
+
+        /* Colorful 3D Smart Extractor Panel */
+        .smart-extractor-panel {
+            background: linear-gradient(180deg, #e0f2fe 0%, #f0fdfa 55%, var(--bg-subcard) 100%);
+            border: 1.5px solid #7dd3fc;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow:
+                0 6px 14px rgba(2, 132, 199, 0.12),
+                0 4px 0 #7dd3fc,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+        }
+
+        body.dark-mode .smart-extractor-panel {
+            background: linear-gradient(180deg, #10252e 0%, var(--bg-subcard) 100%);
+            border-color: #1e4b5c;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45), 0 4px 0 #091012;
+        }
+
+        .smart-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 6px;
+        }
+
+        .account-counter-pill {
+            background: linear-gradient(180deg, #34d399, #059669);
+            color: #ffffff;
+            border: 1px solid #047857;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            box-shadow: 0 2.5px 0 #047857;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .smart-format-action-btn {
+            width: 100%;
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 55%, #0369a1 100%);
+            color: #ffffff;
+            border: 1px solid #075985;
+            padding: 10px 12px;
+            border-radius: 13px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            box-shadow:
+                0 5px 0 #075985,
+                0 8px 16px rgba(2, 132, 199, 0.35),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .smart-format-action-btn:hover { transform: translateY(-1.5px); }
+
+        .smart-format-action-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #075985, 0 0 18px rgba(56, 189, 248, 0.75);
+        }
+
+        .smart-action-grid-3 {
+            display: grid;
+            grid-template-columns: 1.2fr 1.1fr 0.9fr;
+            gap: 6px;
+        }
+
+        .smart-btn-copy-all {
+            background: linear-gradient(180deg, #34d399, #059669);
+            color: #ffffff;
+            border: 1px solid #047857;
+            padding: 9px 6px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 0 #047857, inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .smart-btn-copy-all:active { transform: translateY(3px); box-shadow: 0 1px 0 #047857; }
+
+        .smart-btn-download {
+            background: linear-gradient(180deg, #a78bfa, #7c3aed);
+            color: #ffffff;
+            border: 1px solid #5b21b6;
+            padding: 9px 6px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 0 #5b21b6, inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .smart-btn-download:active { transform: translateY(3px); box-shadow: 0 1px 0 #5b21b6; }
+
+        .smart-btn-clear {
+            background: linear-gradient(180deg, #fb7185, #e11d48);
+            color: #ffffff;
+            border: 1px solid #9f1239;
+            padding: 9px 6px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 0 #9f1239, inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .smart-btn-clear:active { transform: translateY(3px); box-shadow: 0 1px 0 #9f1239; }
+
+        .smart-warning-box {
+            display: none;
+            margin-top: 9px;
+            background: linear-gradient(180deg, #fff7ed, #ffedd5);
+            border: 1.5px solid #fb923c;
+            color: #9a3412;
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-size: 0.73rem;
+            font-weight: 700;
+            line-height: 1.4;
+            box-shadow: 0 3px 0 #f97316;
+            white-space: pre-line;
+        }
+
+        body.dark-mode .smart-warning-box {
+            background: linear-gradient(180deg, #3b1c0a, #291306);
+            border-color: #c2410c;
+            color: #fed7aa;
+            box-shadow: 0 3px 0 #7c2d12;
         }
 
         .panel-mini-label {
@@ -1544,12 +1744,16 @@
 
             <div class="note-mode-switch-bar">
                 <button type="button" class="note-mode-btn active" id="btnInterfaceText" onclick="switchNoteInterface('text')">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                     <span id="txtModeLabel">Text / File</span>
                 </button>
                 <button type="button" class="note-mode-btn" id="btnInterfaceFormat" onclick="switchNoteInterface('format')">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                     <span id="fmtModeLabel">Format & Post</span>
+                </button>
+                <button type="button" class="note-mode-btn" id="btnInterfaceFormatMode" onclick="switchNoteInterface('smartfmt')">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span id="smartFmtTabLabel">Format</span>
                 </button>
             </div>
 
@@ -1619,6 +1823,50 @@
                             <span id="btnDeleteFormat">Delete</span>
                         </button>
                     </div>
+                </div>
+            </div>
+
+            <!-- NEW SMART ACCOUNT EXTRACTOR & AUTOMATIC FORMATTER VIEW -->
+            <div id="noteInterfaceSmartFmt" class="note-sub-view">
+                <p class="sub-desc" id="descSmartExtractor">Paste raw account text or delivery receipts and click <b>Format</b> to extract <b>EMAIL:PASSWORD:2FA_CODE</b> or <b>EMAIL:PASSWORD</b> cleanly.</p>
+
+                <div class="smart-extractor-panel">
+                    <div class="smart-status-bar">
+                        <label class="panel-mini-label" for="smartAcctRawInput" id="labelSmartRawInput" style="margin-bottom: 0;">Raw Account / Receipt Input</label>
+                        <span class="account-counter-pill" id="smartAccountCounter">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <span id="smartAccountCountText">0 Accounts</span>
+                        </span>
+                    </div>
+
+                    <textarea id="smartAcctRawInput" class="smart-acct-textarea" placeholder="Express VPN 3 Days MAIL: example@gmail.com PASS: ExamplePassword123 CODE: ABCD EFGH IJKL MNOP&#10;or DELIVERY SUCCESSFUL! Invoice: INV123456 ... Item 1: Mail: example@gmail.com Pass: ExamplePassword123"></textarea>
+
+                    <button type="button" class="smart-format-action-btn" id="btnSmartFormat" onclick="runSmartAccountFormatter()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <span id="btnSmartFormatText">Format</span>
+                    </button>
+
+                    <label class="panel-mini-label" for="smartAcctOutput" id="labelSmartOutput">Formatted Output</label>
+                    <textarea id="smartAcctOutput" class="dotted-output-box smart-acct-output" readonly placeholder="example@gmail.com:ExamplePassword123:ABCD EFGH IJKL MNOP&#10;another@gmail.com:AnotherPassword456"></textarea>
+
+                    <div class="smart-action-grid-3">
+                        <button type="button" class="smart-btn-copy-all" id="btnSmartCopyAll" onclick="copyAllSmartAccounts(this)">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span id="btnSmartCopyAllText">Copy All</span>
+                        </button>
+
+                        <button type="button" class="smart-btn-download" id="btnSmartDownload" onclick="downloadSmartAccountsTxt()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span id="btnSmartDownloadText">Download</span>
+                        </button>
+
+                        <button type="button" class="smart-btn-clear" id="btnSmartClear" onclick="clearSmartAccounts()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            <span id="btnSmartClearText">Clear</span>
+                        </button>
+                    </div>
+
+                    <div id="smartAccountWarning" class="smart-warning-box"></div>
                 </div>
             </div>
         </div>
@@ -1717,21 +1965,332 @@
     function switchNoteInterface(mode) {
         const btnText = document.getElementById('btnInterfaceText');
         const btnFormat = document.getElementById('btnInterfaceFormat');
+        const btnSmartFmt = document.getElementById('btnInterfaceFormatMode');
         const viewText = document.getElementById('noteInterfaceText');
         const viewFormat = document.getElementById('noteInterfaceFormat');
+        const viewSmartFmt = document.getElementById('noteInterfaceSmartFmt');
+
+        [btnText, btnFormat, btnSmartFmt].forEach(b => { if (b) b.classList.remove('active'); });
+        [viewText, viewFormat, viewSmartFmt].forEach(v => { if (v) v.classList.remove('active'); });
 
         if (mode === 'format') {
-            if (btnText) btnText.classList.remove('active');
             if (btnFormat) btnFormat.classList.add('active');
-            if (viewText) viewText.classList.remove('active');
             if (viewFormat) viewFormat.classList.add('active');
+        } else if (mode === 'smartfmt') {
+            if (btnSmartFmt) btnSmartFmt.classList.add('active');
+            if (viewSmartFmt) viewSmartFmt.classList.add('active');
         } else {
-            if (btnFormat) btnFormat.classList.remove('active');
             if (btnText) btnText.classList.add('active');
-            if (viewFormat) viewFormat.classList.remove('active');
             if (viewText) viewText.classList.add('active');
         }
     }
+
+    /* =========================================================================
+       SMART ACCOUNT EXTRACTOR & AUTOMATIC FORMATTER ENGINE
+       ========================================================================= */
+
+    function updateSmartAccountCounter(count) {
+        const countEl = document.getElementById('smartAccountCountText');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!countEl) return;
+        if (lang === 'bn') {
+            countEl.innerText = `${count}টি অ্যাকাউন্ট`;
+        } else {
+            countEl.innerText = `${count} ${count === 1 ? 'Account' : 'Accounts'}`;
+        }
+    }
+
+    function showSmartWarning(messages) {
+        const warnBox = document.getElementById('smartAccountWarning');
+        if (!warnBox) return;
+        if (!messages || messages.length === 0) {
+            warnBox.style.display = 'none';
+            warnBox.innerText = '';
+            return;
+        }
+        warnBox.style.display = 'block';
+        warnBox.innerText = messages.join('\n');
+    }
+
+    function cleanCapturedValue(rawVal, fieldType) {
+        if (!rawVal) return '';
+        let val = rawVal.trim();
+
+        // Remove surrounding quotes or trailing punctuation only if appropriate
+        val = val.replace(/^["'`]+|["'`]+$/g, '').trim();
+
+        if (fieldType === 'email') {
+            // Trim trailing commas/semicolons/periods if attached at word boundary
+            val = val.replace(/[;,]+$/g, '').trim();
+            return val;
+        }
+
+        if (fieldType === 'password') {
+            // Stop before next known label if regex captured extra trailing words
+            val = val.replace(/\s+(?:code|2fa(?:\s*code)?|recovery\s*code|authenticator\s*code|mail|e-?mail|pass(?:word)?|pwd|item\s*\d+|invoice|category|package|quantity|total\s*price|time|delivery\s*successful)\b[\s\S]*$/i, '').trim();
+            val = val.replace(/[;,]+$/g, '').trim();
+            return val;
+        }
+
+        if (fieldType === 'code') {
+            // Stop before next known label or receipt/product metadata
+            val = val.replace(/\s+(?:mail|e-?mail|pass(?:word)?|pwd|item\s*\d+|invoice|category|package|quantity|total\s*price|time|delivery\s*successful)\b[\s\S]*$/i, '').trim();
+            // Collapse multiple spaces into single space while preserving recovery code spaces
+            val = val.replace(/\s{2,}/g, ' ').trim();
+            val = val.replace(/[;,]+$/g, '').trim();
+            return val;
+        }
+
+        return val;
+    }
+
+    function isValidEmailCandidate(str) {
+        if (!str) return false;
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(str);
+    }
+
+    function extractAccountsFromSegment(segmentText) {
+        const results = [];
+        const warnings = [];
+        const text = (segmentText || '').trim();
+        if (!text) return { results, warnings };
+
+        // Match labeled tokens in order of appearance: email, password, code
+        const tokenRegex = /(?:^|[\s|;,\-\(\[\{])(?:(e-?mail)|(?:pass(?:word)?|pwd)|((?:recovery\s+code|authenticator\s+code|2fa\s*code|2fa|code)))\s*[:=\-–—]+\s*([\s\S]*?)(?=(?:\s+(?:e-?mail|pass(?:word)?|pwd|recovery\s+code|authenticator\s+code|2fa\s*code|2fa|code)\s*[:=\-–—]+)|(?:\s+item\s+\d+\s*:)|(?:\s+(?:invoice|category|package|quantity|total\s*price|time|delivery\s*successful)\b)|$)/gi;
+
+        const tokens = [];
+        let match;
+        while ((match = tokenRegex.exec(text)) !== null) {
+            const rawVal = (match[4] || '').trim();
+            if (match[1]) {
+                tokens.push({ type: 'email', value: cleanCapturedValue(rawVal, 'email'), raw: match[0] });
+            } else if (match[2]) {
+                tokens.push({ type: 'password', value: cleanCapturedValue(rawVal, 'password'), raw: match[0] });
+            } else if (match[3]) {
+                tokens.push({ type: 'code', value: cleanCapturedValue(rawVal, 'code'), raw: match[0] });
+            }
+        }
+
+        // Group tokens into distinct accounts without ever borrowing from adjacent accounts
+        let current = null;
+        const pushIfValid = (acc) => {
+            if (!acc) return;
+            const hasEmail = Boolean(acc.email);
+            const hasPass = Boolean(acc.password);
+            const hasCode = Boolean(acc.code);
+
+            if (!hasEmail && !hasPass && !hasCode) return;
+
+            if (hasEmail && hasPass) {
+                if (!isValidEmailCandidate(acc.email)) {
+                    warnings.push(`Manual review needed: Invalid email format "${acc.email}".`);
+                }
+                results.push({
+                    email: acc.email,
+                    password: acc.password,
+                    code: acc.code || ''
+                });
+            } else {
+                const missingParts = [];
+                if (!hasEmail) missingParts.push('EMAIL');
+                if (!hasPass) missingParts.push('PASSWORD');
+                const refLabel = acc.email || acc.code || 'unknown entry';
+                warnings.push(`Incomplete account (${refLabel}) — missing ${missingParts.join(' & ')}. Flagged for manual review.`);
+            }
+        };
+
+        for (const tok of tokens) {
+            if (tok.type === 'email') {
+                if (current && (current.email || current.password)) {
+                    pushIfValid(current);
+                    current = null;
+                }
+                if (!current) current = { email: '', password: '', code: '' };
+                if (current.email && current.email !== tok.value) {
+                    pushIfValid(current);
+                    current = { email: tok.value, password: '', code: '' };
+                } else {
+                    current.email = tok.value;
+                }
+            } else if (tok.type === 'password') {
+                if (!current) current = { email: '', password: '', code: '' };
+                if (current.password && current.email) {
+                    // Two passwords before a new email -> close previous and start new incomplete/review block
+                    pushIfValid(current);
+                    current = { email: '', password: tok.value, code: '' };
+                } else {
+                    current.password = tok.value;
+                }
+            } else if (tok.type === 'code') {
+                if (!current) current = { email: '', password: '', code: '' };
+                if (current.code && current.email && current.password) {
+                    // Already has a complete account with code; a subsequent code belongs to a new/separate entry
+                    pushIfValid(current);
+                    current = { email: '', password: '', code: tok.value };
+                } else {
+                    current.code = tok.value;
+                }
+            }
+        }
+
+        if (current) {
+            pushIfValid(current);
+        }
+
+        // Fallback if text had no explicit labels, e.g. line-based colon format or loose email + pass
+        if (tokens.length === 0) {
+            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            for (const line of lines) {
+                // Skip obvious receipt headers
+                if (/^(?:delivery\s+successful|invoice\s*:|category\s*:|package\s*:|quantity\s*:|total\s*price\s*:|time\s*:)/i.test(line)) {
+                    continue;
+                }
+                const emailMatch = line.match(/[^\s@:]+@[^\s@:]+\.[^\s@:]{2,}/);
+                if (emailMatch) {
+                    const email = emailMatch[0];
+                    const afterEmail = line.slice(line.indexOf(email) + email.length);
+                    const colonParts = afterEmail.split(':').map(p => p.trim()).filter(Boolean);
+                    if (colonParts.length >= 1) {
+                        const pass = colonParts[0];
+                        const code = colonParts.slice(1).join(':').trim();
+                        results.push({ email, password: pass, code });
+                    } else {
+                        warnings.push(`Incomplete account (${email}) — missing PASSWORD. Flagged for manual review.`);
+                    }
+                } else if (/\b(?:mail|e-?mail|pass(?:word)?|pwd|code|2fa)\b/i.test(line)) {
+                    warnings.push(`Could not confidently parse line: "${line.slice(0, 60)}${line.length > 60 ? '...' : ''}"`);
+                }
+            }
+        }
+
+        return { results, warnings };
+    }
+
+    function parseAllAccountsSmartly(rawText) {
+        const allAccounts = [];
+        const allWarnings = [];
+
+        if (!rawText || !rawText.trim()) {
+            return { accounts: allAccounts, warnings: allWarnings };
+        }
+
+        // Split by receipt "DELIVERY SUCCESSFUL!" markers if multiple receipts are pasted together
+        const receiptChunks = rawText.split(/(?=DELIVERY\s+SUCCESSFUL!?)/gi);
+
+        for (const chunk of receiptChunks) {
+            const trimmedChunk = chunk.trim();
+            if (!trimmedChunk) continue;
+
+            // If chunk has explicit "Item <number>:" blocks, split each Item block into its own boundary
+            if (/\bitem\s+\d+\s*:/i.test(trimmedChunk)) {
+                const itemParts = trimmedChunk.split(/(?=\bitem\s+\d+\s*:)/i);
+                for (const itemPart of itemParts) {
+                    const cleanedItem = itemPart.replace(/^\s*item\s+\d+\s*:\s*/i, '').trim();
+                    if (!cleanedItem) continue;
+                    const { results, warnings } = extractAccountsFromSegment(cleanedItem);
+                    allAccounts.push(...results);
+                    allWarnings.push(...warnings);
+                }
+            } else {
+                const { results, warnings } = extractAccountsFromSegment(trimmedChunk);
+                allAccounts.push(...results);
+                allWarnings.push(...warnings);
+            }
+        }
+
+        const formattedLines = allAccounts.map(acc => {
+            if (acc.code) {
+                return `${acc.email}:${acc.password}:${acc.code}`;
+            }
+            return `${acc.email}:${acc.password}`;
+        });
+
+        return {
+            accounts: allAccounts,
+            formattedLines,
+            warnings: allWarnings
+        };
+    }
+
+    function runSmartAccountFormatter(silent = false) {
+        const rawInput = document.getElementById('smartAcctRawInput');
+        const outArea = document.getElementById('smartAcctOutput');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!rawInput || !outArea) return;
+
+        const rawText = rawInput.value;
+        if (!rawText.trim()) {
+            outArea.value = '';
+            updateSmartAccountCounter(0);
+            showSmartWarning([]);
+            if (!silent) {
+                alert(lang === 'bn' ? 'আগে Raw Account Text বা Delivery Receipt পেস্ট করুন!' : 'Please paste raw account text or a delivery receipt first!');
+            }
+            return;
+        }
+
+        const { accounts, formattedLines, warnings } = parseAllAccountsSmartly(rawText);
+        outArea.value = formattedLines.join('\n');
+        updateSmartAccountCounter(accounts.length);
+        showSmartWarning(warnings);
+
+        localStorage.setItem('smart_acct_extractor_raw', rawText);
+        localStorage.setItem('smart_acct_extractor_out', outArea.value);
+
+        if (!silent) {
+            playTapSound(860, 540, 0.09);
+        }
+    }
+
+    function copyAllSmartAccounts(btnElement) {
+        const outArea = document.getElementById('smartAcctOutput');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!outArea || !outArea.value.trim()) {
+            alert(lang === 'bn' ? 'কপি করার মতো কোনো ফরম্যাট করা অ্যাকাউন্ট নেই!' : 'No formatted accounts to copy yet!');
+            return;
+        }
+
+        navigator.clipboard.writeText(outArea.value);
+        playTapSound(880, 580, 0.08);
+
+        const labelSpan = btnElement ? btnElement.querySelector('span') : null;
+        const origText = labelSpan ? labelSpan.innerText : (lang === 'bn' ? 'সব কপি' : 'Copy All');
+        if (labelSpan) {
+            labelSpan.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied All!';
+        }
+        setTimeout(() => {
+            if (labelSpan) labelSpan.innerText = origText;
+        }, 1500);
+    }
+
+    function downloadSmartAccountsTxt() {
+        const outArea = document.getElementById('smartAcctOutput');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!outArea || !outArea.value.trim()) {
+            alert(lang === 'bn' ? 'ডাউনলোড করার আগে Format বাটনে ক্লিক করুন!' : 'Please click Format first to generate output!');
+            return;
+        }
+
+        const fileName = `Formatted_Accounts_${new Date().toISOString().slice(0, 10)}.txt`;
+        const blob = new Blob([outArea.value.trim()], { type: 'text/plain;charset=utf-8' });
+        triggerDownload(URL.createObjectURL(blob), fileName);
+    }
+
+    function clearSmartAccounts() {
+        const rawInput = document.getElementById('smartAcctRawInput');
+        const outArea = document.getElementById('smartAcctOutput');
+        if (rawInput) rawInput.value = '';
+        if (outArea) outArea.value = '';
+        updateSmartAccountCounter(0);
+        showSmartWarning([]);
+        localStorage.removeItem('smart_acct_extractor_raw');
+        localStorage.removeItem('smart_acct_extractor_out');
+        if (rawInput) rawInput.focus();
+    }
+
+    /* =========================================================================
+       EXISTING FORMAT & POST LOGIC
+       ========================================================================= */
 
     let useMiddleSymbol = true;
 
@@ -1972,8 +2531,16 @@
             setTxt('titleNote', 'স্মার্ট নোটপ্যাড');
             setTxt('txtModeLabel', 'টেক্সট / ফাইল');
             setTxt('fmtModeLabel', 'ফরম্যাট ও পোস্ট');
+            setTxt('smartFmtTabLabel', 'ফরম্যাট');
             setTxt('descNote', 'নোট লিখে TXT, PDF বা DOCX ফাইল সিলেক্ট করে ডাউনলোড করুন।');
             setHtml('descFormatInterface', 'গুগল শিট থেকে কলাম পেস্ট করে <b>Post</b> চাপলে স্পেস রিমুভ হয়ে <b>:</b> দিয়ে সাজবে। মাঝের চিহ্ন বদলাতে পাশের ছোট্ট বাটন চাপুন।');
+            setHtml('descSmartExtractor', 'Raw Account Text বা Delivery Receipt পেস্ট করে <b>Format</b> চাপলে <b>EMAIL:PASSWORD:2FA_CODE</b> বা <b>EMAIL:PASSWORD</b> ফরম্যাটে সাজবে।');
+            setTxt('labelSmartRawInput', 'র অ্যাকাউন্ট / রিসিট ইনপুট');
+            setTxt('btnSmartFormatText', 'ফরম্যাট');
+            setTxt('labelSmartOutput', 'ফরম্যাট করা আউটপুট');
+            setTxt('btnSmartCopyAllText', 'সব কপি');
+            setTxt('btnSmartDownloadText', 'ডাউনলোড');
+            setTxt('btnSmartClearText', 'ক্লিয়ার');
             setTxt('btnPostLabel', 'পোস্ট');
             setTxt('sepToggleText', useMiddleSymbol ? 'চিহ্ন: চালু' : 'চিহ্ন: বন্ধ');
             setTxt('btnCopyFormat', 'কপি');
@@ -2017,8 +2584,16 @@
             setTxt('titleNote', 'Smart Notepad');
             setTxt('txtModeLabel', 'Text / File');
             setTxt('fmtModeLabel', 'Format & Post');
+            setTxt('smartFmtTabLabel', 'Format');
             setTxt('descNote', 'Write or paste your notes and select TXT, PDF, or DOCX file format to download.');
             setHtml('descFormatInterface', 'Paste columns from Google Sheet and click <b>Post</b> to remove inner spaces and join with <b>:</b>. Toggle the small button to add/remove middle symbols.');
+            setHtml('descSmartExtractor', 'Paste raw account text or delivery receipts and click <b>Format</b> to extract <b>EMAIL:PASSWORD:2FA_CODE</b> or <b>EMAIL:PASSWORD</b> cleanly.');
+            setTxt('labelSmartRawInput', 'Raw Account / Receipt Input');
+            setTxt('btnSmartFormatText', 'Format');
+            setTxt('labelSmartOutput', 'Formatted Output');
+            setTxt('btnSmartCopyAllText', 'Copy All');
+            setTxt('btnSmartDownloadText', 'Download');
+            setTxt('btnSmartClearText', 'Clear');
             setTxt('btnPostLabel', 'Post');
             setTxt('sepToggleText', useMiddleSymbol ? 'Symbol: On' : 'Symbol: Off');
             setTxt('btnCopyFormat', 'Copy');
@@ -2036,6 +2611,11 @@
             setHtml('footerText', 'Use <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> 3D tools for 2FA, identity, photos & notes.');
         }
         updateNoteStats();
+        const smartOut = document.getElementById('smartAcctOutput');
+        if (smartOut) {
+            const lines = smartOut.value.trim() ? smartOut.value.trim().split(/\r?\n/).length : 0;
+            updateSmartAccountCounter(lines);
+        }
     }
 
     setInterval(() => {
@@ -2143,6 +2723,21 @@
         if (credClean) {
             const savedClean = localStorage.getItem('smart_notepad_cred_clean');
             if (savedClean) credClean.value = savedClean;
+        }
+
+        const smartRaw = document.getElementById('smartAcctRawInput');
+        const smartOut = document.getElementById('smartAcctOutput');
+        if (smartRaw) {
+            const savedSmartRaw = localStorage.getItem('smart_acct_extractor_raw');
+            if (savedSmartRaw) smartRaw.value = savedSmartRaw;
+        }
+        if (smartOut) {
+            const savedSmartOut = localStorage.getItem('smart_acct_extractor_out');
+            if (savedSmartOut) {
+                smartOut.value = savedSmartOut;
+                const lines = savedSmartOut.trim() ? savedSmartOut.trim().split(/\r?\n/).length : 0;
+                updateSmartAccountCounter(lines);
+            }
         }
     });
 
