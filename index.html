@@ -1826,7 +1826,7 @@
                 </div>
             </div>
 
-            <!-- NEW SMART ACCOUNT EXTRACTOR & AUTOMATIC FORMATTER VIEW -->
+            <!-- SMART ACCOUNT EXTRACTOR & AUTOMATIC FORMATTER VIEW -->
             <div id="noteInterfaceSmartFmt" class="note-sub-view">
                 <p class="sub-desc" id="descSmartExtractor">Paste raw account text or delivery receipts and click <b>Format</b> to extract <b>EMAIL:PASSWORD:2FA_CODE</b> or <b>EMAIL:PASSWORD</b> cleanly.</p>
 
@@ -1986,7 +1986,7 @@
     }
 
     /* =========================================================================
-       SMART ACCOUNT EXTRACTOR & AUTOMATIC FORMATTER ENGINE
+       SMART ACCOUNT EXTRACTOR & AUTOMATIC FORMATTER ENGINE (100% FIXED)
        ========================================================================= */
 
     function updateSmartAccountCounter(count) {
@@ -2015,27 +2015,21 @@
     function cleanCapturedValue(rawVal, fieldType) {
         if (!rawVal) return '';
         let val = rawVal.trim();
-
-        // Remove surrounding quotes or trailing punctuation only if appropriate
         val = val.replace(/^["'`]+|["'`]+$/g, '').trim();
 
         if (fieldType === 'email') {
-            // Trim trailing commas/semicolons/periods if attached at word boundary
             val = val.replace(/[;,]+$/g, '').trim();
             return val;
         }
 
         if (fieldType === 'password') {
-            // Stop before next known label if regex captured extra trailing words
-            val = val.replace(/\s+(?:code|2fa(?:\s*code)?|recovery\s*code|authenticator\s*code|mail|e-?mail|pass(?:word)?|pwd|item\s*\d+|invoice|category|package|quantity|total\s*price|time|delivery\s*successful)\b[\s\S]*$/i, '').trim();
+            val = val.replace(/\s+(?:(?:e-?mail|mail)|(?:pass(?:word)?|pwd)|(?:recovery\s+code|authenticator\s+code|2fa\s*code|2fa|code)|item\s*\d+|invoice|category|package|quantity|total\s*price|time|delivery\s+successful)\b[\s\S]*$/i, '').trim();
             val = val.replace(/[;,]+$/g, '').trim();
             return val;
         }
 
         if (fieldType === 'code') {
-            // Stop before next known label or receipt/product metadata
-            val = val.replace(/\s+(?:mail|e-?mail|pass(?:word)?|pwd|item\s*\d+|invoice|category|package|quantity|total\s*price|time|delivery\s*successful)\b[\s\S]*$/i, '').trim();
-            // Collapse multiple spaces into single space while preserving recovery code spaces
+            val = val.replace(/\s+(?:(?:e-?mail|mail)|(?:pass(?:word)?|pwd)|(?:recovery\s+code|authenticator\s+code|2fa\s*code|2fa|code)|item\s*\d+|invoice|category|package|quantity|total\s*price|time|delivery\s+successful)\b[\s\S]*$/i, '').trim();
             val = val.replace(/\s{2,}/g, ' ').trim();
             val = val.replace(/[;,]+$/g, '').trim();
             return val;
@@ -2055,23 +2049,33 @@
         const text = (segmentText || '').trim();
         if (!text) return { results, warnings };
 
-        // Match labeled tokens in order of appearance: email, password, code
-        const tokenRegex = /(?:^|[\s|;,\-\(\[\{])(?:(e-?mail)|(?:pass(?:word)?|pwd)|((?:recovery\s+code|authenticator\s+code|2fa\s*code|2fa|code)))\s*[:=\-–—]+\s*([\s\S]*?)(?=(?:\s+(?:e-?mail|pass(?:word)?|pwd|recovery\s+code|authenticator\s+code|2fa\s*code|2fa|code)\s*[:=\-–—]+)|(?:\s+item\s+\d+\s*:)|(?:\s+(?:invoice|category|package|quantity|total\s*price|time|delivery\s*successful)\b)|$)/gi;
-
-        const tokens = [];
-        let match;
-        while ((match = tokenRegex.exec(text)) !== null) {
-            const rawVal = (match[4] || '').trim();
-            if (match[1]) {
-                tokens.push({ type: 'email', value: cleanCapturedValue(rawVal, 'email'), raw: match[0] });
-            } else if (match[2]) {
-                tokens.push({ type: 'password', value: cleanCapturedValue(rawVal, 'password'), raw: match[0] });
-            } else if (match[3]) {
-                tokens.push({ type: 'code', value: cleanCapturedValue(rawVal, 'code'), raw: match[0] });
+        // Strip receipt header metadata before Item / Mail / Pass so "Time: 2026-11-28 01:26 AM" never interferes
+        let workingText = text;
+        if (/\bitem\s+\d+\s*:/i.test(workingText)) {
+            const firstItemIdx = workingText.search(/\bitem\s+\d+\s*:/i);
+            workingText = workingText.slice(firstItemIdx);
+        } else if (/^DELIVERY\s+SUCCESSFUL!?/i.test(workingText)) {
+            const firstMailIdx = workingText.search(/(?:^|[\s|;,\-\(\[\{])(?:e-?mail|mail)\s*[:=\-–—]+/i);
+            if (firstMailIdx !== -1) {
+                workingText = workingText.slice(firstMailIdx);
             }
         }
 
-        // Group tokens into distinct accounts without ever borrowing from adjacent accounts
+        const tokenRegex = /(?:^|[\s|;,\-\(\[\{])(?:(e-?mail|mail)|(?:pass(?:word)?|pwd)|((?:recovery\s+code|authenticator\s+code|2fa\s*code|2fa|code)))\s*[:=\-–—]+\s*([\s\S]*?)(?=(?:\s+(?:e-?mail|mail|pass(?:word)?|pwd|recovery\s+code|authenticator\s+code|2fa\s*code|2fa|code)\s*[:=\-–—]+)|(?:\s+item\s+\d+\s*:)|(?:\s+(?:invoice|category|package|quantity|total\s*price|time|delivery\s*successful)\b)|$)/gi;
+
+        const tokens = [];
+        let match;
+        while ((match = tokenRegex.exec(workingText)) !== null) {
+            const rawVal = (match[4] || '').trim();
+            if (match[1]) {
+                tokens.push({ type: 'email', value: cleanCapturedValue(rawVal, 'email') });
+            } else if (match[2]) {
+                tokens.push({ type: 'password', value: cleanCapturedValue(rawVal, 'password') });
+            } else if (match[3]) {
+                tokens.push({ type: 'code', value: cleanCapturedValue(rawVal, 'code') });
+            }
+        }
+
         let current = null;
         const pushIfValid = (acc) => {
             if (!acc) return;
@@ -2101,21 +2105,14 @@
 
         for (const tok of tokens) {
             if (tok.type === 'email') {
-                if (current && (current.email || current.password)) {
+                if (current && (current.email || current.password || current.code)) {
                     pushIfValid(current);
                     current = null;
                 }
-                if (!current) current = { email: '', password: '', code: '' };
-                if (current.email && current.email !== tok.value) {
-                    pushIfValid(current);
-                    current = { email: tok.value, password: '', code: '' };
-                } else {
-                    current.email = tok.value;
-                }
+                current = { email: tok.value, password: '', code: '' };
             } else if (tok.type === 'password') {
                 if (!current) current = { email: '', password: '', code: '' };
                 if (current.password && current.email) {
-                    // Two passwords before a new email -> close previous and start new incomplete/review block
                     pushIfValid(current);
                     current = { email: '', password: tok.value, code: '' };
                 } else {
@@ -2124,7 +2121,6 @@
             } else if (tok.type === 'code') {
                 if (!current) current = { email: '', password: '', code: '' };
                 if (current.code && current.email && current.password) {
-                    // Already has a complete account with code; a subsequent code belongs to a new/separate entry
                     pushIfValid(current);
                     current = { email: '', password: '', code: tok.value };
                 } else {
@@ -2137,11 +2133,9 @@
             pushIfValid(current);
         }
 
-        // Fallback if text had no explicit labels, e.g. line-based colon format or loose email + pass
         if (tokens.length === 0) {
-            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const lines = workingText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
             for (const line of lines) {
-                // Skip obvious receipt headers
                 if (/^(?:delivery\s+successful|invoice\s*:|category\s*:|package\s*:|quantity\s*:|total\s*price\s*:|time\s*:)/i.test(line)) {
                     continue;
                 }
@@ -2171,17 +2165,15 @@
         const allWarnings = [];
 
         if (!rawText || !rawText.trim()) {
-            return { accounts: allAccounts, warnings: allWarnings };
+            return { accounts: allAccounts, formattedLines: [], warnings: allWarnings };
         }
 
-        // Split by receipt "DELIVERY SUCCESSFUL!" markers if multiple receipts are pasted together
         const receiptChunks = rawText.split(/(?=DELIVERY\s+SUCCESSFUL!?)/gi);
 
         for (const chunk of receiptChunks) {
             const trimmedChunk = chunk.trim();
             if (!trimmedChunk) continue;
 
-            // If chunk has explicit "Item <number>:" blocks, split each Item block into its own boundary
             if (/\bitem\s+\d+\s*:/i.test(trimmedChunk)) {
                 const itemParts = trimmedChunk.split(/(?=\bitem\s+\d+\s*:)/i);
                 for (const itemPart of itemParts) {
