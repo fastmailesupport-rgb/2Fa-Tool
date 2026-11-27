@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fast Mail Shop - Mail Code, 2FA, Fake Identity, USA Professional Photos & Notepad</title>
+    <title>Fast Mail Shop - 2FA, Fake Identity, USA Professional Photos & Notepad</title>
     <!-- OTPAuth Library for Real 2FA Code Generation -->
     <script src="https://unpkg.com/otpauth/dist/otpauth.umd.min.js"></script>
     <!-- jsPDF Library for PDF Export -->
@@ -180,7 +180,7 @@
             color: var(--text-main);
         }
 
-        /* 6-Tab Switcher Layout */
+        /* 5-Tab Switcher Layout */
         .tab-wrapper {
             width: calc(100% - 32px);
             max-width: 408px;
@@ -188,8 +188,8 @@
             padding: 4px;
             border-radius: 14px;
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 2px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3px;
             margin-bottom: 14px;
             border: 1px solid var(--border-color);
         }
@@ -197,9 +197,9 @@
         .tab-btn {
             border: none;
             background: transparent;
-            padding: 7px 1px;
+            padding: 7px 2px;
             border-radius: 10px;
-            font-size: 0.58rem;
+            font-size: 0.62rem;
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
@@ -298,7 +298,7 @@
             }
         }
 
-        #mailTokenInput, #secret {
+        #secret {
             width: 100%;
             height: 95px;
             background-color: var(--bg-input);
@@ -315,7 +315,7 @@
             line-height: 1.45;
         }
 
-        #mailTokenInput:focus, #secret:focus {
+        #secret:focus {
             outline: none;
             border-color: #736d5f;
             box-shadow: 0 0 0 4px rgba(140, 133, 116, 0.25);
@@ -324,7 +324,7 @@
 
         #noteArea {
             width: 100%;
-            height: 250px;
+            height: 210px;
             background-color: var(--bg-input);
             border: 2px solid var(--teal-primary);
             border-radius: 12px;
@@ -332,7 +332,7 @@
             padding: 12px;
             resize: vertical;
             font-family: monospace;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             margin-bottom: 1rem;
             animation: pulseBorder 3s infinite;
             transition: all 0.2s;
@@ -344,6 +344,90 @@
             border-color: #736d5f;
             box-shadow: 0 0 0 4px rgba(140, 133, 116, 0.25);
             animation: none;
+        }
+
+        /* Email:Password:2FA Formatter Box inside Notepad */
+        .cred-formatter-box {
+            background-color: var(--bg-subcard);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 11px;
+            margin-bottom: 1rem;
+        }
+
+        .cred-formatter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+
+        .cred-formatter-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--teal-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .cred-formatter-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .cred-mini-btn {
+            background-color: var(--teal-light);
+            color: var(--teal-primary);
+            border: 1px solid var(--teal-primary);
+            padding: 4px 9px;
+            border-radius: 7px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cred-mini-btn:hover {
+            background-color: var(--teal-primary);
+            color: #ffffff;
+        }
+
+        .cred-mini-btn.solid {
+            background-color: var(--teal-primary);
+            color: #ffffff;
+        }
+
+        .cred-mini-btn.solid:hover {
+            background-color: var(--teal-hover);
+        }
+
+        .cred-output-textarea {
+            width: 100%;
+            height: 92px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            color: var(--text-main);
+            padding: 9px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            resize: vertical;
+            outline: none;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .cred-output-textarea:focus {
+            border-color: var(--teal-primary);
+        }
+
+        .cred-hint-text {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            line-height: 1.35;
         }
 
         /* Bulk User & Password Generator Styles */
@@ -425,282 +509,6 @@
             gap: 8px;
         }
 
-        .mail-result-card {
-            margin-top: 1.2rem;
-            background-color: var(--bg-subcard);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1rem;
-            display: none;
-        }
-
-        .mail-action-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .view-msg-btn {
-            background-color: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            padding: 10px 10px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.82rem;
-            font-weight: 600;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s;
-        }
-
-        .view-msg-btn:hover {
-            border-color: var(--teal-primary);
-            color: var(--teal-primary);
-        }
-
-        .inbox-section-wrapper {
-            margin-top: 16px;
-            border-top: 1px solid var(--border-color);
-            padding-top: 14px;
-            text-align: left;
-        }
-
-        .inbox-top-badge-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .inbox-badge-pill {
-            background-color: var(--bg-card);
-            border: 1.5px solid var(--border-color);
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-        }
-
-        .inbox-badge-count {
-            background-color: var(--tab-bg);
-            color: var(--text-main);
-            padding: 1px 6px;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 800;
-        }
-
-        .email-card-box {
-            background-color: var(--bg-card);
-            border: 1.5px solid var(--border-color);
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 12px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            transition: border-color 0.2s;
-        }
-
-        .email-card-box:hover {
-            border-color: var(--teal-primary);
-        }
-
-        .email-card-box::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 12px;
-            bottom: 12px;
-            width: 4px;
-            background-color: var(--teal-primary);
-            border-radius: 0 4px 4px 0;
-        }
-
-        .email-card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            padding-left: 6px;
-        }
-
-        .email-sender-profile {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .email-app-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background-color: var(--teal-light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
-            border: 1px solid var(--border-color);
-        }
-
-        .email-sender-info {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .email-sender-name {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: var(--text-main);
-            letter-spacing: -0.2px;
-        }
-
-        .email-sender-mail {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .email-time-tag {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .email-subject-highlight {
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 6px;
-            padding-left: 6px;
-            letter-spacing: -0.2px;
-        }
-
-        .email-body-preview {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-            padding-left: 6px;
-            line-height: 1.45;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .otp-digit-boxes-row {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr) 1.2fr;
-            gap: 4px;
-            margin: 10px 0 12px 6px;
-            align-items: center;
-        }
-
-        .otp-digit-box {
-            background-color: var(--bg-card);
-            border: 1.5px solid var(--teal-primary);
-            border-radius: 8px;
-            height: 38px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            font-weight: 800;
-            color: var(--teal-primary);
-            font-family: monospace;
-            box-shadow: 0 1px 3px rgba(140, 133, 116, 0.1);
-        }
-
-        body.dark-mode .otp-digit-box {
-            color: #d1cfc5;
-            background-color: var(--bg-input);
-        }
-
-        .otp-box-copy-btn {
-            background-color: var(--bg-card);
-            border: 1.5px dashed var(--teal-primary);
-            border-radius: 8px;
-            height: 38px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--teal-primary);
-            transition: all 0.2s;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-        }
-
-        .otp-box-copy-btn:hover {
-            background-color: var(--teal-light);
-            border-style: solid;
-        }
-
-        .email-card-divider {
-            height: 1px;
-            background-color: var(--border-color);
-            margin: 12px 0 10px 6px;
-        }
-
-        .email-card-footer-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-left: 6px;
-        }
-
-        .email-msg-num-tag {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .email-view-full-btn {
-            background-color: var(--teal-light);
-            color: var(--teal-primary);
-            border: 1px solid rgba(140, 133, 116, 0.3);
-            padding: 7px 12px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: all 0.2s;
-        }
-
-        .email-view-full-btn:hover {
-            background-color: var(--teal-primary);
-            color: white;
-        }
-
-        .inbox-empty-card {
-            background-color: var(--bg-card);
-            border: 1px dashed var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.82rem;
-            font-weight: 600;
-        }
-
         .modal-overlay {
             display: none;
             position: fixed;
@@ -716,68 +524,9 @@
             padding: 16px;
         }
 
-        .modal-card {
-            background-color: var(--bg-card);
-            color: var(--text-main);
-            width: 100%;
-            max-width: 420px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-            animation: modalFadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
         @keyframes modalFadeIn {
             from { opacity: 0; transform: scale(0.95) translateY(10px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 20px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .modal-title-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 700;
-            font-size: 0.95rem;
-        }
-
-        .modal-close-btn {
-            background: var(--bg-subcard);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 1.1rem;
-            transition: all 0.2s;
-        }
-
-        .modal-close-btn:hover {
-            background-color: #fee2e2;
-            color: #dc2626;
-            border-color: #fecaca;
-        }
-
-        .modal-body {
-            padding: 20px;
-            max-height: 70vh;
-            overflow-y: auto;
-            text-align: left;
-            font-size: 0.88rem;
-            line-height: 1.6;
-            word-break: break-word;
         }
 
         .custom-confirm-card {
@@ -1510,14 +1259,9 @@
         </div>
     </div>
 
-    <!-- 6-Tab Switcher Layout -->
+    <!-- 5-Tab Switcher Layout -->
     <div class="tab-wrapper">
-        <button class="tab-btn active" id="tabBtnMail" onclick="switchTab('mail')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span id="tabTextMail">Mail Code</span>
-        </button>
-
-        <button class="tab-btn" id="tabBtn2fa" onclick="switchTab('2fa')">
+        <button class="tab-btn active" id="tabBtn2fa" onclick="switchTab('2fa')">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
             <span id="tabText2fa">2FA Key</span>
         </button>
@@ -1545,80 +1289,9 @@
 
     <!-- Main Container -->
     <div class="container">
-        
-        <!-- TAB 1: MAIL CODE -->
-        <div id="sectionMail" class="tab-content active">
-            <div class="header-title">
-                <div class="header-icon soft">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                </div>
-                <h2 id="titleMail">Hotmail / Outlook Mail Code</h2>
-            </div>
-            <p class="sub-desc" id="descMail">Paste your full Hotmail/Outlook token to extract your email, see the sender app icon, OTP code, and full message.</p>
-            
-            <textarea id="mailTokenInput" placeholder="Paste your full Mail Token here..."></textarea>
-            
-            <div class="btn-row">
-                <button class="action-btn" id="btnFetchMailAction" onclick="fetchMailCode()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-                    <span id="btnFetchMail">Get Mail & OTP</span>
-                </button>
-                <button class="clear-btn" onclick="clearMailTab()">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                    <span id="btnClearMail">Clear</span>
-                </button>
-            </div>
-            
-            <div class="mail-result-card" id="mailResultCard">
-                <div class="field-box name-highlight-box" style="margin-bottom: 10px;">
-                    <div class="field-info" style="width: 100%; overflow: hidden;">
-                        <span class="field-label" id="labelExtractedEmail">Extracted Email Address</span>
-                        <span class="field-value large-name-text" id="resEmailAddress">user@outlook.com</span>
-                    </div>
-                    <button class="copy-sm-btn" onclick="copyMailText('resEmailAddress', this)">Copy</button>
-                </div>
 
-                <div class="token-card" style="margin-top: 8px;">
-                    <div class="token-header-row">
-                        <div class="token-label" id="mailOtpLabel">OTP FROM: <span id="platformNameText" style="color: var(--teal-primary);">MICROSOFT</span></div>
-                        <div id="mailTimerBadge" class="timer-badge">Just Now</div>
-                    </div>
-
-                    <div class="otp-platform-display" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; padding: 10px; background-color: var(--bg-card); border: 1.5px solid var(--border-color); border-radius: 12px;">
-                        <div class="platform-icon-box" id="platformIconContainer" title="Sender Platform" style="width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background-color: var(--teal-light); flex-shrink: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);">
-                            <svg width="24" height="24" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
-                        </div>
-                        <div class="otp-code-value" id="mailCodeDisplay" style="font-size: 1.85rem; font-weight: 800; letter-spacing: 3px; font-family: monospace; color: var(--teal-primary);">------</div>
-                    </div>
-
-                    <div class="mail-action-grid">
-                        <button class="copy-btn" onclick="copyMailCodeText()">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                            <span id="copyOtpText">Copy OTP</span>
-                        </button>
-                        <button class="view-msg-btn" onclick="openFullMessageModal()" id="toggleMsgBtn">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                            <span id="viewFullMsgText">Full Message</span>
-                        </button>
-                    </div>
-
-                    <div class="inbox-section-wrapper">
-                        <div class="inbox-top-badge-row">
-                            <div class="inbox-badge-pill" id="inboxTitleBadge">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                                <span id="inboxHeaderTitleText">INBOX</span>
-                            </div>
-                            <div class="inbox-badge-count" id="inboxCountBadge">0</div>
-                        </div>
-                        <div id="inboxListContainer"></div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 2: 2FA KEY GENERATOR -->
-        <div id="section2fa" class="tab-content">
+        <!-- TAB 1: 2FA KEY GENERATOR -->
+        <div id="section2fa" class="tab-content active">
             <div class="header-title">
                 <div class="header-icon soft">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
@@ -1656,7 +1329,7 @@
             </div>
         </div>
 
-        <!-- TAB 3: FAKE NAME -->
+        <!-- TAB 2: FAKE NAME -->
         <div id="sectionFake" class="tab-content">
             <div class="header-title">
                 <div class="header-icon soft">
@@ -1826,7 +1499,7 @@
             </div>
         </div>
 
-        <!-- TAB 4: BULK FAKE USER & PASSWORD GENERATOR -->
+        <!-- TAB 3: BULK FAKE USER & PASSWORD GENERATOR -->
         <div id="sectionGen" class="tab-content">
             <div class="header-title">
                 <div class="header-icon soft">
@@ -1906,7 +1579,7 @@
             </div>
         </div>
 
-        <!-- TAB 5: PHOTOS -->
+        <!-- TAB 4: PHOTOS -->
         <div id="sectionPhotos" class="tab-content">
             <div class="header-title">
                 <div class="header-icon soft">
@@ -1925,7 +1598,7 @@
             <div class="gallery-grid" id="galleryGrid"></div>
         </div>
 
-        <!-- TAB 6: NOTEPAD -->
+        <!-- TAB 5: NOTEPAD -->
         <div id="sectionNote" class="tab-content">
             <div class="header-title">
                 <div class="header-icon">
@@ -1933,13 +1606,28 @@
                 </div>
                 <h2 id="titleNote">Smart Notepad</h2>
             </div>
-            <p class="sub-desc" id="descNote">Write or paste your notes, codes, or credentials and download them instantly.</p>
+            <p class="sub-desc" id="descNote">Write or paste your notes, codes, or credentials and format/download them instantly.</p>
             
             <div class="notepad-toolbar">
                 <span id="wordCount" class="char-count">0 Characters</span>
             </div>
 
-            <textarea id="noteArea" oninput="updateNoteStats()" placeholder="Paste or type your notes here..."></textarea>
+            <textarea id="noteArea" oninput="updateNoteStats()" placeholder="Paste or type accounts here (e.g. user@mail.com:Pass123:abcd efgh ijkl mnop)..."></textarea>
+
+            <!-- EMAIL:PASSWORD:2FA_CODE Formatter & Direct Copy Box -->
+            <div class="cred-formatter-box">
+                <div class="cred-formatter-header">
+                    <span class="cred-formatter-title" id="credFormatterTitle">EMAIL:PASSWORD:2FA_CODE</span>
+                    <div class="cred-formatter-actions">
+                        <button type="button" class="cred-mini-btn solid" onclick="formatEmailPass2FA()" id="btnFormatCred">Format</button>
+                        <button type="button" class="cred-mini-btn" onclick="copyFormattedCred(this)" id="btnCopyCred">Copy</button>
+                    </div>
+                </div>
+                <textarea id="credFormattedOutput" class="cred-output-textarea" placeholder="EMAIL:PASSWORD:2FA_CODE (each account on a single line, spaces inside 2FA preserved)"></textarea>
+                <div class="cred-hint-text" id="credFormatterHint">
+                    One account per line as <code>EMAIL:PASSWORD:2FA_CODE</code>. Spaces inside 2FA codes are kept intact.
+                </div>
+            </div>
 
             <div class="format-selector">
                 <span class="format-label" id="formatLabel">Select Format:</span>
@@ -1977,20 +1665,6 @@
         </p>
     </div>
 
-    <!-- Full Message Popup Modal -->
-    <div id="fullMsgModal" class="modal-overlay" onclick="outsideCloseModal(event)">
-        <div class="modal-card">
-            <div class="modal-header">
-                <div class="modal-title-box">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                    <span id="modalHeaderTitle">Email View</span>
-                </div>
-                <button class="modal-close-btn" onclick="closeFullMessageModal()">&times;</button>
-            </div>
-            <div class="modal-body" id="modalFullBodyContent"></div>
-        </div>
-    </div>
-
     <!-- Custom Confirm Delete Modal -->
     <div id="customConfirmModal" class="modal-overlay">
         <div class="custom-confirm-card">
@@ -2015,18 +1689,10 @@
     </div>
 
 <script>
-    const MAIL_API_URL = 'https://twofa-tool-bucc.onrender.com/get-otp';
-    let globalActiveFullMessage = "";
-    let globalAllMessagesList = [];
     let globalGeneratedPairs = [];
-    let isFetchingMail = false;
-
-    function warmUpMailServer() {
-        fetch('https://twofa-tool-bucc.onrender.com/', { method: 'GET', mode: 'no-cors' }).catch(() => {});
-    }
 
     function switchTab(tab) {
-        const tabs = ['mail', '2fa', 'fake', 'gen', 'photos', 'note'];
+        const tabs = ['2fa', 'fake', 'gen', 'photos', 'note'];
         tabs.forEach(t => {
             const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
             const sec = document.getElementById(`section${t.charAt(0).toUpperCase() + t.slice(1)}`);
@@ -2038,15 +1704,73 @@
         const activeSec = document.getElementById(`section${tab.charAt(0).toUpperCase() + tab.slice(1)}`);
         if(activeBtn) activeBtn.classList.add('active');
         if(activeSec) activeSec.classList.add('active');
+    }
 
-        if (tab === 'mail') {
-            warmUpMailServer();
+    // EMAIL:PASSWORD:2FA_CODE FORMATTER IN NOTEPAD
+    function formatAccountLine(rawLine) {
+        if (!rawLine) return null;
+        // Keep everything on a single line without removing internal spaces inside 2FA code
+        const singleLine = rawLine.replace(/[\r\n]+/g, ' ').trim();
+        if (!singleLine) return null;
+
+        const firstColon = singleLine.indexOf(':');
+        if (firstColon === -1) return null;
+
+        const secondColon = singleLine.indexOf(':', firstColon + 1);
+        if (secondColon === -1) return null;
+
+        const email = singleLine.slice(0, firstColon).trim();
+        const password = singleLine.slice(firstColon + 1, secondColon).trim();
+        // Preserve spaces inside 2FA code; only strip leading whitespace right after second colon
+        const twoFA = singleLine.slice(secondColon + 1).replace(/^\s+/, '').replace(/\s+$/, '');
+
+        if (!email || !password || !twoFA) return null;
+
+        return `${email}:${password}:${twoFA}`;
+    }
+
+    function formatEmailPass2FA() {
+        const noteInput = document.getElementById('noteArea');
+        const credOut = document.getElementById('credFormattedOutput');
+        if (!noteInput || !credOut) return;
+
+        const lines = noteInput.value.split(/\r?\n/);
+        const formattedLines = [];
+
+        for (const line of lines) {
+            const parsed = formatAccountLine(line);
+            if (parsed) {
+                formattedLines.push(parsed);
+            }
         }
+
+        credOut.value = formattedLines.join('\n');
+        localStorage.setItem('smart_notepad_cred_formatted', credOut.value);
+    }
+
+    function copyFormattedCred(btnElement) {
+        const credOut = document.getElementById('credFormattedOutput');
+        if (!credOut) return;
+
+        // If output is empty, try formatting from noteArea first
+        if (!credOut.value.trim()) {
+            formatEmailPass2FA();
+        }
+
+        const textToCopy = credOut.value;
+        if (!textToCopy.trim()) return;
+
+        navigator.clipboard.writeText(textToCopy);
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const origText = btnElement.innerText;
+        btnElement.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
+        setTimeout(() => {
+            btnElement.innerText = origText;
+        }, 1500);
     }
 
     // BULK FAKE USER & PASSWORD GENERATOR METHODS
     window.addEventListener('DOMContentLoaded', () => {
-        warmUpMailServer();
         const dateInput = document.getElementById('genDateValue');
         if (dateInput) {
             dateInput.value = new Date().toISOString().slice(0, 10);
@@ -2184,278 +1908,6 @@
         triggerDownload(URL.createObjectURL(blob), `Users_Passwords_${new Date().toISOString().slice(0,10)}.txt`);
     }
 
-    function getPlatformBadge(senderOrText) {
-        const lower = (senderOrText || "").toLowerCase();
-        if (lower.includes('facebook') || lower.includes('fb') || lower.includes('notification@facebookmail.com')) {
-            return { name: 'FACEBOOK', svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="#1877F2"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>` };
-        } else if (lower.includes('instagram')) {
-            return { name: 'INSTAGRAM', svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="#E4405F"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>` };
-        } else if (lower.includes('twitter') || lower.includes('x.com') || lower.includes(' @x.com') || lower.includes('info@x.com') || lower.includes('x verification')) {
-            return { name: 'X / TWITTER', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#000000"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>` };
-        } else if (lower.includes('google') || lower.includes('gmail')) {
-            return { name: 'GOOGLE', svg: `<svg width="22" height="22" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>` };
-        } else {
-            return { name: 'MICROSOFT', svg: `<svg width="22" height="22" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>` };
-        }
-    }
-
-    function sendMailOtpRequest(tokenInput) {
-        return fetch(MAIL_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ token: tokenInput })
-        }).then(res => {
-            if (!res.ok) {
-                throw new Error("HTTP_" + res.status);
-            }
-            return res.json();
-        });
-    }
-
-    function fetchMailCode(attempt = 1) {
-        const tokenInput = document.getElementById('mailTokenInput').value.trim();
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const maxAttempts = 6;
-
-        if (!tokenInput) {
-            alert(lang === 'bn' ? 'দয়া করে আগে আপনার হটমেইল/আউটলুক টোকেনটি দিন!' : 'Please enter your Mail Token first!');
-            return;
-        }
-
-        if (attempt === 1 && isFetchingMail) {
-            return;
-        }
-        isFetchingMail = true;
-
-        let extractedEmail = "user@outlook.com";
-        const emailMatch = tokenInput.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-        if (emailMatch) {
-            extractedEmail = emailMatch[0];
-        }
-
-        document.getElementById('resEmailAddress').innerText = extractedEmail;
-        document.getElementById('mailCodeDisplay').innerText = attempt === 1 ? "WAIT..." : `WAKE ${attempt}/${maxAttempts}`;
-        document.getElementById('mailResultCard').style.display = 'block';
-
-        sendMailOtpRequest(tokenInput)
-            .then(data => {
-                isFetchingMail = false;
-                if (data.error) {
-                    alert("Error: " + data.error);
-                    document.getElementById('mailCodeDisplay').innerText = "ERROR";
-                } else {
-                    globalActiveFullMessage = data.full_message || "";
-                    globalAllMessagesList = data.messages_list || [];
-                    
-                    if (globalAllMessagesList.length === 0 && data.otp) {
-                        globalAllMessagesList.push({
-                            sender: data.sender || "Microsoft",
-                            email: "no-reply@microsoft.com",
-                            subject: data.subject || "Verification Code",
-                            otp: data.otp,
-                            time: "Just Now",
-                            full_message: data.full_message || ""
-                        });
-                    }
-
-                    let topSender = data.sender || "Microsoft";
-                    let topSubject = data.subject || "Verification Code";
-                    let topOtp = data.otp || "------";
-
-                    if (globalAllMessagesList.length > 0) {
-                        topSender = globalAllMessagesList[0].sender || topSender;
-                        topSubject = globalAllMessagesList[0].subject || topSubject;
-                        topOtp = globalAllMessagesList[0].otp || topOtp;
-                    }
-
-                    updateMailUI(topSender, topSubject, topOtp, globalActiveFullMessage);
-                    renderInboxList(globalAllMessagesList);
-                }
-            })
-            .catch(() => {
-                if (attempt < maxAttempts) {
-                    setTimeout(() => {
-                        fetchMailCode(attempt + 1);
-                    }, 3500);
-                } else {
-                    isFetchingMail = false;
-                    document.getElementById('mailCodeDisplay').innerText = "RETRY";
-                    alert(lang === 'bn' ? 'সার্ভার চালু হতে অতিরিক্ত সময় নিচ্ছে। কয়েক সেকেন্ড পর আবার ক্লিক করুন।' : 'Server is taking longer to respond. Please click again in a few seconds.');
-                }
-            });
-    }
-
-    function updateMailUI(sender, subject, otp, fullBody) {
-        const platform = getPlatformBadge(sender + " " + subject);
-        document.getElementById('platformNameText').innerText = platform.name;
-        document.getElementById('platformIconContainer').innerHTML = platform.svg;
-        document.getElementById('mailCodeDisplay').innerText = otp;
-    }
-
-    function renderInboxList(messages) {
-        const container = document.getElementById('inboxListContainer');
-        const countBadge = document.getElementById('inboxCountBadge');
-        if (!container) return;
-        container.innerHTML = "";
-
-        if (!messages || messages.length === 0) {
-            countBadge.innerText = "0";
-            container.innerHTML = `<div class="inbox-empty-card">No other inbox messages found.</div>`;
-            return;
-        }
-
-        countBadge.innerText = messages.length;
-
-        messages.forEach((msg, idx) => {
-            const platform = getPlatformBadge((msg.sender || "") + " " + (msg.subject || "") + " " + (msg.email || ""));
-            const otpString = (msg.otp && msg.otp !== "------") ? msg.otp : "";
-            
-            let otpSectionHtml = '';
-            if (otpString && otpString.length >= 4) {
-                let digitsHtml = '';
-                for (let i = 0; i < 6; i++) {
-                    const char = otpString[i] || '-';
-                    digitsHtml += `<div class="otp-digit-box">${char}</div>`;
-                }
-                digitsHtml += `
-                    <button class="otp-box-copy-btn" onclick="copySpecificOtp('${otpString}', this)" title="Copy OTP">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                    </button>
-                `;
-                otpSectionHtml = `<div class="otp-digit-boxes-row">${digitsHtml}</div><div class="email-card-divider"></div>`;
-            }
-
-            container.innerHTML += `
-                <div class="email-card-box">
-                    <div class="email-card-header">
-                        <div class="email-sender-profile">
-                            <div class="email-app-icon">${platform.svg}</div>
-                            <div class="email-sender-info">
-                                <span class="email-sender-name">${msg.sender || 'System'}</span>
-                                <span class="email-sender-mail">${msg.email || 'no-reply@mail.com'}</span>
-                            </div>
-                        </div>
-                        <div class="email-time-tag">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                            ${msg.time || 'Just Now'}
-                        </div>
-                    </div>
-
-                    <div class="email-subject-highlight">${msg.subject || 'Verification Code'}</div>
-                    <div class="email-body-preview">${cleanHtmlText(msg.full_message || msg.subject)}</div>
-
-                    ${otpSectionHtml}
-
-                    <div class="email-card-footer-row">
-                        <div class="email-msg-num-tag">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                            Message #${idx + 1}
-                        </div>
-                        <button class="email-view-full-btn" onclick="viewSpecificInboxMessage(${idx})">
-                            View Full 
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                        </button>
-                    </div>
-                </div>
-            `;
-        });
-    }
-
-    function copySpecificOtp(otp, btnElement) {
-        if (otp && otp !== "------") {
-            navigator.clipboard.writeText(otp);
-            const orig = btnElement.innerHTML;
-            btnElement.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8c8574" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
-            setTimeout(() => { btnElement.innerHTML = orig; }, 1500);
-        }
-    }
-
-    function cleanHtmlText(htmlStr) {
-        if (!htmlStr) return "";
-        let txt = document.createElement("textarea");
-        txt.innerHTML = htmlStr;
-        let decoded = txt.value;
-        return decoded.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-    }
-
-    function viewSpecificInboxMessage(index) {
-        const msg = globalAllMessagesList[index];
-        if (!msg) return;
-        
-        const modalBody = document.getElementById('modalFullBodyContent');
-        modalBody.innerHTML = `
-            <div style="background:var(--bg-subcard); border:1px solid var(--border-color); border-radius:12px; padding:14px; margin-bottom:12px;">
-                <div style="font-size:0.72rem; text-transform:uppercase; color:var(--teal-primary); font-weight:700; margin-bottom:4px;">Sender</div>
-                <div style="font-weight:700; font-size:0.9rem; color:var(--text-main);">${msg.sender || ''}</div>
-                <div style="font-size:0.75rem; color:var(--text-muted);">${msg.email || ''}</div>
-            </div>
-            <div style="background:var(--bg-subcard); border:1px solid var(--border-color); border-radius:12px; padding:14px; margin-bottom:12px;">
-                <div style="font-size:0.72rem; text-transform:uppercase; color:var(--teal-primary); font-weight:700; margin-bottom:4px;">Subject</div>
-                <div style="font-weight:700; font-size:0.95rem; color:var(--text-main);">${msg.subject || ''}</div>
-            </div>
-            <div style="background:var(--bg-subcard); border:1px solid var(--border-color); border-radius:12px; padding:14px;">
-                <div style="font-size:0.72rem; text-transform:uppercase; color:var(--teal-primary); font-weight:700; margin-bottom:6px;">Message Body</div>
-                <div style="font-size:0.86rem; color:var(--text-main); line-height:1.6; white-space:pre-wrap;">${cleanHtmlText(msg.full_message || '')}</div>
-            </div>
-        `;
-        document.getElementById('fullMsgModal').style.display = 'flex';
-    }
-
-    function openFullMessageModal() {
-        const modalBody = document.getElementById('modalFullBodyContent');
-        modalBody.innerHTML = `
-            <div style="background:var(--bg-subcard); border:1px solid var(--border-color); border-radius:12px; padding:14px;">
-                <div style="font-size:0.72rem; text-transform:uppercase; color:var(--teal-primary); font-weight:700; margin-bottom:6px;">Full Message View</div>
-                <div style="font-size:0.88rem; color:var(--text-main); line-height:1.6; white-space:pre-wrap;">${cleanHtmlText(globalActiveFullMessage)}</div>
-            </div>
-        `;
-        document.getElementById('fullMsgModal').style.display = 'flex';
-    }
-
-    function closeFullMessageModal() {
-        document.getElementById('fullMsgModal').style.display = 'none';
-    }
-
-    function outsideCloseModal(event) {
-        const modal = document.getElementById('fullMsgModal');
-        if (event.target === modal) {
-            modal.style.display = 'none';
-        }
-    }
-
-    function clearMailTab() {
-        isFetchingMail = false;
-        document.getElementById('mailTokenInput').value = '';
-        document.getElementById('mailResultCard').style.display = 'none';
-        document.getElementById('inboxListContainer').innerHTML = `<div class="inbox-empty-card">No other inbox messages found.</div>`;
-        document.getElementById('mailTokenInput').focus();
-    }
-
-    function copyMailText(elementId, btnElement) {
-        const targetEl = document.getElementById(elementId);
-        if (!targetEl) return;
-        navigator.clipboard.writeText(targetEl.innerText);
-        const originalText = btnElement.innerText;
-        btnElement.innerText = 'Copied!';
-        setTimeout(() => { btnElement.innerText = originalText; }, 1500);
-    }
-
-    function copyMailCodeText() {
-        const codeDisplay = document.getElementById('mailCodeDisplay');
-        if (!codeDisplay) return;
-        const code = codeDisplay.innerText;
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-
-        if(code !== "------" && !code.startsWith("WAIT") && !code.startsWith("WAKE") && code !== "ERROR" && code !== "RETRY") {
-            navigator.clipboard.writeText(code);
-            const copyText = document.getElementById('copyOtpText');
-            if (copyText) copyText.innerText = lang === 'bn' ? "কপি হয়েছে!" : "Copied!";
-            setTimeout(() => {
-                if (copyText) copyText.innerText = lang === 'bn' ? "ওটিপি কপি" : "Copy OTP";
-            }, 1500);
-        }
-    }
-
     document.addEventListener("DOMContentLoaded", () => {
         const galleryGrid = document.getElementById('galleryGrid');
         if (galleryGrid) {
@@ -2565,20 +2017,11 @@
         const setHtml = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
 
         if (lang === 'bn') {
-            setTxt('tabTextMail', 'মেইল কোড');
             setTxt('tabText2fa', '২এফএ কি');
             setTxt('tabTextFake', 'ফেক নেম');
             setTxt('tabTextGen', 'ইউজার/পাস');
             setTxt('tabTextPhotos', 'ফটোস');
             setTxt('tabTextNote', 'নোটপ্যাড');
-            setTxt('titleMail', 'হটমেইল / আউটলুক মেইল কোড');
-            setTxt('descMail', 'আপনার হটমেইল/আউটলুক টোকেন পেস্ট করে মেইল অ্যাড্রেস, প্রেরক অ্যাপের আইকন, ওটিপি এবং ফুল মেসেজ দেখুন।');
-            setTxt('btnFetchMail', 'মেইল ও ওটিপি আনুন');
-            setTxt('btnClearMail', 'ক্লিয়ার');
-            setTxt('labelExtractedEmail', 'এক্সট্রাক্ট করা মেইল অ্যাড্রেস');
-            setTxt('copyOtpText', 'ওটিপি কপি');
-            setTxt('viewFullMsgText', 'ফুল মেসেজ');
-            setTxt('modalHeaderTitle', 'ইমেইল ভিউ');
             setTxt('title2fa', 'সিক্রেট কি');
             setTxt('desc2fa', 'সিক্রেট কি দিয়ে গেট কোড বাটনে ক্লিক করলে লাইভ 2FA কোড দেখতে পাবেন।');
             setTxt('btn2fa', 'গেট কোড');
@@ -2595,7 +2038,10 @@
             setTxt('filterMale', '👨 ইউএসএ প্রফেশনাল ম্যান');
             setTxt('filterFemale', '👩 ইউএসএ প্রফেশনাল উইম্যান');
             setTxt('titleNote', 'স্মার্ট নোটপ্যাড');
-            setTxt('descNote', 'আপনার নোট বা টেক্সট এখানে লিখে সরাসরি ফাইল ডাউনলোড করুন।');
+            setTxt('descNote', 'আপনার নোট বা অ্যাকাউন্ট তথ্য লিখে ফরম্যাট ও সরাসরি কপি বা ডাউনলোড করুন।');
+            setTxt('btnFormatCred', 'ফরম্যাট');
+            setTxt('btnCopyCred', 'কপি');
+            setHtml('credFormatterHint', 'প্রতিটি অ্যাকাউন্ট এক লাইনে <code>EMAIL:PASSWORD:2FA_CODE</code> ফরম্যাটে থাকবে। 2FA কোডের ভেতরের স্পেস অক্ষুণ্ণ থাকবে।');
             setTxt('formatLabel', 'ফরম্যাট সিলেক্ট করুন:');
             setTxt('btnDownload', 'ডাউনলোড');
             setTxt('btnClearNote', 'ক্লিয়ার');
@@ -2605,9 +2051,8 @@
             setTxt('confirmCancelBtnText', 'বাতিল');
             setTxt('confirmOkBtnText', 'সব মুছুন');
 
-            document.getElementById('mailTokenInput').placeholder = 'এখানে আপনার মেইল টোকেন পেস্ট করুন...';
             document.getElementById('secret').placeholder = 'এখানে আপনার সিক্রেট কি পেস্ট করুন...';
-            document.getElementById('noteArea').placeholder = 'এখানে আপনার নোট পেস্ট বা টাইপ করুন...';
+            document.getElementById('noteArea').placeholder = 'এখানে অ্যাকাউন্ট বা নোট পেস্ট করুন (যেমন: user@mail.com:Pass123:abcd efgh ijkl mnop)...';
             
             setTxt('titleFake', 'ফেক আইডি জেনারেটর');
             setTxt('descFake', 'খুব সহজেই রেন্ডম নাম, জন্মতারিখ এবং পূর্ণাঙ্গ আন্তর্জাতিক ঠিকানা জেনারেট করুন।');
@@ -2620,20 +2065,11 @@
             setTxt('resLabelDob', 'জন্মতারিখ');
             setHtml('footerText', 'অ্যাকাউন্টের নিরাপত্তা বাড়াতে <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a>-এর অনলাইন টুলস ব্যবহার করুন।');
         } else {
-            setTxt('tabTextMail', 'Mail Code');
             setTxt('tabText2fa', '2FA Key');
             setTxt('tabTextFake', 'Fake Name');
             setTxt('tabTextGen', 'User/Pass');
             setTxt('tabTextPhotos', 'Photos');
             setTxt('tabTextNote', 'Note');
-            setTxt('titleMail', 'Hotmail / Outlook Mail Code');
-            setTxt('descMail', 'Paste your full Hotmail/Outlook token to extract your email, see the sender app icon, OTP code, and full message.');
-            setTxt('btnFetchMail', 'Get Mail & OTP');
-            setTxt('btnClearMail', 'Clear');
-            setTxt('labelExtractedEmail', 'Extracted Email Address');
-            setTxt('copyOtpText', 'Copy OTP');
-            setTxt('viewFullMsgText', 'Full Message');
-            setTxt('modalHeaderTitle', 'Email View');
             setTxt('title2fa', 'Secret Key');
             setTxt('desc2fa', 'Enter your Base32 secret key and click Get Code to generate your 2FA token.');
             setTxt('btn2fa', 'Get Code');
@@ -2650,7 +2086,10 @@
             setTxt('filterMale', '👨 USA Pro Man');
             setTxt('filterFemale', '👩 USA Pro Woman');
             setTxt('titleNote', 'Smart Notepad');
-            setTxt('descNote', 'Write or paste your notes, codes, or credentials and download them instantly.');
+            setTxt('descNote', 'Write or paste your notes, codes, or credentials and format/download them instantly.');
+            setTxt('btnFormatCred', 'Format');
+            setTxt('btnCopyCred', 'Copy');
+            setHtml('credFormatterHint', 'One account per line as <code>EMAIL:PASSWORD:2FA_CODE</code>. Spaces inside 2FA codes are kept intact.');
             setTxt('formatLabel', 'Select Format:');
             setTxt('btnDownload', 'Download');
             setTxt('btnClearNote', 'Clear');
@@ -2660,9 +2099,8 @@
             setTxt('confirmCancelBtnText', 'Cancel');
             setTxt('confirmOkBtnText', 'Clear All');
             
-            document.getElementById('mailTokenInput').placeholder = 'Paste your full Mail Token here...';
             document.getElementById('secret').placeholder = 'Paste your Secret Key here...';
-            document.getElementById('noteArea').placeholder = 'Paste or type your notes here...';
+            document.getElementById('noteArea').placeholder = 'Paste or type accounts here (e.g. user@mail.com:Pass123:abcd efgh ijkl mnop)...';
             
             setTxt('titleFake', 'Fake Identity Generator');
             setTxt('descFake', 'Generate random names, dates of birth, and comprehensive international addresses instantly.');
@@ -2675,6 +2113,7 @@
             setTxt('resLabelDob', 'Date of Birth');
             setHtml('footerText', 'Use <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> online tools to enhance account security and productivity.');
         }
+        updateNoteStats();
     }
 
     setInterval(() => {
@@ -2780,6 +2219,13 @@
                 updateNoteStats();
             }
         }
+        const credOut = document.getElementById('credFormattedOutput');
+        if (credOut) {
+            const savedCred = localStorage.getItem('smart_notepad_cred_formatted');
+            if (savedCred) {
+                credOut.value = savedCred;
+            }
+        }
     });
 
     function updateNoteStats() {
@@ -2791,7 +2237,8 @@
 
     function clearNote() {
         if (!noteArea) return;
-        const text = noteArea.value.trim();
+        const credOut = document.getElementById('credFormattedOutput');
+        const text = noteArea.value.trim() || (credOut ? credOut.value.trim() : '');
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         
         if (!text) {
@@ -2807,6 +2254,11 @@
         if (isConfirmed && noteArea) {
             noteArea.value = '';
             localStorage.removeItem('smart_notepad_data');
+            const credOut = document.getElementById('credFormattedOutput');
+            if (credOut) {
+                credOut.value = '';
+                localStorage.removeItem('smart_notepad_cred_formatted');
+            }
             updateNoteStats();
             noteArea.focus();
         }
@@ -2814,7 +2266,8 @@
 
     function downloadNoteFile() {
         if (!noteArea) return;
-        const text = noteArea.value.trim();
+        const credOut = document.getElementById('credFormattedOutput');
+        const text = (credOut && credOut.value.trim()) ? credOut.value.trim() : noteArea.value.trim();
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         
         if (!text) {
