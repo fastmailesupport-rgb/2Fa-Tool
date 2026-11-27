@@ -544,11 +544,6 @@
             text-transform: uppercase;
         }
 
-        .fake-label-row svg {
-            color: var(--primary);
-            flex-shrink: 0;
-        }
-
         .fake-select-wrapper {
             position: relative;
             display: flex;
@@ -1041,22 +1036,22 @@
             box-shadow: 0 1px 0 var(--primary-dark-3d), 0 0 18px rgba(6, 182, 212, 0.7);
         }
 
-        .post-action-grid {
+        .post-action-grid-3 {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
         }
 
         .fmt-action-btn {
-            padding: 9px 8px;
+            padding: 9px 6px;
             border-radius: 11px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 4px;
             transition: transform 0.12s ease, background-color 0.2s, box-shadow 0.12s;
         }
 
@@ -1087,6 +1082,18 @@
         .fmt-btn-download:hover {
             border-color: var(--primary);
             color: var(--primary);
+        }
+
+        .fmt-btn-delete {
+            background: linear-gradient(180deg, #fee2e2, #fecaca);
+            color: #dc2626;
+            border: 1.5px solid #fca5a5;
+            box-shadow: 0 3px 0 #f87171;
+        }
+
+        .fmt-btn-delete:hover {
+            background: #fca5a5;
+            color: #991b1b;
         }
 
         /* Footer */
@@ -1503,7 +1510,7 @@
             <div class="gallery-grid" id="galleryGrid"></div>
         </div>
 
-        <!-- 4. NOTEPAD (2 INTERFACES + POST + AUTO SPACE REMOVE + DOTS + COPY & DOWNLOAD) -->
+        <!-- 4. NOTEPAD (2 INTERFACES + GOOGLE SHEET COLUMNS + DOTS & COLON + DELETE + COPY & DOWNLOAD) -->
         <div id="sectionNote" class="tab-content">
             <div class="header-title">
                 <div class="header-icon">
@@ -1560,30 +1567,34 @@
                 </div>
             </div>
 
-            <!-- Interface 2: Paste -> Click Post -> Auto Space Remove + Dots -> Copy & Download -->
+            <!-- Interface 2: Paste from Google Sheet -> Click Post -> Colon & Dot Format + Delete Button -->
             <div id="noteInterfaceFormat" class="note-sub-view">
-                <p class="sub-desc" id="descFormatInterface">Paste your data, then click <b>Post</b> to remove all spaces and add dots before User, Password, and 2FA.</p>
+                <p class="sub-desc" id="descFormatInterface">Paste columns from Google Sheet or text, then click <b>Post</b> to remove inner spaces and format with <b>:</b> and dots.</p>
 
                 <div class="custom-format-panel">
-                    <label class="panel-mini-label" for="credRawInput" id="labelCredRawInput">Paste Data Here</label>
-                    <textarea id="credRawInput" class="custom-format-textarea" placeholder="user@mail.com : Pass123 : ABCD EFGH IJKL MNOP"></textarea>
+                    <label class="panel-mini-label" for="credRawInput" id="labelCredRawInput">Paste Data Here (Sheet Columns Supported)</label>
+                    <textarea id="credRawInput" class="custom-format-textarea" placeholder="1909661466	Sizuka#Bd#26	W2ZM YKZI&#10;1865021661	Sizuka#Bd#26	TTYK WT3J"></textarea>
 
                     <button type="button" class="post-format-btn" id="btnPostFormat" onclick="postFormattedData()">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                         <span id="btnPostLabel">Post</span>
                     </button>
 
-                    <label class="panel-mini-label" for="credCleanOutput" id="labelCredCleanOutput">Posted Output (Spaces Removed + Dots)</label>
-                    <textarea id="credCleanOutput" class="dotted-output-box" readonly placeholder="• User: user@mail.com&#10;• Pass: Pass123&#10;• 2FA: ABCDEFGHIJKLMNOP"></textarea>
+                    <label class="panel-mini-label" for="credCleanOutput" id="labelCredCleanOutput">Posted Output</label>
+                    <textarea id="credCleanOutput" class="dotted-output-box" readonly placeholder="• 1909661466:Sizuka#Bd#26:W2ZMYKZI&#10;• 1865021661:Sizuka#Bd#26:TTYKWT3J"></textarea>
 
-                    <div class="post-action-grid">
+                    <div class="post-action-grid-3">
                         <button type="button" class="fmt-action-btn fmt-btn-copy" onclick="copyCleanFormat(this)">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                             <span id="btnCopyFormat">Copy</span>
                         </button>
                         <button type="button" class="fmt-action-btn fmt-btn-download" onclick="downloadCleanFormatTxt()">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                             <span id="btnDownloadFormat">Download</span>
+                        </button>
+                        <button type="button" class="fmt-action-btn fmt-btn-delete" onclick="deleteFormattedData()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            <span id="btnDeleteFormat">Delete</span>
                         </button>
                     </div>
                 </div>
@@ -1712,22 +1723,28 @@
         }
     }
 
-    // AUTO SPACE REMOVE + DOTS BEFORE USER / PASS / 2FA ON "POST" CLICK
-    function formatLineWithDots(rawLine) {
-        const noSpace = (rawLine || '').replace(/\s+/g, '');
-        if (!noSpace) return '';
+    // GOOGLE SHEET / TEXT COLUMN PARSER + INNER SPACE REMOVAL + ":" & "•" DOT FORMAT
+    function formatSheetOrTextLine(rawLine) {
+        const trimmedLine = (rawLine || '').trim();
+        if (!trimmedLine) return '';
 
-        const parts = noSpace.split(':');
-        if (parts.length >= 3) {
-            const user = parts[0];
-            const pass = parts[1];
-            const twoFA = parts.slice(2).join(':');
-            return `• User: ${user}\n• Pass: ${pass}\n• 2FA: ${twoFA}`;
+        let parts = [];
+        if (trimmedLine.includes('\t')) {
+            parts = trimmedLine.split('\t');
+        } else if (trimmedLine.includes(':')) {
+            parts = trimmedLine.split(':');
+        } else if (/\s{2,}/.test(trimmedLine)) {
+            parts = trimmedLine.split(/\s{2,}/);
+        } else {
+            parts = [trimmedLine];
         }
-        if (parts.length === 2) {
-            return `• User: ${parts[0]}\n• Pass: ${parts[1]}`;
-        }
-        return `• ${noSpace}`;
+
+        const cleanedParts = parts
+            .map(part => part.replace(/\s+/g, '').trim())
+            .filter(part => part.length > 0);
+
+        if (cleanedParts.length === 0) return '';
+        return `• ${cleanedParts.join(':')}`;
     }
 
     function postFormattedData() {
@@ -1737,21 +1754,21 @@
         if (!rawInput || !cleanOutput) return;
 
         const lines = rawInput.value.split(/\r?\n/);
-        const formattedBlocks = [];
+        const formattedLines = [];
 
         for (const line of lines) {
-            const block = formatLineWithDots(line);
-            if (block) {
-                formattedBlocks.push(block);
+            const formatted = formatSheetOrTextLine(line);
+            if (formatted) {
+                formattedLines.push(formatted);
             }
         }
 
-        if (formattedBlocks.length === 0) {
-            alert(lang === 'bn' ? 'আগে ডেটা পেস্ট করুন বা লিখুন!' : 'Please paste or enter data first!');
+        if (formattedLines.length === 0) {
+            alert(lang === 'bn' ? 'আগে গুগল শিট বা অন্য জায়গা থেকে ডেটা পেস্ট করুন!' : 'Please paste data from Google Sheet or text first!');
             return;
         }
 
-        cleanOutput.value = formattedBlocks.join('\n\n');
+        cleanOutput.value = formattedLines.join('\n');
         playTapSound(820, 520, 0.09);
         localStorage.setItem('smart_notepad_cred_raw', rawInput.value);
         localStorage.setItem('smart_notepad_cred_clean', cleanOutput.value);
@@ -1781,6 +1798,16 @@
         const fileName = `Posted_Accounts_${new Date().toISOString().slice(0, 10)}.txt`;
         const blob = new Blob([cleanOutput.value.trim()], { type: 'text/plain;charset=utf-8' });
         triggerDownload(URL.createObjectURL(blob), fileName);
+    }
+
+    function deleteFormattedData() {
+        const rawInput = document.getElementById('credRawInput');
+        const cleanOutput = document.getElementById('credCleanOutput');
+        if (rawInput) rawInput.value = '';
+        if (cleanOutput) cleanOutput.value = '';
+        localStorage.removeItem('smart_notepad_cred_raw');
+        localStorage.removeItem('smart_notepad_cred_clean');
+        if (rawInput) rawInput.focus();
     }
 
     // PHOTOS GALLERY
@@ -1921,10 +1948,11 @@
             setTxt('txtModeLabel', 'টেক্সট / ফাইল');
             setTxt('fmtModeLabel', 'ফরম্যাট ও পোস্ট');
             setTxt('descNote', 'নোট লিখে TXT, PDF বা DOCX ফাইল সিলেক্ট করে ডাউনলোড করুন।');
-            setHtml('descFormatInterface', 'ডেটা পেস্ট করে <b>Post</b> বাটনে ক্লিক করলে সব স্পেস রিমুভ হয়ে User, Pass ও 2FA-এর সামনে ডট বসবে।');
+            setHtml('descFormatInterface', 'গুগল শিট বা লেখা পেস্ট করে <b>Post</b> বাটনে ক্লিক করলে স্পেস রিমুভ হয়ে <b>:</b> ও ডট দিয়ে সাজবে।');
             setTxt('btnPostLabel', 'পোস্ট');
             setTxt('btnCopyFormat', 'কপি');
             setTxt('btnDownloadFormat', 'ডাউনলোড');
+            setTxt('btnDeleteFormat', 'ডিলিট');
             setTxt('formatLabel', 'ফাইল ফরম্যাট সিলেক্ট করুন:');
             setTxt('btnDownload', 'ডাউনলোড');
             setTxt('btnClearNote', 'ক্লিয়ার');
@@ -1964,10 +1992,11 @@
             setTxt('txtModeLabel', 'Text / File');
             setTxt('fmtModeLabel', 'Format & Post');
             setTxt('descNote', 'Write or paste your notes and select TXT, PDF, or DOCX file format to download.');
-            setHtml('descFormatInterface', 'Paste your data, then click <b>Post</b> to remove all spaces and add dots before User, Password, and 2FA.');
+            setHtml('descFormatInterface', 'Paste columns from Google Sheet or text, then click <b>Post</b> to remove inner spaces and format with <b>:</b> and dots.');
             setTxt('btnPostLabel', 'Post');
             setTxt('btnCopyFormat', 'Copy');
             setTxt('btnDownloadFormat', 'Download');
+            setTxt('btnDeleteFormat', 'Delete');
             setTxt('formatLabel', 'Select File Format:');
             setTxt('btnDownload', 'Download');
             setTxt('btnClearNote', 'Clear');
