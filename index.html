@@ -575,6 +575,19 @@
             box-shadow: 0 2px 0 #15803d;
         }
 
+        /* Token Extractor Recovery Tag */
+        .token-rec-tag {
+            display: inline-block;
+            margin-left: 5px;
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-size: 0.62rem;
+            font-weight: 800;
+            background: linear-gradient(180deg, #a78bfa, #7c3aed);
+            color: #ffffff;
+            vertical-align: middle;
+        }
+
         #secret:focus, #noteArea:focus, .custom-format-textarea:focus, .dotted-output-box:focus, .smart-acct-textarea:focus {
             outline: none;
             border-color: var(--primary);
@@ -1051,13 +1064,13 @@
 
         .download-img-btn:hover { filter: brightness(1.07); }
 
-        /* 3D Notepad Switcher & Panels (3 Modes: Text / File, Format & Post, Format) */
+        /* 3D Notepad Switcher & Panels (4 Modes: Text/File, Format & Post, Format, Token Extractor) */
         .note-mode-switch-bar {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 5px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
             background: linear-gradient(180deg, var(--tab-bg), var(--mint-accent-bg));
-            padding: 5px;
+            padding: 6px;
             border-radius: 14px;
             border: 1.5px solid var(--border-color);
             margin-bottom: 12px;
@@ -1072,9 +1085,9 @@
             border: 1px solid transparent;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.15));
             color: var(--text-muted);
-            padding: 7px 5px;
+            padding: 7px 6px;
             border-radius: 10px;
-            font-size: 0.7rem;
+            font-size: 0.71rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
@@ -1113,6 +1126,23 @@
             color: #ffffff;
             border-color: #075985;
             box-shadow: 0 3px 0 #075985, 0 6px 14px rgba(2, 132, 199, 0.4), inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+            transform: translateY(-1.5px);
+        }
+
+        /* Colorful 3D Token Extractor Mode Button */
+        #btnInterfaceTokenExtractor {
+            background: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 60%, #6d28d9 100%);
+            color: #ffffff;
+            border-color: #5b21b6;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 3px 0 #5b21b6, 0 5px 10px rgba(109, 40, 217, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        #btnInterfaceTokenExtractor.active {
+            background: linear-gradient(180deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
+            color: #ffffff;
+            border-color: #92400e;
+            box-shadow: 0 3px 0 #92400e, 0 6px 14px rgba(217, 119, 6, 0.4), inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
             transform: translateY(-1.5px);
         }
 
@@ -1231,6 +1261,24 @@
             box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45), 0 4px 0 #091012;
         }
 
+        /* Token Extractor Panel Styling */
+        .token-extractor-panel {
+            background: linear-gradient(180deg, #f3e8ff 0%, #f0fdfa 55%, var(--bg-subcard) 100%);
+            border: 1.5px solid #c4b5fd;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow:
+                0 6px 14px rgba(109, 40, 217, 0.12),
+                0 4px 0 #c4b5fd,
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+        }
+
+        body.dark-mode .token-extractor-panel {
+            background: linear-gradient(180deg, #1d1530 0%, var(--bg-subcard) 100%);
+            border-color: #3b2a63;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45), 0 4px 0 #091012;
+        }
+
         .smart-status-bar {
             display: flex;
             justify-content: space-between;
@@ -1283,9 +1331,45 @@
             box-shadow: 0 1px 0 #075985, 0 0 18px rgba(56, 189, 248, 0.75);
         }
 
+        .token-extract-action-btn {
+            width: 100%;
+            background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 55%, #5b21b6 100%);
+            color: #ffffff;
+            border: 1px solid #4c1d95;
+            padding: 10px 12px;
+            border-radius: 13px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            box-shadow:
+                0 5px 0 #4c1d95,
+                0 8px 16px rgba(124, 58, 237, 0.35),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .token-extract-action-btn:hover { transform: translateY(-1.5px); }
+
+        .token-extract-action-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #4c1d95, 0 0 18px rgba(167, 139, 250, 0.75);
+        }
+
         .smart-action-grid-3 {
             display: grid;
             grid-template-columns: 1.2fr 1.1fr 0.9fr;
+            gap: 6px;
+        }
+
+        .token-action-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 6px;
         }
 
@@ -1328,6 +1412,26 @@
         }
 
         .smart-btn-download:active { transform: translateY(3px); box-shadow: 0 1px 0 #5b21b6; }
+
+        .token-btn-txt {
+            background: linear-gradient(180deg, #38bdf8, #0284c7);
+            color: #ffffff;
+            border: 1px solid #075985;
+            padding: 9px 6px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 0 #075985, inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .token-btn-txt:active { transform: translateY(3px); box-shadow: 0 1px 0 #075985; }
 
         .smart-btn-clear {
             background: linear-gradient(180deg, #fb7185, #e11d48);
@@ -1913,6 +2017,10 @@
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     <span id="smartFmtTabLabel">Format</span>
                 </button>
+                <button type="button" class="note-mode-btn" id="btnInterfaceTokenExtractor" onclick="switchNoteInterface('tokenext')">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                    <span id="tokenExtTabLabel">Token Extractor</span>
+                </button>
             </div>
 
             <div id="noteInterfaceText" class="note-sub-view active">
@@ -2029,6 +2137,55 @@
                     <div id="smartAccountWarning" class="smart-warning-box"></div>
                 </div>
             </div>
+
+            <!-- HOTMAIL / OUTLOOK TOKEN EXTRACTOR VIEW (CSV / TXT COLUMNS A, B, C) -->
+            <div id="noteInterfaceTokenExtractor" class="note-sub-view">
+                <p class="sub-desc" id="descTokenExtractor">Paste Hotmail/Outlook tokens (JSON or text lines) to extract <b>Email (Col A)</b>, <b>Password (Col B)</b> & <b>Recovery (Col C)</b> into CSV or TXT.</p>
+
+                <div class="token-extractor-panel">
+                    <div class="smart-status-bar">
+                        <label class="panel-mini-label" for="tokenRawInput" id="labelTokenRawInput" style="margin-bottom: 0;">Paste Hotmail / Outlook Tokens</label>
+                        <span class="account-counter-pill" id="tokenAccountCounter">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                            <span id="tokenAccountCountText">0 Tokens</span>
+                        </span>
+                    </div>
+
+                    <textarea id="tokenRawInput" class="smart-acct-textarea" placeholder='user@hotmail.com:Pass123:M.C526_BAY.0.U.-Cp9...&#10;or {"email":"user@outlook.com","password":"123","recovery":"rec@gmail.com"}'></textarea>
+
+                    <button type="button" class="token-extract-action-btn" id="btnRunTokenExtract" onclick="runHotmailTokenExtractor()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                        <span id="btnRunTokenExtractText">Extract Token</span>
+                    </button>
+
+                    <label class="panel-mini-label" id="labelTokenOutput">Extracted Accounts (Col A: Email | Col B: Pass | Col C: Recovery)</label>
+                    <div id="tokenOutputList" class="smart-acct-output-list">
+                        <div class="smart-empty-placeholder" id="tokenEmptyHint">1. user@hotmail.com:Pass123&#10;Tap any line to copy, or download CSV (A/B/C columns) / TXT.</div>
+                    </div>
+
+                    <div class="token-action-grid-4">
+                        <button type="button" class="smart-btn-copy-all" id="btnTokenCopyAll" onclick="copyAllExtractedTokens(this)">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span id="btnTokenCopyAllText">Copy All</span>
+                        </button>
+
+                        <button type="button" class="smart-btn-download" id="btnTokenDownloadCsv" onclick="downloadExtractedTokensCsv()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span id="btnTokenDownloadCsvText">Download CSV</span>
+                        </button>
+
+                        <button type="button" class="token-btn-txt" id="btnTokenDownloadTxt" onclick="downloadExtractedTokensTxt()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            <span id="btnTokenDownloadTxtText">Download TXT</span>
+                        </button>
+
+                        <button type="button" class="smart-btn-clear" id="btnTokenClear" onclick="clearExtractedTokens()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            <span id="btnTokenClearText">Clear</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
 
     </div>
@@ -2073,6 +2230,7 @@
     let soundEnabled = true;
     let audioCtx = null;
     let latestFormattedLines = [];
+    let latestExtractedTokens = [];
 
     function showThemeAlert(message, customTitle = null) {
         const modal = document.getElementById('customThemeAlertModal');
@@ -2166,12 +2324,15 @@
         const btnText = document.getElementById('btnInterfaceText');
         const btnFormat = document.getElementById('btnInterfaceFormat');
         const btnSmartFmt = document.getElementById('btnInterfaceFormatMode');
+        const btnTokenExt = document.getElementById('btnInterfaceTokenExtractor');
+
         const viewText = document.getElementById('noteInterfaceText');
         const viewFormat = document.getElementById('noteInterfaceFormat');
         const viewSmartFmt = document.getElementById('noteInterfaceSmartFmt');
+        const viewTokenExt = document.getElementById('noteInterfaceTokenExtractor');
 
-        [btnText, btnFormat, btnSmartFmt].forEach(b => { if (b) b.classList.remove('active'); });
-        [viewText, viewFormat, viewSmartFmt].forEach(v => { if (v) v.classList.remove('active'); });
+        [btnText, btnFormat, btnSmartFmt, btnTokenExt].forEach(b => { if (b) b.classList.remove('active'); });
+        [viewText, viewFormat, viewSmartFmt, viewTokenExt].forEach(v => { if (v) v.classList.remove('active'); });
 
         if (mode === 'format') {
             if (btnFormat) btnFormat.classList.add('active');
@@ -2179,10 +2340,363 @@
         } else if (mode === 'smartfmt') {
             if (btnSmartFmt) btnSmartFmt.classList.add('active');
             if (viewSmartFmt) viewSmartFmt.classList.add('active');
+        } else if (mode === 'tokenext') {
+            if (btnTokenExt) btnTokenExt.classList.add('active');
+            if (viewTokenExt) viewTokenExt.classList.add('active');
         } else {
             if (btnText) btnText.classList.add('active');
             if (viewText) viewText.classList.add('active');
         }
+    }
+
+    /* =========================================================================
+       HOTMAIL & OUTLOOK TOKEN EXTRACTOR (COL A: EMAIL, COL B: PASS, COL C: RECOVERY)
+       ========================================================================= */
+
+    function updateTokenCounter(count) {
+        const countEl = document.getElementById('tokenAccountCountText');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!countEl) return;
+        if (lang === 'bn') {
+            countEl.innerText = `${count}টি টোকেন`;
+        } else {
+            countEl.innerText = `${count} ${count === 1 ? 'Token' : 'Tokens'}`;
+        }
+    }
+
+    function isLikelyEmailAddress(str) {
+        return /^[^\s@:|]+@[^\s@:|]+\.[^\s@:|]{2,}$/.test((str || '').trim());
+    }
+
+    function isLikelyLongTokenOrGuid(str) {
+        const s = (str || '').trim();
+        if (!s) return false;
+        if (s.length >= 28) return true;
+        if (/^M\.[A-Z0-9_.-]+/i.test(s)) return true;
+        if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s)) return true;
+        return false;
+    }
+
+    function extractFromJsonItem(obj) {
+        if (!obj || typeof obj !== 'object') return null;
+        const keys = Object.keys(obj);
+        let email = '';
+        let password = '';
+        let recovery = '';
+
+        for (const k of keys) {
+            const lk = k.toLowerCase().trim();
+            const val = obj[k] !== null && obj[k] !== undefined ? String(obj[k]).trim() : '';
+            if (!val) continue;
+
+            if (!email && (lk === 'email' || lk === 'mail' || lk === 'user' || lk === 'username' || lk === 'account' || lk === 'login')) {
+                email = val;
+            } else if (!password && (lk === 'password' || lk === 'pass' || lk === 'pwd')) {
+                password = val;
+            } else if (!recovery && (lk.includes('recovery') || lk.includes('backup') || lk === 'rec_mail' || lk === 'alt_email' || lk === 'secondary_email')) {
+                if (isLikelyEmailAddress(val)) recovery = val;
+            }
+        }
+
+        if (!email) {
+            for (const k of keys) {
+                const val = String(obj[k] || '').trim();
+                if (isLikelyEmailAddress(val)) {
+                    email = val;
+                    break;
+                }
+            }
+        }
+
+        if (email && password) {
+            return { email, password, recovery };
+        }
+        return null;
+    }
+
+    function parseHotmailOutlookTokens(rawText) {
+        const results = [];
+        const text = (rawText || '').trim();
+        if (!text) return results;
+
+        // 1. Try parsing full JSON array or single JSON object
+        if ((text.startsWith('{') && text.endsWith('}')) || (text.startsWith('[') && text.endsWith(']'))) {
+            try {
+                const parsed = JSON.parse(text);
+                if (Array.isArray(parsed)) {
+                    for (const item of parsed) {
+                        const extracted = extractFromJsonItem(item);
+                        if (extracted) results.push(extracted);
+                    }
+                    if (results.length > 0) return results;
+                } else if (typeof parsed === 'object') {
+                    const extracted = extractFromJsonItem(parsed);
+                    if (extracted) return [extracted];
+                }
+            } catch (_) {}
+        }
+
+        // 2. Line-by-line parsing (JSON lines, mail:pass:token, mail:pass:recovery:token, pipe/tab separated)
+        const lines = text.split(/\r?\n/);
+        for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line) continue;
+
+            // Check JSON per line
+            if (line.startsWith('{') && line.endsWith('}')) {
+                try {
+                    const obj = JSON.parse(line);
+                    const extracted = extractFromJsonItem(obj);
+                    if (extracted) {
+                        results.push(extracted);
+                        continue;
+                    }
+                } catch (_) {}
+            }
+
+            // Determine delimiter: |, \t, ;, or :
+            let parts = [];
+            if (line.includes('|')) {
+                parts = line.split('|').map(p => p.trim()).filter(Boolean);
+            } else if (line.includes('\t')) {
+                parts = line.split('\t').map(p => p.trim()).filter(Boolean);
+            } else if (line.includes(';')) {
+                parts = line.split(';').map(p => p.trim()).filter(Boolean);
+            } else if (line.includes(':')) {
+                parts = line.split(':').map(p => p.trim()).filter(Boolean);
+            }
+
+            if (parts.length >= 2) {
+                let emailIdx = parts.findIndex(p => isLikelyEmailAddress(p));
+                if (emailIdx === -1) emailIdx = 0;
+
+                const email = parts[emailIdx];
+                const password = parts[emailIdx + 1] || '';
+                let recovery = '';
+
+                // Search remaining parts for a second email (recovery email) before long token/UUID
+                for (let j = emailIdx + 2; j < parts.length; j++) {
+                    const candidate = parts[j];
+                    if (isLikelyEmailAddress(candidate) && candidate.toLowerCase() !== email.toLowerCase()) {
+                        recovery = candidate;
+                        break;
+                    }
+                    if (isLikelyLongTokenOrGuid(candidate)) {
+                        continue;
+                    }
+                }
+
+                if (email && password) {
+                    results.push({ email, password, recovery });
+                }
+            }
+        }
+
+        return results;
+    }
+
+    function renderExtractedTokenList(items) {
+        const listEl = document.getElementById('tokenOutputList');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!listEl) return;
+
+        latestExtractedTokens = Array.isArray(items) ? items.slice() : [];
+        listEl.innerHTML = '';
+
+        if (!latestExtractedTokens.length) {
+            const hint = document.createElement('div');
+            hint.className = 'smart-empty-placeholder';
+            hint.innerText = lang === 'bn'
+                ? '1. user@hotmail.com:Pass123\nকপি করতে যেকোনো লাইনে ট্যাপ করুন, অথবা Download CSV (A, B, C কলাম) / TXT চাপুন।'
+                : '1. user@hotmail.com:Pass123\nTap any line to copy, or download CSV (A/B/C columns) / TXT.';
+            listEl.appendChild(hint);
+            return;
+        }
+
+        latestExtractedTokens.forEach((item, idx) => {
+            const serialNum = idx + 1;
+            const displayLine = item.recovery
+                ? `${item.email}:${item.password}:${item.recovery}`
+                : `${item.email}:${item.password}`;
+
+            const card = document.createElement('div');
+            card.className = 'smart-line-card';
+            card.title = lang === 'bn' ? `#${serialNum} — কপি করতে ট্যাপ করুন` : `#${serialNum} — Tap to copy`;
+
+            const serialBadge = document.createElement('span');
+            serialBadge.className = 'smart-serial-badge';
+            serialBadge.innerText = `${serialNum}`;
+
+            const txtSpan = document.createElement('span');
+            txtSpan.className = 'smart-line-text';
+            txtSpan.innerText = displayLine;
+
+            if (item.recovery) {
+                const recTag = document.createElement('span');
+                recTag.className = 'token-rec-tag';
+                recTag.innerText = 'Col C';
+                txtSpan.appendChild(recTag);
+            }
+
+            const badgeSpan = document.createElement('span');
+            badgeSpan.className = 'smart-line-badge';
+            badgeSpan.innerText = lang === 'bn' ? 'কপি' : 'Copy';
+
+            card.appendChild(serialBadge);
+            card.appendChild(txtSpan);
+            card.appendChild(badgeSpan);
+
+            card.addEventListener('click', () => {
+                navigator.clipboard.writeText(displayLine);
+                playTapSound(880, 580, 0.08);
+                card.classList.add('line-copied');
+                badgeSpan.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+
+                clearTimeout(card._timer);
+                card._timer = setTimeout(() => {
+                    card.classList.remove('line-copied');
+                    badgeSpan.innerText = lang === 'bn' ? 'কপি' : 'Copy';
+                }, 1400);
+            });
+
+            listEl.appendChild(card);
+        });
+    }
+
+    function runHotmailTokenExtractor(silent = false) {
+        const rawInput = document.getElementById('tokenRawInput');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!rawInput) return;
+
+        const rawText = rawInput.value;
+        if (!rawText.trim()) {
+            renderExtractedTokenList([]);
+            updateTokenCounter(0);
+            localStorage.removeItem('hotmail_token_raw');
+            localStorage.removeItem('hotmail_token_extracted');
+            if (!silent) {
+                showThemeAlert(
+                    lang === 'bn' ? 'আগে ফাঁকা ঘরে হটমেইল বা আউটলুক টোকেন পেস্ট করুন!' : 'Please paste your Hotmail or Outlook tokens first!',
+                    lang === 'bn' ? 'টোকেন পাওয়া যায়নি' : 'Empty Token Input'
+                );
+            }
+            return;
+        }
+
+        const extracted = parseHotmailOutlookTokens(rawText);
+        if (!extracted.length) {
+            renderExtractedTokenList([]);
+            updateTokenCounter(0);
+            if (!silent) {
+                showThemeAlert(
+                    lang === 'bn' ? 'সঠিক হটমেইল/আউটলুক টোকেন বা ইউজার:পাসওয়ার্ড পাওয়া যায়নি!' : 'No valid Hotmail/Outlook token or user:password found!',
+                    lang === 'bn' ? 'ফরম্যাট সঠিক নয়' : 'Invalid Format'
+                );
+            }
+            return;
+        }
+
+        renderExtractedTokenList(extracted);
+        updateTokenCounter(extracted.length);
+
+        localStorage.setItem('hotmail_token_raw', rawText);
+        localStorage.setItem('hotmail_token_extracted', JSON.stringify(extracted));
+
+        if (!silent) {
+            playTapSound(860, 540, 0.09);
+        }
+    }
+
+    function copyAllExtractedTokens(btnElement) {
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!latestExtractedTokens.length) {
+            showThemeAlert(
+                lang === 'bn' ? 'কপি করার মতো কোনো ডেটা নেই! আগে Extract Token চাপুন।' : 'No extracted accounts to copy! Please click Extract Token first.',
+                lang === 'bn' ? 'ডেটা নেই' : 'No Data Available'
+            );
+            return;
+        }
+
+        const textLines = latestExtractedTokens.map(item =>
+            item.recovery ? `${item.email}:${item.password}:${item.recovery}` : `${item.email}:${item.password}`
+        );
+
+        navigator.clipboard.writeText(textLines.join('\n'));
+        playTapSound(880, 580, 0.08);
+
+        const labelSpan = btnElement ? btnElement.querySelector('span') : null;
+        const origText = labelSpan ? labelSpan.innerText : (lang === 'bn' ? 'সব কপি' : 'Copy All');
+        if (labelSpan) labelSpan.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied All!';
+        setTimeout(() => {
+            if (labelSpan) labelSpan.innerText = origText;
+        }, 1500);
+    }
+
+    function escapeCsvCell(val) {
+        const s = String(val || '');
+        if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+            return `"${s.replace(/"/g, '""')}"`;
+        }
+        return s;
+    }
+
+    function downloadExtractedTokensCsv() {
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!latestExtractedTokens.length) {
+            showThemeAlert(
+                lang === 'bn' ? 'CSV ডাউনলোড করার আগে Extract Token বাটনে ক্লিক করুন!' : 'Please click Extract Token first before downloading CSV!',
+                lang === 'bn' ? 'আউটপুট তৈরি হয়নি' : 'Output Not Generated'
+            );
+            return;
+        }
+
+        const hasAnyRecovery = latestExtractedTokens.some(item => item.recovery && item.recovery.trim().length > 0);
+        const csvRows = [];
+
+        if (hasAnyRecovery) {
+            csvRows.push('Email,Password,Recovery Email');
+            for (const item of latestExtractedTokens) {
+                csvRows.push(`${escapeCsvCell(item.email)},${escapeCsvCell(item.password)},${escapeCsvCell(item.recovery || '')}`);
+            }
+        } else {
+            csvRows.push('Email,Password');
+            for (const item of latestExtractedTokens) {
+                csvRows.push(`${escapeCsvCell(item.email)},${escapeCsvCell(item.password)}`);
+            }
+        }
+
+        const fileName = `Hotmail_Accounts_${new Date().toISOString().slice(0, 10)}.csv`;
+        const blob = new Blob(['\ufeff' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        triggerDownload(URL.createObjectURL(blob), fileName);
+    }
+
+    function downloadExtractedTokensTxt() {
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!latestExtractedTokens.length) {
+            showThemeAlert(
+                lang === 'bn' ? 'TXT ডাউনলোড করার আগে Extract Token বাটনে ক্লিক করুন!' : 'Please click Extract Token first before downloading TXT!',
+                lang === 'bn' ? 'আউটপুট তৈরি হয়নি' : 'Output Not Generated'
+            );
+            return;
+        }
+
+        const txtLines = latestExtractedTokens.map(item =>
+            item.recovery ? `${item.email}:${item.password}:${item.recovery}` : `${item.email}:${item.password}`
+        );
+
+        const fileName = `Hotmail_Accounts_${new Date().toISOString().slice(0, 10)}.txt`;
+        const blob = new Blob([txtLines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        triggerDownload(URL.createObjectURL(blob), fileName);
+    }
+
+    function clearExtractedTokens() {
+        const rawInput = document.getElementById('tokenRawInput');
+        if (rawInput) rawInput.value = '';
+        renderExtractedTokenList([]);
+        updateTokenCounter(0);
+        localStorage.removeItem('hotmail_token_raw');
+        localStorage.removeItem('hotmail_token_extracted');
+        if (rawInput) rawInput.focus();
     }
 
     /* =========================================================================
@@ -2765,9 +3279,18 @@
             setTxt('txtModeLabel', 'টেক্সট / ফাইল');
             setTxt('fmtModeLabel', 'ফরম্যাট ও পোস্ট');
             setTxt('smartFmtTabLabel', 'ফরম্যাট');
+            setTxt('tokenExtTabLabel', 'Token Extractor');
             setTxt('descNote', 'নোট লিখে TXT, PDF বা DOCX ফাইল সিলেক্ট করে ডাউনলোড করুন।');
             setHtml('descFormatInterface', 'গুগল শিট থেকে কলাম পেস্ট করে <b>Post</b> চাপলে স্পেস রিমুভ হয়ে <b>:</b> দিয়ে সাজবে। মাঝের চিহ্ন বদলাতে পাশের ছোট্ট বাটন চাপুন।');
             setHtml('descSmartExtractor', 'যেকোনো VPN রিসিট, অর্ডার বা অ্যাকাউন্ট পোস্ট পেস্ট করে <b>Format</b> চাপলে <b>1, 2, 3...</b> সিরিয়ালসহ <b>mail:password</b> আলাদা হবে। যেকোনো লাইনে ট্যাপ করে কপি বা ডাউনলোড করুন।');
+            setHtml('descTokenExtractor', 'হটমেইল বা আউটলুক টোকেন পেস্ট করে <b>Extract Token</b> চাপলে <b>A কলামে Email</b>, <b>B কলামে Password</b> ও থাকলে <b>C কলামে Recovery</b> সহ CSV বা TXT ডাউনলোড হবে।');
+            setTxt('labelTokenRawInput', 'হটমেইল / আউটলুক টোকেন পেস্ট করুন');
+            setTxt('btnRunTokenExtractText', 'Extract Token');
+            setTxt('labelTokenOutput', 'আলাদা করা অ্যাকাউন্ট (Col A: Email | Col B: Pass | Col C: Recovery)');
+            setTxt('btnTokenCopyAllText', 'সব কপি');
+            setTxt('btnTokenDownloadCsvText', 'Download CSV');
+            setTxt('btnTokenDownloadTxtText', 'Download TXT');
+            setTxt('btnTokenClearText', 'ক্লিয়ার');
             setTxt('labelSmartRawInput', 'ভিপিএন / অর্ডার / অ্যাকাউন্ট পোস্ট');
             setTxt('btnSmartFormatText', 'ফরম্যাট');
             setTxt('labelSmartOutput', 'আলাদা করা Email:Password (কপি করতে ট্যাপ করুন)');
@@ -2819,9 +3342,18 @@
             setTxt('txtModeLabel', 'Text / File');
             setTxt('fmtModeLabel', 'Format & Post');
             setTxt('smartFmtTabLabel', 'Format');
+            setTxt('tokenExtTabLabel', 'Token Extractor');
             setTxt('descNote', 'Write or paste your notes and select TXT, PDF, or DOCX file format to download.');
             setHtml('descFormatInterface', 'Paste columns from Google Sheet and click <b>Post</b> to remove inner spaces and join with <b>:</b>. Toggle the small button to add/remove middle symbols.');
             setHtml('descSmartExtractor', 'Paste any VPN delivery receipt, order message, or account post and click <b>Format</b> to extract <b>mail:password</b> with <b>1, 2, 3...</b> numbers. Tap any line to copy or download as a file.');
+            setHtml('descTokenExtractor', 'Paste Hotmail/Outlook tokens (JSON or text lines) to extract <b>Email (Col A)</b>, <b>Password (Col B)</b> & <b>Recovery (Col C)</b> into CSV or TXT.');
+            setTxt('labelTokenRawInput', 'Paste Hotmail / Outlook Tokens');
+            setTxt('btnRunTokenExtractText', 'Extract Token');
+            setTxt('labelTokenOutput', 'Extracted Accounts (Col A: Email | Col B: Pass | Col C: Recovery)');
+            setTxt('btnTokenCopyAllText', 'Copy All');
+            setTxt('btnTokenDownloadCsvText', 'Download CSV');
+            setTxt('btnTokenDownloadTxtText', 'Download TXT');
+            setTxt('btnTokenClearText', 'Clear');
             setTxt('labelSmartRawInput', 'Paste VPN / Order / Account Post');
             setTxt('btnSmartFormatText', 'Format');
             setTxt('labelSmartOutput', 'Extracted Email:Password (Tap Line to Copy)');
@@ -2848,6 +3380,8 @@
         updateNoteStats();
         updateSmartAccountCounter(latestFormattedLines.length);
         renderSmartFormattedList(latestFormattedLines);
+        updateTokenCounter(latestExtractedTokens.length);
+        renderExtractedTokenList(latestExtractedTokens);
     }
 
     setInterval(() => {
@@ -2972,6 +3506,24 @@
             updateSmartAccountCounter(lines.length);
         } else {
             renderSmartFormattedList([]);
+        }
+
+        const tokenRaw = document.getElementById('tokenRawInput');
+        const savedTokenRaw = localStorage.getItem('hotmail_token_raw');
+        const savedTokenOut = localStorage.getItem('hotmail_token_extracted');
+        if (tokenRaw && savedTokenRaw) {
+            tokenRaw.value = savedTokenRaw;
+        }
+        if (savedTokenOut) {
+            try {
+                const items = JSON.parse(savedTokenOut);
+                renderExtractedTokenList(items);
+                updateTokenCounter(items.length);
+            } catch (_) {
+                renderExtractedTokenList([]);
+            }
+        } else {
+            renderExtractedTokenList([]);
         }
     });
 
