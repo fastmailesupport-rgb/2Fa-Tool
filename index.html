@@ -481,6 +481,25 @@
             line-height: 1.45;
         }
 
+        .smart-bulk-summary {
+            font-family: monospace;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #0369a1;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px dashed #0284c7;
+            border-radius: 9px;
+            padding: 6px 8px;
+            margin-bottom: 4px;
+            line-height: 1.35;
+        }
+
+        body.dark-mode .smart-bulk-summary {
+            color: #7dd3fc;
+            background: rgba(2, 132, 199, 0.2);
+            border-color: #38bdf8;
+        }
+
         .smart-line-card {
             display: flex;
             justify-content: space-between;
@@ -1367,11 +1386,32 @@
             gap: 6px;
         }
 
-        .token-action-grid-4 {
+        .token-action-grid-5 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 6px;
         }
+
+        .token-btn-sheet {
+            grid-column: span 2;
+            background: linear-gradient(180deg, #10b981, #047857);
+            color: #ffffff;
+            border: 1px solid #065f46;
+            padding: 9px 8px;
+            border-radius: 12px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 0 #065f46, inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .token-btn-sheet:active { transform: translateY(3px); box-shadow: 0 1px 0 #065f46; }
 
         .smart-btn-copy-all {
             background: linear-gradient(180deg, #34d399, #059669);
@@ -2138,20 +2178,20 @@
                 </div>
             </div>
 
-            <!-- HOTMAIL / OUTLOOK TOKEN EXTRACTOR VIEW (CSV / TXT COLUMNS A, B, C) -->
+            <!-- HOTMAIL / OUTLOOK TOKEN EXTRACTOR VIEW (CSV / TXT COLUMNS A, B, C + SHEET COPY) -->
             <div id="noteInterfaceTokenExtractor" class="note-sub-view">
-                <p class="sub-desc" id="descTokenExtractor">Paste Hotmail/Outlook tokens (JSON or text lines) to extract <b>Email (Col A)</b>, <b>Password (Col B)</b> & <b>Recovery (Col C)</b> into CSV or TXT.</p>
+                <p class="sub-desc" id="descTokenExtractor">Paste 500 or 2,000+ Hotmail/Outlook tokens to extract <b>Col A: Email</b>, <b>Col B: Password</b> & <b>Col C: Recovery</b> (if present) into CSV, TXT, or direct Sheet paste.</p>
 
                 <div class="token-extractor-panel">
                     <div class="smart-status-bar">
-                        <label class="panel-mini-label" for="tokenRawInput" id="labelTokenRawInput" style="margin-bottom: 0;">Paste Hotmail / Outlook Tokens</label>
+                        <label class="panel-mini-label" for="tokenRawInput" id="labelTokenRawInput" style="margin-bottom: 0;">Paste Hotmail / Outlook Tokens (Up to 2,000+)</label>
                         <span class="account-counter-pill" id="tokenAccountCounter">
                             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
                             <span id="tokenAccountCountText">0 Tokens</span>
                         </span>
                     </div>
 
-                    <textarea id="tokenRawInput" class="smart-acct-textarea" placeholder='user@hotmail.com:Pass123:M.C526_BAY.0.U.-Cp9...&#10;or {"email":"user@outlook.com","password":"123","recovery":"rec@gmail.com"}'></textarea>
+                    <textarea id="tokenRawInput" class="smart-acct-textarea" placeholder='user@hotmail.com:Pass123:M.C526_BAY.0.U.-Cp9...&#10;or user@outlook.com:Pass123:rec@gmail.com:token&#10;or {"email":"user@hotmail.com","password":"123"}'></textarea>
 
                     <button type="button" class="token-extract-action-btn" id="btnRunTokenExtract" onclick="runHotmailTokenExtractor()">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
@@ -2160,10 +2200,10 @@
 
                     <label class="panel-mini-label" id="labelTokenOutput">Extracted Accounts (Col A: Email | Col B: Pass | Col C: Recovery)</label>
                     <div id="tokenOutputList" class="smart-acct-output-list">
-                        <div class="smart-empty-placeholder" id="tokenEmptyHint">1. user@hotmail.com:Pass123&#10;Tap any line to copy, or download CSV (A/B/C columns) / TXT.</div>
+                        <div class="smart-empty-placeholder" id="tokenEmptyHint">1. user@hotmail.com:Pass123&#10;Tap any line to copy, or download CSV (A/B/C columns) / TXT / Copy for Sheet.</div>
                     </div>
 
-                    <div class="token-action-grid-4">
+                    <div class="token-action-grid-5">
                         <button type="button" class="smart-btn-copy-all" id="btnTokenCopyAll" onclick="copyAllExtractedTokens(this)">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                             <span id="btnTokenCopyAllText">Copy All</span>
@@ -2182,6 +2222,11 @@
                         <button type="button" class="smart-btn-clear" id="btnTokenClear" onclick="clearExtractedTokens()">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                             <span id="btnTokenClearText">Clear</span>
+                        </button>
+
+                        <button type="button" class="token-btn-sheet" id="btnTokenCopySheet" onclick="copyExtractedTokensForSheet(this)">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                            <span id="btnTokenCopySheetText">Copy for Sheet (Col A / B / C)</span>
                         </button>
                     </div>
                 </div>
@@ -2349,8 +2394,34 @@
         }
     }
 
+    async function safeCopyToClipboard(text) {
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return true;
+            }
+        } catch (_) {}
+
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return ok;
+        } catch (_) {
+            return false;
+        }
+    }
+
     /* =========================================================================
-       HOTMAIL & OUTLOOK TOKEN EXTRACTOR (COL A: EMAIL, COL B: PASS, COL C: RECOVERY)
+       HIGH-CAPACITY HOTMAIL & OUTLOOK TOKEN EXTRACTOR (2,000+ ITEMS READY)
+       COL A: EMAIL | COL B: PASSWORD | COL C: RECOVERY EMAIL (IF PRESENT)
        ========================================================================= */
 
     function updateTokenCounter(count) {
@@ -2371,9 +2442,10 @@
     function isLikelyLongTokenOrGuid(str) {
         const s = (str || '').trim();
         if (!s) return false;
-        if (s.length >= 28) return true;
+        if (s.length >= 24) return true;
         if (/^M\.[A-Z0-9_.-]+/i.test(s)) return true;
         if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s)) return true;
+        if (/^[A-Za-z0-9+/=_-]{22,}$/.test(s) && !s.includes('@')) return true;
         return false;
     }
 
@@ -2389,7 +2461,7 @@
             const val = obj[k] !== null && obj[k] !== undefined ? String(obj[k]).trim() : '';
             if (!val) continue;
 
-            if (!email && (lk === 'email' || lk === 'mail' || lk === 'user' || lk === 'username' || lk === 'account' || lk === 'login')) {
+            if (!email && (lk === 'email' || lk === 'mail' || lk === 'user' || lk === 'username' || lk === 'account' || lk === 'login' || lk === 'hotmail' || lk === 'outlook')) {
                 email = val;
             } else if (!password && (lk === 'password' || lk === 'pass' || lk === 'pwd')) {
                 password = val;
@@ -2414,6 +2486,45 @@
         return null;
     }
 
+    function parseSingleDelimitedTokenLine(line) {
+        let parts = [];
+        if (line.includes('|')) {
+            parts = line.split('|').map(p => p.trim()).filter(Boolean);
+        } else if (line.includes('\t')) {
+            parts = line.split('\t').map(p => p.trim()).filter(Boolean);
+        } else if (line.includes(';')) {
+            parts = line.split(';').map(p => p.trim()).filter(Boolean);
+        } else if (line.includes(':')) {
+            parts = line.split(':').map(p => p.trim()).filter(Boolean);
+        }
+
+        if (parts.length < 2) return null;
+
+        let emailIdx = parts.findIndex(p => isLikelyEmailAddress(p));
+        if (emailIdx === -1) {
+            const mailTokenIdx = parts.findIndex(p => p.includes('@'));
+            emailIdx = mailTokenIdx !== -1 ? mailTokenIdx : 0;
+        }
+
+        const email = parts[emailIdx];
+        const password = parts[emailIdx + 1] || '';
+        let recovery = '';
+
+        for (let j = emailIdx + 2; j < parts.length; j++) {
+            const candidate = parts[j];
+            if (!candidate) continue;
+            if (isLikelyEmailAddress(candidate) && candidate.toLowerCase() !== email.toLowerCase()) {
+                recovery = candidate;
+                break;
+            }
+        }
+
+        if (email && password) {
+            return { email, password, recovery };
+        }
+        return null;
+    }
+
     function parseHotmailOutlookTokens(rawText) {
         const results = [];
         const text = (rawText || '').trim();
@@ -2424,8 +2535,8 @@
             try {
                 const parsed = JSON.parse(text);
                 if (Array.isArray(parsed)) {
-                    for (const item of parsed) {
-                        const extracted = extractFromJsonItem(item);
+                    for (let i = 0; i < parsed.length; i++) {
+                        const extracted = extractFromJsonItem(parsed[i]);
                         if (extracted) results.push(extracted);
                     }
                     if (results.length > 0) return results;
@@ -2436,13 +2547,12 @@
             } catch (_) {}
         }
 
-        // 2. Line-by-line parsing (JSON lines, mail:pass:token, mail:pass:recovery:token, pipe/tab separated)
+        // 2. Fast line-by-line scan supporting 2,000+ lines smoothly
         const lines = text.split(/\r?\n/);
-        for (const rawLine of lines) {
-            const line = rawLine.trim();
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i].trim();
             if (!line) continue;
 
-            // Check JSON per line
             if (line.startsWith('{') && line.endsWith('}')) {
                 try {
                     const obj = JSON.parse(line);
@@ -2454,41 +2564,9 @@
                 } catch (_) {}
             }
 
-            // Determine delimiter: |, \t, ;, or :
-            let parts = [];
-            if (line.includes('|')) {
-                parts = line.split('|').map(p => p.trim()).filter(Boolean);
-            } else if (line.includes('\t')) {
-                parts = line.split('\t').map(p => p.trim()).filter(Boolean);
-            } else if (line.includes(';')) {
-                parts = line.split(';').map(p => p.trim()).filter(Boolean);
-            } else if (line.includes(':')) {
-                parts = line.split(':').map(p => p.trim()).filter(Boolean);
-            }
-
-            if (parts.length >= 2) {
-                let emailIdx = parts.findIndex(p => isLikelyEmailAddress(p));
-                if (emailIdx === -1) emailIdx = 0;
-
-                const email = parts[emailIdx];
-                const password = parts[emailIdx + 1] || '';
-                let recovery = '';
-
-                // Search remaining parts for a second email (recovery email) before long token/UUID
-                for (let j = emailIdx + 2; j < parts.length; j++) {
-                    const candidate = parts[j];
-                    if (isLikelyEmailAddress(candidate) && candidate.toLowerCase() !== email.toLowerCase()) {
-                        recovery = candidate;
-                        break;
-                    }
-                    if (isLikelyLongTokenOrGuid(candidate)) {
-                        continue;
-                    }
-                }
-
-                if (email && password) {
-                    results.push({ email, password, recovery });
-                }
+            const parsedLine = parseSingleDelimitedTokenLine(line);
+            if (parsedLine) {
+                results.push(parsedLine);
             }
         }
 
@@ -2500,20 +2578,36 @@
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!listEl) return;
 
-        latestExtractedTokens = Array.isArray(items) ? items.slice() : [];
+        latestExtractedTokens = Array.isArray(items) ? items : [];
         listEl.innerHTML = '';
 
         if (!latestExtractedTokens.length) {
             const hint = document.createElement('div');
             hint.className = 'smart-empty-placeholder';
             hint.innerText = lang === 'bn'
-                ? '1. user@hotmail.com:Pass123\nকপি করতে যেকোনো লাইনে ট্যাপ করুন, অথবা Download CSV (A, B, C কলাম) / TXT চাপুন।'
-                : '1. user@hotmail.com:Pass123\nTap any line to copy, or download CSV (A/B/C columns) / TXT.';
+                ? '1. user@hotmail.com:Pass123\nকপি করতে যেকোনো লাইনে ট্যাপ করুন, অথবা Download CSV / TXT / Copy for Sheet চাপুন।'
+                : '1. user@hotmail.com:Pass123\nTap any line to copy, or download CSV / TXT / Copy for Sheet.';
             listEl.appendChild(hint);
             return;
         }
 
-        latestExtractedTokens.forEach((item, idx) => {
+        const totalCount = latestExtractedTokens.length;
+        const previewLimit = 180;
+        const renderCount = Math.min(totalCount, previewLimit);
+
+        if (totalCount > previewLimit) {
+            const sumBox = document.createElement('div');
+            sumBox.className = 'smart-bulk-summary';
+            sumBox.innerText = lang === 'bn'
+                ? `মোট ${totalCount}টি অ্যাকাউন্ট রেডি আছে! পারফরম্যান্স ঠিক রাখতে প্রথম ${previewLimit}টি প্রিভিউ দেখাচ্ছে — Copy All, Copy for Sheet, Download CSV এবং Download TXT দিয়ে সব ${totalCount}টিই কাজ করবে।`
+                : `Total ${totalCount} accounts extracted! Showing first ${previewLimit} for smooth speed — Copy All, Copy for Sheet, Download CSV & TXT include all ${totalCount}.`;
+            listEl.appendChild(sumBox);
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        for (let idx = 0; idx < renderCount; idx++) {
+            const item = latestExtractedTokens[idx];
             const serialNum = idx + 1;
             const displayLine = item.recovery
                 ? `${item.email}:${item.password}:${item.recovery}`
@@ -2546,8 +2640,8 @@
             card.appendChild(txtSpan);
             card.appendChild(badgeSpan);
 
-            card.addEventListener('click', () => {
-                navigator.clipboard.writeText(displayLine);
+            card.addEventListener('click', async () => {
+                await safeCopyToClipboard(displayLine);
                 playTapSound(880, 580, 0.08);
                 card.classList.add('line-copied');
                 badgeSpan.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
@@ -2559,8 +2653,10 @@
                 }, 1400);
             });
 
-            listEl.appendChild(card);
-        });
+            fragment.appendChild(card);
+        }
+
+        listEl.appendChild(fragment);
     }
 
     function runHotmailTokenExtractor(silent = false) {
@@ -2599,15 +2695,21 @@
         renderExtractedTokenList(extracted);
         updateTokenCounter(extracted.length);
 
-        localStorage.setItem('hotmail_token_raw', rawText);
-        localStorage.setItem('hotmail_token_extracted', JSON.stringify(extracted));
+        try {
+            localStorage.setItem('hotmail_token_raw', rawText);
+            if (extracted.length <= 1200) {
+                localStorage.setItem('hotmail_token_extracted', JSON.stringify(extracted));
+            } else {
+                localStorage.removeItem('hotmail_token_extracted');
+            }
+        } catch (_) {}
 
         if (!silent) {
             playTapSound(860, 540, 0.09);
         }
     }
 
-    function copyAllExtractedTokens(btnElement) {
+    async function copyAllExtractedTokens(btnElement) {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!latestExtractedTokens.length) {
             showThemeAlert(
@@ -2621,7 +2723,7 @@
             item.recovery ? `${item.email}:${item.password}:${item.recovery}` : `${item.email}:${item.password}`
         );
 
-        navigator.clipboard.writeText(textLines.join('\n'));
+        await safeCopyToClipboard(textLines.join('\n'));
         playTapSound(880, 580, 0.08);
 
         const labelSpan = btnElement ? btnElement.querySelector('span') : null;
@@ -2632,9 +2734,44 @@
         }, 1500);
     }
 
+    async function copyExtractedTokensForSheet(btnElement) {
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!latestExtractedTokens.length) {
+            showThemeAlert(
+                lang === 'bn' ? 'শিটে পেস্ট করার মতো কোনো ডেটা নেই! আগে Extract Token চাপুন।' : 'No extracted accounts to copy for Sheet! Please click Extract Token first.',
+                lang === 'bn' ? 'ডেটা নেই' : 'No Data Available'
+            );
+            return;
+        }
+
+        const hasAnyRecovery = latestExtractedTokens.some(item => item.recovery && item.recovery.trim().length > 0);
+        const sheetLines = [];
+
+        for (let i = 0; i < latestExtractedTokens.length; i++) {
+            const item = latestExtractedTokens[i];
+            if (hasAnyRecovery) {
+                sheetLines.push(`${item.email}\t${item.password}\t${item.recovery || ''}`);
+            } else {
+                sheetLines.push(`${item.email}\t${item.password}`);
+            }
+        }
+
+        await safeCopyToClipboard(sheetLines.join('\n'));
+        playTapSound(880, 580, 0.08);
+
+        const labelSpan = btnElement ? btnElement.querySelector('span') : null;
+        const origText = labelSpan ? labelSpan.innerText : (lang === 'bn' ? 'শিটের জন্য কপি (A / B / C)' : 'Copy for Sheet (Col A / B / C)');
+        if (labelSpan) {
+            labelSpan.innerText = lang === 'bn' ? 'শিটে পেস্ট করার জন্য কপিড!' : 'Copied for Sheet Paste!';
+        }
+        setTimeout(() => {
+            if (labelSpan) labelSpan.innerText = origText;
+        }, 1600);
+    }
+
     function escapeCsvCell(val) {
         const s = String(val || '');
-        if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+        if (s.includes(',') || s.includes('"') || s.includes('\n') || s.includes('\r')) {
             return `"${s.replace(/"/g, '""')}"`;
         }
         return s;
@@ -2655,12 +2792,14 @@
 
         if (hasAnyRecovery) {
             csvRows.push('Email,Password,Recovery Email');
-            for (const item of latestExtractedTokens) {
+            for (let i = 0; i < latestExtractedTokens.length; i++) {
+                const item = latestExtractedTokens[i];
                 csvRows.push(`${escapeCsvCell(item.email)},${escapeCsvCell(item.password)},${escapeCsvCell(item.recovery || '')}`);
             }
         } else {
             csvRows.push('Email,Password');
-            for (const item of latestExtractedTokens) {
+            for (let i = 0; i < latestExtractedTokens.length; i++) {
+                const item = latestExtractedTokens[i];
                 csvRows.push(`${escapeCsvCell(item.email)},${escapeCsvCell(item.password)}`);
             }
         }
@@ -2894,7 +3033,7 @@
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!listEl) return;
 
-        latestFormattedLines = Array.isArray(lines) ? lines.slice() : [];
+        latestFormattedLines = Array.isArray(lines) ? lines : [];
         listEl.innerHTML = '';
 
         if (!latestFormattedLines.length) {
@@ -2907,7 +3046,23 @@
             return;
         }
 
-        latestFormattedLines.forEach((lineStr, idx) => {
+        const totalCount = latestFormattedLines.length;
+        const previewLimit = 180;
+        const renderCount = Math.min(totalCount, previewLimit);
+
+        if (totalCount > previewLimit) {
+            const sumBox = document.createElement('div');
+            sumBox.className = 'smart-bulk-summary';
+            sumBox.innerText = lang === 'bn'
+                ? `মোট ${totalCount}টি অ্যাকাউন্ট তৈরি হয়েছে! প্রথম ${previewLimit}টি প্রিভিউ দেখাচ্ছে — Copy All ও Download-এ সব ${totalCount}টি থাকবে।`
+                : `Total ${totalCount} formatted! Showing first ${previewLimit} — Copy All & Download include all ${totalCount}.`;
+            listEl.appendChild(sumBox);
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        for (let idx = 0; idx < renderCount; idx++) {
+            const lineStr = latestFormattedLines[idx];
             const serialNum = idx + 1;
             const card = document.createElement('div');
             card.className = 'smart-line-card';
@@ -2929,8 +3084,8 @@
             card.appendChild(txtSpan);
             card.appendChild(badgeSpan);
 
-            card.addEventListener('click', () => {
-                navigator.clipboard.writeText(lineStr);
+            card.addEventListener('click', async () => {
+                await safeCopyToClipboard(lineStr);
                 playTapSound(880, 580, 0.08);
                 card.classList.add('line-copied');
                 badgeSpan.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
@@ -2942,8 +3097,10 @@
                 }, 1400);
             });
 
-            listEl.appendChild(card);
-        });
+            fragment.appendChild(card);
+        }
+
+        listEl.appendChild(fragment);
     }
 
     function runSmartAccountFormatter(silent = false) {
@@ -2972,15 +3129,21 @@
         updateSmartAccountCounter(pairs.length);
         showSmartWarning(warnings);
 
-        localStorage.setItem('smart_acct_extractor_raw', rawText);
-        localStorage.setItem('smart_acct_extractor_out', formattedLines.join('\n'));
+        try {
+            localStorage.setItem('smart_acct_extractor_raw', rawText);
+            if (formattedLines.length <= 1200) {
+                localStorage.setItem('smart_acct_extractor_out', formattedLines.join('\n'));
+            } else {
+                localStorage.removeItem('smart_acct_extractor_out');
+            }
+        } catch (_) {}
 
         if (!silent) {
             playTapSound(860, 540, 0.09);
         }
     }
 
-    function copyAllSmartAccounts(btnElement) {
+    async function copyAllSmartAccounts(btnElement) {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!latestFormattedLines.length) {
             showThemeAlert(
@@ -2990,7 +3153,7 @@
             return;
         }
 
-        navigator.clipboard.writeText(latestFormattedLines.join('\n'));
+        await safeCopyToClipboard(latestFormattedLines.join('\n'));
         playTapSound(880, 580, 0.08);
 
         const labelSpan = btnElement ? btnElement.querySelector('span') : null;
@@ -3106,15 +3269,17 @@
 
         cleanOutput.value = formattedLines.join('\n');
         if (!silent) playTapSound(820, 520, 0.09);
-        localStorage.setItem('smart_notepad_cred_raw', rawInput.value);
-        localStorage.setItem('smart_notepad_cred_clean', cleanOutput.value);
+        try {
+            localStorage.setItem('smart_notepad_cred_raw', rawInput.value);
+            localStorage.setItem('smart_notepad_cred_clean', cleanOutput.value);
+        } catch (_) {}
     }
 
-    function copyCleanFormat(btnElement) {
+    async function copyCleanFormat(btnElement) {
         const cleanOutput = document.getElementById('credCleanOutput');
         if (!cleanOutput || !cleanOutput.value.trim()) return;
 
-        navigator.clipboard.writeText(cleanOutput.value);
+        await safeCopyToClipboard(cleanOutput.value);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         const labelSpan = btnElement.querySelector('span');
         const orig = labelSpan ? labelSpan.innerText : btnElement.innerText;
@@ -3283,14 +3448,15 @@
             setTxt('descNote', 'নোট লিখে TXT, PDF বা DOCX ফাইল সিলেক্ট করে ডাউনলোড করুন।');
             setHtml('descFormatInterface', 'গুগল শিট থেকে কলাম পেস্ট করে <b>Post</b> চাপলে স্পেস রিমুভ হয়ে <b>:</b> দিয়ে সাজবে। মাঝের চিহ্ন বদলাতে পাশের ছোট্ট বাটন চাপুন।');
             setHtml('descSmartExtractor', 'যেকোনো VPN রিসিট, অর্ডার বা অ্যাকাউন্ট পোস্ট পেস্ট করে <b>Format</b> চাপলে <b>1, 2, 3...</b> সিরিয়ালসহ <b>mail:password</b> আলাদা হবে। যেকোনো লাইনে ট্যাপ করে কপি বা ডাউনলোড করুন।');
-            setHtml('descTokenExtractor', 'হটমেইল বা আউটলুক টোকেন পেস্ট করে <b>Extract Token</b> চাপলে <b>A কলামে Email</b>, <b>B কলামে Password</b> ও থাকলে <b>C কলামে Recovery</b> সহ CSV বা TXT ডাউনলোড হবে।');
-            setTxt('labelTokenRawInput', 'হটমেইল / আউটলুক টোকেন পেস্ট করুন');
+            setHtml('descTokenExtractor', '৫০০ বা ২,০০০+ হটমেইল/আউটলুক টোকেন পেস্ট করে <b>Extract Token</b> চাপলে <b>A কলামে Email</b>, <b>B কলামে Password</b> ও থাকলে <b>C কলামে Recovery</b> সহ CSV, TXT বা সরাসরি শিটে পেস্ট করার জন্য কপি হবে।');
+            setTxt('labelTokenRawInput', 'হটমেইল / আউটলুক টোকেন পেস্ট করুন (২,০০০+ সাপোর্টেড)');
             setTxt('btnRunTokenExtractText', 'Extract Token');
             setTxt('labelTokenOutput', 'আলাদা করা অ্যাকাউন্ট (Col A: Email | Col B: Pass | Col C: Recovery)');
             setTxt('btnTokenCopyAllText', 'সব কপি');
             setTxt('btnTokenDownloadCsvText', 'Download CSV');
             setTxt('btnTokenDownloadTxtText', 'Download TXT');
             setTxt('btnTokenClearText', 'ক্লিয়ার');
+            setTxt('btnTokenCopySheetText', 'শিটে পেস্ট করার জন্য কপি (Col A / B / C)');
             setTxt('labelSmartRawInput', 'ভিপিএন / অর্ডার / অ্যাকাউন্ট পোস্ট');
             setTxt('btnSmartFormatText', 'ফরম্যাট');
             setTxt('labelSmartOutput', 'আলাদা করা Email:Password (কপি করতে ট্যাপ করুন)');
@@ -3346,14 +3512,15 @@
             setTxt('descNote', 'Write or paste your notes and select TXT, PDF, or DOCX file format to download.');
             setHtml('descFormatInterface', 'Paste columns from Google Sheet and click <b>Post</b> to remove inner spaces and join with <b>:</b>. Toggle the small button to add/remove middle symbols.');
             setHtml('descSmartExtractor', 'Paste any VPN delivery receipt, order message, or account post and click <b>Format</b> to extract <b>mail:password</b> with <b>1, 2, 3...</b> numbers. Tap any line to copy or download as a file.');
-            setHtml('descTokenExtractor', 'Paste Hotmail/Outlook tokens (JSON or text lines) to extract <b>Email (Col A)</b>, <b>Password (Col B)</b> & <b>Recovery (Col C)</b> into CSV or TXT.');
-            setTxt('labelTokenRawInput', 'Paste Hotmail / Outlook Tokens');
+            setHtml('descTokenExtractor', 'Paste 500 or 2,000+ Hotmail/Outlook tokens to extract <b>Col A: Email</b>, <b>Col B: Password</b> & <b>Col C: Recovery</b> (if present) into CSV, TXT, or direct Sheet paste.');
+            setTxt('labelTokenRawInput', 'Paste Hotmail / Outlook Tokens (Up to 2,000+)');
             setTxt('btnRunTokenExtractText', 'Extract Token');
             setTxt('labelTokenOutput', 'Extracted Accounts (Col A: Email | Col B: Pass | Col C: Recovery)');
             setTxt('btnTokenCopyAllText', 'Copy All');
             setTxt('btnTokenDownloadCsvText', 'Download CSV');
             setTxt('btnTokenDownloadTxtText', 'Download TXT');
             setTxt('btnTokenClearText', 'Clear');
+            setTxt('btnTokenCopySheetText', 'Copy for Sheet (Col A / B / C)');
             setTxt('labelSmartRawInput', 'Paste VPN / Order / Account Post');
             setTxt('btnSmartFormatText', 'Format');
             setTxt('labelSmartOutput', 'Extracted Email:Password (Tap Line to Copy)');
@@ -3461,14 +3628,14 @@
         }
     }
 
-    function copyCode() {
+    async function copyCode() {
         const codeDisplay = document.getElementById('code-display');
         if (!codeDisplay) return;
         const code = codeDisplay.innerText;
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
 
         if (code !== "000000" && code !== "Error") {
-            navigator.clipboard.writeText(code);
+            await safeCopyToClipboard(code);
             const copyText = document.getElementById('copyText');
             if (copyText) copyText.innerText = lang === 'bn' ? "কপি হয়েছে!" : "Copied!";
             setTimeout(() => { if (copyText) copyText.innerText = lang === 'bn' ? "কোড কপি করুন" : "Copy Code"; }, 1500);
@@ -3529,7 +3696,11 @@
 
     function updateNoteStats() {
         if (!noteArea || !wordCount) return;
-        localStorage.setItem('smart_notepad_data', noteArea.value);
+        try {
+            if (noteArea.value.length <= 500000) {
+                localStorage.setItem('smart_notepad_data', noteArea.value);
+            }
+        } catch (_) {}
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         wordCount.innerText = `${noteArea.value.length} ${lang === 'bn' ? 'অক্ষর' : 'Characters'}`;
     }
@@ -3597,6 +3768,9 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+        setTimeout(() => {
+            try { URL.revokeObjectURL(url); } catch (_) {}
+        }, 1500);
     }
 
     /* Clean First Name & Last Name Only (No middle initials, dots, or numbers) */
@@ -3687,9 +3861,9 @@
         document.getElementById('fakeAvatarImg').src = avatars[Math.floor(Math.random() * avatars.length)];
     }
 
-    function copyFakeText(elementId, btnElement) {
+    async function copyFakeText(elementId, btnElement) {
         const textToCopy = document.getElementById(elementId).innerText;
-        navigator.clipboard.writeText(textToCopy);
+        await safeCopyToClipboard(textToCopy);
         playTapSound(850, 560, 0.08);
 
         const parentBox = btnElement.closest('.field-box');
