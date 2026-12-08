@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fast Mail Shop - 3D 2FA, Fake Identity, Photos, Notepad & Pipe Split</title>
+    <title>Fast Mail Shop - 3D 2FA, Hotmail Code, Fake Identity, Photos & Notepad</title>
     <script src="https://unpkg.com/otpauth/dist/otpauth.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
@@ -262,7 +262,7 @@
 
         .lang-select option { background-color: var(--bg-card); color: var(--text-main); }
 
-        /* 3D Tab Bar */
+        /* 3D Tab Bar (Now 6 Columns with Code Tab) */
         .tab-wrapper {
             width: calc(100% - 32px);
             max-width: 408px;
@@ -270,7 +270,7 @@
             padding: 5px;
             border-radius: 18px;
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(6, 1fr);
             gap: 4px;
             margin-bottom: 15px;
             border: 1.5px solid var(--border-color);
@@ -287,9 +287,9 @@
         .tab-btn {
             border: 1.5px solid transparent;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.2));
-            padding: 7px 2px;
+            padding: 7px 1px;
             border-radius: 12px;
-            font-size: 0.61rem;
+            font-size: 0.57rem;
             font-weight: 800;
             color: var(--text-muted);
             cursor: pointer;
@@ -404,6 +404,88 @@
         .custom-format-textarea { height: 120px; resize: vertical; font-size: 0.82rem; margin-bottom: 10px; white-space: pre; overflow-x: auto; }
         .dotted-output-box { height: 145px; resize: vertical; font-size: 0.82rem; margin-bottom: 10px; white-space: pre-wrap; word-break: break-all; }
         .smart-acct-textarea { height: 132px; resize: vertical; font-size: 0.8rem; margin-bottom: 8px; white-space: pre-wrap; word-break: break-word; }
+
+        /* Hotmail/Outlook OTP Checker Specific Styles */
+        .hotmail-code-results {
+            max-height: 290px;
+            overflow-y: auto;
+            background-color: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: inset 0 3px 7px rgba(24, 35, 37, 0.1), 0 1.5px 0 rgba(255, 255, 255, 0.85);
+        }
+        body.dark-mode .hotmail-code-results { box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.55); }
+
+        .hm-res-card {
+            background: linear-gradient(180deg, var(--bg-card), var(--bg-subcard));
+            border: 1.5px solid var(--border-color);
+            border-radius: 13px;
+            padding: 9px 11px;
+            box-shadow: 0 3px 0 #bfd4d1, 0 5px 10px rgba(34, 62, 66, 0.08);
+            transition: transform 0.15s ease, border-color 0.2s;
+        }
+        body.dark-mode .hm-res-card { box-shadow: 0 3px 0 #091012; }
+        .hm-res-card.success-card { border-left: 4px solid #10b981; }
+        .hm-res-card.error-card { border-left: 4px solid #ef4444; }
+        .hm-res-card.loading-card { border-left: 4px solid var(--primary); }
+
+        .hm-res-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .hm-email-label {
+            font-family: monospace;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: var(--text-main);
+            word-break: break-all;
+        }
+        .hm-status-pill {
+            font-size: 0.62rem;
+            font-weight: 900;
+            padding: 2px 7px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        .hm-pill-ok { background: #d1fae5; color: #065f46; border: 1px solid #34d399; }
+        .hm-pill-err { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
+        .hm-pill-wait { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary); }
+
+        .hm-otp-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-input);
+            border: 1.5px dashed var(--primary);
+            border-radius: 10px;
+            padding: 7px 10px;
+            margin-top: 4px;
+            cursor: pointer;
+        }
+        .hm-otp-box:active { transform: scale(0.98); }
+        .hm-otp-code {
+            font-family: monospace;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--primary-dark-3d);
+        }
+        body.dark-mode .hm-otp-code { color: var(--accent-glow); }
+        .hm-msg-preview {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            line-height: 1.35;
+            word-break: break-word;
+        }
 
         /* Bulk Utility Strip (File Upload + Search Filter + Dedupe) */
         .bulk-utility-row {
@@ -1715,6 +1797,11 @@
             <span id="tabText2fa">2FA Key</span>
         </button>
 
+        <button class="tab-btn" id="tabBtnCode" onclick="switchTab('code')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span id="tabTextCode">Code</span>
+        </button>
+
         <button class="tab-btn" id="tabBtnFake" onclick="switchTab('fake')">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             <span id="tabTextFake">Fake Name</span>
@@ -1774,6 +1861,50 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                     <span id="copyText">Copy Code</span>
                 </button>
+            </div>
+        </div>
+
+        <!-- 1.5. HOTMAIL / OUTLOOK OTP CODE CHECKER -->
+        <div id="sectionCode" class="tab-content">
+            <div class="header-title">
+                <div class="header-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <h2 id="titleHotmailCode">Hotmail / Outlook Code</h2>
+            </div>
+            <p class="sub-desc" id="descHotmailCode">Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to fetch live OTP codes.</p>
+
+            <div class="smart-status-bar">
+                <label class="panel-mini-label" for="hotmailCredInput" id="labelHotmailInput" style="margin-bottom: 0;">Credentials (One Per Line)</label>
+                <span class="account-counter-pill" id="hotmailCounterPill">
+                    <span id="hotmailCountText">0 Lines</span>
+                </span>
+            </div>
+
+            <textarea id="hotmailCredInput" class="smart-acct-textarea" oninput="updateHotmailLineCount()" placeholder="email|password|token|client_id&#10;email|password|token|client_id|recovery@optional.com"></textarea>
+
+            <div class="bulk-utility-row" style="grid-template-columns: auto 1fr;">
+                <button type="button" class="bulk-file-btn" onclick="triggerBulkFileUpload('hotmailCredInput', () => updateHotmailLineCount())">
+                    <span>📂</span>
+                    <span class="lblUploadFile">File</span>
+                </button>
+                <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-align: right;" id="hmSupportedHint">Supports @hotmail, @outlook, @live</span>
+            </div>
+
+            <div class="btn-row">
+                <button type="button" class="action-btn" id="btnFetchHotmailCode" onclick="fetchHotmailOtpCodes()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    <span id="btnGetHotmailCodeText">Get Code</span>
+                </button>
+                <button type="button" class="clear-btn" onclick="clearHotmailCodeChecker()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span id="btnClearHotmailText">Clear</span>
+                </button>
+            </div>
+
+            <label class="panel-mini-label" id="labelHotmailResults">Live OTP Results (Tap Code to Copy)</label>
+            <div id="hotmailCodeResultList" class="hotmail-code-results">
+                <div class="smart-empty-placeholder" id="hotmailEmptyHint">Paste credentials above and click Get Code to extract OTP verification codes from Microsoft inbox.</div>
             </div>
         </div>
 
@@ -2207,7 +2338,7 @@
 
     <div class="site-footer">
         <p class="footer-text" id="footerText">
-            Use <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> 3D tools for 2FA, identity, photos & notes.
+            Use <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> 3D tools for 2FA, Hotmail code, identity, photos & notes.
         </p>
     </div>
 
@@ -2245,6 +2376,7 @@
                 <span class="studio-section-title" id="studioTabQtyTitle">Top Tab Quantity (Toggle Visible Tabs)</span>
                 <div class="tab-toggle-chips">
                     <button type="button" class="chip-toggle-btn" id="chip2fa" onclick="toggleTabVisibility('2fa', this)">2FA</button>
+                    <button type="button" class="chip-toggle-btn" id="chipCode" onclick="toggleTabVisibility('code', this)">Code</button>
                     <button type="button" class="chip-toggle-btn" id="chipFake" onclick="toggleTabVisibility('fake', this)">Fake</button>
                     <button type="button" class="chip-toggle-btn" id="chipPhotos" onclick="toggleTabVisibility('photos', this)">Photos</button>
                     <button type="button" class="chip-toggle-btn" id="chipNote" onclick="toggleTabVisibility('note', this)">Note</button>
@@ -2303,7 +2435,7 @@
     let activeFileTargetId = null;
     let activeFileCallback = null;
 
-    let visibleTabsState = { '2fa': true, fake: true, photos: true, note: true, pipe: true };
+    let visibleTabsState = { '2fa': true, code: true, fake: true, photos: true, note: true, pipe: true };
 
     function openStudioModal() {
         const modal = document.getElementById('colorBtnStudioModal');
@@ -2340,7 +2472,7 @@
     }
 
     function syncTabBarLayout() {
-        const keys = ['2fa', 'fake', 'photos', 'note', 'pipe'];
+        const keys = ['2fa', 'code', 'fake', 'photos', 'note', 'pipe'];
         let visibleTotal = 0;
         let firstVisible = null;
 
@@ -2470,7 +2602,7 @@
         document.body.appendChild(spot);
         setTimeout(() => spot.remove(), 580);
 
-        const interactive = e.target.closest('button, a, select, .gallery-item, .format-option, .smart-line-card');
+        const interactive = e.target.closest('button, a, select, .gallery-item, .format-option, .smart-line-card, .hm-otp-box');
         if (interactive) {
             interactive.classList.add('glow-active-tap');
             setTimeout(() => interactive.classList.remove('glow-active-tap'), 260);
@@ -2479,7 +2611,7 @@
     });
 
     function switchTab(tab) {
-        ['2fa', 'fake', 'photos', 'note', 'pipe'].forEach(t => {
+        ['2fa', 'code', 'fake', 'photos', 'note', 'pipe'].forEach(t => {
             const cap = t.charAt(0).toUpperCase() + t.slice(1);
             const btn = document.getElementById(`tabBtn${cap}`);
             const sec = document.getElementById(`section${cap}`);
@@ -2492,6 +2624,173 @@
         const activeSec = document.getElementById(`section${activeCap}`);
         if (activeBtn) activeBtn.classList.add('active');
         if (activeSec) activeSec.classList.add('active');
+    }
+
+    /* =========================================================================
+       HOTMAIL / OUTLOOK LIVE OTP CODE CHECKER (MailCode API Integration)
+       ========================================================================= */
+
+    function updateHotmailLineCount() {
+        const input = document.getElementById('hotmailCredInput');
+        const countEl = document.getElementById('hotmailCountText');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!input || !countEl) return;
+
+        const lines = input.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        countEl.innerText = lang === 'bn' ? `${lines.length}টি লাইন` : `${lines.length} ${lines.length === 1 ? 'Line' : 'Lines'}`;
+    }
+
+    function parseHotmailCredentialLine(line) {
+        const sep = line.includes('|') ? '|' : (line.includes(':') ? ':' : '\t');
+        const parts = line.split(sep).map(p => p.trim());
+        if (parts.length < 4) return null;
+
+        const payload = {
+            email: parts[0],
+            password: parts[1],
+            refresh_token: parts[2],
+            client_id: parts[3]
+        };
+        if (parts[4]) {
+            payload.recovery_email = parts[4];
+        }
+        return payload;
+    }
+
+    async function fetchHotmailOtpCodes() {
+        const input = document.getElementById('hotmailCredInput');
+        const listEl = document.getElementById('hotmailCodeResultList');
+        const fetchBtn = document.getElementById('btnFetchHotmailCode');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+
+        if (!input || !listEl) return;
+        const lines = input.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+        if (!lines.length) {
+            showThemeAlert(
+                lang === 'bn' ? 'আগে email|password|token|client_id ফরম্যাটে ডেটা পেস্ট করুন!' : 'Please paste your email|password|token|client_id credentials first!',
+                lang === 'bn' ? 'ডেটা প্রয়োজন' : 'Credentials Required'
+            );
+            return;
+        }
+
+        listEl.innerHTML = '';
+        if (fetchBtn) fetchBtn.disabled = true;
+
+        for (let i = 0; i < lines.length; i++) {
+            const rawLine = lines[i];
+            const parsed = parseHotmailCredentialLine(rawLine);
+
+            const card = document.createElement('div');
+            card.className = 'hm-res-card loading-card';
+            listEl.appendChild(card);
+
+            if (!parsed || !parsed.email || !parsed.refresh_token || !parsed.client_id) {
+                card.className = 'hm-res-card error-card';
+                card.innerHTML = `
+                    <div class="hm-res-top">
+                        <span class="hm-email-label">#${i + 1} ${escapeHtmlSafe(rawLine.slice(0, 32))}...</span>
+                        <span class="hm-status-pill hm-pill-err">INVALID FORMAT</span>
+                    </div>
+                    <div class="hm-msg-preview">${lang === 'bn' ? 'সঠিক ফরম্যাট: email|password|token|client_id' : 'Required format: email|password|token|client_id'}</div>
+                `;
+                continue;
+            }
+
+            card.innerHTML = `
+                <div class="hm-res-top">
+                    <span class="hm-email-label">#${i + 1} ${escapeHtmlSafe(parsed.email)}</span>
+                    <span class="hm-status-pill hm-pill-wait">${lang === 'bn' ? 'চেক হচ্ছে...' : 'Checking...'}</span>
+                </div>
+            `;
+
+            try {
+                const response = await fetch('https://code.yamin.bd/api.php?action=fetch', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(parsed)
+                });
+                const data = await response.json();
+
+                if (data && data.status && data.code) {
+                    card.className = 'hm-res-card success-card';
+                    const safeCode = escapeHtmlSafe(String(data.code));
+                    const msgSnippet = Array.isArray(data.messages) && data.messages[0]
+                        ? escapeHtmlSafe(String(data.messages[0]).slice(0, 110))
+                        : (lang === 'bn' ? 'কোড কপি করতে নিচের বক্সে ট্যাপ করুন' : 'Tap code box below to copy OTP');
+
+                    card.innerHTML = `
+                        <div class="hm-res-top">
+                            <span class="hm-email-label">#${i + 1} ${escapeHtmlSafe(parsed.email)}</span>
+                            <span class="hm-status-pill hm-pill-ok">OTP FOUND</span>
+                        </div>
+                        <div class="hm-otp-box" onclick="copyHotmailOtp('${safeCode}', this)">
+                            <span class="hm-otp-code">${safeCode}</span>
+                            <span class="smart-line-badge">${lang === 'bn' ? 'কপি' : 'Copy'}</span>
+                        </div>
+                        <div class="hm-msg-preview">${msgSnippet}</div>
+                    `;
+                } else {
+                    const errCode = (data && (data.error_code || data.message || data.error)) ? String(data.error_code || data.message || data.error) : 'NO CODE / ERROR';
+                    card.className = 'hm-res-card error-card';
+                    card.innerHTML = `
+                        <div class="hm-res-top">
+                            <span class="hm-email-label">#${i + 1} ${escapeHtmlSafe(parsed.email)}</span>
+                            <span class="hm-status-pill hm-pill-err">${escapeHtmlSafe(errCode)}</span>
+                        </div>
+                        <div class="hm-msg-preview">${escapeHtmlSafe(data && data.message ? data.message : (lang === 'bn' ? 'ইনবক্সে কোনো নতুন কোড পাওয়া যায়নি বা টোকেন মেয়াদোত্তীর্ণ।' : 'No OTP found or token/credentials rejected.'))}</div>
+                    `;
+                }
+            } catch (err) {
+                card.className = 'hm-res-card error-card';
+                card.innerHTML = `
+                    <div class="hm-res-top">
+                        <span class="hm-email-label">#${i + 1} ${escapeHtmlSafe(parsed.email)}</span>
+                        <span class="hm-status-pill hm-pill-err">NETWORK / CORS</span>
+                    </div>
+                    <div class="hm-msg-preview">${lang === 'bn' ? 'সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে।' : 'Failed to reach API endpoint (network or CORS restriction).'}</div>
+                `;
+            }
+        }
+
+        if (fetchBtn) fetchBtn.disabled = false;
+        playTapSound(880, 560, 0.09);
+    }
+
+    async function copyHotmailOtp(codeText, boxEl) {
+        await safeCopyToClipboard(codeText);
+        playTapSound(900, 600, 0.08);
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const badge = boxEl ? boxEl.querySelector('.smart-line-badge') : null;
+        if (badge) {
+            badge.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+            badge.style.background = 'linear-gradient(180deg, #22c55e, #16a34a)';
+            setTimeout(() => {
+                badge.innerText = lang === 'bn' ? 'কপি' : 'Copy';
+                badge.style.background = '';
+            }, 1400);
+        }
+    }
+
+    function clearHotmailCodeChecker() {
+        const input = document.getElementById('hotmailCredInput');
+        const listEl = document.getElementById('hotmailCodeResultList');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (input) input.value = '';
+        updateHotmailLineCount();
+        if (listEl) {
+            listEl.innerHTML = `<div class="smart-empty-placeholder">${lang === 'bn' ? 'উপরে ক্রেডেনশিয়াল পেস্ট করে Get Code বাটনে ক্লিক করুন।' : 'Paste credentials above and click Get Code to extract OTP verification codes from Microsoft inbox.'}</div>`;
+        }
+        if (input) input.focus();
+    }
+
+    function escapeHtmlSafe(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
     function switchNoteInterface(mode) {
@@ -3784,10 +4083,18 @@
 
         if (lang === 'bn') {
             setTxt('tabText2fa', '২এফএ কি');
+            setTxt('tabTextCode', 'কোড');
             setTxt('tabTextFake', 'ফেক নেম');
             setTxt('tabTextPhotos', 'ফটোস');
             setTxt('tabTextNote', 'নোটপ্যাড');
             setTxt('tabTextPipe', 'পাইপ শিট');
+            setTxt('titleHotmailCode', 'হটমেইল / আউটলুক কোড');
+            setHtml('descHotmailCode', 'এক বা একাধিক লাইনে <b>email|password|token|client_id</b> পেস্ট করে <b>Get Code</b> বাটনে ক্লিক করলে সরাসরি ওটিপি কোড চলে আসবে।');
+            setTxt('labelHotmailInput', 'ক্রেডেনশিয়ালস (প্রতি লাইনে একটি)');
+            setTxt('hmSupportedHint', '@hotmail, @outlook, @live সাপোর্টেড');
+            setTxt('btnGetHotmailCodeText', 'গেট কোড');
+            setTxt('btnClearHotmailText', 'ক্লিয়ার');
+            setTxt('labelHotmailResults', 'লাইভ ওটিপি ফলাফল (কপি করতে কোডে ট্যাপ করুন)');
             setTxt('studioNavText', 'কালার ও বাটন');
             setTxt('studioModalTitle', 'কালার ও বাটন কোয়ান্টিটি');
             setTxt('studioColorTitle', 'কালার প্যালেট');
@@ -3867,10 +4174,18 @@
             setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a>-এর 3D টুলস ব্যবহার করুন।');
         } else {
             setTxt('tabText2fa', '2FA Key');
+            setTxt('tabTextCode', 'Code');
             setTxt('tabTextFake', 'Fake Name');
             setTxt('tabTextPhotos', 'Photos');
             setTxt('tabTextNote', 'Note');
             setTxt('tabTextPipe', 'Pipe Split');
+            setTxt('titleHotmailCode', 'Hotmail / Outlook Code');
+            setHtml('descHotmailCode', 'Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to fetch live OTP codes.');
+            setTxt('labelHotmailInput', 'Credentials (One Per Line)');
+            setTxt('hmSupportedHint', 'Supports @hotmail, @outlook, @live');
+            setTxt('btnGetHotmailCodeText', 'Get Code');
+            setTxt('btnClearHotmailText', 'Clear');
+            setTxt('labelHotmailResults', 'Live OTP Results (Tap Code to Copy)');
             setTxt('studioNavText', 'UI & Btn');
             setTxt('studioModalTitle', 'Color & Button Quantity');
             setTxt('studioColorTitle', 'Color Palette');
@@ -3947,8 +4262,9 @@
             setTxt('themeAlertOkBtnText', 'OK');
             document.getElementById('secret').placeholder = 'Paste your Secret Key here...';
             document.getElementById('noteArea').placeholder = 'Paste or type your notes here...';
-            setHtml('footerText', 'Use <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> 3D tools for 2FA, identity, photos & notes.');
+            setHtml('footerText', 'Use <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> 3D tools for 2FA, Hotmail code, identity, photos & notes.');
         }
+        updateHotmailLineCount();
         updateNoteStats();
         updateSmartAccountCounter(latestFormattedLines.length);
         renderSmartFormattedList(latestFormattedLines);
@@ -4108,31 +4424,24 @@
 
     function updateNoteStats() {
         if (!noteArea || !wordCount) return;
-        try {
-            if (noteArea.value.length <= 500000) localStorage.setItem('smart_notepad_data', noteArea.value);
-        } catch (_) {}
+        const text = noteArea.value;
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        wordCount.innerText = `${noteArea.value.length} ${lang === 'bn' ? 'অক্ষর' : 'Characters'}`;
+        wordCount.innerText = lang === 'bn' ? `${text.length}টি অক্ষর` : `${text.length} Characters`;
+        try {
+            if (text.length <= 500000) localStorage.setItem('smart_notepad_data', text);
+        } catch (_) {}
     }
 
     function clearNote() {
-        if (!noteArea) return;
-        const text = noteArea.value.trim();
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-
-        if (!text) {
-            showThemeAlert(
-                lang === 'bn' ? 'নোটপ্যাড ইতিমধ্যে খালি রয়েছে!' : 'Notepad is already empty!',
-                lang === 'bn' ? 'নোটপ্যাড খালি' : 'Empty Notepad'
-            );
-            return;
-        }
-        document.getElementById('customConfirmModal').style.display = 'flex';
+        if (!noteArea || !noteArea.value.trim()) return;
+        const confirmModal = document.getElementById('customConfirmModal');
+        if (confirmModal) confirmModal.style.display = 'flex';
     }
 
-    function closeCustomConfirm(isConfirmed) {
-        document.getElementById('customConfirmModal').style.display = 'none';
-        if (isConfirmed && noteArea) {
+    function closeCustomConfirm(confirmed) {
+        const confirmModal = document.getElementById('customConfirmModal');
+        if (confirmModal) confirmModal.style.display = 'none';
+        if (confirmed && noteArea) {
             noteArea.value = '';
             localStorage.removeItem('smart_notepad_data');
             updateNoteStats();
@@ -4142,13 +4451,13 @@
 
     function downloadNoteFile() {
         if (!noteArea) return;
-        const text = noteArea.value.trim();
+        const text = noteArea.value;
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
 
-        if (!text) {
+        if (!text.trim()) {
             showThemeAlert(
-                lang === 'bn' ? 'ডাউনলোড করার আগে নোটপ্যাডে কিছু লিখুন!' : 'Please write something in the notepad before downloading!',
-                lang === 'bn' ? 'নোট পাওয়া যায়নি' : 'Empty Note'
+                lang === 'bn' ? 'ডাউনলোড করার আগে কিছু লিখুন!' : 'Please write or paste some text first!',
+                lang === 'bn' ? 'নোট খালি আছে' : 'Empty Note'
             );
             return;
         }
@@ -4162,11 +4471,19 @@
         } else if (format === 'pdf') {
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
-            doc.text(doc.splitTextToSize(text, 180), 15, 20);
+            const splitText = doc.splitTextToSize(text, 180);
+            let y = 15;
+            doc.setFontSize(11);
+            splitText.forEach(line => {
+                if (y > 280) { doc.addPage(); y = 15; }
+                doc.text(line, 15, y);
+                y += 7;
+            });
             doc.save(`${fileName}.pdf`);
         } else if (format === 'docx') {
-            const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body>";
-            const blob = new Blob(['\ufeff', header + text.replace(/\n/g, "<br>") + "</body></html>"], { type: 'application/msword' });
+            const safeHtml = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+            const docContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body><p style="font-family: Arial; font-size: 12pt;">${safeHtml}</p></body></html>`;
+            const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
             triggerDownload(URL.createObjectURL(blob), `${fileName}.docx`);
         }
     }
@@ -4178,125 +4495,115 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) {} }, 1500);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    const nameDatabase = {
-        american: {
-            male: ["James Smith", "Robert Johnson", "William Brown", "Michael Miller", "David Wilson", "Daniel Taylor", "Matthew Anderson", "Christopher Thomas"],
-            female: ["Mary Davis", "Patricia Wilson", "Rebecca Munsey", "Jennifer Taylor", "Emily Anderson", "Jessica Moore", "Sarah Jackson", "Ashley White"]
-        },
-        british: {
-            male: ["Oliver Clarke", "George Smith", "Harry Davies", "Jack Evans", "Charlie Wright", "Thomas Roberts"],
-            female: ["Olivia Roberts", "Amelia Jones", "Isla Taylor", "Emily Brown", "Sophie Walker", "Grace Edwards"]
-        },
-        australian: {
-            male: ["Lachlan Kelly", "Oliver O'Connor", "Jack Williams", "Noah Ryan", "Ethan Walsh", "Lucas Murphy"],
-            female: ["Charlotte Smith", "Olivia Kelly", "Chloe Mitchell", "Mia Campbell", "Ruby Stewart", "Zoe Collins"]
-        },
-        canadian: {
-            male: ["Liam Tremblay", "Noah Gagnon", "Lucas Roy", "Ethan Bouchard", "Logan Pelletier", "Benjamin Leblanc"],
-            female: ["Emma Gagnon", "Olivia Roy", "Chloe Bouchard", "Sophia Lefebvre", "Hannah Cote", "Mia Gauthier"]
-        },
-        german: {
-            male: ["Maximilian Müller", "Alexander Schmidt", "Lukas Schneider", "Leon Fischer", "Paul Weber", "Jonas Meyer"],
-            female: ["Mia Wagner", "Emma Becker", "Hannah Hoffmann", "Sofia Schäfer", "Anna Koch", "Lina Bauer"]
-        },
-        french: {
-            male: ["Gabriel Martin", "Léo Bernard", "Raphaël Dubois", "Arthur Moreau", "Louis Laurent", "Lucas Simon"],
-            female: ["Jade Durand", "Louise Leroy", "Emma Roux", "Chloé Fournier", "Alice Girard", "Manon Bonnet"]
-        },
-        japanese: {
-            male: ["Hiroshi Tanaka", "Kenji Sato", "Takumi Suzuki", "Ren Takahashi", "Haruto Watanabe", "Kaito Ito"],
-            female: ["Hina Yamamoto", "Yui Nakamura", "Aoi Kobayashi", "Sakura Kato", "Mei Yoshida", "Rin Matsumoto"]
-        },
-        indian: {
-            male: ["Aarav Sharma", "Vivaan Verma", "Rohan Patel", "Aditya Singh", "Arjun Nair", "Kabir Gupta"],
-            female: ["Diya Joshi", "Saanvi Mehta", "Ananya Reddy", "Priya Iyer", "Kavya Menon", "Riya Kapoor"]
-        },
-        bangladeshi: {
-            male: ["Tanvir Rahman", "Rakibul Islam", "Nafis Ahmed", "Tariqul Hasan", "Sajid Hossain", "Mehedi Chowdhury"],
-            female: ["Nusrat Mim", "Sadia Akter", "Farhana Yasmin", "Tania Sultana", "Jannatul Ferdous", "Sumaiya Khan"]
-        }
+    const maleAvatars = [
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=200&q=80"
+    ];
+
+    const femaleAvatars = [
+        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+    ];
+
+    const nameDatasets = {
+        american: { male: ["James Smith", "John Johnson", "Michael Williams", "David Brown", "Robert Jones", "William Miller"], female: ["Mary Davis", "Patricia Garcia", "Jennifer Rodriguez", "Linda Martinez", "Elizabeth Hernandez", "Barbara Lopez"] },
+        british: { male: ["Oliver Taylor", "George Davies", "Harry Evans", "Jack Thomas", "Jacob Roberts", "Charlie Walker"], female: ["Amelia Wright", "Olivia Thompson", "Isla White", "Emily Hughes", "Poppy Edwards", "Ava Green"] },
+        australian: { male: ["Liam Wilson", "Noah Anderson", "Lucas Martin", "Mason Lee", "Ethan Perez", "Logan Harris"], female: ["Charlotte Clark", "Ruby Lewis", "Chloe Robinson", "Grace Young", "Mia Allen", "Zoe King"] },
+        canadian: { male: ["Nathan Tremblay", "Samuel Gagnon", "Gabriel Roy", "Benjamin Cote", "Felix Bouchard", "Alex Gauthier"], female: ["Emma Morin", "Lea Lavoie", "Florence Fortin", "Camille Gagne", "Alice Ouellet", "Juliette Pelletier"] },
+        german: { male: ["Lukas Muller", "Maximilian Schmidt", "Leon Schneider", "Paul Fischer", "Jonas Weber", "Felix Meyer"], female: ["Mia Wagner", "Emma Becker", "Hannah Schulz", "Sofia Hoffmann", "Anna Schafer", "Emilia Koch"] },
+        french: { male: ["Louis Bernard", "Lucas Dubois", "Hugo Moreau", "Gabriel Laurent", "Arthur Simon", "Jules Michel"], female: ["Louise Lefebvre", "Jade Leroy", "Alice Roux", "Chloe David", "Lina Bertrand", "Rose Morel"] },
+        japanese: { male: ["Haruto Sato", "Ren Suzuki", "Yuto Takahashi", "Sora Tanaka", "Kaito Watanabe", "Riku Ito"], female: ["Hina Yamamoto", "Yui Nakamura", "Aoi Kobayashi", "Mio Kato", "Rin Yoshida", "Sakura Yamada"] },
+        indian: { male: ["Aarav Sharma", "Vihaan Verma", "Aditya Gupta", "Sai Patel", "Arjun Reddy", "Rohan Singh"], female: ["Ananya Nair", "Diya Joshi", "Isha Kapoor", "Kavya Iyer", "Meera Malhotra", "Priya Menon"] },
+        bangladeshi: { male: ["Tanvir Ahmed", "Rafiul Islam", "Nayeem Hasan", "Sajid Rahman", "Tariqul Alam", "Mehedi Chowdhury"], female: ["Nusrat Jahan", "Sadia Afrin", "Farhana Akter", "Jannatul Ferdous", "Tahmina Khanam", "Maliha Tabassum"] }
     };
 
-    const avatarPool = {
-        male: [
-            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"
-        ],
-        female: [
-            "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80"
-        ]
+    const countryDatasets = {
+        "United States": { streets: ["1483 Better Street", "4722 Maple Avenue", "819 Oakwood Drive", "305 Pine Street"], cities: [{ city: "Overland Park", state: "Kansas (KS)", zip: "66210", lat: "38.9822", lng: "-94.6708", area: "913" }, { city: "Austin", state: "Texas (TX)", zip: "73301", lat: "30.2672", lng: "-97.7431", area: "512" }, { city: "Seattle", state: "Washington (WA)", zip: "98101", lat: "47.6062", lng: "-122.3321", area: "206" }, { city: "Miami", state: "Florida (FL)", zip: "33101", lat: "25.7617", lng: "-80.1918", area: "305" }], phoneFmt: (a) => `+1 ${a}-555-0${Math.floor(100 + Math.random()*900)}` },
+        "United Kingdom": { streets: ["221B Baker Street", "14 Victoria Road", "88 High Street", "9 King's Cross"], cities: [{ city: "London", state: "Greater London", zip: "SW1A 1AA", lat: "51.5072", lng: "-0.1276", area: "020" }, { city: "Manchester", state: "Greater Manchester", zip: "M1 1AE", lat: "53.4808", lng: "-2.2426", area: "0161" }, { city: "Birmingham", state: "West Midlands", zip: "B1 1BB", lat: "52.4862", lng: "-1.8904", area: "0121" }], phoneFmt: (a) => `+44 ${a} 7946 0${Math.floor(100 + Math.random()*900)}` },
+        "Canada": { streets: ["104 Queen Street", "550 Burrard Street", "721 Yonge Street", "330 Rue Saint-Paul"], cities: [{ city: "Toronto", state: "Ontario (ON)", zip: "M5V 2T6", lat: "43.6532", lng: "-79.3832", area: "416" }, { city: "Vancouver", state: "British Columbia (BC)", zip: "V6C 2B5", lat: "49.2827", lng: "-123.1207", area: "604" }, { city: "Montreal", state: "Quebec (QC)", zip: "H2Y 1Z1", lat: "45.5017", lng: "-73.5673", area: "514" }], phoneFmt: (a) => `+1 ${a}-555-0${Math.floor(100 + Math.random()*900)}` },
+        "Australia": { streets: ["42 Wallaby Way", "110 George Street", "85 Collins Street", "19 Queen Street"], cities: [{ city: "Sydney", state: "New South Wales (NSW)", zip: "2000", lat: "-33.8688", lng: "151.2093", area: "02" }, { city: "Melbourne", state: "Victoria (VIC)", zip: "3000", lat: "-37.8136", lng: "144.9631", area: "03" }, { city: "Brisbane", state: "Queensland (QLD)", zip: "4000", lat: "-27.4705", lng: "153.0260", area: "07" }], phoneFmt: (a) => `+61 ${a} 8010 ${Math.floor(1000 + Math.random()*9000)}` },
+        "Germany": { streets: ["Friedrichstrasse 43", "Hauptstrasse 12", "Bahnhofstrasse 28", "Berliner Allee 9"], cities: [{ city: "Berlin", state: "Berlin", zip: "10115", lat: "52.5200", lng: "13.4050", area: "30" }, { city: "Munich", state: "Bavaria", zip: "80331", lat: "48.1351", lng: "11.5820", area: "89" }, { city: "Hamburg", state: "Hamburg", zip: "20095", lat: "53.5511", lng: "9.9937", area: "40" }], phoneFmt: (a) => `+49 ${a} ${Math.floor(1000000 + Math.random()*9000000)}` },
+        "France": { streets: ["15 Rue de Rivoli", "42 Avenue des Champs", "8 Boulevard Saint-Germain", "27 Rue de la Paix"], cities: [{ city: "Paris", state: "Ile-de-France", zip: "75001", lat: "48.8566", lng: "2.3522", area: "01" }, { city: "Lyon", state: "Auvergne-Rhone-Alpes", zip: "69001", lat: "45.7640", lng: "4.8357", area: "04" }, { city: "Marseille", state: "Provence-Alpes-Cote d'Azur", zip: "13001", lat: "43.2965", lng: "5.3698", area: "04" }], phoneFmt: (a) => `+33 ${a.replace('0','')} ${Math.floor(10 + Math.random()*89)} ${Math.floor(10 + Math.random()*89)} ${Math.floor(10 + Math.random()*89)} ${Math.floor(10 + Math.random()*89)}` },
+        "Japan": { streets: ["1-1-2 Oshiage", "2-4-1 Shibuya", "3-5-8 Ginza", "4-2-9 Shinjuku"], cities: [{ city: "Tokyo", state: "Tokyo", zip: "131-0045", lat: "35.6762", lng: "139.6503", area: "03" }, { city: "Osaka", state: "Osaka", zip: "530-0001", lat: "34.6937", lng: "135.5023", area: "06" }, { city: "Kyoto", state: "Kyoto", zip: "600-8216", lat: "35.0116", lng: "135.7681", area: "075" }], phoneFmt: (a) => `+81 ${a.replace('0','')} ${Math.floor(1000 + Math.random()*9000)} ${Math.floor(1000 + Math.random()*9000)}` },
+        "India": { streets: ["12 MG Road", "45 Linking Road", "88 Park Street", "19 Connaught Place"], cities: [{ city: "Mumbai", state: "Maharashtra", zip: "400001", lat: "19.0760", lng: "72.8777", area: "22" }, { city: "New Delhi", state: "Delhi", zip: "110001", lat: "28.6139", lng: "77.2090", area: "11" }, { city: "Bengaluru", state: "Karnataka", zip: "560001", lat: "12.9716", lng: "77.5946", area: "80" }], phoneFmt: (a) => `+91 ${a} ${Math.floor(10000000 + Math.random()*90000000)}` },
+        "Bangladesh": { streets: ["House 14, Road 7, Dhanmondi", "Plot 22, Gulshan Avenue", "House 9, Sector 4, Uttara", "54 Agrabad C/A"], cities: [{ city: "Dhaka", state: "Dhaka Division", zip: "1205", lat: "23.8103", lng: "90.4125", area: "017" }, { city: "Chattogram", state: "Chattogram Division", zip: "4100", lat: "22.3569", lng: "91.7832", area: "018" }, { city: "Sylhet", state: "Sylhet Division", zip: "3100", lat: "24.8949", lng: "91.8687", area: "019" }], phoneFmt: (a) => `+880 ${a.replace('0','')}${Math.floor(10000000 + Math.random()*90000000)}` }
     };
 
-    const detailedAddressDatabase = {
-        "United States": [{ street: "1483 Better Street", city: "Overland Park", state: "Kansas (KS)", zip: "66210", phone: "+1 913-555-0148", lat: "38.9822", lng: "-94.6708" }],
-        "United Kingdom": [{ street: "12 Baker Street", city: "London", state: "Greater London", zip: "W1U 3BW", phone: "+44 20 7946 0912", lat: "51.5223", lng: "-0.1578" }],
-        "Canada": [{ street: "742 Evergreen Terrace", city: "Toronto", state: "Ontario", zip: "M4W 1A8", phone: "+1 416-555-0177", lat: "43.6532", lng: "-79.3832" }],
-        "Australia": [{ street: "15 Collins Street", city: "Melbourne", state: "Victoria", zip: "3000", phone: "+61 3 9555 0142", lat: "-37.8136", lng: "144.9631" }],
-        "Germany": [{ street: "Hauptstraße 45", city: "Berlin", state: "Berlin", zip: "10117", phone: "+49 30 123456", lat: "52.5200", lng: "13.4050" }],
-        "France": [{ street: "10 Rue de la Paix", city: "Paris", state: "Île-de-France", zip: "75002", phone: "+33 1 40 50 60 70", lat: "48.8688", lng: "2.3314" }],
-        "Japan": [{ street: "2-11-1 Nagata-cho", city: "Tokyo", state: "Chiyoda-ku", zip: "100-0014", phone: "+81 3 5555 0123", lat: "35.6762", lng: "139.6503" }],
-        "India": [{ street: "12 Park Street", city: "Kolkata", state: "West Bengal", zip: "700016", phone: "+91 33 2345 6789", lat: "22.5551", lng: "88.3524" }],
-        "Bangladesh": [{ street: "Station Road, Sadar", city: "Sirajganj", state: "Rajshahi Division", zip: "6700", phone: "+880 1811-987654", lat: "24.4533", lng: "89.7006" }]
-    };
+    const monthsList = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
     function generateFakeIdentity() {
-        const rawGender = document.getElementById('fakeGender').value;
-        const gender = rawGender === 'random' ? (Math.random() > 0.5 ? 'male' : 'female') : rawGender;
-        const nameSet = document.getElementById('fakeNameSet').value;
-        const country = document.getElementById('fakeCountry').value;
+        let gender = document.getElementById('fakeGender').value;
+        const nameSetKey = document.getElementById('fakeNameSet').value;
+        const countryKey = document.getElementById('fakeCountry').value;
 
-        const names = (nameDatabase[nameSet] || nameDatabase['american'])[gender];
-        const addr = (detailedAddressDatabase[country] || detailedAddressDatabase["United States"])[0];
-        const avatars = avatarPool[gender];
+        if (gender === 'random') gender = Math.random() < 0.5 ? 'male' : 'female';
 
-        document.getElementById('resName').innerText = names[Math.floor(Math.random() * names.length)];
-        document.getElementById('resDob').innerText = `${Math.floor(Math.random() * 28) + 1} July 1995`;
-        document.getElementById('resStreet').innerText = addr.street;
-        document.getElementById('resCity').innerText = addr.city;
-        document.getElementById('resState').innerText = addr.state;
-        document.getElementById('resZip').innerText = addr.zip;
-        document.getElementById('resPhone').innerText = addr.phone;
-        document.getElementById('resCountry').innerText = country;
-        document.getElementById('resLat').innerText = addr.lat;
-        document.getElementById('resLng').innerText = addr.lng;
-        document.getElementById('fakeAvatarImg').src = avatars[Math.floor(Math.random() * avatars.length)];
+        const avatarPool = gender === 'male' ? maleAvatars : femaleAvatars;
+        document.getElementById('fakeAvatarImg').src = avatarPool[Math.floor(Math.random() * avatarPool.length)];
+
+        const selectedNameList = nameDatasets[nameSetKey][gender];
+        document.getElementById('resName').innerText = selectedNameList[Math.floor(Math.random() * selectedNameList.length)];
+
+        const day = Math.floor(Math.random() * 28) + 1;
+        const month = monthsList[Math.floor(Math.random() * monthsList.length)];
+        const year = Math.floor(Math.random() * (2004 - 1978 + 1)) + 1978;
+        document.getElementById('resDob').innerText = `${day} ${month} ${year}`;
+
+        const countryData = countryDatasets[countryKey];
+        const street = countryData.streets[Math.floor(Math.random() * countryData.streets.length)];
+        const loc = countryData.cities[Math.floor(Math.random() * countryData.cities.length)];
+        const phone = countryData.phoneFmt(loc.area);
+
+        document.getElementById('resStreet').innerText = street;
+        document.getElementById('resCity').innerText = loc.city;
+        document.getElementById('resState').innerText = loc.state;
+        document.getElementById('resZip').innerText = loc.zip;
+        document.getElementById('resPhone').innerText = phone;
+        document.getElementById('resCountry').innerText = countryKey;
+        document.getElementById('resLat').innerText = loc.lat;
+        document.getElementById('resLng').innerText = loc.lng;
+
+        document.querySelectorAll('.field-box').forEach(box => box.classList.remove('copied-highlight'));
+        document.querySelectorAll('.copy-icon-btn').forEach(btn => {
+            btn.classList.remove('copied-success');
+            btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+        });
+        document.querySelectorAll('.copy-sm-btn').forEach(btn => {
+            btn.classList.remove('copied-success');
+            btn.innerText = "Copy";
+        });
     }
 
     async function copyFakeText(elementId, btnElement) {
-        const textToCopy = document.getElementById(elementId).innerText;
-        await safeCopyToClipboard(textToCopy);
-        playTapSound(850, 560, 0.08);
+        const text = document.getElementById(elementId).innerText;
+        await safeCopyToClipboard(text);
+        const fieldBox = btnElement.closest('.field-box');
 
-        const parentBox = btnElement.closest('.field-box');
-        if (parentBox) parentBox.classList.add('copied-highlight');
+        if (fieldBox) {
+            fieldBox.classList.add('copied-highlight');
+            clearTimeout(fieldBox._highlightTimer);
+            fieldBox._highlightTimer = setTimeout(() => fieldBox.classList.remove('copied-highlight'), 1500);
+        }
 
+        btnElement.classList.add('copied-success');
         if (btnElement.classList.contains('copy-icon-btn')) {
-            if (!btnElement.dataset.origHtml) btnElement.dataset.origHtml = btnElement.innerHTML;
-            btnElement.classList.add('copied-success');
-            btnElement.innerHTML = `<svg class="check-pop-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
-
-            clearTimeout(btnElement._copyTimer);
-            btnElement._copyTimer = setTimeout(() => {
+            btnElement.innerHTML = `<svg class="check-pop-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+            clearTimeout(btnElement._resetTimer);
+            btnElement._resetTimer = setTimeout(() => {
                 btnElement.classList.remove('copied-success');
-                btnElement.innerHTML = btnElement.dataset.origHtml;
-                if (parentBox) parentBox.classList.remove('copied-highlight');
+                btnElement.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
             }, 1500);
         } else {
-            if (!btnElement.dataset.origText) btnElement.dataset.origText = btnElement.innerText;
-            btnElement.classList.add('copied-success');
-            btnElement.innerHTML = `<svg class="check-pop-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied`;
-
-            clearTimeout(btnElement._copyTimer);
-            btnElement._copyTimer = setTimeout(() => {
+            btnElement.innerHTML = `<svg class="check-pop-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied`;
+            clearTimeout(btnElement._resetTimer);
+            btnElement._resetTimer = setTimeout(() => {
                 btnElement.classList.remove('copied-success');
-                btnElement.innerText = btnElement.dataset.origText;
-                if (parentBox) parentBox.classList.remove('copied-highlight');
+                btnElement.innerText = "Copy";
             }, 1500);
         }
     }
