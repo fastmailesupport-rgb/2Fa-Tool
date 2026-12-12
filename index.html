@@ -2141,29 +2141,20 @@
                 </div>
             </section>
 
-            <!-- 4. INSTAGRAM USERNAME CHECKER -->
+            <!-- 4. INSTAGRAM USERNAME CHECKER (FB-STYLE EXACT FORMAT PRESERVATION & GROUPED CARDS) -->
             <section id="sectionIg" class="tab-content">
                 <div class="section-head">
                     <div>
                         <h2 id="titleIgCheck">IG Username Check</h2>
-                        <p class="section-desc" id="descIgCheck">Paste Instagram username(s) (one per line) and run <b>IG Check</b> to verify account availability.</p>
+                        <p class="section-desc" id="descIgCheck">Paste <b>User\tPass\t2FA</b>, <b>User|Pass|2FA</b>, <b>User|Pass|Cookie</b>, or usernames (one per line) and click <b>IG Check</b> — active lines stay in exact format for Google Sheet.</p>
                     </div>
-                    <span class="meta-tag" id="igUserCountText">0 Users</span>
+                    <span class="meta-tag" id="igUserCountText">0 Accounts</span>
                 </div>
 
                 <div class="field-label-row">
-                    <label class="field-label-text" for="igUserInput" id="labelIgInput">Instagram Usernames (One Per Line)</label>
+                    <label class="field-label-text" for="igUserInput" id="labelIgInput">Accounts / Usernames / Cookies (One Per Line)</label>
                 </div>
-                <textarea id="igUserInput" class="app-textarea tall-editor" oninput="updateIgUserCount()" placeholder="instagram&#10;alice&#10;bob"></textarea>
-
-                <div class="utility-bar">
-                    <button type="button" class="btn-soft" onclick="triggerBulkFileUpload('igUserInput', () => updateIgUserCount())">
-                        <svg class="ui-ico"><use href="#ico-upload"></use></svg>
-                        <span>Import File</span>
-                    </button>
-                    <input type="text" id="igFilterInput" class="app-input" placeholder="Filter username / status..." oninput="renderIgCheckResults(latestIgResults)">
-                    <button type="button" class="btn-soft" onclick="dedupeIgUsers()">Dedupe</button>
-                </div>
+                <textarea id="igUserInput" class="app-textarea tall-editor" style="margin-bottom: 14px;" oninput="updateIgUserCount()" placeholder="instagram	pass123	2FAKEY&#10;alice|pass456|sessionid=...;&#10;bob"></textarea>
 
                 <div class="stats-strip">
                     <div class="stat-box total" id="igStatTotal">Total: 0</div>
@@ -2188,7 +2179,7 @@
 
                 <div id="igTurnProgressBox" class="progress-panel">
                     <div class="progress-meta">
-                        <span id="igTurnLabel">Checking Instagram usernames...</span>
+                        <span id="igTurnLabel">Checking Instagram accounts...</span>
                         <span id="igTurnPct">1%</span>
                     </div>
                     <div class="progress-track">
@@ -2199,8 +2190,8 @@
                 <div class="field-label-row">
                     <span class="field-label-text" id="labelIgResults">Username Check Results</span>
                 </div>
-                <div id="igCheckResultList" class="results-feed">
-                    <div class="feed-placeholder" id="igEmptyHint">Paste username(s) above and click IG Check to verify accounts.</div>
+                <div id="igCheckResultList" class="results-feed grouped-results-stack">
+                    <div class="feed-placeholder" id="igEmptyHint">Paste accounts or usernames above and click IG Check to verify accounts.</div>
                 </div>
             </section>
 
@@ -2875,24 +2866,65 @@
     }
 
     /* =========================================================================
-       INSTAGRAM USERNAME CHECKER
+       INSTAGRAM CHECKER (FB-STYLE EXACT FORMAT PRESERVATION & GROUPED CARDS)
        ========================================================================= */
     const IG_API_BASE = 'https://ig.yamin.bd';
 
     function openIgCheckFrom2fa() {
-        switchTab('ig');
+        const secretEl = document.getElementById('secret');
         const igInputEl = document.getElementById('igUserInput');
+        const val = secretEl ? secretEl.value.trim() : '';
+
+        if (val && igInputEl && !igInputEl.value.trim()) {
+            const lines = val.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            if (lines.length > 0) {
+                igInputEl.value = lines.join('\n');
+                updateIgUserCount();
+            }
+        }
+
+        switchTab('ig');
         if (igInputEl && igInputEl.value.trim()) {
             runInstagramUsernameCheck();
         }
     }
 
-    function cleanIgUsername(rawLine) {
+    function extractIgUsernameFromLine(rawLine) {
         let s = String(rawLine || '').trim();
-        s = s.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '');
-        s = s.split(/[/?|:\s]/)[0];
-        s = s.replace(/^@+/, '').trim();
-        return s;
+        if (!s) return '';
+
+        const urlMatch = s.match(/https?:\/\/(?:www\.)?instagram\.com\/([A-Za-z0-9._]+)/i);
+        if (urlMatch && urlMatch[1]) {
+            return urlMatch[1].replace(/^@+/, '').trim();
+        }
+
+        const firstSegment = s.split(/[\t|]/)[0].trim();
+        let u = firstSegment.replace(/^https?:\/\/(?:www\.)?instagram\.com\//i, '');
+        u = u.split(/[/?;\s]/)[0];
+        u = u.replace(/^@+/, '').trim();
+        return u;
+    }
+
+    function parseIgInputEntries(rawText) {
+        const text = String(rawText || '').trim();
+        if (!text) return [];
+
+        const entries = [];
+        const lines = text.split(/\r?\n/);
+
+        for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line) continue;
+
+            // Preserve exact full line (User\tPass\t2FA, User|Pass|2FA, User|Pass|Cookie, etc.)
+            // and extract username solely for checking
+            const username = extractIgUsernameFromLine(line);
+            if (username) {
+                entries.push({ raw: line, username });
+            }
+        }
+
+        return entries;
     }
 
     function updateIgUserCount() {
@@ -2900,27 +2932,8 @@
         const countEl = document.getElementById('igUserCountText');
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!input || !countEl) return;
-        const users = input.value.split(/\r?\n/).map(cleanIgUsername).filter(Boolean);
-        countEl.innerText = lang === 'bn' ? `${users.length}টি ইউজার` : `${users.length} ${users.length === 1 ? 'User' : 'Users'}`;
-    }
-
-    function dedupeIgUsers() {
-        const input = document.getElementById('igUserInput');
-        if (!input || !input.value.trim()) return;
-        const seen = new Set();
-        const unique = [];
-        input.value.split(/\r?\n/).forEach(l => {
-            const u = cleanIgUsername(l);
-            if (u) {
-                const key = u.toLowerCase();
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    unique.push(u);
-                }
-            }
-        });
-        input.value = unique.join('\n');
-        updateIgUserCount();
+        const entries = parseIgInputEntries(input.value);
+        countEl.innerText = lang === 'bn' ? `${entries.length}টি অ্যাকাউন্ট` : `${entries.length} ${entries.length === 1 ? 'Account' : 'Accounts'}`;
     }
 
     function updateIgStats(results) {
@@ -2938,9 +2951,14 @@
         if (dEl) dEl.innerText = lang === 'bn' ? `নেই/ডেড: ${dead}` : `Not Found: ${dead}`;
     }
 
-    function interpretIgApiItem(fallbackUser, data) {
+    function interpretIgApiItem(entryOrFallback, data) {
+        const rawLine = typeof entryOrFallback === 'string' ? entryOrFallback : (entryOrFallback?.raw || '');
+        const fallbackUser = typeof entryOrFallback === 'object' && entryOrFallback?.username
+            ? entryOrFallback.username
+            : extractIgUsernameFromLine(rawLine);
+
         const obj = (data && typeof data === 'object') ? data : {};
-        const username = String(obj.username || obj.user || obj.handle || fallbackUser || '').trim();
+        const apiUsername = String(obj.username || obj.user || obj.handle || '').trim();
         const rawStr = typeof data === 'string' ? data : JSON.stringify(obj);
 
         const statusVal = String(obj.status ?? obj.state ?? obj.result ?? '').toLowerCase();
@@ -3010,7 +3028,8 @@
             : (isActive === true ? 'Public account found.' : 'No public account with this username.');
 
         return {
-            username: username || fallbackUser,
+            raw: rawLine || apiUsername || fallbackUser,
+            username: fallbackUser || apiUsername,
             isActive: isActive === true ? true : false,
             detail
         };
@@ -3021,49 +3040,96 @@
         updateIgStats(latestIgResults);
 
         const listEl = document.getElementById('igCheckResultList');
-        const filterEl = document.getElementById('igFilterInput');
-        const query = (filterEl ? filterEl.value : '').trim().toLowerCase();
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!listEl) return;
 
         listEl.innerHTML = '';
 
-        const filtered = query
-            ? latestIgResults.filter(it => {
-                const stateLabel = it.isActive === true ? 'active live exists' : 'not found dead die';
-                return String(it.username).toLowerCase().includes(query) ||
-                    String(it.detail).toLowerCase().includes(query) ||
-                    stateLabel.includes(query);
-            })
-            : latestIgResults;
-
-        if (!filtered.length) {
-            listEl.innerHTML = `<div class="feed-placeholder">${lang === 'bn' ? 'উপরে ইউজারনেম পেস্ট করে IG Check বাটনে ক্লিক করুন।' : 'Paste username(s) above and click IG Check to verify accounts.'}</div>`;
+        if (!latestIgResults.length) {
+            listEl.innerHTML = `<div class="feed-placeholder">${lang === 'bn' ? 'উপরে অ্যাকাউন্ট/ইউজারনেম পেস্ট করে IG Check বাটনে ক্লিক করুন।' : 'Paste accounts or usernames above and click IG Check to verify accounts.'}</div>`;
             return;
         }
 
-        filtered.forEach((item, idx) => {
-            const row = document.createElement('div');
-            row.className = 'feed-row';
-            const isOk = item.isActive === true;
-            const badgeText = isOk ? 'ACTIVE' : 'NOT FOUND';
-            const badgeClass = isOk ? 'ok' : 'err';
+        // Preserve exact original user format (User\tPass\t2FA, User|Pass|2FA, User|Pass|Cookie, etc.)
+        const extractedValues = latestIgResults.map(it => it.raw || it.username).filter(Boolean);
+        const activeValues = latestIgResults.filter(it => it.isActive === true).map(it => it.raw || it.username).filter(Boolean);
+        const notFoundValues = latestIgResults.filter(it => it.isActive === false).map(it => it.raw || it.username).filter(Boolean);
 
-            row.innerHTML = `
-                <div class="feed-row-main">
-                    <span class="row-index">#${idx + 1}</span>
-                    <div style="min-width:0; flex:1;">
-                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                            <span class="row-text">@${escapeHtmlSafe(item.username)}</span>
-                            <span class="status-tag ${badgeClass}">${badgeText}</span>
-                        </div>
-                        <div class="row-sub">${escapeHtmlSafe(item.detail)}</div>
+        const groups = [
+            {
+                id: 'igGroupExtracted',
+                label: lang === 'bn' ? 'Extracted' : 'Extracted',
+                count: extractedValues.length,
+                values: extractedValues,
+                iconHref: '#ico-funnel',
+                iconColor: '#0284c7',
+                emptyText: lang === 'bn' ? 'কোনো অ্যাকাউন্ট পাওয়া যায়নি।' : 'No extracted accounts.'
+            },
+            {
+                id: 'igGroupActive',
+                label: lang === 'bn' ? 'Active' : 'Active',
+                count: activeValues.length,
+                values: activeValues,
+                iconHref: '#ico-check-circle',
+                iconColor: '#059669',
+                emptyText: lang === 'bn' ? 'কোনো Active অ্যাকাউন্ট নেই।' : 'No active accounts found.'
+            },
+            {
+                id: 'igGroupNotFound',
+                label: lang === 'bn' ? 'Not Found' : 'Not Found',
+                count: notFoundValues.length,
+                values: notFoundValues,
+                iconHref: '#ico-x-circle',
+                iconColor: '#dc2626',
+                emptyText: lang === 'bn' ? 'কোনো Not Found অ্যাকাউন্ট নেই।' : 'No not found accounts.'
+            }
+        ];
+
+        groups.forEach(grp => {
+            const card = document.createElement('div');
+            card.className = 'result-group-card';
+
+            const listContentHtml = grp.values.length
+                ? grp.values.map(v => `<div class="result-group-line">${escapeHtmlSafe(v)}</div>`).join('')
+                : `<div class="result-group-empty">${escapeHtmlSafe(grp.emptyText)}</div>`;
+
+            card.innerHTML = `
+                <div class="result-group-head">
+                    <div class="result-group-title-wrap">
+                        <svg style="width:17px;height:17px;color:${grp.iconColor};flex-shrink:0;"><use href="${grp.iconHref}"></use></svg>
+                        <span class="result-group-label">${escapeHtmlSafe(grp.label)}</span>
+                        <span class="result-group-badge">${grp.count}</span>
                     </div>
+                    <button type="button" class="btn-copy-inline" onclick="copyIgGroupValues('${grp.id}', this)">
+                        ${renderCopyIconHtml()}
+                        <span>${lang === 'bn' ? 'কপি' : 'Copy'}</span>
+                    </button>
                 </div>
-                <button type="button" class="btn-copy-inline" onclick="copyIgSingleItem('${escapeJsSingleQuote(item.username)}', this)">${renderCopyIconHtml()}<span>${lang === 'bn' ? 'কপি' : 'Copy'}</span></button>
+                <div class="result-group-list-box" id="${grp.id}">${listContentHtml}</div>
             `;
-            listEl.appendChild(row);
+
+            listEl.appendChild(card);
         });
+    }
+
+    async function copyIgGroupValues(boxId, btnEl) {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        const lines = Array.from(box.querySelectorAll('.result-group-line'))
+            .map(d => d.textContent)
+            .filter(Boolean);
+        if (!lines.length) return;
+
+        await safeCopyToClipboard(lines.join('\n'));
+        playCopyHitEffect(btnEl);
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (btnEl) {
+            const labelEl = btnEl.querySelector('span') || btnEl;
+            const orig = labelEl.innerText;
+            labelEl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+            btnEl.classList.add('copied');
+            setTimeout(() => { labelEl.innerText = orig; btnEl.classList.remove('copied'); }, 1400);
+        }
     }
 
     async function pollIgJobUntilDone(jobId, listEl, lang, basePctStart, basePctEnd) {
@@ -3077,7 +3143,7 @@
 
             const jobStatus = String(data?.status || data?.state || '').toLowerCase();
             if (listEl) {
-                listEl.innerHTML = `<div class="feed-row"><span class="row-text">${lang === 'bn' ? 'যাচাই চলছে...' : 'Verifying usernames...'}</span><span class="status-tag wait">${Math.round(stepPct)}%</span></div>`;
+                listEl.innerHTML = `<div class="feed-row"><span class="row-text">${lang === 'bn' ? 'যাচাই চলছে...' : 'Verifying accounts...'}</span><span class="status-tag wait">${Math.round(stepPct)}%</span></div>`;
             }
 
             const isDone = jobStatus === 'done' || jobStatus === 'completed' || jobStatus === 'finished' || Array.isArray(data?.results) || Array.isArray(data?.data);
@@ -3096,20 +3162,20 @@
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!input || !listEl) return;
 
-        const users = input.value.split(/\r?\n/).map(cleanIgUsername).filter(Boolean);
-        if (!users.length) return;
+        const entries = parseIgInputEntries(input.value);
+        if (!entries.length) return;
 
         if (btn) btn.disabled = true;
         setTurnLineProgress('ig', 5, lang === 'bn' ? 'চেক শুরু হচ্ছে...' : 'Starting IG check...');
-        listEl.innerHTML = `<div class="feed-row"><span class="row-text">${lang === 'bn' ? 'ইউজারনেম চেক চলছে...' : 'Checking Instagram usernames...'}</span><span class="status-tag wait">5%</span></div>`;
+        listEl.innerHTML = `<div class="feed-row"><span class="row-text">${lang === 'bn' ? 'অ্যাকাউন্ট চেক চলছে...' : 'Checking Instagram accounts...'}</span><span class="status-tag wait">5%</span></div>`;
 
         const collected = [];
 
         try {
-            if (users.length === 1) {
-                const singleUser = users[0];
-                setTurnLineProgress('ig', 35, lang === 'bn' ? `@${singleUser} চেক হচ্ছে...` : `Checking @${singleUser}...`);
-                const resp = await fetch(`${IG_API_BASE}/api/check?username=${encodeURIComponent(singleUser)}`);
+            if (entries.length === 1) {
+                const singleEntry = entries[0];
+                setTurnLineProgress('ig', 35, lang === 'bn' ? `@${singleEntry.username} চেক হচ্ছে...` : `Checking @${singleEntry.username}...`);
+                const resp = await fetch(`${IG_API_BASE}/api/check?username=${encodeURIComponent(singleEntry.username)}`);
                 let data = await resp.json();
 
                 const jobId = data?.job_id || data?.jobId || data?.id;
@@ -3120,13 +3186,14 @@
                 }
 
                 const itemData = data?.result || data?.data || data;
-                collected.push(interpretIgApiItem(singleUser, itemData));
+                collected.push(interpretIgApiItem(singleEntry, itemData));
             } else {
-                setTurnLineProgress('ig', 25, lang === 'bn' ? `${users.length}টি ইউজারনেম পাঠানো হচ্ছে...` : `Submitting ${users.length} usernames...`);
+                const usernames = entries.map(e => e.username);
+                setTurnLineProgress('ig', 25, lang === 'bn' ? `${entries.length}টি অ্যাকাউন্ট পাঠানো হচ্ছে...` : `Submitting ${entries.length} accounts...`);
                 const resp = await fetch(`${IG_API_BASE}/api/check-batch`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ usernames: users })
+                    body: JSON.stringify({ usernames })
                 });
                 let data = await resp.json();
 
@@ -3139,21 +3206,21 @@
 
                 const arr = Array.isArray(data) ? data : (Array.isArray(data?.results) ? data.results : (Array.isArray(data?.data) ? data.data : null));
 
-                if (arr && arr.length === users.length) {
-                    for (let j = 0; j < users.length; j++) collected.push(interpretIgApiItem(users[j], arr[j]));
+                if (arr && arr.length === entries.length) {
+                    for (let j = 0; j < entries.length; j++) collected.push(interpretIgApiItem(entries[j], arr[j]));
                 } else if (arr && arr.length > 0) {
-                    for (let j = 0; j < users.length; j++) {
-                        const matched = arr.find(x => String(x?.username || x?.user || '').toLowerCase() === users[j].toLowerCase());
-                        collected.push(interpretIgApiItem(users[j], matched || { username: users[j], status: 'not_found', message: 'No public account with this username.' }));
+                    for (let j = 0; j < entries.length; j++) {
+                        const matched = arr.find(x => String(x?.username || x?.user || '').toLowerCase() === entries[j].username.toLowerCase());
+                        collected.push(interpretIgApiItem(entries[j], matched || { username: entries[j].username, status: 'not_found', message: 'No public account with this username.' }));
                     }
                 } else if (data && typeof data === 'object') {
-                    for (let j = 0; j < users.length; j++) {
-                        const mapVal = data[users[j]] || data[users[j].toLowerCase()] || data;
-                        collected.push(interpretIgApiItem(users[j], typeof mapVal === 'object' ? mapVal : { status: mapVal }));
+                    for (let j = 0; j < entries.length; j++) {
+                        const mapVal = data[entries[j].username] || data[entries[j].username.toLowerCase()] || data;
+                        collected.push(interpretIgApiItem(entries[j], typeof mapVal === 'object' ? mapVal : { status: mapVal }));
                     }
                 } else {
-                    for (let j = 0; j < users.length; j++) {
-                        collected.push({ username: users[j], isActive: false, detail: 'No public account with this username.' });
+                    for (let j = 0; j < entries.length; j++) {
+                        collected.push({ raw: entries[j].raw, username: entries[j].username, isActive: false, detail: 'No public account with this username.' });
                     }
                 }
             }
@@ -3170,22 +3237,9 @@
         if (btn) btn.disabled = false;
     }
 
-    async function copyIgSingleItem(val, btnEl) {
-        await safeCopyToClipboard(val);
-        playCopyHitEffect(btnEl);
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (btnEl) {
-            const labelEl = btnEl.querySelector('span') || btnEl;
-            const orig = labelEl.innerText;
-            labelEl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
-            btnEl.classList.add('copied');
-            setTimeout(() => { labelEl.innerText = orig; btnEl.classList.remove('copied'); }, 1400);
-        }
-    }
-
     async function copyAllActiveIgUsers(btnEl) {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const activeItems = latestIgResults.filter(r => r.isActive === true).map(r => r.username);
+        const activeItems = latestIgResults.filter(r => r.isActive === true).map(r => r.raw || r.username);
         if (!activeItems.length) return;
         await safeCopyToClipboard(activeItems.join('\n'));
         playCopyHitEffect(btnEl);
@@ -3202,9 +3256,7 @@
     function clearIgChecker(btnEl) {
         playDeleteHitEffect(btnEl || document.getElementById('btnClearIgAction'));
         const input = document.getElementById('igUserInput');
-        const filter = document.getElementById('igFilterInput');
         if (input) input.value = '';
-        if (filter) filter.value = '';
         latestIgResults = [];
         const box = document.getElementById('igTurnProgressBox');
         if (box) box.classList.remove('active');
@@ -3248,8 +3300,6 @@
             const line = rawLine.trim();
             if (!line) continue;
 
-            // Keep the full original line (e.g. UID\tPass\t2FA or UID|Pass|Cookie)
-            // and extract UID solely for API checking
             const cUserMatch = line.match(/c_user=(\d+)/i);
             if (cUserMatch) {
                 entries.push({ raw: line, uid: cUserMatch[1] });
@@ -3381,7 +3431,6 @@
             return;
         }
 
-        // Preserve exact original user format (UID|Pass|2FA, UID\tPass\t2FA, UID|Pass|Cookie, etc.)
         const extractedValues = latestFbResults.map(it => it.raw || it.uid).filter(Boolean);
         const liveValues = latestFbResults.filter(it => it.isLive === true).map(it => it.raw || it.uid).filter(Boolean);
         const deadValues = latestFbResults.filter(it => it.isLive === false).map(it => it.raw || it.uid).filter(Boolean);
@@ -5219,54 +5268,28 @@
         playCopyHitEffect(btnEl || document.getElementById('btnCopy2faCode'));
         const orig = copyTextEl.innerText;
         if (btnEl) btnEl.classList.add('copied');
-        copyTextEl.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
+        copyTextEl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
         setTimeout(() => {
             if (btnEl) btnEl.classList.remove('copied');
             copyTextEl.innerText = orig;
         }, 1500);
     }
 
+    /* =========================================================================
+       NOTE & FILE DOWNLOADS
+       ========================================================================= */
     function updateNoteStats() {
-        const noteArea = document.getElementById('noteArea');
-        const wordCount = document.getElementById('wordCount');
+        const text = document.getElementById('noteArea').value;
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!noteArea || !wordCount) return;
-        const text = noteArea.value;
-        localStorage.setItem('saved_note_text', text);
-        wordCount.innerText = lang === 'bn' ? `${text.length}টি অক্ষর` : `${text.length} Characters`;
+        const el = document.getElementById('wordCount');
+        if (!el) return;
+        el.innerText = lang === 'bn' ? `${text.length}টি অক্ষর` : `${text.length} Characters`;
     }
 
     function clearNote(btnEl) {
         playDeleteHitEffect(btnEl || document.getElementById('btnClearNoteAction'));
-        const noteArea = document.getElementById('noteArea');
-        noteArea.value = '';
-        localStorage.removeItem('saved_note_text');
+        document.getElementById('noteArea').value = '';
         updateNoteStats();
-        noteArea.focus();
-    }
-
-    function downloadNoteFile() {
-        const content = document.getElementById('noteArea').value;
-        if (!content.trim()) return;
-        const format = document.querySelector('input[name="fileFormat"]:checked').value;
-        const dateStr = new Date().toISOString().slice(0, 10);
-
-        if (format === 'txt') {
-            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-            triggerDownload(URL.createObjectURL(blob), `Note_${dateStr}.txt`);
-        } else if (format === 'pdf') {
-            if (!window.jspdf || !window.jspdf.jsPDF) return;
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            const lines = doc.splitTextToSize(content, 180);
-            doc.text(lines, 15, 20);
-            doc.save(`Note_${dateStr}.pdf`);
-        } else if (format === 'docx') {
-            const safeHtml = content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
-            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body>${safeHtml}</body></html>`;
-            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
-            triggerDownload(URL.createObjectURL(blob), `Note_${dateStr}.doc`);
-        }
     }
 
     function triggerDownload(url, filename) {
@@ -5279,243 +5302,281 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    function downloadNoteFile() {
+        const text = document.getElementById('noteArea').value;
+        if (!text.trim()) return;
+        const format = document.querySelector('input[name="fileFormat"]:checked').value;
+        const dateStr = new Date().toISOString().slice(0, 10);
+
+        if (format === 'txt') {
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            triggerDownload(URL.createObjectURL(blob), `Note_${dateStr}.txt`);
+        } else if (format === 'pdf') {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            doc.setFontSize(12);
+            doc.text(doc.splitTextToSize(text, 180), 15, 20);
+            doc.save(`Note_${dateStr}.pdf`);
+        } else if (format === 'docx') {
+            const paragraphs = text.split('\n').map(line => `<w:p><w:r><w:t xml:space="preserve">${escapeXml(line)}</w:t></w:r></w:p>`).join('');
+            const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paragraphs}</w:body></w:document>`;
+            triggerDownload(createZipFromSingleXml('word/document.xml', docXml), `Note_${dateStr}.docx`);
+        }
+    }
+
+    function escapeXml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+
+    function createZipFromSingleXml(filename, xmlContent) {
+        const encoder = new TextEncoder();
+        const fileData = encoder.encode(xmlContent);
+        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+        const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+        const entries = [
+            { name: '[Content_Types].xml', data: encoder.encode(contentTypesXml) },
+            { name: '_rels/.rels', data: encoder.encode(relsXml) },
+            { name: filename, data: fileData }
+        ];
+        const parts = [];
+        const centralDir = [];
+        let offset = 0;
+
+        entries.forEach(entry => {
+            const nameBytes = encoder.encode(entry.name);
+            const crc = crc32(entry.data);
+            const localHeader = new Uint8Array(30 + nameBytes.length);
+            const lv = new DataView(localHeader.buffer);
+            lv.setUint32(0, 0x04034b50, true);
+            lv.setUint16(4, 20, true);
+            lv.setUint32(14, crc, true);
+            lv.setUint32(18, entry.data.length, true);
+            lv.setUint32(22, entry.data.length, true);
+            lv.setUint16(26, nameBytes.length, true);
+            localHeader.set(nameBytes, 30);
+            parts.push(localHeader, entry.data);
+
+            const cdHeader = new Uint8Array(46 + nameBytes.length);
+            const cv = new DataView(cdHeader.buffer);
+            cv.setUint32(0, 0x02014b50, true);
+            cv.setUint16(4, 20, true);
+            cv.setUint16(6, 20, true);
+            cv.setUint32(16, crc, true);
+            cv.setUint32(20, entry.data.length, true);
+            cv.setUint32(24, entry.data.length, true);
+            cv.setUint16(28, nameBytes.length, true);
+            cv.setUint32(42, offset, true);
+            cdHeader.set(nameBytes, 46);
+            centralDir.push(cdHeader);
+            offset += localHeader.length + entry.data.length;
+        });
+
+        const cdSize = centralDir.reduce((s, b) => s + b.length, 0);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, entries.length, true);
+        ev.setUint16(10, entries.length, true);
+        ev.setUint32(12, cdSize, true);
+        ev.setUint32(16, offset, true);
+
+        return URL.createObjectURL(new Blob([...parts, ...centralDir, eocd], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
+    }
+
+    const crcTable = (() => {
+        const t = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+            let c = n;
+            for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+            t[n] = c >>> 0;
+        }
+        return t;
+    })();
+
+    function crc32(bytes) {
+        let crc = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+        return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    /* =========================================================================
+       DARK MODE & LANGUAGE
+       ========================================================================= */
     function toggleDarkMode() {
         document.body.classList.toggle('dark-mode');
         const isDark = document.body.classList.contains('dark-mode');
-        localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
-        const moonIcon = document.getElementById('moonIcon');
-        if (moonIcon) moonIcon.innerText = isDark ? '☀️' : '🌙';
+        document.getElementById('moonIcon').innerText = isDark ? '☀️' : '🌙';
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
     }
 
     function changeLanguage() {
         const lang = document.getElementById('langSelect').value;
-        localStorage.setItem('siteLanguage', lang);
+        localStorage.setItem('lang', lang);
 
-        const setText = (id, val) => {
-            const el = document.getElementById(id);
-            if (el) el.innerText = val;
+        const t = {
+            en: {
+                tabTextCode: "Mail OTP", tabText2fa: "2FA Key", tabTextFb: "FB Check", tabTextIg: "IG Check", tabTextFake: "Fake Name", tabTextNote: "Note",
+                titleHotmailCode: "Hotmail / Outlook Code",
+                descHotmailCode: "Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to copy email, read OTP, and view messages.",
+                labelHotmailInput: "Credentials (One Per Line)",
+                btnGetHotmailCodeText: "Get Code", btnClearHotmailText: "Clear",
+                labelHotmailResults: "Latest Code & Inbox",
+                title2fa: "2FA Secret Key", desc2fa: "Enter a Base32 secret key and click Get Code to generate a live 6-digit authenticator token.",
+                btn2fa: "Get Code", btnClear: "Clear", activeTokenText: "Active Token", copyText: "Copy Code",
+                btn2faFbCheckText: "FB Check", btn2faIgCheckText: "IG Check",
+                titleFbCheck: "FB UID Live Check",
+                descFbCheck: "Paste <b>UID\\tPass\\t2FA</b>, <b>UID|Pass|2FA</b>, <b>UID|Pass|Cookie</b>, or <b>c_user=...</b> lines and click <b>FB Check</b> — live lines stay in exact format for Google Sheet.",
+                labelFbInput: "Accounts / UIDs / Cookies (One Per Line)",
+                btnFbCheckText: "FB Check", btnCopyLiveFbText: "Copy Live", btnClearFbText: "Clear", labelFbResults: "Verification Results",
+                titleIgCheck: "IG Username Check",
+                descIgCheck: "Paste <b>User\\tPass\\t2FA</b>, <b>User|Pass|2FA</b>, <b>User|Pass|Cookie</b>, or usernames (one per line) and click <b>IG Check</b> — active lines stay in exact format for Google Sheet.",
+                labelIgInput: "Accounts / Usernames / Cookies (One Per Line)",
+                btnIgCheckText: "IG Check", btnCopyActiveIgText: "Copy Active", btnClearIgText: "Clear", labelIgResults: "Username Check Results",
+                titleFake: "Fake Identity Generator", descFake: "Generate clean profile records, dates of birth, and addresses for testing.",
+                labelGender: "Gender", labelNameSet: "Name Set", labelCountry: "Country",
+                btnGenerateFake: "Generate Identity", resIdentityTitle: "Profile Record", resLabelName: "Full Name", resLabelDob: "Date of Birth",
+                titleNote: "Smart Notepad", txtModeLabel: "Text", fmtModeLabel: "Post", smartFmtTabLabel: "Format", tokenExtTabLabel: "Tokens", pipeSplitTabLabel: "Pipe Split",
+                descNote: "Write or paste notes and export as TXT, PDF, or DOCX.", formatLabel: "Select File Format:",
+                btnDownload: "Download", btnClearNote: "Clear",
+                descFormatInterface: "Paste columns from Google Sheet and click <b>Post</b> to remove inner spaces and join with <b>:</b>.",
+                labelCredRawInput: "Paste Data Here (Sheet Columns Supported)", btnPostLabel: "Post",
+                labelCredCleanOutput: "Posted Output", btnCopyFormat: "Copy", btnDownloadFormat: "Download", btnDeleteFormat: "Delete",
+                descSmartExtractor: "Paste order messages or account posts and click <b>Format All</b> to extract <b>mail:password</b> lines.",
+                labelSmartRawInput: "Paste Order / Account Post", btnSmartFormatText: "Format All", labelSmartOutput: "Extracted Email:Password",
+                btnSmartCopyAllText: "Copy All", btnSmartDownloadText: "Download", btnSmartClearText: "Clear",
+                descTokenExtractor: "Paste Hotmail/Outlook tokens to extract rows into <b>Col A: Email</b>, <b>Col B: Password</b> & <b>Col C: Recovery</b>.",
+                labelTokenRawInput: "Paste Hotmail / Outlook Tokens", btnRunTokenExtractText: "Extract All Tokens", labelTokenOutput: "Extracted Accounts (Col A | Col B | Col C)",
+                btnTokenCopyAllText: "Copy All", btnTokenDownloadCsvText: "Download CSV", btnTokenDownloadTxtText: "Download TXT", btnTokenClearText: "Clear",
+                btnTokenCopySheetText: "Copy for Sheet (Col A / B / C)",
+                descPipe: "Paste accounts separated by <b>|</b> to split every row into <b>Col A, Col B, Col C...</b> for CSV or Google Sheet.",
+                labelPipeRawInput: "Paste Pipe (|) Separated Data", btnRunPipeSplitText: "Split All Rows (A, B, C...)", labelPipePreview: "Column Grid Preview (Tap Cell to Copy)",
+                btnPipeDownloadCsvText: "Download CSV", btnPipeClearText: "Clear", btnPipeCopySheetText: "Copy for Google Sheet (Col A, B, C...)",
+                footerText: '<a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> workspace suite for Mail OTP, 2FA, FB Check, IG Check, identity & notes.'
+            },
+            bn: {
+                tabTextCode: "মেইল OTP", tabText2fa: "2FA কী", tabTextFb: "FB চেক", tabTextIg: "IG চেক", tabTextFake: "ফেক নাম", tabTextNote: "নোট",
+                titleHotmailCode: "হটমেইল / আউটলুক কোড",
+                descHotmailCode: "<b>email|password|token|client_id</b> ফরম্যাটে এক বা একাধিক লাইন পেস্ট করে <b>Get Code</b> চাপুন।",
+                labelHotmailInput: "ক্রেডেনশিয়াল (প্রতি লাইনে একটি)",
+                btnGetHotmailCodeText: "Get Code", btnClearHotmailText: "মুছুন",
+                labelHotmailResults: "লেটেস্ট কোড ও ইনবক্স",
+                title2fa: "2FA সিক্রেট কী", desc2fa: "Base32 সিক্রেট কী দিয়ে Get Code চাপলে ৬ ডিজিটের কোড তৈরি হবে।",
+                btn2fa: "Get Code", btnClear: "মুছুন", activeTokenText: "বর্তমান কোড", copyText: "কপি করুন",
+                btn2faFbCheckText: "FB চেক", btn2faIgCheckText: "IG চেক",
+                titleFbCheck: "FB UID লাইভ চেক",
+                descFbCheck: "<b>UID\\tPass\\t2FA</b>, <b>UID|Pass|2FA</b>, <b>UID|Pass|Cookie</b> বা <b>c_user=...</b> পেস্ট করে <b>FB Check</b> চাপুন — লাইভ লাইনগুলো অরিজিনাল ফরম্যাটেই থাকবে।",
+                labelFbInput: "অ্যাকাউন্ট / UID / কুকিজ (প্রতি লাইনে একটি)",
+                btnFbCheckText: "FB চেক", btnCopyLiveFbText: "লাইভ কপি", btnClearFbText: "মুছুন", labelFbResults: "ভেরিফিকেশন রেজাল্ট",
+                titleIgCheck: "IG ইউজারনেম চেক",
+                descIgCheck: "<b>User\\tPass\\t2FA</b>, <b>User|Pass|2FA</b>, <b>User|Pass|Cookie</b> বা ইউজারনেম পেস্ট করে <b>IG Check</b> চাপুন — অ্যাক্টিভ লাইনগুলো অরিজিনাল ফরম্যাটেই থাকবে।",
+                labelIgInput: "অ্যাকাউন্ট / ইউজারনেম / কুকিজ (প্রতি লাইনে একটি)",
+                btnIgCheckText: "IG চেক", btnCopyActiveIgText: "অ্যাক্টিভ কপি", btnClearIgText: "মুছুন", labelIgResults: "ইউজারনেম চেক রেজাল্ট",
+                titleFake: "ফেক আইডেন্টিটি জেনারেটর", descFake: "টেস্টিংয়ের জন্য প্রোফাইল তথ্য, জন্মতারিখ ও ঠিকানা তৈরি করুন।",
+                labelGender: "লিঙ্গ", labelNameSet: "নামের ধরণ", labelCountry: "দেশ",
+                btnGenerateFake: "তথ্য তৈরি করুন", resIdentityTitle: "প্রোফাইল রেকর্ড", resLabelName: "পুরো নাম", resLabelDob: "জন্মতারিখ",
+                titleNote: "স্মার্ট নোটপ্যাড", txtModeLabel: "টেক্সট", fmtModeLabel: "পোস্ট", smartFmtTabLabel: "ফরম্যাট", tokenExtTabLabel: "টোকেন", pipeSplitTabLabel: "পাইপ স্প্লিট",
+                descNote: "নোট লিখে TXT, PDF বা DOCX হিসেবে ডাউনলোড করুন।", formatLabel: "ফাইল ফরম্যাট নির্বাচন করুন:",
+                btnDownload: "ডাউনলোড", btnClearNote: "মুছুন",
+                descFormatInterface: "গুগল শিট থেকে কলাম পেস্ট করে <b>Post</b> চাপুন — ভেতরের স্পেস মুছে <b>:</b> দিয়ে যুক্ত হবে।",
+                labelCredRawInput: "এখানে ডাটা পেস্ট করুন (শিটের কলাম সাপোর্টেড)", btnPostLabel: "Post",
+                labelCredCleanOutput: "পোস্টেড আউটপুট", btnCopyFormat: "কপি", btnDownloadFormat: "ডাউনলোড", btnDeleteFormat: "ডিলিট",
+                descSmartExtractor: "অর্ডার মেসেজ বা অ্যাকাউন্ট পোস্ট পেস্ট করে <b>Format All</b> চাপুন।",
+                labelSmartRawInput: "অর্ডার / অ্যাকাউন্ট পোস্ট পেস্ট করুন", btnSmartFormatText: "Format All", labelSmartOutput: "বের করা Email:Password",
+                btnSmartCopyAllText: "সব কপি", btnSmartDownloadText: "ডাউনলোড", btnSmartClearText: "মুছুন",
+                descTokenExtractor: "হটমেইল/আউটলুক টোকেন পেস্ট করে <b>Col A: Email</b>, <b>Col B: Password</b> ও <b>Col C: Recovery</b> বের করুন।",
+                labelTokenRawInput: "হটমেইল / আউটলুক টোকেন পেস্ট করুন", btnRunTokenExtractText: "সব টোকেন বের করুন", labelTokenOutput: "বের করা অ্যাকাউন্ট (Col A | Col B | Col C)",
+                btnTokenCopyAllText: "সব কপি", btnTokenDownloadCsvText: "CSV ডাউনলোড", btnTokenDownloadTxtText: "TXT ডাউনলোড", btnTokenClearText: "মুছুন",
+                btnTokenCopySheetText: "শিটে পেস্ট করার জন্য কপি (Col A / B / C)",
+                descPipe: "<b>|</b> চিহ্ন দিয়ে আলাদা করা অ্যাকাউন্ট পেস্ট করে <b>Col A, Col B, Col C...</b> কলামে ভাগ করুন।",
+                labelPipeRawInput: "পাইপ (|) দিয়ে আলাদা করা ডাটা পেস্ট করুন", btnRunPipeSplitText: "সব সারি ভাগ করুন (A, B, C...)", labelPipePreview: "কলাম গ্রিড প্রিভিউ (কপিতে সেলে চাপুন)",
+                btnPipeDownloadCsvText: "CSV ডাউনলোড", btnPipeClearText: "মুছুন", btnPipeCopySheetText: "গুগল শিটে পেস্ট করার জন্য কপি (Col A, B, C...)",
+                footerText: '<a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> ওয়ার্কস্পেস স্যুট — মেইল OTP, 2FA, FB চেক, IG চেক, ফেক তথ্য ও নোট।'
+            }
         };
 
-        if (lang === 'bn') {
-            setText('tabTextCode', 'মেইল ওটিপি');
-            setText('tabText2fa', '২এফএ কি');
-            setText('tabTextFb', 'এফবি চেক');
-            setText('tabTextIg', 'আইজি চেক');
-            setText('tabTextFake', 'ফেইক নাম');
-            setText('tabTextNote', 'নোট');
+        const d = t[lang] || t.en;
+        Object.keys(d).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = d[id];
+        });
 
-            setText('titleHotmailCode', 'হটমেইল / আউটলুক কোড');
-            setText('btnGetHotmailCodeText', 'কোড নিন');
-            setText('btnClearHotmailText', 'ক্লিয়ার');
-            setText('labelHotmailResults', 'সর্বশেষ কোড ও ইনবক্স');
-
-            setText('title2fa', '২এফএ সিক্রেট কি');
-            setText('desc2fa', 'Base32 সিক্রেট কি লিখে Get Code চাপুন এবং ৬ ডিজিটের কোড পান।');
-            setText('btn2fa', 'কোড নিন');
-            setText('btn2faFbCheckText', 'এফবি চেক');
-            setText('btn2faIgCheckText', 'আইজি চেক');
-            setText('btnClear', 'ক্লিয়ার');
-            setText('activeTokenText', 'সক্রিয় কোড');
-            setText('copyText', 'কোড কপি');
-
-            setText('titleFbCheck', 'এফবি ইউআইডি লাইভ চেক');
-            setText('descFbCheck', 'UID\\tPass\\t2FA, UID|Pass|2FA, UID|Pass|Cookie বা c_user=... লাইন পেস্ট করে FB Check চাপুন — লাইভ অ্যাকাউন্ট হুবহু ওই ফরম্যাটেই থাকবে।');
-            setText('labelFbInput', 'অ্যাকাউন্ট / UID / কুকিজ (প্রতি লাইনে একটি)');
-            setText('btnFbCheckText', 'এফবি চেক');
-            setText('btnCopyLiveFbText', 'লাইভ কপি');
-            setText('btnClearFbText', 'ক্লিয়ার');
-            setText('labelFbResults', 'যাচাইয়ের ফলাফল');
-
-            setText('titleIgCheck', 'আইজি ইউজারনেম চেক');
-            setText('descIgCheck', 'ইনস্টাগ্রাম ইউজারনেম (প্রতি লাইনে একটি) লিখে IG Check চাপুন।');
-            setText('labelIgInput', 'ইনস্টাগ্রাম ইউজারনেম (প্রতি লাইনে একটি)');
-            setText('btnIgCheckText', 'আইজি চেক');
-            setText('btnCopyActiveIgText', 'অ্যাক্টিভ কপি');
-            setText('btnClearIgText', 'ক্লিয়ার');
-            setText('labelIgResults', 'ইউজারনেম চেক ফলাফল');
-
-            setText('titleFake', 'ফেইক আইডেন্টিটি জেনারেটর');
-            setText('descFake', 'টেস্টিংয়ের জন্য নাম, জন্মতারিখ ও ঠিকানা তৈরি করুন।');
-            setText('resIdentityTitle', 'প্রোফাইল রেকর্ড');
-            setText('labelGender', 'লিঙ্গ');
-            setText('labelNameSet', 'নামের ধরন');
-            setText('labelCountry', 'দেশ');
-            setText('btnGenerateFake', 'আইডেন্টিটি তৈরি করুন');
-            setText('resLabelName', 'পুরো নাম');
-            setText('resLabelDob', 'জন্মতারিখ');
-
-            setText('titleNote', 'স্মার্ট নোটপ্যাড');
-            setText('txtModeLabel', 'টেক্সট');
-            setText('fmtModeLabel', 'পোস্ট');
-            setText('smartFmtTabLabel', 'ফরম্যাট');
-            setText('tokenExtTabLabel', 'টোকেন');
-            setText('pipeSplitTabLabel', 'পাইপ স্প্লিট');
-            setText('descNote', 'নোট লিখুন এবং TXT, PDF অথবা DOCX ফাইলে ডাউনলোড করুন।');
-            setText('formatLabel', 'ফাইলের ধরন নির্বাচন করুন:');
-            setText('btnDownload', 'ডাউনলোড');
-            setText('btnClearNote', 'ক্লিয়ার');
-
-            setText('descFormatInterface', 'Google Sheet থেকে কলাম পেস্ট করে Post চাপুন — ভেতরের স্পেস সরে : দিয়ে যুক্ত হবে।');
-            setText('labelCredRawInput', 'ডাটা পেস্ট করুন (শিটের কলাম সাপোর্টেড)');
-            setText('btnPostLabel', 'পোস্ট');
-            setText('labelCredCleanOutput', 'পোস্টকৃত আউটপুট');
-            setText('btnCopyFormat', 'কপি');
-            setText('btnDownloadFormat', 'ডাউনলোড');
-            setText('btnDeleteFormat', 'ডিলিট');
-        } else {
-            setText('tabTextCode', 'Mail OTP');
-            setText('tabText2fa', '2FA Key');
-            setText('tabTextFb', 'FB Check');
-            setText('tabTextIg', 'IG Check');
-            setText('tabTextFake', 'Fake Name');
-            setText('tabTextNote', 'Note');
-
-            setText('titleHotmailCode', 'Hotmail / Outlook Code');
-            setText('btnGetHotmailCodeText', 'Get Code');
-            setText('btnClearHotmailText', 'Clear');
-            setText('labelHotmailResults', 'Latest Code & Inbox');
-
-            setText('title2fa', '2FA Secret Key');
-            setText('desc2fa', 'Enter a Base32 secret key and click Get Code to generate a live 6-digit authenticator token.');
-            setText('btn2fa', 'Get Code');
-            setText('btn2faFbCheckText', 'FB Check');
-            setText('btn2faIgCheckText', 'IG Check');
-            setText('btnClear', 'Clear');
-            setText('activeTokenText', 'Active Token');
-            setText('copyText', 'Copy Code');
-
-            setText('titleFbCheck', 'FB UID Live Check');
-            setText('descFbCheck', 'Paste UID\\tPass\\t2FA, UID|Pass|2FA, UID|Pass|Cookie, or c_user=... lines and click FB Check — live lines stay in exact format for Google Sheet.');
-            setText('labelFbInput', 'Accounts / UIDs / Cookies (One Per Line)');
-            setText('btnFbCheckText', 'FB Check');
-            setText('btnCopyLiveFbText', 'Copy Live');
-            setText('btnClearFbText', 'Clear');
-            setText('labelFbResults', 'Verification Results');
-
-            setText('titleIgCheck', 'IG Username Check');
-            setText('descIgCheck', 'Paste Instagram username(s) (one per line) and run IG Check to verify account availability.');
-            setText('labelIgInput', 'Instagram Usernames (One Per Line)');
-            setText('btnIgCheckText', 'IG Check');
-            setText('btnCopyActiveIgText', 'Copy Active');
-            setText('btnClearIgText', 'Clear');
-            setText('labelIgResults', 'Username Check Results');
-
-            setText('titleFake', 'Fake Identity Generator');
-            setText('descFake', 'Generate clean profile records, dates of birth, and addresses for testing.');
-            setText('resIdentityTitle', 'Profile Record');
-            setText('labelGender', 'Gender');
-            setText('labelNameSet', 'Name Set');
-            setText('labelCountry', 'Country');
-            setText('btnGenerateFake', 'Generate Identity');
-            setText('resLabelName', 'Full Name');
-            setText('resLabelDob', 'Date of Birth');
-
-            setText('titleNote', 'Smart Notepad');
-            setText('txtModeLabel', 'Text');
-            setText('fmtModeLabel', 'Post');
-            setText('smartFmtTabLabel', 'Format');
-            setText('tokenExtTabLabel', 'Tokens');
-            setText('pipeSplitTabLabel', 'Pipe Split');
-            setText('descNote', 'Write or paste notes and export as TXT, PDF, or DOCX.');
-            setText('formatLabel', 'Select File Format:');
-            setText('btnDownload', 'Download');
-            setText('btnClearNote', 'Clear');
-
-            setText('descFormatInterface', 'Paste columns from Google Sheet and click Post to remove inner spaces and join with :.');
-            setText('labelCredRawInput', 'Paste Data Here (Sheet Columns Supported)');
-            setText('btnPostLabel', 'Post');
-            setText('labelCredCleanOutput', 'Posted Output');
-            setText('btnCopyFormat', 'Copy');
-            setText('btnDownloadFormat', 'Download');
-            setText('btnDeleteFormat', 'Delete');
-        }
-
-        updateSepToggleButtonUI();
+        updateNoteStats();
         updateHotmailLineCount();
         updateFbUidCount();
         updateIgUserCount();
-        updateNoteStats();
-        renderFbCheckResults(latestFbResults);
-        renderIgCheckResults(latestIgResults);
-    }
-
-    let currentUsers = 26204;
-    function updateUserCount() {
-        const el = document.getElementById('active-users');
-        if (!el) return;
-        const delta = Math.floor(Math.random() * 9) - 4;
-        currentUsers = Math.max(25800, Math.min(26900, currentUsers + delta));
-        el.innerText = currentUsers;
+        updateSepToggleButtonUI();
+        updateSmartAccountCounter(latestFormattedLines.length);
+        updateTokenCounter(latestExtractedTokens.length);
+        updatePipeRowCounter(latestPipeRows.length);
+        if (latestFbResults.length) renderFbCheckResults(latestFbResults);
+        if (latestIgResults.length) renderIgCheckResults(latestIgResults);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('moonIcon').innerText = '☀️';
+        }
         const savedSound = localStorage.getItem('fms_tap_sound');
         if (savedSound === '0') tapSoundEnabled = false;
         updateSoundIconUI();
-
-        if (localStorage.getItem('darkMode') === 'enabled') {
-            document.body.classList.add('dark-mode');
-            const m = document.getElementById('moonIcon');
-            if (m) m.innerText = '☀️';
-        }
-
-        const savedLang = localStorage.getItem('siteLanguage');
-        if (savedLang) {
-            const ls = document.getElementById('langSelect');
-            if (ls) ls.value = savedLang;
-        }
 
         const savedSep = localStorage.getItem('fms_middle_symbol');
         if (savedSep === '0') middleSymbolEnabled = false;
         updateSepToggleButtonUI();
 
-        const savedNote = localStorage.getItem('saved_note_text');
-        if (savedNote !== null) {
-            const na = document.getElementById('noteArea');
-            if (na) na.value = savedNote;
-        }
+        const savedLang = localStorage.getItem('lang') || 'en';
+        document.getElementById('langSelect').value = savedLang;
+        changeLanguage();
 
-        const savedCredRaw = localStorage.getItem('cred_raw_input');
-        const savedCredClean = localStorage.getItem('cred_clean_formatted');
-        if (savedCredRaw !== null) {
-            const rEl = document.getElementById('credRawInput');
-            if (rEl) rEl.value = savedCredRaw;
-        }
-        if (savedCredClean !== null) {
-            const cEl = document.getElementById('credCleanOutput');
-            if (cEl) cEl.value = savedCredClean;
-        }
+        const savedRaw = localStorage.getItem('cred_raw_input');
+        const savedClean = localStorage.getItem('cred_clean_formatted');
+        if (savedRaw) document.getElementById('credRawInput').value = savedRaw;
+        if (savedClean) document.getElementById('credCleanOutput').value = savedClean;
+        else if (savedRaw) postFormattedData(true);
 
         const savedSmartRaw = localStorage.getItem('smart_acct_raw');
+        const savedSmartFormatted = localStorage.getItem('smart_acct_formatted');
         if (savedSmartRaw) {
-            const sRawEl = document.getElementById('smartAcctRawInput');
-            if (sRawEl) sRawEl.value = savedSmartRaw;
-            const { formattedLines, warnings } = parseAllVpnAndAccountPosts(savedSmartRaw);
-            renderSmartFormattedList(formattedLines);
-            updateSmartAccountCounter(formattedLines.length);
-            showSmartWarning(warnings);
+            document.getElementById('smartAcctRawInput').value = savedSmartRaw;
+            if (savedSmartFormatted) {
+                try {
+                    const arr = JSON.parse(savedSmartFormatted);
+                    if (Array.isArray(arr) && arr.length > 0) {
+                        renderSmartFormattedList(arr);
+                        updateSmartAccountCounter(arr.length);
+                    } else runSmartAccountFormatter(true);
+                } catch (_) { runSmartAccountFormatter(true); }
+            } else runSmartAccountFormatter(true);
         }
 
         const savedTokenRaw = localStorage.getItem('hotmail_token_raw');
+        const savedTokenExtracted = localStorage.getItem('hotmail_token_extracted');
         if (savedTokenRaw) {
-            const tRawEl = document.getElementById('tokenRawInput');
-            if (tRawEl) tRawEl.value = savedTokenRaw;
-            const extracted = parseHotmailOutlookTokens(savedTokenRaw);
-            renderExtractedTokenList(extracted);
-            updateTokenCounter(extracted.length);
+            document.getElementById('tokenRawInput').value = savedTokenRaw;
+            if (savedTokenExtracted) {
+                try {
+                    const tArr = JSON.parse(savedTokenExtracted);
+                    if (Array.isArray(tArr) && tArr.length > 0) {
+                        renderExtractedTokenList(tArr);
+                        updateTokenCounter(tArr.length);
+                    } else runHotmailTokenExtractor(true);
+                } catch (_) { runHotmailTokenExtractor(true); }
+            } else runHotmailTokenExtractor(true);
         }
 
         const savedPipeRaw = localStorage.getItem('pipe_splitter_raw');
         if (savedPipeRaw) {
-            const pRawEl = document.getElementById('pipeRawInput');
-            if (pRawEl) pRawEl.value = savedPipeRaw;
-            const { rows, maxCols } = parsePipeLines(savedPipeRaw);
-            renderPipeColumnTable(rows, maxCols);
-            updatePipeRowCounter(rows.length);
+            document.getElementById('pipeRawInput').value = savedPipeRaw;
+            runPipeColumnSplitter(true);
         }
 
-        changeLanguage();
-        setInterval(updateUserCount, 3000);
+        let baseUsers = 26204;
+        const usersEl = document.getElementById('active-users');
+        setInterval(() => {
+            baseUsers += Math.floor(Math.random() * 5) - 2;
+            if (usersEl) usersEl.innerText = String(baseUsers);
+        }, 4500);
     });
 </script>
 </body>
