@@ -153,7 +153,7 @@
         /* Top Navbar (3D Pills) */
         .navbar {
             width: 100%;
-            max-width: 440px;
+            max-width: 460px;
             padding: 14px 16px 8px 16px;
             display: flex;
             justify-content: space-between;
@@ -253,12 +253,12 @@
         /* 3D Tab Bar */
         .tab-wrapper {
             width: calc(100% - 32px);
-            max-width: 420px;
+            max-width: 440px;
             background-color: var(--tab-bg);
             padding: 5px;
             border-radius: 14px;
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(6, 1fr);
             gap: 4px;
             margin: 10px 0 16px 0;
             border: 1px solid var(--border-color);
@@ -271,7 +271,7 @@
             background: transparent;
             padding: 8px 2px;
             border-radius: 10px;
-            font-size: 0.68rem;
+            font-size: 0.65rem;
             font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
@@ -310,7 +310,7 @@
             border-radius: 18px;
             box-shadow: var(--card-shadow-3d);
             width: calc(100% - 32px);
-            max-width: 420px;
+            max-width: 440px;
             border: 1px solid var(--border-color);
             border-bottom: 5px solid var(--border-bottom-3d);
         }
@@ -393,7 +393,7 @@
         .dotted-output-box { height: 135px; resize: vertical; font-size: 0.8rem; margin-bottom: 10px; white-space: pre-wrap; word-break: break-all; }
         .smart-acct-textarea { height: 125px; resize: vertical; font-size: 0.78rem; margin-bottom: 8px; white-space: pre-wrap; word-break: break-word; }
 
-        /* Hotmail / Outlook OTP & FB Checker Results */
+        /* Hotmail / Outlook OTP & Social Checker Results */
         .hotmail-code-results {
             max-height: 280px;
             overflow-y: auto;
@@ -713,25 +713,25 @@
             width: 34px;
         }
 
-        .btn-row { display: flex; gap: 7px; margin-bottom: 1.15rem; flex-wrap: wrap; }
+        .btn-row { display: flex; gap: 6px; margin-bottom: 1.15rem; flex-wrap: wrap; }
 
         /* 3D Primary & Secondary Action Buttons */
         .action-btn {
             flex: 1;
-            min-width: 96px;
+            min-width: 90px;
             background-color: var(--primary);
             color: #ffffff;
             border: 1px solid var(--primary-dark);
             border-bottom: 4px solid var(--primary-dark);
-            padding: 10px 10px;
+            padding: 10px 9px;
             border-radius: 11px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             box-shadow: var(--btn-shadow-3d);
             white-space: nowrap;
         }
@@ -748,15 +748,15 @@
             color: var(--primary);
             border: 1px solid var(--primary);
             border-bottom: 4px solid var(--primary);
-            padding: 10px 11px;
+            padding: 10px 9px;
             border-radius: 11px;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 4px;
             white-space: nowrap;
         }
 
@@ -770,9 +770,9 @@
             color: #dc2626;
             border: 1px solid #fca5a5;
             border-bottom: 4px solid #ef4444;
-            padding: 10px 12px;
+            padding: 10px 10px;
             border-radius: 11px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             display: flex;
@@ -1346,7 +1346,7 @@
 
         .site-footer {
             width: calc(100% - 32px);
-            max-width: 420px;
+            max-width: 440px;
             margin-top: 14px;
             padding: 10px 12px;
             background-color: var(--bg-card);
@@ -1577,7 +1577,7 @@
 
             <button class="nav-pill" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-key-pop'); openStudioModal()" id="studioNavBtn" title="Color & Tab Quantity">
                 <span class="anim-icon" style="color: var(--primary);">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 </span>
                 <span id="studioNavText">Theme</span>
             </button>
@@ -1630,6 +1630,13 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </span>
             <span id="tabTextFb">FB Check</span>
+        </button>
+
+        <button class="tab-btn" id="tabBtnIg" onclick="switchTab('ig')">
+            <span class="anim-icon" id="iconTabIg">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </span>
+            <span id="tabTextIg">IG Check</span>
         </button>
 
         <button class="tab-btn" id="tabBtnFake" onclick="switchTab('fake')">
@@ -1695,7 +1702,7 @@
             </div>
         </div>
 
-        <!-- 2. 2FA KEY GENERATOR (INCLUDES DIRECT FB CHECK BUTTON) -->
+        <!-- 2. 2FA KEY GENERATOR (INCLUDES DIRECT FB CHECK & IG CHECK BUTTONS) -->
         <div id="section2fa" class="tab-content">
             <div class="header-title">
                 <div class="header-icon" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-key-pop')">
@@ -1705,7 +1712,7 @@
                 </div>
                 <h2 id="title2fa">2FA Secret Key</h2>
             </div>
-            <p class="sub-desc" id="desc2fa">Enter your Base32 secret key and click Get Code to generate your live 2FA token, or tap FB Check.</p>
+            <p class="sub-desc" id="desc2fa">Enter your Base32 secret key and click Get Code to generate your live 2FA token, or tap FB Check / IG Check.</p>
 
             <textarea id="secret" placeholder="Paste your Secret Key here..."></textarea>
 
@@ -1717,8 +1724,12 @@
                     <span id="btn2fa">Get Code</span>
                 </button>
                 <button type="button" class="fb-shortcut-btn" id="btn2faFbCheck" onclick="openFbCheckFrom2fa()">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                     <span id="btn2faFbCheckText">FB Check</span>
+                </button>
+                <button type="button" class="fb-shortcut-btn" id="btn2faIgCheck" onclick="openIgCheckFrom2fa()">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path></svg>
+                    <span id="btn2faIgCheckText">IG Check</span>
                 </button>
                 <button type="button" class="clear-btn" onclick="clear2FA()">
                     <span id="btnClear">Clear</span>
@@ -1801,7 +1812,65 @@
             </div>
         </div>
 
-        <!-- 4. FAKE NAME GENERATOR -->
+        <!-- 4. INSTAGRAM USERNAME CHECKER (ig.yamin.bd API + /api/job/JOB_ID polling) -->
+        <div id="sectionIg" class="tab-content">
+            <div class="header-title">
+                <div class="header-icon" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-user-pop')">
+                    <span class="anim-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </span>
+                </div>
+                <h2 id="titleIgCheck">IG Username Check</h2>
+            </div>
+            <p class="sub-desc" id="descIgCheck">Paste Instagram username(s) (one per line) and tap <b>IG Check</b> via <b>ig.yamin.bd</b> (supports single, batch & 202 job polling).</p>
+
+            <div class="smart-status-bar">
+                <label class="panel-mini-label" for="igUserInput" id="labelIgInput" style="margin-bottom: 0;">Instagram Usernames (One Per Line)</label>
+                <span class="account-counter-pill" id="igUserCounterPill">
+                    <span id="igUserCountText">0 Users</span>
+                </span>
+            </div>
+
+            <textarea id="igUserInput" class="smart-acct-textarea" oninput="updateIgUserCount()" placeholder="instagram&#10;alice&#10;bob"></textarea>
+
+            <div class="bulk-utility-row">
+                <button type="button" class="bulk-file-btn" onclick="triggerBulkFileUpload('igUserInput', () => updateIgUserCount())">
+                    <span class="lblUploadFile">File</span>
+                </button>
+                <input type="text" id="igFilterInput" class="bulk-filter-input" placeholder="Filter username / status..." oninput="renderIgCheckResults(latestIgResults)">
+                <button type="button" class="bulk-dedupe-btn" onclick="dedupeIgUsers()">
+                    <span class="lblDedupe">Dedupe</span>
+                </button>
+            </div>
+
+            <div class="fb-stats-bar">
+                <div class="fb-stat-pill fb-stat-total" id="igStatTotal">Total: 0</div>
+                <div class="fb-stat-pill fb-stat-live" id="igStatLive">Active: 0</div>
+                <div class="fb-stat-pill fb-stat-dead" id="igStatDead">Not Found: 0</div>
+            </div>
+
+            <div class="btn-row">
+                <button type="button" class="action-btn" id="btnRunIgCheck" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-user-pop'); runInstagramUsernameCheck()">
+                    <span class="anim-icon">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path></svg>
+                    </span>
+                    <span id="btnIgCheckText">IG Check</span>
+                </button>
+                <button type="button" class="fb-shortcut-btn" id="btnCopyActiveIg" onclick="copyAllActiveIgUsers(this)">
+                    <span id="btnCopyActiveIgText">Copy Active</span>
+                </button>
+                <button type="button" class="clear-btn" onclick="clearIgChecker()">
+                    <span id="btnClearIgText">Clear</span>
+                </button>
+            </div>
+
+            <label class="panel-mini-label" id="labelIgResults">IG Check Results (Tap Username to Copy)</label>
+            <div id="igCheckResultList" class="hotmail-code-results">
+                <div class="smart-empty-placeholder" id="igEmptyHint">Paste username(s) above and click IG Check to check via ig.yamin.bd.</div>
+            </div>
+        </div>
+
+        <!-- 5. FAKE NAME GENERATOR -->
         <div id="sectionFake" class="tab-content">
             <div class="header-title">
                 <div class="header-icon" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-user-pop')">
@@ -1933,7 +2002,7 @@
             </div>
         </div>
 
-        <!-- 5. NOTEPAD (CONTAINS NOTE + FORMAT & POST + FORMAT + TOKEN EXTRACTOR + PIPE SPLIT) -->
+        <!-- 6. NOTEPAD (CONTAINS NOTE + FORMAT & POST + FORMAT + TOKEN EXTRACTOR + PIPE SPLIT) -->
         <div id="sectionNote" class="tab-content">
             <div class="header-title">
                 <div class="header-icon" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-note-pop')">
@@ -2192,7 +2261,7 @@
 
     <div class="site-footer">
         <p class="footer-text" id="footerText">
-            <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, identity & notes.
+            <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, IG Check, identity & notes.
         </p>
     </div>
 
@@ -2225,6 +2294,7 @@
                     <button type="button" class="chip-toggle-btn" id="chipCode" onclick="toggleTabVisibility('code', this)">Mail OTP</button>
                     <button type="button" class="chip-toggle-btn" id="chip2fa" onclick="toggleTabVisibility('2fa', this)">2FA Key</button>
                     <button type="button" class="chip-toggle-btn" id="chipFb" onclick="toggleTabVisibility('fb', this)">FB Check</button>
+                    <button type="button" class="chip-toggle-btn" id="chipIg" onclick="toggleTabVisibility('ig', this)">IG Check</button>
                     <button type="button" class="chip-toggle-btn" id="chipFake" onclick="toggleTabVisibility('fake', this)">Fake Name</button>
                     <button type="button" class="chip-toggle-btn" id="chipNote" onclick="toggleTabVisibility('note', this)">Note</button>
                 </div>
@@ -2369,7 +2439,7 @@
             return;
         }
 
-        if (target.closest('.copy-btn, .copy-icon-btn, .copy-sm-btn, .hm-otp-box, .smart-line-card, .pipe-col-table td, .fmt-btn-copy, .smart-btn-copy-all, .token-btn-sheet, #btnCopyLiveFb')) {
+        if (target.closest('.copy-btn, .copy-icon-btn, .copy-sm-btn, .hm-otp-box, .smart-line-card, .pipe-col-table td, .fmt-btn-copy, .smart-btn-copy-all, .token-btn-sheet, #btnCopyLiveFb, #btnCopyActiveIg')) {
             playSoftTapSound('copy');
             return;
         }
@@ -2384,11 +2454,12 @@
     let latestPipeRows = [];
     let latestPipeMaxCols = 0;
     let latestFbResults = [];
+    let latestIgResults = [];
 
     let activeFileTargetId = null;
     let activeFileCallback = null;
 
-    let visibleTabsState = { code: true, '2fa': true, fb: true, fake: true, note: true };
+    let visibleTabsState = { code: true, '2fa': true, fb: true, ig: true, fake: true, note: true };
 
     function triggerIconMotion(iconEl, animClass) {
         if (!iconEl) return;
@@ -2432,7 +2503,7 @@
     }
 
     function syncTabBarLayout() {
-        const keys = ['code', '2fa', 'fb', 'fake', 'note'];
+        const keys = ['code', '2fa', 'fb', 'ig', 'fake', 'note'];
         let visibleTotal = 0;
         let firstVisible = null;
 
@@ -2519,7 +2590,7 @@
     }
 
     function switchTab(tab) {
-        ['code', '2fa', 'fb', 'fake', 'note'].forEach(t => {
+        ['code', '2fa', 'fb', 'ig', 'fake', 'note'].forEach(t => {
             const cap = t.charAt(0).toUpperCase() + t.slice(1);
             const btn = document.getElementById(`tabBtn${cap}`);
             const sec = document.getElementById(`section${cap}`);
@@ -2537,12 +2608,308 @@
             code: { iconId: 'iconTabCode', cls: 'anim-mail-pop' },
             '2fa': { iconId: 'iconTab2fa', cls: 'anim-key-pop' },
             fb: { iconId: 'iconTabFb', cls: 'anim-user-pop' },
+            ig: { iconId: 'iconTabIg', cls: 'anim-user-pop' },
             fake: { iconId: 'iconTabFake', cls: 'anim-user-pop' },
             note: { iconId: 'iconTabNote', cls: 'anim-note-pop' }
         };
         if (animMap[tab]) {
             triggerIconMotion(document.getElementById(animMap[tab].iconId), animMap[tab].cls);
         }
+    }
+
+    /* =========================================================================
+       INSTAGRAM USERNAME CHECKER (ig.yamin.bd API + /api/job/JOB_ID polling)
+       ========================================================================= */
+    const IG_API_BASE = 'https://ig.yamin.bd';
+
+    function openIgCheckFrom2fa() {
+        switchTab('ig');
+        const igInputEl = document.getElementById('igUserInput');
+        if (igInputEl && igInputEl.value.trim()) {
+            runInstagramUsernameCheck();
+        }
+    }
+
+    function cleanIgUsername(rawLine) {
+        let s = String(rawLine || '').trim();
+        s = s.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '');
+        s = s.split(/[/?|:\s]/)[0];
+        s = s.replace(/^@+/, '').trim();
+        return s;
+    }
+
+    function updateIgUserCount() {
+        const input = document.getElementById('igUserInput');
+        const countEl = document.getElementById('igUserCountText');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!input || !countEl) return;
+        const users = input.value.split(/\r?\n/).map(cleanIgUsername).filter(Boolean);
+        countEl.innerText = lang === 'bn' ? `${users.length}টি ইউজার` : `${users.length} ${users.length === 1 ? 'User' : 'Users'}`;
+    }
+
+    function dedupeIgUsers() {
+        const input = document.getElementById('igUserInput');
+        if (!input || !input.value.trim()) return;
+        const seen = new Set();
+        const unique = [];
+        input.value.split(/\r?\n/).forEach(l => {
+            const u = cleanIgUsername(l);
+            if (u) {
+                const key = u.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    unique.push(u);
+                }
+            }
+        });
+        input.value = unique.join('\n');
+        updateIgUserCount();
+    }
+
+    function updateIgStats(results) {
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const total = results.length;
+        const active = results.filter(r => r.isActive === true).length;
+        const dead = results.filter(r => r.isActive === false).length;
+
+        const tEl = document.getElementById('igStatTotal');
+        const lEl = document.getElementById('igStatLive');
+        const dEl = document.getElementById('igStatDead');
+
+        if (tEl) tEl.innerText = lang === 'bn' ? `মোট: ${total}` : `Total: ${total}`;
+        if (lEl) lEl.innerText = lang === 'bn' ? `অ্যাক্টিভ: ${active}` : `Active: ${active}`;
+        if (dEl) dEl.innerText = lang === 'bn' ? `নেই/ডেড: ${dead}` : `Not Found: ${dead}`;
+    }
+
+    function interpretIgApiItem(fallbackUser, data) {
+        const username = String((data && (data.username || data.user || data.handle)) || fallbackUser || '').trim();
+        const statusStr = String((data && (data.status || data.state || data.result || data.message)) || '').toLowerCase();
+
+        let isActive = null;
+        if (typeof data?.exists === 'boolean') {
+            isActive = data.exists;
+        } else if (typeof data?.active === 'boolean') {
+            isActive = data.active;
+        } else if (typeof data?.live === 'boolean') {
+            isActive = data.live;
+        } else if (statusStr.includes('active') || statusStr.includes('exists') || statusStr.includes('live') || statusStr.includes('found') || statusStr.includes('taken') || statusStr === 'ok' || data?.status === true) {
+            isActive = true;
+        } else if (statusStr.includes('not_found') || statusStr.includes('not found') || statusStr.includes('available') || statusStr.includes('dead') || statusStr.includes('disabled') || statusStr.includes('invalid') || data?.status === false) {
+            isActive = false;
+        }
+
+        const extraParts = [];
+        if (data?.full_name || data?.name) extraParts.push(`Name: ${data.full_name || data.name}`);
+        if (typeof data?.is_private === 'boolean') extraParts.push(data.is_private ? 'Private' : 'Public');
+        if (typeof data?.followers === 'number') extraParts.push(`Followers: ${data.followers}`);
+        if (data?.reason || data?.message) extraParts.push(String(data.reason || data.message));
+
+        const detail = extraParts.length
+            ? extraParts.join(' • ')
+            : (isActive === true ? 'Instagram profile exists / active' : (isActive === false ? 'Username not found / inactive' : JSON.stringify(data || {}).slice(0, 100)));
+
+        return {
+            username: username || fallbackUser,
+            isActive,
+            detail
+        };
+    }
+
+    function renderIgCheckResults(items) {
+        latestIgResults = Array.isArray(items) ? items : [];
+        updateIgStats(latestIgResults);
+
+        const listEl = document.getElementById('igCheckResultList');
+        const filterEl = document.getElementById('igFilterInput');
+        const query = (filterEl ? filterEl.value : '').trim().toLowerCase();
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!listEl) return;
+
+        listEl.innerHTML = '';
+
+        const filtered = query
+            ? latestIgResults.filter(it => {
+                const stateLabel = it.isActive === true ? 'active live exists' : (it.isActive === false ? 'not found dead available' : 'unknown');
+                return String(it.username).toLowerCase().includes(query) ||
+                    String(it.detail).toLowerCase().includes(query) ||
+                    stateLabel.includes(query);
+            })
+            : latestIgResults;
+
+        if (!filtered.length) {
+            listEl.innerHTML = `<div class="smart-empty-placeholder">${lang === 'bn' ? 'উপরে ইউজারনেম পেস্ট করে IG Check বাটনে ক্লিক করুন।' : 'Paste username(s) above and click IG Check to check via ig.yamin.bd.'}</div>`;
+            return;
+        }
+
+        filtered.forEach((item, idx) => {
+            const card = document.createElement('div');
+            const isOk = item.isActive === true;
+            const isDead = item.isActive === false;
+            card.className = `hm-res-card ${isOk ? 'success-card' : (isDead ? 'error-card' : 'loading-card')}`;
+
+            const badgeText = isOk ? 'ACTIVE' : (isDead ? 'NOT FOUND' : 'UNKNOWN');
+            const badgeClass = isOk ? 'hm-pill-ok' : (isDead ? 'hm-pill-err' : 'hm-pill-wait');
+
+            card.innerHTML = `
+                <div class="hm-res-top">
+                    <span class="hm-email-label">#${idx + 1} @${escapeHtmlSafe(item.username)}</span>
+                    <span class="hm-status-pill ${badgeClass}">${escapeHtmlSafe(badgeText)}</span>
+                </div>
+                <div class="hm-otp-box" onclick="copyIgSingleItem('${escapeHtmlSafe(item.username).replace(/'/g, "\\'")}', this)">
+                    <span class="hm-otp-code" style="font-size: 0.95rem; letter-spacing: 0.5px;">${escapeHtmlSafe(item.username)}</span>
+                    <span class="smart-line-badge">${lang === 'bn' ? 'কপি' : 'Copy'}</span>
+                </div>
+                <div class="hm-msg-preview">${escapeHtmlSafe(item.detail)}</div>
+            `;
+            listEl.appendChild(card);
+        });
+    }
+
+    async function pollIgJobUntilDone(jobId, listEl, lang) {
+        const maxAttempts = 40;
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+            await new Promise(resolve => setTimeout(resolve, 1200));
+            const resp = await fetch(`${IG_API_BASE}/api/job/${encodeURIComponent(jobId)}`);
+            const data = await resp.json();
+
+            const jobStatus = String(data?.status || data?.state || '').toLowerCase();
+            if (listEl) {
+                listEl.innerHTML = `<div class="hm-res-card loading-card"><div class="hm-res-top"><span class="hm-email-label">Job: ${escapeHtmlSafe(jobId)} (${attempt})</span><span class="hm-status-pill hm-pill-wait">${escapeHtmlSafe(jobStatus || 'POLLING')}</span></div><div class="hm-msg-preview">${lang === 'bn' ? 'ব্যাচ জব শেষ হওয়ার জন্য অপেক্ষা করা হচ্ছে...' : 'Polling batch job until completion...'}</div></div>`;
+            }
+
+            const isDone = jobStatus === 'done' || jobStatus === 'completed' || jobStatus === 'finished' || Array.isArray(data?.results) || Array.isArray(data?.data);
+            if (isDone) {
+                return data;
+            }
+            if (jobStatus === 'failed' || jobStatus === 'error') {
+                throw new Error(data?.message || data?.error || 'Job failed');
+            }
+        }
+        throw new Error('Job polling timed out');
+    }
+
+    async function runInstagramUsernameCheck() {
+        const input = document.getElementById('igUserInput');
+        const listEl = document.getElementById('igCheckResultList');
+        const btn = document.getElementById('btnRunIgCheck');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!input || !listEl) return;
+
+        const users = input.value.split(/\r?\n/).map(cleanIgUsername).filter(Boolean);
+        if (!users.length) {
+            showThemeAlert(
+                lang === 'bn' ? 'আগে অন্তত একটি Instagram username পেস্ট করুন!' : 'Please paste at least one Instagram username first!',
+                lang === 'bn' ? 'ইউজারনেম প্রয়োজন' : 'Username Required'
+            );
+            return;
+        }
+
+        if (btn) btn.disabled = true;
+        listEl.innerHTML = `<div class="hm-res-card loading-card"><div class="hm-res-top"><span class="hm-email-label">${lang === 'bn' ? 'আইজি চেক চলছে...' : 'Checking via ig.yamin.bd...'}</span><span class="hm-status-pill hm-pill-wait">LOADING</span></div></div>`;
+
+        const collected = [];
+
+        try {
+            if (users.length === 1) {
+                const singleUser = users[0];
+                const resp = await fetch(`${IG_API_BASE}/api/check?username=${encodeURIComponent(singleUser)}`);
+                let data = await resp.json();
+
+                const jobId = data?.job_id || data?.jobId || data?.id;
+                if (resp.status === 202 || (jobId && !data?.username && data?.status === 'queued')) {
+                    data = await pollIgJobUntilDone(jobId, listEl, lang);
+                }
+
+                const itemData = data?.result || data?.data || data;
+                collected.push(interpretIgApiItem(singleUser, itemData));
+            } else {
+                const resp = await fetch(`${IG_API_BASE}/api/check-batch`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ usernames: users })
+                });
+                let data = await resp.json();
+
+                const jobId = data?.job_id || data?.jobId || data?.id;
+                if (resp.status === 202 || (jobId && !Array.isArray(data?.results) && !Array.isArray(data?.data))) {
+                    data = await pollIgJobUntilDone(jobId, listEl, lang);
+                }
+
+                const arr = Array.isArray(data)
+                    ? data
+                    : (Array.isArray(data?.results) ? data.results : (Array.isArray(data?.data) ? data.data : null));
+
+                if (arr && arr.length === users.length) {
+                    for (let j = 0; j < users.length; j++) {
+                        collected.push(interpretIgApiItem(users[j], arr[j]));
+                    }
+                } else if (arr && arr.length > 0) {
+                    for (let j = 0; j < users.length; j++) {
+                        const matched = arr.find(x => String(x?.username || x?.user || '').toLowerCase() === users[j].toLowerCase());
+                        collected.push(interpretIgApiItem(users[j], matched || { username: users[j] }));
+                    }
+                } else if (data && typeof data === 'object') {
+                    for (let j = 0; j < users.length; j++) {
+                        const mapVal = data[users[j]] || data[users[j].toLowerCase()] || data;
+                        collected.push(interpretIgApiItem(users[j], typeof mapVal === 'object' ? mapVal : { status: mapVal }));
+                    }
+                } else {
+                    for (let j = 0; j < users.length; j++) {
+                        collected.push({ username: users[j], isActive: null, detail: 'Unexpected batch response' });
+                    }
+                }
+            }
+
+            renderIgCheckResults(collected);
+        } catch (err) {
+            listEl.innerHTML = `<div class="hm-res-card error-card"><div class="hm-res-top"><span class="hm-email-label">API ERROR</span><span class="hm-status-pill hm-pill-err">NETWORK / CORS</span></div><div class="hm-msg-preview">${escapeHtmlSafe(err?.message || (lang === 'bn' ? 'ig.yamin.bd সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে।' : 'Failed to reach ig.yamin.bd endpoint (network or CORS restriction).'))}</div></div>`;
+        }
+
+        if (btn) btn.disabled = false;
+    }
+
+    async function copyIgSingleItem(val, boxEl) {
+        await safeCopyToClipboard(val);
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const badge = boxEl ? boxEl.querySelector('.smart-line-badge') : null;
+        if (badge) {
+            badge.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+            badge.style.backgroundColor = '#10b981';
+            badge.style.color = '#ffffff';
+            setTimeout(() => {
+                badge.innerText = lang === 'bn' ? 'কপি' : 'Copy';
+                badge.style.backgroundColor = '';
+                badge.style.color = '';
+            }, 1400);
+        }
+    }
+
+    async function copyAllActiveIgUsers(btnEl) {
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const activeItems = latestIgResults.filter(r => r.isActive === true).map(r => r.username);
+        if (!activeItems.length) {
+            showThemeAlert(
+                lang === 'bn' ? 'কপি করার মতো কোনো Active username পাওয়া যায়নি!' : 'No Active usernames available to copy!',
+                lang === 'bn' ? 'কোনো Active ইউজার নেই' : 'No Active Usernames'
+            );
+            return;
+        }
+        await safeCopyToClipboard(activeItems.join('\n'));
+        const span = btnEl ? btnEl.querySelector('span') : null;
+        const orig = span ? span.innerText : 'Copy Active';
+        if (span) span.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+        setTimeout(() => { if (span) span.innerText = orig; }, 1500);
+    }
+
+    function clearIgChecker() {
+        const input = document.getElementById('igUserInput');
+        const filter = document.getElementById('igFilterInput');
+        if (input) input.value = '';
+        if (filter) filter.value = '';
+        latestIgResults = [];
+        updateIgUserCount();
+        renderIgCheckResults([]);
+        if (input) input.focus();
     }
 
     /* =========================================================================
@@ -4167,8 +4534,17 @@
             setTxt('tabTextCode', 'মেইল ওটিপি');
             setTxt('tabText2fa', '২এফএ কি');
             setTxt('tabTextFb', 'এফবি চেক');
+            setTxt('tabTextIg', 'আইজি চেক');
             setTxt('tabTextFake', 'ফেক নেম');
             setTxt('tabTextNote', 'নোট');
+            setTxt('titleIgCheck', 'আইজি ইউজারনেম চেক');
+            setHtml('descIgCheck', 'Instagram username পেস্ট করে (প্রতি লাইনে একটি) <b>ig.yamin.bd</b> দিয়ে <b>IG Check</b> চাপুন (ব্যাচ ও 202 জব পোলিং সাপোর্টেড)।');
+            setTxt('labelIgInput', 'Instagram Usernames (প্রতি লাইনে একটি)');
+            setTxt('btnIgCheckText', 'আইজি চেক');
+            setTxt('btn2faIgCheckText', 'আইজি চেক');
+            setTxt('btnCopyActiveIgText', 'অ্যাক্টিভ কপি');
+            setTxt('btnClearIgText', 'ক্লিয়ার');
+            setTxt('labelIgResults', 'আইজি চেক ফলাফল (কপি করতে ইউজারনেমে ট্যাপ করুন)');
             setTxt('titleFbCheck', 'এফবি ইউআইডি লাইভ চেক');
             setHtml('descFbCheck', 'এক বা একাধিক Facebook UID, <b>c_user=...</b> বা <b>UID|password</b> পেস্ট করে (ব্যাচে সর্বোচ্চ ৫০টি via <b>live.yamin.bd</b>) <b>FB Check</b> চাপুন।');
             setTxt('labelFbInput', 'Facebook UIDs (প্রতি লাইনে একটি)');
@@ -4193,7 +4569,7 @@
             setTxt('btnDensityCompact', 'কম্প্যাক্ট');
             setTxt('studioDoneBtn', 'ঠিক আছে');
             setTxt('title2fa', '২এফএ সিক্রেট কি');
-            setTxt('desc2fa', 'সিক্রেট কি দিয়ে গেট কোড বাটনে ক্লিক করলে লাইভ 2FA কোড পাবেন, অথবা এফবি চেক চাপুন।');
+            setTxt('desc2fa', 'সিক্রেট কি দিয়ে গেট কোড বাটনে ক্লিক করলে লাইভ 2FA কোড পাবেন, অথবা FB Check / IG Check চাপুন।');
             setTxt('btn2fa', 'গেট কোড');
             setTxt('btnClear', 'ক্লিয়ার');
             setTxt('activeTokenText', 'অ্যাক্টিভ টোকেন');
@@ -4260,8 +4636,17 @@
             setTxt('tabTextCode', 'Mail OTP');
             setTxt('tabText2fa', '2FA Key');
             setTxt('tabTextFb', 'FB Check');
+            setTxt('tabTextIg', 'IG Check');
             setTxt('tabTextFake', 'Fake Name');
             setTxt('tabTextNote', 'Note');
+            setTxt('titleIgCheck', 'IG Username Check');
+            setHtml('descIgCheck', 'Paste Instagram username(s) (one per line) and tap <b>IG Check</b> via <b>ig.yamin.bd</b> (supports single, batch & 202 job polling).');
+            setTxt('labelIgInput', 'Instagram Usernames (One Per Line)');
+            setTxt('btnIgCheckText', 'IG Check');
+            setTxt('btn2faIgCheckText', 'IG Check');
+            setTxt('btnCopyActiveIgText', 'Copy Active');
+            setTxt('btnClearIgText', 'Clear');
+            setTxt('labelIgResults', 'IG Check Results (Tap Username to Copy)');
             setTxt('titleFbCheck', 'FB UID Live Check');
             setHtml('descFbCheck', 'Paste Facebook UID(s), <b>c_user=...</b>, or <b>UID|password</b> lines (up to 50 per batch via <b>live.yamin.bd</b>) and tap <b>FB Check</b>.');
             setTxt('labelFbInput', 'Facebook UIDs (One Per Line)');
@@ -4286,7 +4671,7 @@
             setTxt('btnDensityCompact', 'Compact');
             setTxt('studioDoneBtn', 'Done');
             setTxt('title2fa', '2FA Secret Key');
-            setTxt('desc2fa', 'Enter your Base32 secret key and click Get Code to generate your live 2FA token, or tap FB Check.');
+            setTxt('desc2fa', 'Enter your Base32 secret key and click Get Code to generate your live 2FA token, or tap FB Check / IG Check.');
             setTxt('btn2fa', 'Get Code');
             setTxt('btnClear', 'Clear');
             setTxt('activeTokenText', 'Active Token');
@@ -4348,8 +4733,10 @@
             setTxt('themeAlertOkBtnText', 'OK');
             document.getElementById('secret').placeholder = 'Paste your Secret Key here...';
             document.getElementById('noteArea').placeholder = 'Paste or type your notes here...';
-            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, identity & notes.');
+            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, IG Check, identity & notes.');
         }
+        updateIgUserCount();
+        updateIgStats(latestIgResults);
         updateFbUidCount();
         updateFbStats(latestFbResults);
         updateHotmailLineCount();
@@ -4545,12 +4932,13 @@
         if (!text.trim()) {
             showThemeAlert(
                 lang === 'bn' ? 'ডাউনলোড করার আগে কিছু লিখুন!' : 'Please write or paste some text first!',
-                lang === 'bn' ? 'নোট খালি আছে' : 'Empty Note'
+                lang === 'bn' ? 'নোট খালি' : 'Empty Note'
             );
             return;
         }
 
-        const format = document.querySelector('input[name="fileFormat"]:checked').value;
+        const formatRadio = document.querySelector('input[name="fileFormat"]:checked');
+        const format = formatRadio ? formatRadio.value : 'txt';
         const fileName = `Note_${new Date().toISOString().slice(0, 10)}`;
 
         if (format === 'txt') {
@@ -4559,20 +4947,14 @@
         } else if (format === 'pdf') {
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
-            const splitText = doc.splitTextToSize(text, 180);
-            let y = 15;
-            doc.setFontSize(11);
-            splitText.forEach(line => {
-                if (y > 280) { doc.addPage(); y = 15; }
-                doc.text(line, 15, y);
-                y += 7;
-            });
+            const lines = doc.splitTextToSize(text, 180);
+            doc.text(lines, 15, 20);
             doc.save(`${fileName}.pdf`);
         } else if (format === 'docx') {
-            const safeHtml = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
-            const docContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body><p style="font-family: Arial; font-size: 12pt;">${safeHtml}</p></body></html>`;
-            const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
-            triggerDownload(URL.createObjectURL(blob), `${fileName}.docx`);
+            const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body><p style="font-family:Calibri,sans-serif;font-size:11pt;">${escaped}</p></body></html>`;
+            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+            triggerDownload(URL.createObjectURL(blob), `${fileName}.doc`);
         }
     }
 
@@ -4586,116 +4968,101 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    const maleAvatars = [
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-        "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=200&q=80"
-    ];
-
-    const femaleAvatars = [
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
-        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
-    ];
-
-    const nameDatasets = {
-        american: { male: ["James Smith", "John Johnson", "Michael Williams", "David Brown", "Robert Jones", "William Miller"], female: ["Mary Davis", "Patricia Garcia", "Jennifer Rodriguez", "Linda Martinez", "Elizabeth Hernandez", "Barbara Lopez"] },
-        british: { male: ["Oliver Taylor", "George Davies", "Harry Evans", "Jack Thomas", "Jacob Roberts", "Charlie Walker"], female: ["Amelia Wright", "Olivia Thompson", "Isla White", "Emily Hughes", "Poppy Edwards", "Ava Green"] },
-        australian: { male: ["Liam Wilson", "Noah Anderson", "Lucas Martin", "Mason Lee", "Ethan Perez", "Logan Harris"], female: ["Charlotte Clark", "Ruby Lewis", "Chloe Robinson", "Grace Young", "Mia Allen", "Zoe King"] },
-        canadian: { male: ["Nathan Tremblay", "Samuel Gagnon", "Gabriel Roy", "Benjamin Cote", "Felix Bouchard", "Alex Gauthier"], female: ["Emma Morin", "Lea Lavoie", "Florence Fortin", "Camille Gagne", "Alice Ouellet", "Juliette Pelletier"] },
-        german: { male: ["Lukas Muller", "Maximilian Schmidt", "Leon Schneider", "Paul Fischer", "Jonas Weber", "Felix Meyer"], female: ["Mia Wagner", "Emma Becker", "Hannah Schulz", "Sofia Hoffmann", "Anna Schafer", "Emilia Koch"] },
-        french: { male: ["Louis Bernard", "Lucas Dubois", "Hugo Moreau", "Gabriel Laurent", "Arthur Simon", "Jules Michel"], female: ["Louise Lefebvre", "Jade Leroy", "Alice Roux", "Chloe David", "Lina Bertrand", "Rose Morel"] },
-        japanese: { male: ["Haruto Sato", "Ren Suzuki", "Yuto Takahashi", "Sora Tanaka", "Kaito Watanabe", "Riku Ito"], female: ["Hina Yamamoto", "Yui Nakamura", "Aoi Kobayashi", "Mio Kato", "Rin Yoshida", "Sakura Yamada"] },
-        indian: { male: ["Aarav Sharma", "Vihaan Verma", "Aditya Gupta", "Sai Patel", "Arjun Reddy", "Rohan Singh"], female: ["Ananya Nair", "Diya Joshi", "Isha Kapoor", "Kavya Iyer", "Meera Malhotra", "Priya Menon"] },
-        bangladeshi: { male: ["Tanvir Ahmed", "Rafiul Islam", "Nayeem Hasan", "Sajid Rahman", "Tariqul Alam", "Mehedi Chowdhury"], female: ["Nusrat Jahan", "Sadia Afrin", "Farhana Akter", "Jannatul Ferdous", "Tahmina Khanam", "Maliha Tabassum"] }
+    const nameSets = {
+        american: { male: ["James Smith", "John Johnson", "Robert Williams", "Michael Brown", "William Jones", "David Miller", "Richard Davis", "Joseph Garcia"], female: ["Mary Davis", "Patricia Miller", "Jennifer Wilson", "Linda Moore", "Elizabeth Taylor", "Barbara Anderson", "Susan Thomas", "Jessica Jackson"] },
+        british: { male: ["Oliver Smith", "George Jones", "Harry Taylor", "Jack Brown", "Jacob Williams", "Charlie Evans"], female: ["Olivia Smith", "Amelia Jones", "Isla Taylor", "Ava Brown", "Emily Williams", "Poppy Evans"] },
+        australian: { male: ["Oliver Smith", "Noah Jones", "Jack Williams", "William Brown", "Leo Taylor"], female: ["Charlotte Smith", "Olivia Jones", "Mia Williams", "Ava Brown", "Chloe Taylor"] },
+        canadian: { male: ["Liam Smith", "Noah Brown", "William Tremblay", "Benjamin Roy", "Lucas Gagnon"], female: ["Olivia Smith", "Emma Brown", "Charlotte Tremblay", "Sophia Roy", "Chloe Gagnon"] },
+        german: { male: ["Lukas Müller", "Leon Schmidt", "Finn Schneider", "Noah Fischer", "Elias Weber"], female: ["Emma Müller", "Mia Schmidt", "Hannah Schneider", "Sophia Fischer", "Emilia Weber"] },
+        french: { male: ["Gabriel Martin", "Léo Bernard", "Raphaël Thomas", "Arthur Petit", "Louis Robert"], female: ["Emma Martin", "Jade Bernard", "Louise Thomas", "Alice Petit", "Chloé Robert"] },
+        japanese: { male: ["Haruto Sato", "Yuto Suzuki", "Sota Takahashi", "Ren Tanaka", "Minato Watanabe"], female: ["Himari Sato", "Hina Suzuki", "Yui Takahashi", "Aoi Tanaka", "Mei Watanabe"] },
+        indian: { male: ["Aarav Sharma", "Vivaan Verma", "Aditya Patel", "Vihaan Reddy", "Arjun Nair"], female: ["Ananya Sharma", "Diya Verma", "Aadhya Patel", "Kiara Reddy", "Anika Nair"] },
+        bangladeshi: { male: ["Rakibul Hasan", "Tanvir Ahmed", "Mahmudul Islam", "Sabbir Hossain", "Nafis Chowdhury"], female: [" Nusrat Jahan", "Farhana Akter", "Tasnim Tabassum", "Mim Akter", "Sadia Afrin"] }
     };
 
-    const countryDatasets = {
-        "United States": { streets: ["1483 Better Street", "4722 Maple Avenue", "819 Oakwood Drive", "305 Pine Street"], cities: [{ city: "Overland Park", state: "Kansas (KS)", zip: "66210", lat: "38.9822", lng: "-94.6708", area: "913" }, { city: "Austin", state: "Texas (TX)", zip: "73301", lat: "30.2672", lng: "-97.7431", area: "512" }, { city: "Seattle", state: "Washington (WA)", zip: "98101", lat: "47.6062", lng: "-122.3321", area: "206" }, { city: "Miami", state: "Florida (FL)", zip: "33101", lat: "25.7617", lng: "-80.1918", area: "305" }], phoneFmt: (a) => `+1 ${a}-555-0${Math.floor(100 + Math.random()*900)}` },
-        "United Kingdom": { streets: ["221B Baker Street", "14 Victoria Road", "88 High Street", "9 King's Cross"], cities: [{ city: "London", state: "Greater London", zip: "SW1A 1AA", lat: "51.5072", lng: "-0.1276", area: "020" }, { city: "Manchester", state: "Greater Manchester", zip: "M1 1AE", lat: "53.4808", lng: "-2.2426", area: "0161" }, { city: "Birmingham", state: "West Midlands", zip: "B1 1BB", lat: "52.4862", lng: "-1.8904", area: "0121" }], phoneFmt: (a) => `+44 ${a} 7946 0${Math.floor(100 + Math.random()*900)}` },
-        "Canada": { streets: ["104 Queen Street", "550 Burrard Street", "721 Yonge Street", "330 Rue Saint-Paul"], cities: [{ city: "Toronto", state: "Ontario (ON)", zip: "M5V 2T6", lat: "43.6532", lng: "-79.3832", area: "416" }, { city: "Vancouver", state: "British Columbia (BC)", zip: "V6C 2B5", lat: "49.2827", lng: "-123.1207", area: "604" }, { city: "Montreal", state: "Quebec (QC)", zip: "H2Y 1Z1", lat: "45.5017", lng: "-73.5673", area: "514" }], phoneFmt: (a) => `+1 ${a}-555-0${Math.floor(100 + Math.random()*900)}` },
-        "Australia": { streets: ["42 Wallaby Way", "110 George Street", "85 Collins Street", "19 Queen Street"], cities: [{ city: "Sydney", state: "New South Wales (NSW)", zip: "2000", lat: "-33.8688", lng: "151.2093", area: "02" }, { city: "Melbourne", state: "Victoria (VIC)", zip: "3000", lat: "-37.8136", lng: "144.9631", area: "03" }, { city: "Brisbane", state: "Queensland (QLD)", zip: "4000", lat: "-27.4705", lng: "153.0260", area: "07" }], phoneFmt: (a) => `+61 ${a} 8010 ${Math.floor(1000 + Math.random()*9000)}` },
-        "Germany": { streets: ["Friedrichstrasse 43", "Hauptstrasse 12", "Bahnhofstrasse 28", "Berliner Allee 9"], cities: [{ city: "Berlin", state: "Berlin", zip: "10115", lat: "52.5200", lng: "13.4050", area: "30" }, { city: "Munich", state: "Bavaria", zip: "80331", lat: "48.1351", lng: "11.5820", area: "89" }, { city: "Hamburg", state: "Hamburg", zip: "20095", lat: "53.5511", lng: "9.9937", area: "40" }], phoneFmt: (a) => `+49 ${a} ${Math.floor(1000000 + Math.random()*9000000)}` },
-        "France": { streets: ["15 Rue de Rivoli", "42 Avenue des Champs", "8 Boulevard Saint-Germain", "27 Rue de la Paix"], cities: [{ city: "Paris", state: "Ile-de-France", zip: "75001", lat: "48.8566", lng: "2.3522", area: "01" }, { city: "Lyon", state: "Auvergne-Rhone-Alpes", zip: "69001", lat: "45.7640", lng: "4.8357", area: "04" }, { city: "Marseille", state: "Provence-Alpes-Cote d'Azur", zip: "13001", lat: "43.2965", lng: "5.3698", area: "04" }], phoneFmt: (a) => `+33 ${a.replace('0','')} ${Math.floor(10 + Math.random()*89)} ${Math.floor(10 + Math.random()*89)} ${Math.floor(10 + Math.random()*89)} ${Math.floor(10 + Math.random()*89)}` },
-        "Japan": { streets: ["1-1-2 Oshiage", "2-4-1 Shibuya", "3-5-8 Ginza", "4-2-9 Shinjuku"], cities: [{ city: "Tokyo", state: "Tokyo", zip: "131-0045", lat: "35.6762", lng: "139.6503", area: "03" }, { city: "Osaka", state: "Osaka", zip: "530-0001", lat: "34.6937", lng: "135.5023", area: "06" }, { city: "Kyoto", state: "Kyoto", zip: "600-8216", lat: "35.0116", lng: "135.7681", area: "075" }], phoneFmt: (a) => `+81 ${a.replace('0','')} ${Math.floor(1000 + Math.random()*9000)} ${Math.floor(1000 + Math.random()*9000)}` },
-        "India": { streets: ["12 MG Road", "45 Linking Road", "88 Park Street", "19 Connaught Place"], cities: [{ city: "Mumbai", state: "Maharashtra", zip: "400001", lat: "19.0760", lng: "72.8777", area: "22" }, { city: "New Delhi", state: "Delhi", zip: "110001", lat: "28.6139", lng: "77.2090", area: "11" }, { city: "Bengaluru", state: "Karnataka", zip: "560001", lat: "12.9716", lng: "77.5946", area: "80" }], phoneFmt: (a) => `+91 ${a} ${Math.floor(10000000 + Math.random()*90000000)}` },
-        "Bangladesh": { streets: ["House 14, Road 7, Dhanmondi", "Plot 22, Gulshan Avenue", "House 9, Sector 4, Uttara", "54 Agrabad C/A"], cities: [{ city: "Dhaka", state: "Dhaka Division", zip: "1205", lat: "23.8103", lng: "90.4125", area: "017" }, { city: "Chattogram", state: "Chattogram Division", zip: "4100", lat: "22.3569", lng: "91.7832", area: "018" }, { city: "Sylhet", state: "Sylhet Division", zip: "3100", lat: "24.8949", lng: "91.8687", area: "019" }], phoneFmt: (a) => `+880 ${a.replace('0','')}${Math.floor(10000000 + Math.random()*90000000)}` }
+    const countryData = {
+        "United States": { streets: ["Better Street", "Maple Avenue", "Oak Lane", "Cedar Road", "Washington Blvd"], cities: [{ city: "Overland Park", state: "Kansas (KS)", zip: "66210", lat: "38.9822", lng: "-94.6708" }, { city: "Austin", state: "Texas (TX)", zip: "78701", lat: "30.2672", lng: "-97.7431" }, { city: "Seattle", state: "Washington (WA)", zip: "98101", lat: "47.6062", lng: "-122.3321" }], phonePrefix: "+1" },
+        "United Kingdom": { streets: ["Baker Street", "High Street", "Victoria Road", "Church Lane"], cities: [{ city: "London", state: "Greater London", zip: "NW1 6XE", lat: "51.5237", lng: "-0.1585" }, { city: "Manchester", state: "Greater Manchester", zip: "M1 1AE", lat: "53.4808", lng: "-2.2426" }], phonePrefix: "+44" },
+        "Canada": { streets: ["Queen Street", "King Street", "Yonge Street", "Robson Street"], cities: [{ city: "Toronto", state: "Ontario (ON)", zip: "M5H 2N2", lat: "43.6532", lng: "-79.3832" }, { city: "Vancouver", state: "British Columbia (BC)", zip: "V6E 1B5", lat: "49.2827", lng: "-123.1207" }], phonePrefix: "+1" },
+        "Australia": { streets: ["George Street", "Collins Street", "Flinders Street"], cities: [{ city: "Sydney", state: "New South Wales (NSW)", zip: "2000", lat: "-33.8688", lng: "151.2093" }, { city: "Melbourne", state: "Victoria (VIC)", zip: "3000", lat: "-37.8136", lng: "144.9631" }], phonePrefix: "+61" },
+        "Germany": { streets: ["Hauptstraße", "Bahnhofstraße", "Friedrichstraße"], cities: [{ city: "Berlin", state: "Berlin", zip: "10115", lat: "52.5200", lng: "13.4050" }, { city: "Munich", state: "Bavaria", zip: "80331", lat: "48.1351", lng: "11.5820" }], phonePrefix: "+49" },
+        "France": { streets: ["Rue de Rivoli", "Avenue des Champs-Élysées", "Rue Saint-Honoré"], cities: [{ city: "Paris", state: "Île-de-France", zip: "75001", lat: "48.8566", lng: "2.3522" }, { city: "Lyon", state: "Auvergne-Rhône-Alpes", zip: "69001", lat: "45.7640", lng: "4.8357" }], phonePrefix: "+33" },
+        "Japan": { streets: ["Shibuya Crossing", "Ginza Street", "Chuo-dori"], cities: [{ city: "Tokyo", state: "Tokyo", zip: "100-0001", lat: "35.6762", lng: "139.6503" }, { city: "Osaka", state: "Osaka", zip: "530-0001", lat: "34.6937", lng: "135.5023" }], phonePrefix: "+81" },
+        "India": { streets: ["MG Road", "Connaught Place", "Brigade Road"], cities: [{ city: "Mumbai", state: "Maharashtra", zip: "400001", lat: "19.0760", lng: "72.8777" }, { city: "New Delhi", state: "Delhi", zip: "110001", lat: "28.6139", lng: "77.2090" }], phonePrefix: "+91" },
+        "Bangladesh": { streets: ["Gulshan Avenue", "Banani Road", "Dhanmondi Road"], cities: [{ city: "Dhaka", state: "Dhaka Division", zip: "1212", lat: "23.8103", lng: "90.4125" }, { city: "Chattogram", state: "Chattogram Division", zip: "4000", lat: "22.3569", lng: "91.7832" }], phonePrefix: "+880" }
     };
 
-    const monthsList = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const maleAvatars = ["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80"];
+    const femaleAvatars = ["https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80"];
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
     function generateFakeIdentity() {
-        let gender = document.getElementById('fakeGender').value;
-        const nameSetKey = document.getElementById('fakeNameSet').value;
-        const countryKey = document.getElementById('fakeCountry').value;
+        const genderChoice = document.getElementById('fakeGender').value;
+        const nameSetChoice = document.getElementById('fakeNameSet').value;
+        const countryChoice = document.getElementById('fakeCountry').value;
 
-        if (gender === 'random') gender = Math.random() < 0.5 ? 'male' : 'female';
+        let finalGender = genderChoice;
+        if (genderChoice === 'random') finalGender = Math.random() < 0.5 ? 'male' : 'female';
 
-        const avatarPool = gender === 'male' ? maleAvatars : femaleAvatars;
+        const setObj = nameSets[nameSetChoice] || nameSets.american;
+        const namePool = finalGender === 'male' ? setObj.male : setObj.female;
+        const fullName = namePool[Math.floor(Math.random() * namePool.length)].trim();
+
+        const avatarPool = finalGender === 'male' ? maleAvatars : femaleAvatars;
         document.getElementById('fakeAvatarImg').src = avatarPool[Math.floor(Math.random() * avatarPool.length)];
 
-        const selectedNameList = nameDatasets[nameSetKey][gender];
-        document.getElementById('resName').innerText = selectedNameList[Math.floor(Math.random() * selectedNameList.length)];
-
         const day = Math.floor(Math.random() * 28) + 1;
-        const month = monthsList[Math.floor(Math.random() * monthsList.length)];
-        const year = Math.floor(Math.random() * (2004 - 1978 + 1)) + 1978;
+        const month = months[Math.floor(Math.random() * months.length)];
+        const year = Math.floor(Math.random() * (2003 - 1978 + 1)) + 1978;
+
+        const cData = countryData[countryChoice] || countryData["United States"];
+        const streetNum = Math.floor(Math.random() * 9000) + 100;
+        const streetName = cData.streets[Math.floor(Math.random() * cData.streets.length)];
+        const cityInfo = cData.cities[Math.floor(Math.random() * cData.cities.length)];
+        const phoneNum = `${cData.phonePrefix} ${Math.floor(Math.random() * 899 + 100)}-555-${Math.floor(Math.random() * 8999 + 1000)}`;
+
+        document.getElementById('resName').innerText = fullName;
         document.getElementById('resDob').innerText = `${day} ${month} ${year}`;
-
-        const countryData = countryDatasets[countryKey];
-        const street = countryData.streets[Math.floor(Math.random() * countryData.streets.length)];
-        const loc = countryData.cities[Math.floor(Math.random() * countryData.cities.length)];
-        const phone = countryData.phoneFmt(loc.area);
-
-        document.getElementById('resStreet').innerText = street;
-        document.getElementById('resCity').innerText = loc.city;
-        document.getElementById('resState').innerText = loc.state;
-        document.getElementById('resZip').innerText = loc.zip;
-        document.getElementById('resPhone').innerText = phone;
-        document.getElementById('resCountry').innerText = countryKey;
-        document.getElementById('resLat').innerText = loc.lat;
-        document.getElementById('resLng').innerText = loc.lng;
-
-        document.querySelectorAll('.field-box').forEach(box => box.classList.remove('copied-highlight'));
-        document.querySelectorAll('.copy-icon-btn').forEach(btn => {
-            btn.classList.remove('copied-success');
-            btn.innerHTML = `<span class="anim-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span>`;
-        });
-        document.querySelectorAll('.copy-sm-btn').forEach(btn => {
-            btn.classList.remove('copied-success');
-            btn.innerText = "Copy";
-        });
+        document.getElementById('resStreet').innerText = `${streetNum} ${streetName}`;
+        document.getElementById('resCity').innerText = cityInfo.city;
+        document.getElementById('resState').innerText = cityInfo.state;
+        document.getElementById('resZip').innerText = cityInfo.zip;
+        document.getElementById('resPhone').innerText = phoneNum;
+        document.getElementById('resCountry').innerText = countryChoice;
+        document.getElementById('resLat').innerText = cityInfo.lat;
+        document.getElementById('resLng').innerText = cityInfo.lng;
     }
 
     async function copyFakeText(elementId, btnElement) {
-        const text = document.getElementById(elementId).innerText;
-        await safeCopyToClipboard(text);
-        const fieldBox = btnElement.closest('.field-box');
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        const textToCopy = el.innerText;
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
 
-        if (fieldBox) {
-            fieldBox.classList.add('copied-highlight');
-            clearTimeout(fieldBox._highlightTimer);
-            fieldBox._highlightTimer = setTimeout(() => fieldBox.classList.remove('copied-highlight'), 1500);
-        }
+        await safeCopyToClipboard(textToCopy);
 
-        btnElement.classList.add('copied-success');
+        const parentBox = btnElement.closest('.field-box');
+        if (parentBox) parentBox.classList.add('copied-highlight');
+
         if (btnElement.classList.contains('copy-icon-btn')) {
-            btnElement.innerHTML = `<span class="anim-icon anim-note-pop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span>`;
-            clearTimeout(btnElement._resetTimer);
-            btnElement._resetTimer = setTimeout(() => {
+            btnElement.classList.add('copied-success');
+            btnElement.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+            setTimeout(() => {
                 btnElement.classList.remove('copied-success');
-                btnElement.innerHTML = `<span class="anim-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span>`;
-            }, 1500);
+                if (parentBox) parentBox.classList.remove('copied-highlight');
+                btnElement.innerHTML = '<span class="anim-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span>';
+            }, 1400);
         } else {
-            btnElement.innerText = "Copied";
-            clearTimeout(btnElement._resetTimer);
-            btnElement._resetTimer = setTimeout(() => {
+            const origText = btnElement.innerText;
+            btnElement.classList.add('copied-success');
+            btnElement.innerText = lang === 'bn' ? "কপিড!" : "Copied!";
+            setTimeout(() => {
                 btnElement.classList.remove('copied-success');
-                btnElement.innerText = "Copy";
-            }, 1500);
+                if (parentBox) parentBox.classList.remove('copied-highlight');
+                btnElement.innerText = origText;
+            }, 1400);
         }
     }
 </script>
-
 </body>
 </html>
