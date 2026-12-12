@@ -697,13 +697,13 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            padding: 5px 11px;
-            border-radius: 8px;
+            padding: 6px 12px;
+            border-radius: 9px;
             border: 1px solid var(--border-strong);
             background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
             color: var(--accent);
-            font-size: 0.74rem;
-            font-weight: 700;
+            font-size: 0.75rem;
+            font-weight: 800;
             cursor: pointer;
             flex-shrink: 0;
             box-shadow: 0 2.5px 0 var(--border-strong), 0 0 10px var(--accent-soft), var(--3d-rim);
@@ -727,22 +727,22 @@
             background: linear-gradient(145deg, #10b981, var(--success));
             border-color: var(--success);
             color: #ffffff;
-            box-shadow: 0 3px 0 #047857, 0 0 16px rgba(16, 185, 129, 0.42);
+            box-shadow: 0 3px 0 #047857, 0 0 18px rgba(16, 185, 129, 0.52);
         }
 
-        /* 3D Copy Strip & Code Banner */
+        /* 3D Bold Top Email Strip & Code Banner */
         .official-copy-strip {
             display: none;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 9px 12px;
+            padding: 10px 12px;
             margin-top: 8px;
             border-radius: var(--radius-sm);
             background: linear-gradient(180deg, var(--bg-surface), var(--success-soft));
-            border: 1px solid rgba(5, 150, 105, 0.28);
+            border: 1px solid rgba(5, 150, 105, 0.34);
             border-left: 4px solid var(--success);
-            box-shadow: 0 3px 0 rgba(5, 150, 105, 0.2), 0 0 14px rgba(5, 150, 105, 0.12);
+            box-shadow: 0 3px 0 rgba(5, 150, 105, 0.22), 0 0 16px rgba(5, 150, 105, 0.14);
         }
 
         .official-copy-strip.visible {
@@ -751,11 +751,14 @@
 
         .official-copy-value {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.8rem;
-            font-weight: 700;
+            font-size: 0.84rem;
+            font-weight: 800;
             color: var(--text-primary);
-            word-break: break-all;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+            line-height: 1.35;
             flex: 1;
+            min-width: 0;
         }
 
         .official-code-banner {
@@ -3274,17 +3277,8 @@
             }
 
             const safeTopCode = escapeJsSingleQuote(topCode);
-            const safeEmail = escapeJsSingleQuote(targetEmail);
 
             block.innerHTML = `
-                <div class="feed-row" style="background-color:var(--bg-subtle);">
-                    <div class="feed-row-main">
-                        <span class="row-index">#${cardIdx + 1}</span>
-                        <span class="row-text">${escapeHtmlSafe(targetEmail)}</span>
-                        <span class="status-tag ok">INBOX ${data.messages.length}</span>
-                    </div>
-                    <button type="button" class="btn-copy-inline" onclick="copyHotmailUsername('${safeEmail}', this)">${renderCopyIconHtml()}<span>${lang === 'bn' ? 'ইমেইল কপি' : 'Copy Email'}</span></button>
-                </div>
                 <div class="official-code-banner">
                     <div class="official-code-meta">
                         <span class="official-code-caption">LATEST CODE</span>
@@ -3302,17 +3296,8 @@
         } else if (data && data.status && data.code) {
             const codeVal = String(data.code).trim();
             const safeCode = escapeJsSingleQuote(codeVal);
-            const safeEmail = escapeJsSingleQuote(targetEmail);
 
             block.innerHTML = `
-                <div class="feed-row" style="background-color:var(--bg-subtle);">
-                    <div class="feed-row-main">
-                        <span class="row-index">#${cardIdx + 1}</span>
-                        <span class="row-text">${escapeHtmlSafe(targetEmail)}</span>
-                        <span class="status-tag ok">CODE FOUND</span>
-                    </div>
-                    <button type="button" class="btn-copy-inline" onclick="copyHotmailUsername('${safeEmail}', this)">${renderCopyIconHtml()}<span>${lang === 'bn' ? 'ইমেইল কপি' : 'Copy Email'}</span></button>
-                </div>
                 <div class="official-code-banner">
                     <div class="official-code-meta">
                         <span class="official-code-caption">LATEST CODE</span>
