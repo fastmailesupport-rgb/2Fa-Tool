@@ -403,6 +403,305 @@
         .dotted-output-box { height: 135px; resize: vertical; font-size: 0.8rem; margin-bottom: 10px; white-space: pre-wrap; word-break: break-all; }
         .smart-acct-textarea { height: 125px; resize: vertical; font-size: 0.78rem; margin-bottom: 8px; white-space: pre-wrap; word-break: break-word; }
 
+        /* Live Detected Username Bar (Appears Immediately on Paste) */
+        .live-detected-user-bar {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            border-bottom: 3px solid #059669;
+            border-radius: 10px;
+            padding: 8px 10px;
+            margin-bottom: 9px;
+            animation: fadeIn 0.16s ease;
+        }
+        .live-detected-user-bar.visible {
+            display: flex;
+        }
+        .live-detected-user-text {
+            font-family: ui-monospace, monospace;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #047857;
+            word-break: break-all;
+            flex: 1;
+        }
+        body.dark-mode .live-detected-user-text {
+            color: #34d399;
+        }
+
+        /* 6-Box LATEST CODE Grid (Matches Video) */
+        .mc-latest-code-panel {
+            background-color: rgba(16, 185, 129, 0.08);
+            border: 1px solid #6ee7b7;
+            border-radius: 12px;
+            padding: 12px 10px;
+            margin: 8px 0 10px 0;
+            text-align: center;
+        }
+        body.dark-mode .mc-latest-code-panel {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-color: rgba(52, 211, 153, 0.35);
+        }
+        .mc-latest-code-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #059669;
+            letter-spacing: 0.5px;
+            margin-bottom: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-transform: uppercase;
+        }
+        body.dark-mode .mc-latest-code-title {
+            color: #34d399;
+        }
+        .mc-otp-boxes-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            cursor: pointer;
+        }
+        .mc-otp-digit-box {
+            height: 44px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--border-bottom-3d);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: ui-monospace, monospace;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .mc-otp-boxes-row:hover .mc-otp-digit-box {
+            border-color: #10b981;
+            color: #059669;
+        }
+
+        .mc-toolbar-3btn {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+        .mc-tool-btn {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--border-bottom-3d);
+            border-radius: 10px;
+            padding: 8px 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: var(--subcard-shadow-3d);
+        }
+        .mc-tool-btn:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+        .mc-tool-btn.del-tool {
+            color: #dc2626;
+        }
+
+        .mc-inbox-heading {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin: 8px 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mc-inbox-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--border-bottom-3d);
+            border-radius: 12px;
+            padding: 11px;
+            margin-bottom: 9px;
+            box-shadow: var(--subcard-shadow-3d);
+        }
+        .mc-inbox-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+        .mc-sender-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .mc-sender-name {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .mc-sender-sub {
+            font-size: 0.66rem;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+        .mc-msg-date {
+            font-size: 0.64rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            font-weight: 600;
+        }
+        .mc-msg-subject {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 5px 0 3px 0;
+            line-height: 1.35;
+        }
+        .mc-msg-snippet {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+        .mc-card-otp-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .mc-card-mini-boxes {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 4px;
+            flex: 1;
+        }
+        .mc-card-mini-box {
+            height: 32px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: ui-monospace, monospace;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .mc-card-footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 6px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+        .mc-view-full-btn {
+            background-color: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            padding: 4px 9px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .mc-view-full-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Email View Modal (Matches Video Popup) */
+        .mc-email-modal-card {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            width: 100%;
+            max-width: 390px;
+            max-height: 85vh;
+            border-radius: 18px;
+            box-shadow: var(--card-shadow-3d);
+            border: 1px solid var(--border-color);
+            border-bottom: 6px solid var(--border-bottom-3d);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeIn 0.18s ease;
+        }
+        .mc-email-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .mc-email-modal-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .mc-email-close-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-input);
+            color: var(--text-main);
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mc-email-modal-body {
+            overflow-y: auto;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: var(--text-main);
+            white-space: pre-line;
+            word-break: break-word;
+        }
+        .mc-modal-code-highlight {
+            background-color: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: ui-monospace, monospace;
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--primary);
+        }
+
         .check-turn-progress-box {
             display: none;
             background-color: var(--bg-input);
@@ -568,68 +867,6 @@
             margin-top: 5px;
             line-height: 1.4;
             word-break: break-word;
-        }
-
-        .hm-mail-item {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-bottom: 2px solid var(--border-bottom-3d);
-            border-radius: 10px;
-            padding: 9px 10px;
-            margin-top: 8px;
-            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
-        }
-
-        .hm-mail-header-bar {
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 6px;
-            margin-bottom: 6px;
-        }
-
-        .hm-mail-subject {
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 3px;
-            line-height: 1.35;
-        }
-
-        .hm-mail-meta {
-            font-size: 0.65rem;
-            color: var(--text-muted);
-            line-height: 1.38;
-            word-break: break-word;
-        }
-
-        .hm-official-msg-box {
-            background-color: #ffffff;
-            color: #1e293b;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 10px 12px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.75rem;
-            line-height: 1.55;
-            white-space: pre-line;
-            word-break: break-word;
-            max-height: 205px;
-            overflow-y: auto;
-            margin-top: 6px;
-            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
-        }
-
-        body.dark-mode .hm-official-msg-box {
-            background-color: #0f172a;
-            color: #e2e8f0;
-            border-color: #334155;
-        }
-
-        .hm-mail-actions {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-            margin-top: 7px;
         }
 
         .fb-stats-bar {
@@ -1859,10 +2096,16 @@
                 </span>
             </div>
 
-            <textarea id="hotmailCredInput" class="smart-acct-textarea" oninput="updateHotmailLineCount()" placeholder="email|password|token|client_id&#10;email|password|token|client_id|recovery@optional.com"></textarea>
+            <textarea id="hotmailCredInput" class="smart-acct-textarea" oninput="onHotmailCredInputChange()" placeholder="email|password|token|client_id&#10;email|password|token|client_id|recovery@optional.com"></textarea>
+
+            <!-- Instant Username / Email Box Shown Immediately When Full Token Is Pasted -->
+            <div id="liveDetectedUsernameBar" class="live-detected-user-bar">
+                <span class="live-detected-user-text" id="liveDetectedUsernameText"></span>
+                <button type="button" class="copy-sm-btn" id="btnCopyLiveDetectedUser" onclick="copyLiveDetectedUsername(this)">Copy</button>
+            </div>
 
             <div class="bulk-utility-row" style="grid-template-columns: auto 1fr;">
-                <button type="button" class="bulk-file-btn" onclick="triggerBulkFileUpload('hotmailCredInput', () => updateHotmailLineCount())">
+                <button type="button" class="bulk-file-btn" onclick="triggerBulkFileUpload('hotmailCredInput', () => onHotmailCredInputChange())">
                     <span>File</span>
                 </button>
                 <span style="font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-align: right;" id="hmSupportedHint">Supports @hotmail, @outlook, @live</span>
@@ -2464,6 +2707,17 @@
         </p>
     </div>
 
+    <!-- Email View Popup Modal (Matches Video) -->
+    <div id="mcEmailViewModal" class="modal-overlay" onclick="if(event.target===this) closeMcEmailModal()">
+        <div class="mc-email-modal-card">
+            <div class="mc-email-modal-header">
+                <span class="mc-email-modal-title" id="mcEmailModalTitle">Email View</span>
+                <button type="button" class="mc-email-close-btn" onclick="closeMcEmailModal()">✕</button>
+            </div>
+            <div id="mcEmailModalBody" class="mc-email-modal-body"></div>
+        </div>
+    </div>
+
     <div id="colorBtnStudioModal" class="modal-overlay" onclick="if(event.target===this) closeStudioModal()">
         <div class="custom-confirm-card">
             <div class="confirm-title" id="studioModalTitle">Theme & Tab Quantity</div>
@@ -2632,7 +2886,7 @@
             return;
         }
 
-        if (target.closest('.copy-btn, .copy-icon-btn, .copy-sm-btn, .hm-otp-box, .smart-line-card, .pipe-col-table td, .fmt-btn-copy, .smart-btn-copy-all, .token-btn-sheet, #btnCopyLiveFb, #btnCopyActiveIg')) {
+        if (target.closest('.copy-btn, .copy-icon-btn, .copy-sm-btn, .hm-otp-box, .mc-otp-boxes-row, .mc-tool-btn, .smart-line-card, .pipe-col-table td, .fmt-btn-copy, .smart-btn-copy-all, .token-btn-sheet, #btnCopyLiveFb, #btnCopyActiveIg, #btnCopyLiveDetectedUser')) {
             playSoftTapSound('copy');
             return;
         }
@@ -2648,6 +2902,7 @@
     let latestPipeMaxCols = 0;
     let latestFbResults = [];
     let latestIgResults = [];
+    let latestHotmailStore = {};
 
     let activeFileTargetId = null;
     let activeFileCallback = null;
@@ -3518,6 +3773,53 @@
        HOTMAIL / OUTLOOK ORIGINAL EMAIL, OTP & OFFICIAL MESSAGE VIEWER
        ========================================================================= */
 
+    function detectUsernameFromRawText(rawText) {
+        const text = String(rawText || '');
+        const emailMatch = text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+        if (emailMatch) return emailMatch[0];
+
+        const firstLine = text.split(/\r?\n/).map(l => l.trim()).find(Boolean) || '';
+        if (!firstLine) return '';
+        const sep = firstLine.includes('|') ? '|' : (firstLine.includes(':') ? ':' : '\t');
+        const firstPart = firstLine.split(sep)[0].trim();
+        return firstPart;
+    }
+
+    function onHotmailCredInputChange() {
+        updateHotmailLineCount();
+        const input = document.getElementById('hotmailCredInput');
+        const bar = document.getElementById('liveDetectedUsernameBar');
+        const txtEl = document.getElementById('liveDetectedUsernameText');
+        if (!input || !bar || !txtEl) return;
+
+        const detected = detectUsernameFromRawText(input.value);
+        if (detected) {
+            txtEl.innerText = detected;
+            bar.classList.add('visible');
+        } else {
+            txtEl.innerText = '';
+            bar.classList.remove('visible');
+        }
+    }
+
+    async function copyLiveDetectedUsername(btnEl) {
+        const txtEl = document.getElementById('liveDetectedUsernameText');
+        const val = txtEl ? txtEl.innerText.trim() : '';
+        if (!val) return;
+        await safeCopyToClipboard(val);
+        showThemeAlert('Copied to clipboard', 'Copied');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (btnEl) {
+            const orig = btnEl.innerText;
+            btnEl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+            btnEl.classList.add('copied-success');
+            setTimeout(() => {
+                btnEl.innerText = orig;
+                btnEl.classList.remove('copied-success');
+            }, 1400);
+        }
+    }
+
     function updateHotmailLineCount() {
         const input = document.getElementById('hotmailCredInput');
         const countEl = document.getElementById('hotmailCountText');
@@ -3587,6 +3889,17 @@
             .trim();
     }
 
+    function buildSixDigitBoxesHtml(codeStr, isClickable = false, onClickAttr = '') {
+        const digits = String(codeStr || '').replace(/\D/g, '').slice(0, 6).padEnd(6, '');
+        const boxes = [];
+        for (let i = 0; i < 6; i++) {
+            const ch = digits[i] ? escapeHtmlSafe(digits[i]) : '';
+            boxes.push(`<div class="mc-otp-digit-box">${ch}</div>`);
+        }
+        const clickProp = isClickable && onClickAttr ? ` onclick="${onClickAttr}"` : '';
+        return `<div class="mc-otp-boxes-row"${clickProp}>${boxes.join('')}</div>`;
+    }
+
     function buildUsernameCopyBarHtml(username, lang) {
         const safeUser = String(username || '').trim();
         const safeAttr = escapeJsSingleQuote(safeUser);
@@ -3600,46 +3913,192 @@
         `;
     }
 
-    function buildSingleMessageCardHtml(msgObj, msgIdx, lang) {
-        const m = (msgObj && typeof msgObj === 'object') ? msgObj : {};
-        const subject = m.subject ? String(m.subject).trim() : (lang === 'bn' ? '(বিষয় নেই)' : '(No Subject)');
-        const sender = m.senderName
-            ? `${m.senderName}${m.senderEmail ? ` <${m.senderEmail}>` : ''}`
-            : (m.from || m.senderEmail || '');
-        const dateStr = m.date || m.created || '';
+    function openMcEmailModal(storeKey, msgIdx) {
+        const entry = latestHotmailStore[storeKey];
+        if (!entry || !Array.isArray(entry.messages) || !entry.messages[msgIdx]) return;
+        const m = entry.messages[msgIdx];
 
+        const modal = document.getElementById('mcEmailViewModal');
+        const titleEl = document.getElementById('mcEmailModalTitle');
+        const bodyEl = document.getElementById('mcEmailModalBody');
+        if (!modal || !bodyEl) return;
+
+        const senderName = m.senderName || m.from || m.senderEmail || 'Email';
+        const subject = m.subject || '(No Subject)';
         const parsedBody = cleanOfficialMessageText(m.message || '');
         const snippetText = cleanOfficialMessageText(m.snippet || '');
-        const fullMessageBody = parsedBody || snippetText || (lang === 'bn' ? 'মেসেজের বিস্তারিত কন্টেন্ট নেই।' : 'No message body available.');
-        const otpCode = extractOtpFromMessage(m, `${subject} ${fullMessageBody} ${snippetText}`);
+        const fullText = parsedBody || snippetText || 'No message content available.';
+        const otpCode = extractOtpFromMessage(m, `${subject} ${fullText}`);
 
-        const safeOtpAttr = escapeJsSingleQuote(otpCode);
-        const otpBlockHtml = otpCode
-            ? `<div class="hm-otp-box" onclick="copyHotmailText('${safeOtpAttr}', this)">
-                    <span class="hm-otp-code">${escapeHtmlSafe(otpCode)}</span>
-                    <span class="smart-line-badge">${lang === 'bn' ? 'ওটিপি কপি' : 'Copy Code'}</span>
+        if (titleEl) titleEl.innerText = 'Email View';
+
+        const codeBoxHtml = otpCode
+            ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">Confirmation code</div><div class="mc-modal-code-highlight">${escapeHtmlSafe(otpCode)}</div>`
+            : '';
+
+        bodyEl.innerHTML = `
+            <div style="font-size:1.05rem;font-weight:800;color:var(--primary);margin-bottom:8px;">${escapeHtmlSafe(senderName)}</div>
+            <div style="font-weight:700;margin-bottom:6px;">${escapeHtmlSafe(subject)}</div>
+            <div>${escapeHtmlSafe(fullText)}</div>
+            ${codeBoxHtml}
+        `;
+
+        modal.style.display = 'flex';
+    }
+
+    function closeMcEmailModal() {
+        const modal = document.getElementById('mcEmailViewModal');
+        if (modal) modal.style.display = 'none';
+    }
+
+    function buildInboxCardHtml(msgObj, msgIdx, storeKey, lang) {
+        const m = (msgObj && typeof msgObj === 'object') ? msgObj : {};
+        const senderName = m.senderName || m.from || m.senderEmail || 'Inbox';
+        const senderEmail = m.senderEmail || '';
+        const dateStr = m.date || m.created || '';
+        const subject = m.subject ? String(m.subject).trim() : (lang === 'bn' ? '(বিষয় নেই)' : '(No Subject)');
+        const parsedBody = cleanOfficialMessageText(m.message || '');
+        const snippetText = cleanOfficialMessageText(m.snippet || '');
+        const fullMessageBody = parsedBody || snippetText || '';
+        const otpCode = extractOtpFromMessage(m, `${subject} ${fullMessageBody}`);
+        const initial = String(senderName).trim().charAt(0).toUpperCase() || 'M';
+
+        const safeOtp = escapeJsSingleQuote(otpCode);
+        const miniBoxes = [];
+        const digits = String(otpCode || '').replace(/\D/g, '').slice(0, 6).padEnd(6, '');
+        for (let i = 0; i < 6; i++) {
+            miniBoxes.push(`<div class="mc-card-mini-box">${digits[i] ? escapeHtmlSafe(digits[i]) : ''}</div>`);
+        }
+
+        const otpRowHtml = otpCode
+            ? `<div class="mc-card-otp-strip">
+                    <div class="mc-card-mini-boxes" onclick="copyHotmailText('${safeOtp}', this)" style="cursor:pointer;">${miniBoxes.join('')}</div>
+                    <button type="button" class="copy-sm-btn" onclick="copyHotmailText('${safeOtp}', this)">
+                        ${lang === 'bn' ? 'কপি' : 'Copy'}
+                    </button>
                </div>`
             : '';
 
         return `
-            <div class="hm-mail-item">
-                <div class="hm-mail-header-bar">
-                    <div class="hm-mail-subject">#${msgIdx + 1} ${escapeHtmlSafe(subject)}</div>
-                    <div class="hm-mail-meta">
-                        ${sender ? `<div><b>${lang === 'bn' ? 'প্রেরক:' : 'From:'}</b> ${escapeHtmlSafe(sender)}</div>` : ''}
-                        ${dateStr ? `<div><b>${lang === 'bn' ? 'সময়:' : 'Date:'}</b> ${escapeHtmlSafe(dateStr)}</div>` : ''}
+            <div class="mc-inbox-card">
+                <div class="mc-inbox-top-row">
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <div class="mc-sender-badge">${escapeHtmlSafe(initial)}</div>
+                        <div>
+                            <div class="mc-sender-name">${escapeHtmlSafe(senderName)}</div>
+                            ${senderEmail ? `<div class="mc-sender-sub">${escapeHtmlSafe(senderEmail)}</div>` : ''}
+                        </div>
                     </div>
+                    <div class="mc-msg-date">${escapeHtmlSafe(dateStr)}</div>
                 </div>
-                ${otpBlockHtml}
-                <div class="hm-official-msg-box">${escapeHtmlSafe(fullMessageBody)}</div>
-                <div class="hm-mail-actions">
-                    <span style="font-size: 0.63rem; color: var(--text-muted);">${lang === 'bn' ? 'অফিসিয়াল ফুল মেসেজ' : 'Full Message'}</span>
-                    <button type="button" class="copy-sm-btn" onclick="copyHotmailFullMsg(this)">
-                        ${lang === 'bn' ? 'মেসেজ কপি' : 'Copy Message'}
+                <div class="mc-msg-subject">${escapeHtmlSafe(subject)}</div>
+                ${snippetText ? `<div class="mc-msg-snippet">${escapeHtmlSafe(snippetText.slice(0, 140))}</div>` : ''}
+                ${otpRowHtml}
+                <div class="mc-card-footer-row">
+                    <span># Message #${msgIdx + 1}</span>
+                    <button type="button" class="mc-view-full-btn" onclick="openMcEmailModal('${escapeJsSingleQuote(storeKey)}', ${msgIdx})">
+                        <span>View Full</span>
                     </button>
                 </div>
             </div>
         `;
+    }
+
+    function renderHotmailSingleCardResult(card, cardIdx, parsed, data, lang) {
+        const targetEmail = (data && data.email && String(data.email).includes('@')) ? String(data.email).trim() : parsed.email;
+        const storeKey = `hm_${cardIdx}_${Date.now()}`;
+
+        if (data && data.status && Array.isArray(data.messages) && data.messages.length > 0) {
+            latestHotmailStore[storeKey] = {
+                email: targetEmail,
+                messages: data.messages,
+                code: data.code || ''
+            };
+
+            let topCode = data.code ? String(data.code).trim() : '';
+            if (!topCode) {
+                for (let m = 0; m < data.messages.length; m++) {
+                    const found = extractOtpFromMessage(data.messages[m], cleanOfficialMessageText(data.messages[m]?.message || ''));
+                    if (found) {
+                        topCode = found;
+                        break;
+                    }
+                }
+            }
+
+            const safeTopCode = escapeJsSingleQuote(topCode);
+            card.className = 'hm-res-card success-card';
+
+            const latestCodeBlock = `
+                <div class="mc-latest-code-panel">
+                    <div class="mc-latest-code-title">LATEST CODE</div>
+                    ${buildSixDigitBoxesHtml(topCode, Boolean(topCode), `copyHotmailText('${safeTopCode}', this)`)}
+                </div>
+                <div class="mc-toolbar-3btn">
+                    <button type="button" class="mc-tool-btn" onclick="copyHotmailText('${safeTopCode}', this)">
+                        <span>${lang === 'bn' ? 'কপি' : 'Copy'}</span>
+                    </button>
+                    <button type="button" class="mc-tool-btn" onclick="fetchHotmailOtpCodes()">
+                        <span>${lang === 'bn' ? 'রিফ্রেশ' : 'Refresh'}</span>
+                    </button>
+                    <button type="button" class="mc-tool-btn del-tool" onclick="clearHotmailCodeChecker()">
+                        <span>${lang === 'bn' ? 'ডিলিট' : 'Delete'}</span>
+                    </button>
+                </div>
+            `;
+
+            const inboxHtml = data.messages
+                .map((msgItem, mIdx) => buildInboxCardHtml(msgItem, mIdx, storeKey, lang))
+                .join('');
+
+            card.innerHTML = `
+                <div class="hm-res-top">
+                    <span class="hm-email-label">#${cardIdx + 1}</span>
+                    <span class="hm-status-pill hm-pill-ok">INBOX ${data.messages.length}</span>
+                </div>
+                ${buildUsernameCopyBarHtml(targetEmail, lang)}
+                ${latestCodeBlock}
+                <div class="mc-inbox-heading">INBOX (${data.messages.length})</div>
+                ${inboxHtml}
+            `;
+        } else if (data && data.status && data.code) {
+            const codeVal = String(data.code).trim();
+            const safeCode = escapeJsSingleQuote(codeVal);
+            card.className = 'hm-res-card success-card';
+            card.innerHTML = `
+                <div class="hm-res-top">
+                    <span class="hm-email-label">#${cardIdx + 1}</span>
+                    <span class="hm-status-pill hm-pill-ok">CODE FOUND</span>
+                </div>
+                ${buildUsernameCopyBarHtml(targetEmail, lang)}
+                <div class="mc-latest-code-panel">
+                    <div class="mc-latest-code-title">LATEST CODE</div>
+                    ${buildSixDigitBoxesHtml(codeVal, true, `copyHotmailText('${safeCode}', this)`)}
+                </div>
+                <div class="mc-toolbar-3btn">
+                    <button type="button" class="mc-tool-btn" onclick="copyHotmailText('${safeCode}', this)">
+                        <span>${lang === 'bn' ? 'কপি' : 'Copy'}</span>
+                    </button>
+                    <button type="button" class="mc-tool-btn" onclick="fetchHotmailOtpCodes()">
+                        <span>${lang === 'bn' ? 'রিফ্রেশ' : 'Refresh'}</span>
+                    </button>
+                    <button type="button" class="mc-tool-btn del-tool" onclick="clearHotmailCodeChecker()">
+                        <span>${lang === 'bn' ? 'ডিলিট' : 'Delete'}</span>
+                    </button>
+                </div>
+            `;
+        } else {
+            const errCode = (data && (data.error_code || data.message || data.error)) ? String(data.error_code || data.message || data.error) : 'NO MESSAGES';
+            card.className = 'hm-res-card error-card';
+            card.innerHTML = `
+                <div class="hm-res-top">
+                    <span class="hm-email-label">#${cardIdx + 1}</span>
+                    <span class="hm-status-pill hm-pill-err">${escapeHtmlSafe(errCode)}</span>
+                </div>
+                ${buildUsernameCopyBarHtml(targetEmail, lang)}
+                <div class="hm-msg-preview">${escapeHtmlSafe(data && data.message ? data.message : (lang === 'bn' ? 'ইনবক্সে কোনো মেসেজ পাওয়া যায়নি বা টোকেন মেয়াদোত্তীর্ণ।' : 'No messages found or token/credentials rejected.'))}</div>
+            `;
+        }
     }
 
     async function fetchHotmailOtpCodes() {
@@ -3697,59 +4156,7 @@
                     body: JSON.stringify(parsed)
                 });
                 const data = await response.json();
-                const targetEmail = (data && data.email && String(data.email).includes('@')) ? String(data.email).trim() : parsed.email;
-
-                if (data && data.status && Array.isArray(data.messages) && data.messages.length > 0) {
-                    const topCode = data.code ? String(data.code).trim() : '';
-                    const safeTopCode = escapeJsSingleQuote(topCode);
-                    card.className = 'hm-res-card success-card';
-
-                    const topCodeBanner = topCode
-                        ? `<div class="hm-otp-box" onclick="copyHotmailText('${safeTopCode}', this)">
-                                <span class="hm-otp-code">${escapeHtmlSafe(topCode)}</span>
-                                <span class="smart-line-badge">${lang === 'bn' ? 'ওটিপি কপি' : 'Copy Code'}</span>
-                           </div>`
-                        : '';
-
-                    const allMsgsHtml = data.messages
-                        .map((msgItem, mIdx) => buildSingleMessageCardHtml(msgItem, mIdx, lang))
-                        .join('');
-
-                    card.innerHTML = `
-                        <div class="hm-res-top">
-                            <span class="hm-email-label">#${i + 1}</span>
-                            <span class="hm-status-pill hm-pill-ok">${data.messages.length} ${lang === 'bn' ? 'মেসেজ' : (data.messages.length === 1 ? 'MSG' : 'MSGS')}</span>
-                        </div>
-                        ${buildUsernameCopyBarHtml(targetEmail, lang)}
-                        ${topCodeBanner}
-                        ${allMsgsHtml}
-                    `;
-                } else if (data && data.status && data.code) {
-                    card.className = 'hm-res-card success-card';
-                    const safeCode = escapeJsSingleQuote(String(data.code));
-                    card.innerHTML = `
-                        <div class="hm-res-top">
-                            <span class="hm-email-label">#${i + 1}</span>
-                            <span class="hm-status-pill hm-pill-ok">CODE FOUND</span>
-                        </div>
-                        ${buildUsernameCopyBarHtml(targetEmail, lang)}
-                        <div class="hm-otp-box" onclick="copyHotmailText('${safeCode}', this)">
-                            <span class="hm-otp-code">${escapeHtmlSafe(String(data.code))}</span>
-                            <span class="smart-line-badge">${lang === 'bn' ? 'ওটিপি কপি' : 'Copy Code'}</span>
-                        </div>
-                    `;
-                } else {
-                    const errCode = (data && (data.error_code || data.message || data.error)) ? String(data.error_code || data.message || data.error) : 'NO MESSAGES';
-                    card.className = 'hm-res-card error-card';
-                    card.innerHTML = `
-                        <div class="hm-res-top">
-                            <span class="hm-email-label">#${i + 1}</span>
-                            <span class="hm-status-pill hm-pill-err">${escapeHtmlSafe(errCode)}</span>
-                        </div>
-                        ${buildUsernameCopyBarHtml(targetEmail, lang)}
-                        <div class="hm-msg-preview">${escapeHtmlSafe(data && data.message ? data.message : (lang === 'bn' ? 'ইনবক্সে কোনো মেসেজ পাওয়া যায়নি বা টোকেন মেয়াদোত্তীর্ণ।' : 'No messages found or token/credentials rejected.'))}</div>
-                    `;
-                }
+                renderHotmailSingleCardResult(card, i, parsed, data, lang);
             } catch (err) {
                 card.className = 'hm-res-card error-card';
                 card.innerHTML = `
@@ -3768,6 +4175,7 @@
 
     async function copyHotmailUsername(usernameVal, btnEl) {
         await safeCopyToClipboard(usernameVal);
+        showThemeAlert('Copied to clipboard', 'Copied');
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (btnEl) {
             const orig = btnEl.innerText;
@@ -3781,7 +4189,9 @@
     }
 
     async function copyHotmailText(textVal, boxEl) {
+        if (!textVal) return;
         await safeCopyToClipboard(textVal);
+        showThemeAlert(`Code: ${textVal}`, 'Copied');
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         const badge = boxEl ? boxEl.querySelector('.smart-line-badge') : null;
         if (badge) {
@@ -3796,30 +4206,16 @@
         }
     }
 
-    async function copyHotmailFullMsg(btnEl) {
-        const mailItem = btnEl ? btnEl.closest('.hm-mail-item') : null;
-        const msgBox = mailItem ? mailItem.querySelector('.hm-official-msg-box') : null;
-        const subjEl = mailItem ? mailItem.querySelector('.hm-mail-subject') : null;
-        if (!msgBox) return;
-
-        const fullCopyText = subjEl ? `${subjEl.innerText}\n\n${msgBox.innerText}` : msgBox.innerText;
-        await safeCopyToClipboard(fullCopyText);
-
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const orig = btnEl.innerText;
-        btnEl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
-        btnEl.classList.add('copied-success');
-        setTimeout(() => {
-            btnEl.innerText = orig;
-            btnEl.classList.remove('copied-success');
-        }, 1400);
-    }
-
     function clearHotmailCodeChecker() {
         const input = document.getElementById('hotmailCredInput');
         const listEl = document.getElementById('hotmailCodeResultList');
+        const bar = document.getElementById('liveDetectedUsernameBar');
+        const txtEl = document.getElementById('liveDetectedUsernameText');
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        latestHotmailStore = {};
         if (input) input.value = '';
+        if (txtEl) txtEl.innerText = '';
+        if (bar) bar.classList.remove('visible');
         updateHotmailLineCount();
         if (listEl) {
             listEl.innerHTML = `<div class="smart-empty-placeholder">${lang === 'bn' ? 'উপরে ক্রেডেনশিয়াল পেস্ট করে Get Code বাটনে ক্লিক করুন।' : 'Paste credentials above and click Get Code to copy original email, view OTP codes, and read full messages.'}</div>`;
@@ -4783,26 +5179,39 @@
             renderSmartFormattedList([]);
             updateSmartAccountCounter(0);
             showSmartWarning([]);
-            localStorage.removeItem('smart_acct_extractor_raw');
-            localStorage.removeItem('smart_acct_extractor_out');
+            localStorage.removeItem('smart_acct_raw');
+            localStorage.removeItem('smart_acct_formatted');
             if (!silent) {
                 showThemeAlert(
-                    lang === 'bn' ? 'আগে ফাঁকা ঘরে অর্ডার বা অ্যাকাউন্ট পোস্ট পেস্ট করুন!' : 'Please paste your order or account post first!',
+                    lang === 'bn' ? 'আগে ফাঁকা ঘরে অর্ডার বা অ্যাকাউন্ট মেসেজ পেস্ট করুন!' : 'Please paste your order message or account post first!',
                     lang === 'bn' ? 'ডেটা পাওয়া যায়নি' : 'Empty Input'
                 );
             }
             return;
         }
 
-        const { pairs, formattedLines, warnings } = parseAllVpnAndAccountPosts(rawText);
+        const { formattedLines, warnings } = parseAllVpnAndAccountPosts(rawText);
+        if (!formattedLines.length) {
+            renderSmartFormattedList([]);
+            updateSmartAccountCounter(0);
+            showSmartWarning(warnings);
+            if (!silent) {
+                showThemeAlert(
+                    lang === 'bn' ? 'পেস্ট করা টেক্সটে কোনো Mail ও Password জোড়া পাওয়া যায়নি!' : 'No valid Mail and Password pairs found in the pasted text!',
+                    lang === 'bn' ? 'কোনো অ্যাকাউন্ট মেলেনি' : 'No Accounts Found'
+                );
+            }
+            return;
+        }
+
         renderSmartFormattedList(formattedLines);
-        updateSmartAccountCounter(pairs.length);
+        updateSmartAccountCounter(formattedLines.length);
         showSmartWarning(warnings);
 
         try {
-            if (rawText.length <= 500000) localStorage.setItem('smart_acct_extractor_raw', rawText);
-            if (formattedLines.length <= 1500) localStorage.setItem('smart_acct_extractor_out', formattedLines.join('\n'));
-            else localStorage.removeItem('smart_acct_extractor_out');
+            if (rawText.length <= 500000) localStorage.setItem('smart_acct_raw', rawText);
+            if (formattedLines.length <= 1500) localStorage.setItem('smart_acct_formatted', JSON.stringify(formattedLines));
+            else localStorage.removeItem('smart_acct_formatted');
         } catch (_) {}
     }
 
@@ -4810,8 +5219,8 @@
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!latestFormattedLines.length) {
             showThemeAlert(
-                lang === 'bn' ? 'কপি করার মতো কোনো অ্যাকাউন্ট নেই! আগে Format All চাপুন।' : 'No formatted accounts to copy yet! Please click Format All first.',
-                lang === 'bn' ? 'কোনো অ্যাকাউন্ট নেই' : 'No Accounts Available'
+                lang === 'bn' ? 'কপি করার মতো কোনো ফরম্যাট করা অ্যাকাউন্ট নেই! আগে Format All চাপুন।' : 'No formatted accounts to copy! Please click Format All first.',
+                lang === 'bn' ? 'ডেটা নেই' : 'No Data Available'
             );
             return;
         }
@@ -4827,7 +5236,7 @@
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!latestFormattedLines.length) {
             showThemeAlert(
-                lang === 'bn' ? 'ডাউনলোড করার আগে Format All বাটনে ক্লিক করে আউটপুট তৈরি করুন!' : 'Please click Format All first to generate output!',
+                lang === 'bn' ? 'TXT ডাউনলোড করার আগে Format All বাটনে ক্লিক করুন!' : 'Please click Format All first before downloading the TXT file!',
                 lang === 'bn' ? 'আউটপুট তৈরি হয়নি' : 'Output Not Generated'
             );
             return;
@@ -4846,46 +5255,48 @@
         renderSmartFormattedList([]);
         updateSmartAccountCounter(0);
         showSmartWarning([]);
-        localStorage.removeItem('smart_acct_extractor_raw');
-        localStorage.removeItem('smart_acct_extractor_out');
+        localStorage.removeItem('smart_acct_raw');
+        localStorage.removeItem('smart_acct_formatted');
         if (rawInput) rawInput.focus();
     }
 
-    let useMiddleSymbol = true;
+    let middleSymbolEnabled = true;
 
-    function toggleMiddleSymbol() {
-        useMiddleSymbol = !useMiddleSymbol;
+    function updateSepToggleButtonUI() {
         const btn = document.getElementById('btnToggleSep');
         const txt = document.getElementById('sepToggleText');
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!btn || !txt) return;
 
-        if (btn) btn.classList.toggle('off', !useMiddleSymbol);
-        if (txt) {
-            txt.innerText = lang === 'bn'
-                ? (useMiddleSymbol ? 'চিহ্ন: চালু' : 'চিহ্ন: বন্ধ')
-                : (useMiddleSymbol ? 'Symbol: On' : 'Symbol: Off');
-        }
-
-        const rawInput = document.getElementById('credRawInput');
-        const cleanOutput = document.getElementById('credCleanOutput');
-        if (rawInput && cleanOutput && rawInput.value.trim() && cleanOutput.value.trim()) {
-            postFormattedData(true);
+        if (middleSymbolEnabled) {
+            btn.classList.remove('off');
+            txt.innerText = lang === 'bn' ? 'চিহ্ন: চালু' : 'Symbol: On';
+        } else {
+            btn.classList.add('off');
+            txt.innerText = lang === 'bn' ? 'চিহ্ন: বন্ধ' : 'Symbol: Off';
         }
     }
 
-    function formatSheetOrTextLine(rawLine) {
-        const trimmedLine = (rawLine || '').trim();
-        if (!trimmedLine) return '';
+    function toggleMiddleSymbol() {
+        middleSymbolEnabled = !middleSymbolEnabled;
+        updateSepToggleButtonUI();
+        localStorage.setItem('fms_middle_symbol', middleSymbolEnabled ? '1' : '0');
+        const rawEl = document.getElementById('credRawInput');
+        if (rawEl && rawEl.value.trim()) postFormattedData(true);
+    }
 
-        let parts = [];
-        if (trimmedLine.includes('\t')) parts = trimmedLine.split('\t');
-        else if (trimmedLine.includes(':')) parts = trimmedLine.split(':');
-        else if (/\s{2,}/.test(trimmedLine)) parts = trimmedLine.split(/\s{2,}/);
-        else parts = [trimmedLine];
-
-        const cleanedParts = parts.map(part => part.replace(/\s+/g, '').trim()).filter(part => part.length > 0);
-        if (cleanedParts.length === 0) return '';
-        return cleanedParts.join(useMiddleSymbol ? ':' : '');
+    function formatSheetColumns(rawText, includeColon = true) {
+        if (!rawText) return '';
+        const sep = includeColon ? ':' : '';
+        return rawText
+            .split(/\r?\n/)
+            .map(line => {
+                if (!line.trim()) return '';
+                const cols = line.split(/\t|\|/).map(c => c.replace(/\s+/g, '').trim()).filter(Boolean);
+                return cols.join(sep);
+            })
+            .filter(Boolean)
+            .join('\n');
     }
 
     function postFormattedData(silent = false) {
@@ -4894,41 +5305,40 @@
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!rawInput || !cleanOutput) return;
 
-        const lines = rawInput.value.split(/\r?\n/);
-        const formattedLines = [];
-
-        for (const line of lines) {
-            const formatted = formatSheetOrTextLine(line);
-            if (formatted) formattedLines.push(formatted);
-        }
-
-        if (formattedLines.length === 0) {
+        if (!rawInput.value.trim()) {
+            cleanOutput.value = '';
+            localStorage.removeItem('cred_clean_formatted');
+            localStorage.removeItem('cred_raw_input');
             if (!silent) {
                 showThemeAlert(
-                    lang === 'bn' ? 'আগে ফাঁকা ঘরে ডেটা পেস্ট করুন!' : 'Please paste data from Google Sheet or text first!',
+                    lang === 'bn' ? 'আগে ফাঁকা ঘরে কলাম বা ডেটা পেস্ট করুন!' : 'Please paste your sheet columns or data first!',
                     lang === 'bn' ? 'ডেটা পাওয়া যায়নি' : 'Empty Input'
                 );
             }
             return;
         }
 
-        cleanOutput.value = formattedLines.join('\n');
-        try {
-            if (rawInput.value.length <= 500000) localStorage.setItem('smart_notepad_cred_raw', rawInput.value);
-            if (cleanOutput.value.length <= 500000) localStorage.setItem('smart_notepad_cred_clean', cleanOutput.value);
-        } catch (_) {}
+        const formatted = formatSheetColumns(rawInput.value, middleSymbolEnabled);
+        cleanOutput.value = formatted;
+        localStorage.setItem('cred_raw_input', rawInput.value);
+        localStorage.setItem('cred_clean_formatted', formatted);
     }
 
     async function copyCleanFormat(btnElement) {
         const cleanOutput = document.getElementById('credCleanOutput');
-        if (!cleanOutput || !cleanOutput.value.trim()) return;
-
-        await safeCopyToClipboard(cleanOutput.value);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const labelSpan = btnElement.querySelector('span');
-        const orig = labelSpan ? labelSpan.innerText : btnElement.innerText;
+        if (!cleanOutput || !cleanOutput.value.trim()) {
+            showThemeAlert(
+                lang === 'bn' ? 'কপি করার মতো কোনো পোস্ট ডেটা নেই! আগে Post বাটনে ক্লিক করুন।' : 'No posted data to copy! Please click Post first.',
+                lang === 'bn' ? 'আউটপুট খালি' : 'Empty Output'
+            );
+            return;
+        }
+        await safeCopyToClipboard(cleanOutput.value);
+        const labelSpan = btnElement ? btnElement.querySelector('span') : null;
+        const origText = labelSpan ? labelSpan.innerText : 'Copy';
         if (labelSpan) labelSpan.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
-        setTimeout(() => { if (labelSpan) labelSpan.innerText = orig; }, 1500);
+        setTimeout(() => { if (labelSpan) labelSpan.innerText = origText; }, 1500);
     }
 
     function downloadCleanFormatTxt() {
@@ -4936,13 +5346,13 @@
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!cleanOutput || !cleanOutput.value.trim()) {
             showThemeAlert(
-                lang === 'bn' ? 'ডাউনলোড করার আগে Post বাটনে ক্লিক করে ডেটা তৈরি করুন!' : 'Please click Post first to generate formatted output!',
+                lang === 'bn' ? 'TXT ডাউনলোড করার আগে Post বাটনে ক্লিক করুন!' : 'Please click Post first before downloading the TXT file!',
                 lang === 'bn' ? 'আউটপুট তৈরি হয়নি' : 'Output Not Generated'
             );
             return;
         }
-        const fileName = `Posted_Accounts_${new Date().toISOString().slice(0, 10)}.txt`;
-        const blob = new Blob([cleanOutput.value.trim()], { type: 'text/plain;charset=utf-8' });
+        const fileName = `Formatted_Credentials_${new Date().toISOString().slice(0, 10)}.txt`;
+        const blob = new Blob([cleanOutput.value], { type: 'text/plain;charset=utf-8' });
         triggerDownload(URL.createObjectURL(blob), fileName);
     }
 
@@ -4951,541 +5361,338 @@
         const cleanOutput = document.getElementById('credCleanOutput');
         if (rawInput) rawInput.value = '';
         if (cleanOutput) cleanOutput.value = '';
-        localStorage.removeItem('smart_notepad_cred_raw');
-        localStorage.removeItem('smart_notepad_cred_clean');
+        localStorage.removeItem('cred_raw_input');
+        localStorage.removeItem('cred_clean_formatted');
         if (rawInput) rawInput.focus();
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-        try {
-            const savedTheme = localStorage.getItem('fms_color_theme');
-            if (savedTheme) applyColorTheme(savedTheme);
-
-            const savedTabs = localStorage.getItem('fms_visible_tabs');
-            if (savedTabs) {
-                visibleTabsState = Object.assign(visibleTabsState, JSON.parse(savedTabs));
-                syncTabBarLayout();
-            }
-
-            const savedCompact = localStorage.getItem('fms_compact_btns');
-            if (savedCompact === '1') setButtonDensity(true);
-
-            const savedSound = localStorage.getItem('fms_tap_sound');
-            if (savedSound === '0') {
-                tapSoundEnabled = false;
-                updateSoundIconUI();
-            }
-        } catch (_) {}
-    });
-
-    function toggleDarkMode() {
-        document.body.classList.toggle('dark-mode');
-        const isDark = document.body.classList.contains('dark-mode');
-        const moonIcon = document.getElementById('moonIcon');
-        if (!moonIcon) return;
-
-        if (isDark) {
-            moonIcon.innerHTML = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>';
-            moonIcon.style.color = '#94a3b8';
-        } else {
-            moonIcon.innerHTML = '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
-            moonIcon.style.color = 'var(--text-muted)';
-        }
-    }
-
-    function changeLanguage() {
-        const langSelect = document.getElementById('langSelect');
-        if (!langSelect) return;
-        const lang = langSelect.value;
-        const setTxt = (id, text) => { const el = document.getElementById(id); if (el) el.innerText = text; };
-        const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
-
-        if (lang === 'bn') {
-            setTxt('tabTextCode', 'মেইল ওটিপি');
-            setTxt('tabText2fa', '২এফএ কি');
-            setTxt('tabTextFb', 'এফবি চেক');
-            setTxt('tabTextIg', 'আইজি চেক');
-            setTxt('tabTextFake', 'ফেক নেম');
-            setTxt('tabTextNote', 'নোট');
-            setTxt('titleIgCheck', 'আইজি ইউজারনেম চেক');
-            setHtml('descIgCheck', 'Instagram username পেস্ট করে (প্রতি লাইনে একটি) <b>IG Check</b> চাপুন এবং Active ও Not Found অ্যাকাউন্ট যাচাই করুন।');
-            setTxt('labelIgInput', 'Instagram Usernames (প্রতি লাইনে একটি)');
-            setTxt('btnIgCheckText', 'আইজি চেক');
-            setTxt('btn2faIgCheckText', 'আইজি চেক');
-            setTxt('btnCopyActiveIgText', 'অ্যাক্টিভ কপি');
-            setTxt('btnClearIgText', 'ক্লিয়ার');
-            setTxt('labelIgResults', 'আইজি চেক ফলাফল (কপি করতে ইউজারনেমে ট্যাপ করুন)');
-            setTxt('titleFbCheck', 'এফবি ইউআইডি লাইভ চেক');
-            setHtml('descFbCheck', 'এক বা একাধিক Facebook UID, <b>c_user=...</b> বা <b>UID|password</b> পেস্ট করে (প্রতি লাইনে একটি) <b>FB Check</b> চাপুন।');
-            setTxt('labelFbInput', 'Facebook UIDs (প্রতি লাইনে একটি)');
-            setTxt('btnFbCheckText', 'এফবি চেক');
-            setTxt('btn2faFbCheckText', 'এফবি চেক');
-            setTxt('btnCopyLiveFbText', 'লাইভ কপি');
-            setTxt('btnClearFbText', 'ক্লিয়ার');
-            setTxt('labelFbResults', 'লাইভ / ডেড ফলাফল (কপি করতে যেকোনো আইটেমে ট্যাপ করুন)');
-            setTxt('titleHotmailCode', 'হটমেইল / আউটলুক কোড');
-            setHtml('descHotmailCode', 'এক বা একাধিক লাইনে <b>email|password|token|client_id</b> পেস্ট করে <b>Get Code</b> চাপলে অরিজিনাল ইমেইল কপি, ওটিপি ও সম্পূর্ণ মেসেজ দেখাবে।');
-            setTxt('labelHotmailInput', 'ক্রেডেনশিয়ালস (প্রতি লাইনে একটি)');
-            setTxt('hmSupportedHint', '@hotmail, @outlook, @live সাপোর্টেড');
-            setTxt('btnGetHotmailCodeText', 'গেট কোড');
-            setTxt('btnClearHotmailText', 'ক্লিয়ার');
-            setTxt('labelHotmailResults', 'অরিজিনাল ইমেইল, ওটিপি ও ফুল মেসেজ (কপি করতে ট্যাপ করুন)');
-            setTxt('studioNavText', 'থিম');
-            setTxt('studioModalTitle', 'থিম ও ট্যাব কোয়ান্টিটি');
-            setTxt('studioColorTitle', 'কালার প্যালেট');
-            setTxt('studioTabQtyTitle', 'টপ ট্যাব কোয়ান্টিটি (চালু/বন্ধ)');
-            setTxt('studioBtnDensityTitle', 'বাটন ডেনসিটি');
-            setTxt('btnDensityFull', 'স্ট্যান্ডার্ড');
-            setTxt('btnDensityCompact', 'কম্প্যাক্ট');
-            setTxt('studioDoneBtn', 'ঠিক আছে');
-            setTxt('title2fa', '২এফএ সিক্রেট কি');
-            setTxt('desc2fa', 'আপনার Base32 সিক্রেট কি লিখে Get Code চাপুন এবং লাইভ ২এফএ কোড পান, অথবা FB Check / IG Check চাপুন।');
-            setTxt('btn2fa', 'কোড পান');
-            setTxt('btn2faFbCheckText', 'এফবি চেক');
-            setTxt('btnClear', 'ক্লিয়ার');
-            setTxt('activeTokenText', 'অ্যাক্টিভ টোকেন');
-            setTxt('copyText', 'কোড কপি করুন');
-            setTxt('titleFake', 'ফেক আইডেন্টিটি জেনারেটর');
-            setTxt('descFake', 'সহজেই নাম, জন্মতারিখ এবং আন্তর্জাতিক ঠিকানা তৈরি করুন।');
-            setTxt('labelGender', 'লিঙ্গ');
-            setTxt('labelNameSet', 'নাম সেট');
-            setTxt('labelCountry', 'দেশ');
-            setTxt('btnGenerateFake', 'আইডেন্টিটি তৈরি করুন');
-            setTxt('resIdentityTitle', 'আপনার র‍্যান্ডম আইডেন্টিটি');
-            setTxt('resLabelName', 'পুরো নাম');
-            setTxt('resLabelDob', 'জন্মতারিখ');
-            setTxt('titleNote', 'স্মার্ট নোটপ্যাড');
-            setTxt('txtModeLabel', 'টেক্সট');
-            setTxt('fmtModeLabel', 'পোস্ট');
-            setTxt('smartFmtTabLabel', 'ফরম্যাট');
-            setTxt('tokenExtTabLabel', 'টোকেন');
-            setTxt('pipeSplitTabLabel', 'পাইপ স্প্লিট');
-            setTxt('descNote', 'আপনার নোট লিখুন বা পেস্ট করুন এবং TXT, PDF অথবা DOCX ফরম্যাট বেছে নিয়ে ডাউনলোড করুন।');
-            setTxt('formatLabel', 'ফাইল ফরম্যাট নির্বাচন করুন:');
-            setTxt('btnDownload', 'ডাউনলোড');
-            setTxt('btnClearNote', 'ক্লিয়ার');
-            setHtml('descFormatInterface', 'Google Sheet থেকে কলাম কপি করে পেস্ট করুন এবং <b>Post</b> চাপলে ভেতরের স্পেস মুছে <b>:</b> দিয়ে যুক্ত হবে।');
-            setTxt('labelCredRawInput', 'এখানে ডেটা পেস্ট করুন (শিট কলাম সাপোর্টেড)');
-            setTxt('btnPostLabel', 'পোস্ট');
-            setTxt('labelCredCleanOutput', 'পোস্টেড আউটপুট');
-            setTxt('btnCopyFormat', 'কপি');
-            setTxt('btnDownloadFormat', 'ডাউনলোড');
-            setTxt('btnDeleteFormat', 'ডিলিট');
-            setHtml('descSmartExtractor', 'অর্ডার মেসেজ বা অ্যাকাউন্ট পোস্ট পেস্ট করে <b>Format All</b> চাপলে <b>mail:password</b> লাইন আলাদা হবে।');
-            setTxt('labelSmartRawInput', 'অর্ডার / অ্যাকাউন্ট পোস্ট পেস্ট করুন');
-            setTxt('btnSmartFormatText', 'সব ফরম্যাট করুন');
-            setTxt('labelSmartOutput', 'আলাদা হওয়া Email:Password (কপি করতে লাইনে ট্যাপ করুন)');
-            setTxt('btnSmartCopyAllText', 'সব কপি করুন');
-            setTxt('btnSmartDownloadText', 'ডাউনলোড');
-            setTxt('btnSmartClearText', 'ক্লিয়ার');
-            setHtml('descTokenExtractor', 'হটমেইল/আউটলুক টোকেন পেস্ট করে <b>Col A: Email</b>, <b>Col B: Password</b> ও <b>Col C: Recovery</b> আলাদা করুন।');
-            setTxt('labelTokenRawInput', 'হটমেইল / আউটলুক টোকেন পেস্ট করুন');
-            setTxt('btnRunTokenExtractText', 'সব টোকেন আলাদা করুন');
-            setTxt('labelTokenOutput', 'আলাদা হওয়া অ্যাকাউন্ট (Col A: Email | Col B: Pass | Col C: Recovery)');
-            setTxt('btnTokenCopyAllText', 'সব কপি করুন');
-            setTxt('btnTokenDownloadCsvText', 'CSV ডাউনলোড');
-            setTxt('btnTokenDownloadTxtText', 'TXT ডাউনলোড');
-            setTxt('btnTokenClearText', 'ক্লিয়ার');
-            setTxt('btnTokenCopySheetText', 'শিটের জন্য কপি (Col A / B / C)');
-            setHtml('descPipe', '<b>|</b> চিহ্ন দিয়ে আলাদা করা অ্যাকাউন্ট পেস্ট করে প্রতিটি সারি <b>Col A, Col B, Col C...</b> এ ভাগ করুন।');
-            setTxt('labelPipeRawInput', 'পাইপ (|) দিয়ে আলাদা করা ডেটা পেস্ট করুন');
-            setTxt('btnRunPipeSplitText', 'সব সারি ভাগ করুন (A, B, C...)');
-            setTxt('labelPipePreview', 'সম্পূর্ণ কলাম প্রিভিউ (কপি করতে যেকোনো ঘরে ট্যাপ করুন)');
-            setTxt('btnPipeDownloadCsvText', 'CSV ডাউনলোড');
-            setTxt('btnPipeClearText', 'ক্লিয়ার');
-            setTxt('btnPipeCopySheetText', 'Google Sheet এর জন্য কপি (Col A, B, C...)');
-            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> ওয়ার্কস্পেস টুলস — Mail OTP, 2FA, FB Check, IG Check, আইডেন্টিটি ও নোট।');
-        } else {
-            setTxt('tabTextCode', 'Mail OTP');
-            setTxt('tabText2fa', '2FA Key');
-            setTxt('tabTextFb', 'FB Check');
-            setTxt('tabTextIg', 'IG Check');
-            setTxt('tabTextFake', 'Fake Name');
-            setTxt('tabTextNote', 'Note');
-            setTxt('titleIgCheck', 'IG Username Check');
-            setHtml('descIgCheck', 'Paste Instagram username(s) (one per line) and tap <b>IG Check</b> to verify active and not-found accounts.');
-            setTxt('labelIgInput', 'Instagram Usernames (One Per Line)');
-            setTxt('btnIgCheckText', 'IG Check');
-            setTxt('btn2faIgCheckText', 'IG Check');
-            setTxt('btnCopyActiveIgText', 'Copy Active');
-            setTxt('btnClearIgText', 'Clear');
-            setTxt('labelIgResults', 'IG Check Results (Tap Username to Copy)');
-            setTxt('titleFbCheck', 'FB UID Live Check');
-            setHtml('descFbCheck', 'Paste Facebook UID(s), <b>c_user=...</b>, or <b>UID|password</b> lines (one per line) and tap <b>FB Check</b>.');
-            setTxt('labelFbInput', 'Facebook UIDs (One Per Line)');
-            setTxt('btnFbCheckText', 'FB Check');
-            setTxt('btn2faFbCheckText', 'FB Check');
-            setTxt('btnCopyLiveFbText', 'Copy Live');
-            setTxt('btnClearFbText', 'Clear');
-            setTxt('labelFbResults', 'Live / Dead Results (Tap Any Item to Copy)');
-            setTxt('titleHotmailCode', 'Hotmail / Outlook Code');
-            setHtml('descHotmailCode', 'Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to copy original email, view OTP, and read full messages.');
-            setTxt('labelHotmailInput', 'Credentials (One Per Line)');
-            setTxt('hmSupportedHint', 'Supports @hotmail, @outlook, @live');
-            setTxt('btnGetHotmailCodeText', 'Get Code');
-            setTxt('btnClearHotmailText', 'Clear');
-            setTxt('labelHotmailResults', 'Original Email, OTP & Full Messages (Tap to Copy)');
-            setTxt('studioNavText', 'Theme');
-            setTxt('studioModalTitle', 'Theme & Tab Quantity');
-            setTxt('studioColorTitle', 'Color Palette');
-            setTxt('studioTabQtyTitle', 'Top Tab Quantity (Toggle Visible Tabs)');
-            setTxt('studioBtnDensityTitle', 'Action Button Density');
-            setTxt('btnDensityFull', 'Standard');
-            setTxt('btnDensityCompact', 'Compact');
-            setTxt('studioDoneBtn', 'Done');
-            setTxt('title2fa', '2FA Secret Key');
-            setTxt('desc2fa', 'Enter your Base32 secret key and click Get Code to generate your live 2FA token, or tap FB Check / IG Check.');
-            setTxt('btn2fa', 'Get Code');
-            setTxt('btn2faFbCheckText', 'FB Check');
-            setTxt('btnClear', 'Clear');
-            setTxt('activeTokenText', 'Active Token');
-            setTxt('copyText', 'Copy Code');
-            setTxt('titleFake', 'Fake Identity Generator');
-            setTxt('descFake', 'Generate random names, dates of birth, and international addresses instantly.');
-            setTxt('labelGender', 'Gender');
-            setTxt('labelNameSet', 'Name Set');
-            setTxt('labelCountry', 'Country');
-            setTxt('btnGenerateFake', 'Generate Identity');
-            setTxt('resIdentityTitle', 'Your Randomly Generated Identity');
-            setTxt('resLabelName', 'Full Name');
-            setTxt('resLabelDob', 'Date of Birth');
-            setTxt('titleNote', 'Smart Notepad');
-            setTxt('txtModeLabel', 'Text');
-            setTxt('fmtModeLabel', 'Post');
-            setTxt('smartFmtTabLabel', 'Format');
-            setTxt('tokenExtTabLabel', 'Tokens');
-            setTxt('pipeSplitTabLabel', 'Pipe Split');
-            setTxt('descNote', 'Write or paste your notes and select TXT, PDF, or DOCX file format to download.');
-            setTxt('formatLabel', 'Select File Format:');
-            setTxt('btnDownload', 'Download');
-            setTxt('btnClearNote', 'Clear');
-            setHtml('descFormatInterface', 'Paste columns from Google Sheet and click <b>Post</b> to remove inner spaces and join with <b>:</b>.');
-            setTxt('labelCredRawInput', 'Paste Data Here (Sheet Columns Supported)');
-            setTxt('btnPostLabel', 'Post');
-            setTxt('labelCredCleanOutput', 'Posted Output');
-            setTxt('btnCopyFormat', 'Copy');
-            setTxt('btnDownloadFormat', 'Download');
-            setTxt('btnDeleteFormat', 'Delete');
-            setHtml('descSmartExtractor', 'Paste order messages or account posts and click <b>Format All</b> to extract <b>mail:password</b> lines.');
-            setTxt('labelSmartRawInput', 'Paste Order / Account Post');
-            setTxt('btnSmartFormatText', 'Format All');
-            setTxt('labelSmartOutput', 'Extracted Email:Password (Tap Line to Copy)');
-            setTxt('btnSmartCopyAllText', 'Copy All');
-            setTxt('btnSmartDownloadText', 'Download');
-            setTxt('btnSmartClearText', 'Clear');
-            setHtml('descTokenExtractor', 'Paste Hotmail/Outlook tokens to extract rows into <b>Col A: Email</b>, <b>Col B: Password</b> & <b>Col C: Recovery</b>.');
-            setTxt('labelTokenRawInput', 'Paste Hotmail / Outlook Tokens');
-            setTxt('btnRunTokenExtractText', 'Extract All Tokens');
-            setTxt('labelTokenOutput', 'Extracted Accounts (Col A: Email | Col B: Pass | Col C: Recovery)');
-            setTxt('btnTokenCopyAllText', 'Copy All');
-            setTxt('btnTokenDownloadCsvText', 'Download CSV');
-            setTxt('btnTokenDownloadTxtText', 'Download TXT');
-            setTxt('btnTokenClearText', 'Clear');
-            setTxt('btnTokenCopySheetText', 'Copy for Sheet (Col A / B / C)');
-            setHtml('descPipe', 'Paste accounts separated by <b>|</b> to split every row into <b>Col A, Col B, Col C...</b> for CSV or Google Sheet.');
-            setTxt('labelPipeRawInput', 'Paste Pipe (|) Separated Data');
-            setTxt('btnRunPipeSplitText', 'Split All Rows (A, B, C...)');
-            setTxt('labelPipePreview', 'Full Column Preview (Tap Any Cell to Copy)');
-            setTxt('btnPipeDownloadCsvText', 'Download CSV');
-            setTxt('btnPipeClearText', 'Clear');
-            setTxt('btnPipeCopySheetText', 'Copy for Google Sheet (Col A, B, C...)');
-            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, IG Check, identity & notes.');
-        }
-
-        const sepTxt = document.getElementById('sepToggleText');
-        if (sepTxt) {
-            sepTxt.innerText = lang === 'bn'
-                ? (useMiddleSymbol ? 'চিহ্ন: চালু' : 'চিহ্ন: বন্ধ')
-                : (useMiddleSymbol ? 'Symbol: On' : 'Symbol: Off');
-        }
-
-        updateNoteStats();
-        updateHotmailLineCount();
-        updateFbUidCount();
-        updateIgUserCount();
-        updateSmartAccountCounter(latestFormattedLines.length);
-        updateTokenCounter(latestExtractedTokens.length);
-        updatePipeRowCounter(latestPipeRows.length);
-    }
-
-    let totpInterval = null;
-    function start2FA() {
-        const secretEl = document.getElementById('secret');
-        const secretVal = secretEl ? secretEl.value.replace(/\s+/g, '').toUpperCase().trim() : '';
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-
-        if (!secretVal) {
-            showThemeAlert(
-                lang === 'bn' ? 'আগে আপনার 2FA Secret Key পেস্ট করুন!' : 'Please enter your 2FA Secret Key first!',
-                lang === 'bn' ? 'সিক্রেট কি প্রয়োজন' : 'Secret Key Required'
-            );
-            return;
-        }
-
-        clearInterval(totpInterval);
-        const progressContainer = document.getElementById('progressContainer');
-        if (progressContainer) progressContainer.style.display = 'block';
-
-        const updateToken = () => {
-            try {
-                if (!window.OTPAuth) return;
-                const totp = new OTPAuth.TOTP({ secret: OTPAuth.Secret.fromBase32(secretVal), digits: 6, period: 30 });
-                const token = totp.generate();
-                const codeDisplay = document.getElementById('code-display');
-                if (codeDisplay) codeDisplay.innerText = token;
-
-                const seconds = Math.floor(Date.now() / 1000);
-                const remaining = 30 - (seconds % 30);
-                const timerDisplay = document.getElementById('timer-display');
-                if (timerDisplay) timerDisplay.innerText = `${remaining}s`;
-
-                const pct = (remaining / 30) * 100;
-                const progressBar = document.getElementById('progressBar');
-                if (progressBar) progressBar.style.width = `${pct}%`;
-            } catch (_) {
-                const codeDisplay = document.getElementById('code-display');
-                if (codeDisplay) codeDisplay.innerText = 'INVALID';
-            }
-        };
-
-        updateToken();
-        totpInterval = setInterval(updateToken, 1000);
-    }
-
-    function clear2FA() {
-        clearInterval(totpInterval);
-        const secretEl = document.getElementById('secret');
-        const codeDisplay = document.getElementById('code-display');
-        const timerDisplay = document.getElementById('timer-display');
-        const progressContainer = document.getElementById('progressContainer');
-        if (secretEl) secretEl.value = '';
-        if (codeDisplay) codeDisplay.innerText = '000000';
-        if (timerDisplay) timerDisplay.innerText = '30s';
-        if (progressContainer) progressContainer.style.display = 'none';
-    }
-
-    async function copyCode() {
-        const codeEl = document.getElementById('code-display');
-        const code = codeEl ? codeEl.innerText : '';
-        if (!code || code === '000000' || code === 'INVALID') return;
-
-        await safeCopyToClipboard(code);
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const copyTextEl = document.getElementById('copyText');
-        if (copyTextEl) {
-            copyTextEl.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
-            setTimeout(() => { copyTextEl.innerText = lang === 'bn' ? 'কোড কপি করুন' : 'Copy Code'; }, 1500);
-        }
-    }
-
-    const identityDB = {
-        maleFirst: ["James", "John", "Robert", "Michael", "William", "David", "Liam", "Noah", "Oliver", "Ethan", "Tariq", "Rafi", "Tanvir", "Aarav", "Rohan"],
-        femaleFirst: ["Mary", "Patricia", "Jennifer", "Linda", "Elizabeth", "Emma", "Olivia", "Sophia", "Isabella", "Mia", "Nusrat", "Maliha", "Ananya", "Priya", "Sadia"],
-        lastNames: ["Davis", "Smith", "Johnson", "Brown", "Jones", "Garcia", "Miller", "Wilson", "Anderson", "Taylor", "Rahman", "Islam", "Chowdhury", "Patel", "Sharma"],
-        streets: ["1483 Better Street", "742 Evergreen Terrace", "221B Baker Street", "405 Maple Avenue", "88 Bayshore Road", "19 Lakeview Drive", "63 Station Road"],
-        cities: {
-            "United States": ["Overland Park", "Austin", "Denver", "Seattle", "Columbus", "Orlando"],
-            "United Kingdom": ["London", "Manchester", "Bristol", "Leeds", "Birmingham"],
-            "Canada": ["Toronto", "Vancouver", "Calgary", "Ottawa"],
-            "Australia": ["Sydney", "Melbourne", "Brisbane", "Perth"],
-            "Germany": ["Berlin", "Munich", "Hamburg", "Frankfurt"],
-            "France": ["Paris", "Lyon", "Marseille", "Nice"],
-            "Japan": ["Tokyo", "Osaka", "Kyoto", "Yokohama"],
-            "India": ["Mumbai", "Bengaluru", "Delhi", "Pune"],
-            "Bangladesh": ["Dhaka", "Chattogram", "Rajshahi", "Sylhet"]
+    const fakeDatasets = {
+        american: {
+            maleFirst: ["James", "John", "Robert", "Michael", "William", "David", "Richard", "Joseph", "Thomas", "Christopher"],
+            femaleFirst: ["Mary", "Patricia", "Jennifer", "Linda", "Elizabeth", "Barbara", "Susan", "Jessica", "Sarah", "Karen"],
+            last: ["Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez"]
         },
-        states: {
-            "United States": ["Kansas (KS)", "Texas (TX)", "Colorado (CO)", "Washington (WA)", "Ohio (OH)"],
-            "United Kingdom": ["Greater London", "Greater Manchester", "South West England"],
-            "Canada": ["Ontario (ON)", "British Columbia (BC)", "Alberta (AB)"],
-            "Australia": ["New South Wales (NSW)", "Victoria (VIC)", "Queensland (QLD)"],
-            "Germany": ["Berlin", "Bavaria", "Hamburg"],
-            "France": ["Ile-de-France", "Auvergne-Rhone-Alpes", "Provence-Alpes-Cote d'Azur"],
-            "Japan": ["Kanto", "Kansai", "Chubu"],
-            "India": ["Maharashtra", "Karnataka", "Delhi"],
-            "Bangladesh": ["Dhaka Division", "Rajshahi Division", "Chattogram Division"]
+        british: {
+            maleFirst: ["Oliver", "George", "Harry", "Jack", "Jacob", "Noah", "Charlie", "Oscar", "Thomas", "William"],
+            femaleFirst: ["Olivia", "Amelia", "Isla", "Ava", "Mia", "Ivy", "Lily", "Florence", "Rosie", "Freya"],
+            last: ["Smith", "Jones", "Taylor", "Brown", "Williams", "Wilson", "Johnson", "Davies", "Robinson", "Wright"]
         },
-        phones: {
-            "United States": "+1 913-555-",
-            "United Kingdom": "+44 20 7946 ",
-            "Canada": "+1 416-555-",
-            "Australia": "+61 2 5550 ",
-            "Germany": "+49 30 90182",
-            "France": "+33 1 42 68 ",
-            "Japan": "+81 3-5550-",
-            "India": "+91 98201 ",
-            "Bangladesh": "+880 1711-"
+        australian: {
+            maleFirst: ["Oliver", "Jack", "Noah", "William", "Leo", "Lucas", "Thomas", "Henry", "Charlie", "Liam"],
+            femaleFirst: ["Charlotte", "Olivia", "Mia", "Amelia", "Isla", "Ava", "Chloe", "Grace", "Ruby", "Matilda"],
+            last: ["Smith", "Jones", "Williams", "Brown", "Wilson", "Taylor", "Johnson", "White", "Martin", "Anderson"]
         },
-        avatarsFemale: [
-            "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80"
+        canadian: {
+            maleFirst: ["Liam", "Noah", "Oliver", "Benjamin", "Lucas", "Jack", "Theodore", "Ethan", "William", "Leo"],
+            femaleFirst: ["Olivia", "Emma", "Charlotte", "Amelia", "Sophia", "Chloe", "Mia", "Ava", "Ella", "Hannah"],
+            last: ["Smith", "Brown", "Tremblay", "Martin", "Roy", "Wilson", "MacDonald", "Taylor", "Campbell", "Anderson"]
+        },
+        german: {
+            maleFirst: ["Noah", "Matteo", "Leon", "Finn", "Elias", "Paul", "Lukas", "Jonas", "Maximilian", "Felix"],
+            femaleFirst: ["Emma", "Mia", "Hannah", "Emilia", "Sophia", "Lina", "Anna", "Mila", "Lea", "Clara"],
+            last: ["Müller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer", "Wagner", "Becker", "Schulz", "Hoffmann"]
+        },
+        french: {
+            maleFirst: ["Gabriel", "Léo", "Raphaël", "Arthur", "Louis", "Lucas", "Adam", "Jules", "Hugo", "Maël"],
+            femaleFirst: ["Jade", "Louise", "Ambre", "Alba", "Emma", "Rose", "Alice", "Romy", "Anna", "Lou"],
+            last: ["Martin", "Bernard", "Thomas", "Petit", "Robert", "Richard", "Durand", "Dubois", "Moreau", "Laurent"]
+        },
+        japanese: {
+            maleFirst: ["Haruto", "Ren", "Sota", "Yuto", "Minato", "Riku", "Asahi", "Hinata", "Kaito", "Sosuke"],
+            femaleFirst: ["Himari", "Hina", "Yua", "Saki", "Mei", "Aoi", "Rin", "Koharu", "Mio", "Ichika"],
+            last: ["Sato", "Suzuki", "Takahashi", "Tanaka", "Watanabe", "Ito", "Yamamoto", "Nakamura", "Kobayashi", "Kato"]
+        },
+        indian: {
+            maleFirst: ["Aarav", "Vivaan", "Aditya", "Vihaan", "Arjun", "Sai", "Reyansh", "Ayaan", "Krishna", "Ishaan"],
+            femaleFirst: ["Ananya", "Diya", "Aadhya", "Saanvi", "Anika", "Myra", "Aarohi", "Pari", "Ira", "Navya"],
+            last: ["Sharma", "Verma", "Patel", "Reddy", "Nair", "Kumar", "Singh", "Gupta", "Mehta", "Joshi"]
+        },
+        bangladeshi: {
+            maleFirst: ["Rafiq", "Tanvir", "Mehedi", "Naim", "Sakib", "Fahim", "Tariq", "Mahmud", "Asif", "Imran"],
+            femaleFirst: ["Nusrat", "Tasnim", "Farhana", "Mim", "Sadia", "Lamia", "Tanjina", "Ayesha", "Sumaiya", "Mitu"],
+            last: ["Rahman", "Islam", "Hossain", "Ahmed", "Chowdhury", "Karim", "Khan", "Akter", "Sarker", "Mondal"]
+        }
+    };
+
+    const countryLocations = {
+        "United States": [
+            { street: "1483 Better Street", city: "Overland Park", state: "Kansas (KS)", zip: "66210", phonePrefix: "+1 913", lat: "38.9822", lng: "-94.6708" },
+            { street: "742 Evergreen Terrace", city: "Springfield", state: "Illinois (IL)", zip: "62704", phonePrefix: "+1 217", lat: "39.7817", lng: "-89.6501" },
+            { street: "221B Maple Avenue", city: "Austin", state: "Texas (TX)", zip: "78701", phonePrefix: "+1 512", lat: "30.2672", lng: "-97.7431" }
         ],
-        avatarsMale: [
-            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80"
+        "United Kingdom": [
+            { street: "22 Baker Street", city: "London", state: "Greater London", zip: "NW1 6XE", phonePrefix: "+44 20", lat: "51.5237", lng: "-0.1585" },
+            { street: "14 King Street", city: "Manchester", state: "Greater Manchester", zip: "M2 6AN", phonePrefix: "+44 161", lat: "53.4808", lng: "-2.2426" }
+        ],
+        "Canada": [
+            { street: "350 Queen Street W", city: "Toronto", state: "Ontario (ON)", zip: "M5V 2A2", phonePrefix: "+1 416", lat: "43.6532", lng: "-79.3832" },
+            { street: "880 Granville Street", city: "Vancouver", state: "British Columbia (BC)", zip: "V6Z 1K3", phonePrefix: "+1 604", lat: "49.2827", lng: "-123.1207" }
+        ],
+        "Australia": [
+            { street: "100 George Street", city: "Sydney", state: "New South Wales (NSW)", zip: "2000", phonePrefix: "+61 2", lat: "-33.8688", lng: "151.2093" },
+            { street: "250 Collins Street", city: "Melbourne", state: "Victoria (VIC)", zip: "3000", phonePrefix: "+61 3", lat: "-37.8136", lng: "144.9631" }
+        ],
+        "Germany": [
+            { street: "Friedrichstraße 95", city: "Berlin", state: "Berlin", zip: "10117", phonePrefix: "+49 30", lat: "52.5200", lng: "13.4050" },
+            { street: "Marienplatz 8", city: "Munich", state: "Bavaria", zip: "80331", phonePrefix: "+49 89", lat: "48.1351", lng: "11.5820" }
+        ],
+        "France": [
+            { street: "15 Rue de Rivoli", city: "Paris", state: "Île-de-France", zip: "75004", phonePrefix: "+33 1", lat: "48.8566", lng: "2.3522" },
+            { street: "20 Place Bellecour", city: "Lyon", state: "Auvergne-Rhône-Alpes", zip: "69002", phonePrefix: "+33 4", lat: "45.7578", lng: "4.8320" }
+        ],
+        "Japan": [
+            { street: "1-1-2 Oshiage", city: "Sumida-ku, Tokyo", state: "Tokyo", zip: "131-0045", phonePrefix: "+81 3", lat: "35.7101", lng: "139.8107" },
+            { street: "2-1-1 Namba", city: "Chuo-ku, Osaka", state: "Osaka", zip: "542-0076", phonePrefix: "+81 6", lat: "34.6687", lng: "135.5013" }
+        ],
+        "India": [
+            { street: "42 MG Road", city: "Bengaluru", state: "Karnataka", zip: "560001", phonePrefix: "+91 80", lat: "12.9716", lng: "77.5946" },
+            { street: "18 Linking Road", city: "Mumbai", state: "Maharashtra", zip: "400050", phonePrefix: "+91 22", lat: "19.0760", lng: "72.8777" }
+        ],
+        "Bangladesh": [
+            { street: "House 12, Road 5, Dhanmondi", city: "Dhaka", state: "Dhaka Division", zip: "1205", phonePrefix: "+880 17", lat: "23.7461", lng: "90.3742" },
+            { street: "Station Road, Sirajganj Sadar", city: "Sirajganj", state: "Rajshahi Division", zip: "6700", phonePrefix: "+880 18", lat: "24.4533", lng: "89.7007" }
         ]
     };
 
-    const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const maleAvatars = [
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80"
+    ];
+    const femaleAvatars = [
+        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80"
+    ];
+
+    function randItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
     function generateFakeIdentity() {
-        const genderSel = document.getElementById('fakeGender');
-        const countrySel = document.getElementById('fakeCountry');
-        const genderChoice = genderSel ? genderSel.value : 'female';
-        const country = countrySel ? countrySel.value : 'United States';
+        const gSel = document.getElementById('fakeGender').value;
+        const nSet = document.getElementById('fakeNameSet').value;
+        const cVal = document.getElementById('fakeCountry').value;
 
-        const actualGender = genderChoice === 'random' ? (Math.random() > 0.5 ? 'male' : 'female') : genderChoice;
-        const first = actualGender === 'male' ? pickRandom(identityDB.maleFirst) : pickRandom(identityDB.femaleFirst);
-        const last = pickRandom(identityDB.lastNames);
+        const actualGender = gSel === 'random' ? (Math.random() < 0.5 ? 'male' : 'female') : gSel;
+        const setObj = fakeDatasets[nSet] || fakeDatasets.american;
+        const first = actualGender === 'male' ? randItem(setObj.maleFirst) : randItem(setObj.femaleFirst);
+        const last = randItem(setObj.last);
+        const fullName = `${first} ${last}`;
 
         const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        const day = Math.floor(Math.random() * 28) + 1;
-        const month = pickRandom(months);
-        const year = Math.floor(Math.random() * 18) + 1984;
+        const dob = `${randInt(1, 28)} ${randItem(months)} ${randInt(1985, 2003)}`;
 
-        const city = pickRandom(identityDB.cities[country] || ["Metro City"]);
-        const state = pickRandom(identityDB.states[country] || ["Central"]);
-        const zip = String(Math.floor(10000 + Math.random() * 89999));
-        const phonePrefix = identityDB.phones[country] || "+1 555-";
-        const phone = `${phonePrefix}${String(Math.floor(1000 + Math.random() * 8999))}`;
-        const lat = (Math.random() * 60 - 10).toFixed(4);
-        const lng = (Math.random() * 140 - 70).toFixed(4);
+        const locPool = countryLocations[cVal] || countryLocations["United States"];
+        const loc = randItem(locPool);
+        const phone = `${loc.phonePrefix}-${randInt(100, 999)}-${randInt(1000, 9999)}`;
 
-        const setElText = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
-        setElText('resName', `${first} ${last}`);
-        setElText('resDob', `${day} ${month} ${year}`);
-        setElText('resStreet', pickRandom(identityDB.streets));
-        setElText('resCity', city);
-        setElText('resState', state);
-        setElText('resZip', zip);
-        setElText('resPhone', phone);
-        setElText('resCountry', country);
-        setElText('resLat', lat);
-        setElText('resLng', lng);
-
+        const avatarPool = actualGender === 'male' ? maleAvatars : femaleAvatars;
         const avatarImg = document.getElementById('fakeAvatarImg');
-        if (avatarImg) {
-            avatarImg.src = actualGender === 'male' ? pickRandom(identityDB.avatarsMale) : pickRandom(identityDB.avatarsFemale);
-        }
+        if (avatarImg) avatarImg.src = randItem(avatarPool);
+
+        document.getElementById('resName').innerText = fullName;
+        document.getElementById('resDob').innerText = dob;
+        document.getElementById('resStreet').innerText = loc.street;
+        document.getElementById('resCity').innerText = loc.city;
+        document.getElementById('resState').innerText = loc.state;
+        document.getElementById('resZip').innerText = loc.zip;
+        document.getElementById('resPhone').innerText = phone;
+        document.getElementById('resCountry').innerText = cVal;
+        document.getElementById('resLat').innerText = loc.lat;
+        document.getElementById('resLng').innerText = loc.lng;
     }
 
     async function copyFakeText(elementId, btnEl) {
         const el = document.getElementById(elementId);
         if (!el) return;
-        await safeCopyToClipboard(el.innerText);
+        const textToCopy = el.innerText.trim();
+        if (!textToCopy) return;
 
+        await safeCopyToClipboard(textToCopy);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const box = btnEl ? btnEl.closest('.field-box') : null;
-        if (box) {
-            box.classList.add('copied-highlight');
-            setTimeout(() => box.classList.remove('copied-highlight'), 1400);
+        const boxEl = btnEl ? btnEl.closest('.field-box') : null;
+
+        if (btnEl) {
+            btnEl.classList.add('copied-success');
+            if (btnEl.classList.contains('copy-sm-btn')) {
+                const orig = btnEl.innerText;
+                btnEl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+                setTimeout(() => { btnEl.innerText = orig; btnEl.classList.remove('copied-success'); }, 1400);
+            } else {
+                setTimeout(() => btnEl.classList.remove('copied-success'), 1400);
+            }
+        }
+        if (boxEl) {
+            boxEl.classList.add('copied-highlight');
+            setTimeout(() => boxEl.classList.remove('copied-highlight'), 1400);
+        }
+    }
+
+    let totpInterval = null;
+
+    function start2FA() {
+        const secretInput = document.getElementById('secret').value.replace(/\s+/g, '').toUpperCase();
+        const codeDisplay = document.getElementById('code-display');
+        const timerDisplay = document.getElementById('timer-display');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+
+        if (totpInterval) clearInterval(totpInterval);
+
+        if (!secretInput) {
+            showThemeAlert(
+                lang === 'bn' ? 'আগে আপনার 2FA Secret Key লিখুন!' : 'Please enter a Base32 Secret Key first!',
+                lang === 'bn' ? 'সিক্রেট কি প্রয়োজন' : 'Secret Key Required'
+            );
+            return;
         }
 
-        if (btnEl && btnEl.classList.contains('copy-sm-btn')) {
-            const orig = btnEl.innerText;
-            btnEl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
-            btnEl.classList.add('copied-success');
-            setTimeout(() => { btnEl.innerText = orig; btnEl.classList.remove('copied-success'); }, 1400);
-        } else if (btnEl) {
-            btnEl.classList.add('copied-success');
-            setTimeout(() => btnEl.classList.remove('copied-success'), 1400);
+        try {
+            const totp = new OTPAuth.TOTP({
+                secret: OTPAuth.Secret.fromBase32(secretInput),
+                digits: 6,
+                period: 30
+            });
+
+            if (progressContainer) progressContainer.style.display = 'block';
+
+            const updateToken = () => {
+                const nowSec = Math.floor(Date.now() / 1000);
+                const remaining = 30 - (nowSec % 30);
+                codeDisplay.innerText = totp.generate();
+                if (timerDisplay) timerDisplay.innerText = `${remaining}s`;
+                if (progressBar) progressBar.style.width = `${(remaining / 30) * 100}%`;
+            };
+
+            updateToken();
+            totpInterval = setInterval(updateToken, 1000);
+        } catch (e) {
+            showThemeAlert(
+                lang === 'bn' ? 'সঠিক Base32 2FA Secret Key দিন।' : 'Invalid Base32 Secret Key.',
+                lang === 'bn' ? 'ভুল কি' : 'Invalid Key'
+            );
         }
+    }
+
+    function clear2FA() {
+        if (totpInterval) clearInterval(totpInterval);
+        document.getElementById('secret').value = '';
+        document.getElementById('code-display').innerText = '000000';
+        document.getElementById('timer-display').innerText = '30s';
+        document.getElementById('progressContainer').style.display = 'none';
+    }
+
+    async function copyCode() {
+        const code = document.getElementById('code-display').innerText.trim();
+        const copyTextEl = document.getElementById('copyText');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!code || code === '000000') return;
+        await safeCopyToClipboard(code);
+        const orig = copyTextEl.innerText;
+        copyTextEl.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
+        setTimeout(() => { copyTextEl.innerText = orig; }, 1500);
     }
 
     function updateNoteStats() {
         const noteArea = document.getElementById('noteArea');
-        const len = noteArea ? noteArea.value.length : 0;
+        const wordCount = document.getElementById('wordCount');
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const wordCountEl = document.getElementById('wordCount');
-        if (wordCountEl) {
-            wordCountEl.innerText = lang === 'bn' ? `${len}টি অক্ষর` : `${len} Characters`;
-        }
+        if (!noteArea || !wordCount) return;
+        const text = noteArea.value;
+        localStorage.setItem('saved_note_text', text);
+        wordCount.innerText = lang === 'bn' ? `${text.length}টি অক্ষর` : `${text.length} Characters`;
     }
 
-    let pendingConfirmCallback = null;
-    function showCustomConfirm(onConfirm) {
-        pendingConfirmCallback = onConfirm;
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+    let pendingConfirmAction = null;
+
+    function openCustomConfirm(title, message, okLabel, onConfirm) {
+        const modal = document.getElementById('customConfirmModal');
         const titleEl = document.getElementById('confirmTitleText');
         const msgEl = document.getElementById('confirmMsgText');
-        const cancelEl = document.getElementById('confirmCancelBtnText');
-        const okEl = document.getElementById('confirmOkBtnText');
+        const okBtn = document.getElementById('confirmOkBtnText');
+        const cancelBtn = document.getElementById('confirmCancelBtnText');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
 
-        if (titleEl) titleEl.innerText = lang === 'bn' ? 'নোট মুছে ফেলবেন?' : 'Clear Notes?';
-        if (msgEl) msgEl.innerText = lang === 'bn' ? 'আপনি কি নিশ্চিত যে আপনি নোটপ্যাডের সব লেখা মুছে ফেলতে চান?' : 'Are you sure you want to clear all text from the notepad?';
-        if (cancelEl) cancelEl.innerText = lang === 'bn' ? 'বাতিল' : 'Cancel';
-        if (okEl) okEl.innerText = lang === 'bn' ? 'সব মুছুন' : 'Clear All';
+        if (titleEl) titleEl.innerText = title;
+        if (msgEl) msgEl.innerText = message;
+        if (okBtn) okBtn.innerText = okLabel;
+        if (cancelBtn) cancelBtn.innerText = lang === 'bn' ? 'বাতিল' : 'Cancel';
 
-        const modal = document.getElementById('customConfirmModal');
+        pendingConfirmAction = onConfirm;
         if (modal) modal.style.display = 'flex';
     }
 
     function closeCustomConfirm(confirmed) {
         const modal = document.getElementById('customConfirmModal');
         if (modal) modal.style.display = 'none';
-        if (confirmed && typeof pendingConfirmCallback === 'function') pendingConfirmCallback();
-        pendingConfirmCallback = null;
+        const action = pendingConfirmAction;
+        pendingConfirmAction = null;
+        if (confirmed && typeof action === 'function') action();
     }
 
     function clearNote() {
         const noteArea = document.getElementById('noteArea');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!noteArea || !noteArea.value.trim()) return;
-        showCustomConfirm(() => {
-            noteArea.value = '';
-            updateNoteStats();
-            localStorage.removeItem('smart_notepad_draft');
-        });
+
+        openCustomConfirm(
+            lang === 'bn' ? 'নোট মুছে ফেলবেন?' : 'Clear Notes?',
+            lang === 'bn' ? 'আপনি কি নোটপ্যাডের সব লেখা মুছে ফেলতে চান?' : 'Are you sure you want to clear all text from the notepad?',
+            lang === 'bn' ? 'সব মুছুন' : 'Clear All',
+            () => {
+                noteArea.value = '';
+                localStorage.removeItem('saved_note_text');
+                updateNoteStats();
+            }
+        );
     }
 
     function downloadNoteFile() {
         const noteArea = document.getElementById('noteArea');
-        const text = noteArea ? noteArea.value : '';
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!text.trim()) {
+        if (!noteArea || !noteArea.value.trim()) {
             showThemeAlert(
-                lang === 'bn' ? 'ডাউনলোড করার আগে নোটপ্যাডে কিছু লিখুন বা পেস্ট করুন!' : 'Please type or paste some notes before downloading!',
-                lang === 'bn' ? 'খালি নোটপ্যাড' : 'Empty Notepad'
+                lang === 'bn' ? 'ফাইল ডাউনলোড করার আগে নোটপ্যাডে কিছু লিখুন!' : 'Please write some text in the notepad before downloading!',
+                lang === 'bn' ? 'নোট খালি' : 'Empty Note'
             );
             return;
         }
 
-        const checkedFormat = document.querySelector('input[name="fileFormat"]:checked');
-        const format = checkedFormat ? checkedFormat.value : 'txt';
-        const fileName = `FastMailShop_Note_${new Date().toISOString().slice(0, 10)}`;
+        const text = noteArea.value;
+        const selectedFormat = document.querySelector('input[name="fileFormat"]:checked').value;
+        const dateStamp = new Date().toISOString().slice(0, 10);
 
-        if (format === 'txt') {
+        if (selectedFormat === 'txt') {
             const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-            triggerDownload(URL.createObjectURL(blob), `${fileName}.txt`);
-        } else if (format === 'docx') {
-            const escaped = text.split('\n').map(line => `<p style="font-family:Calibri,sans-serif;font-size:11pt;margin:0 0 6pt 0;">${escapeHtmlSafe(line)}</p>`).join('');
-            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body>${escaped}</body></html>`;
+            triggerDownload(URL.createObjectURL(blob), `Note_${dateStamp}.txt`);
+        } else if (selectedFormat === 'docx') {
+            const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body><p style="font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;">${escaped}</p></body></html>`;
             const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
-            triggerDownload(URL.createObjectURL(blob), `${fileName}.doc`);
-        } else if (format === 'pdf') {
+            triggerDownload(URL.createObjectURL(blob), `Note_${dateStamp}.doc`);
+        } else if (selectedFormat === 'pdf') {
             if (!window.jspdf || !window.jspdf.jsPDF) {
-                showThemeAlert('PDF generator library failed to load.', 'PDF Error');
+                showThemeAlert('PDF library failed to load. Please use TXT or DOC format.', 'PDF Error');
                 return;
             }
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-            const margin = 42;
+            const pageWidth = doc.internal.pageSize.getWidth();
             const pageHeight = doc.internal.pageSize.getHeight();
-            const maxWidth = doc.internal.pageSize.getWidth() - margin * 2;
+            const margin = 40;
+            const usableWidth = pageWidth - margin * 2;
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(11);
-            const lines = doc.splitTextToSize(text, maxWidth);
-            let cursorY = margin;
+            const lines = doc.splitTextToSize(text, usableWidth);
+            let y = margin + 10;
+            const lineHeight = 16;
             for (let i = 0; i < lines.length; i++) {
-                if (cursorY > pageHeight - margin) {
-                    doc.addPage();
-                    cursorY = margin;
-                }
-                doc.text(lines[i], margin, cursorY);
-                cursorY += 16;
+                if (y + lineHeight > pageHeight - margin) { doc.addPage(); y = margin + 10; }
+                doc.text(lines[i], margin, y);
+                y += lineHeight;
             }
-            doc.save(`${fileName}.pdf`);
+            doc.save(`Note_${dateStamp}.pdf`);
         }
     }
 
@@ -5499,50 +5706,232 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-        try {
-            const savedNote = localStorage.getItem('smart_notepad_draft');
-            const noteArea = document.getElementById('noteArea');
-            if (savedNote && noteArea) noteArea.value = savedNote;
-            if (noteArea) noteArea.addEventListener('input', () => {
-                try {
-                    if (noteArea.value.length <= 500000) localStorage.setItem('smart_notepad_draft', noteArea.value);
-                } catch (_) {}
-            });
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+        updateMoonIcon(isDark);
+    }
 
-            const savedCredRaw = localStorage.getItem('smart_notepad_cred_raw');
-            const savedCredClean = localStorage.getItem('smart_notepad_cred_clean');
-            const credRawEl = document.getElementById('credRawInput');
-            const credCleanEl = document.getElementById('credCleanOutput');
-            if (savedCredRaw && credRawEl) credRawEl.value = savedCredRaw;
-            if (savedCredClean && credCleanEl) credCleanEl.value = savedCredClean;
+    function updateMoonIcon(isDark) {
+        const moonIcon = document.getElementById('moonIcon');
+        if (!moonIcon) return;
+        if (isDark) {
+            moonIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+            moonIcon.setAttribute('fill', 'none');
+            moonIcon.setAttribute('stroke', '#facc15');
+            moonIcon.setAttribute('stroke-width', '2.2');
+        } else {
+            moonIcon.innerHTML = '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
+            moonIcon.setAttribute('fill', 'currentColor');
+            moonIcon.removeAttribute('stroke');
+        }
+    }
 
-            const savedSmartRaw = localStorage.getItem('smart_acct_extractor_raw');
-            const smartRawEl = document.getElementById('smartAcctRawInput');
-            if (savedSmartRaw && smartRawEl) {
-                smartRawEl.value = savedSmartRaw;
-                runSmartAccountFormatter(true);
+    const i18n = {
+        en: {
+            tabCode: "Mail OTP", tab2fa: "2FA Key", tabFb: "FB Check", tabIg: "IG Check", tabFake: "Fake Name", tabNote: "Note",
+            studioNavText: "Theme",
+            titleHotmailCode: "Hotmail / Outlook Code",
+            descHotmailCode: "Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to copy original email, view OTP, and read full messages.",
+            labelHotmailInput: "Credentials (One Per Line)",
+            btnGetHotmailCodeText: "Get Code",
+            btnClearHotmailText: "Clear",
+            labelHotmailResults: "Original Email, OTP & Full Messages (Tap to Copy)",
+            title2fa: "2FA Secret Key",
+            desc2fa: "Enter your Base32 secret key and click Get Code to generate your live 2FA token, or tap FB Check / IG Check.",
+            btn2fa: "Get Code", btn2faFbCheckText: "FB Check", btn2faIgCheckText: "IG Check", btnClear: "Clear",
+            activeTokenText: "Active Token", copyText: "Copy Code",
+            titleFbCheck: "FB UID Live Check",
+            descFbCheck: "Paste Facebook UID(s), <b>c_user=...</b>, or <b>UID|password</b> lines (one per line) and tap <b>FB Check</b>.",
+            labelFbInput: "Facebook UIDs (One Per Line)",
+            btnFbCheckText: "FB Check", btnCopyLiveFbText: "Copy Live", btnClearFbText: "Clear",
+            labelFbResults: "Live / Dead Results (Tap Any Item to Copy)",
+            titleIgCheck: "IG Username Check",
+            descIgCheck: "Paste Instagram username(s) (one per line) and tap <b>IG Check</b> to verify active and not-found accounts.",
+            labelIgInput: "Instagram Usernames (One Per Line)",
+            btnIgCheckText: "IG Check", btnCopyActiveIgText: "Copy Active", btnClearIgText: "Clear",
+            labelIgResults: "IG Check Results (Tap Username to Copy)",
+            titleFake: "Fake Identity Generator",
+            descFake: "Generate random names, dates of birth, and international addresses instantly.",
+            labelGender: "Gender", labelNameSet: "Name Set", labelCountry: "Country",
+            btnGenerateFake: "Generate Identity", resIdentityTitle: "Your Randomly Generated Identity",
+            resLabelName: "Full Name", resLabelDob: "Date of Birth",
+            titleNote: "Smart Notepad", txtModeLabel: "Text", fmtModeLabel: "Post", smartFmtTabLabel: "Format", tokenExtTabLabel: "Tokens", pipeSplitTabLabel: "Pipe Split",
+            descNote: "Write or paste your notes and select TXT, PDF, or DOCX file format to download.",
+            formatLabel: "Select File Format:", btnDownload: "Download", btnClearNote: "Clear",
+            descFormatInterface: "Paste columns from Google Sheet and click <b>Post</b> to remove inner spaces and join with <b>:</b>.",
+            labelCredRawInput: "Paste Data Here (Sheet Columns Supported)", btnPostLabel: "Post",
+            labelCredCleanOutput: "Posted Output", btnCopyFormat: "Copy", btnDownloadFormat: "Download", btnDeleteFormat: "Delete",
+            descSmartExtractor: "Paste order messages or account posts and click <b>Format All</b> to extract <b>mail:password</b> lines.",
+            labelSmartRawInput: "Paste Order / Account Post", btnSmartFormatText: "Format All",
+            labelSmartOutput: "Extracted Email:Password (Tap Line to Copy)", btnSmartCopyAllText: "Copy All", btnSmartDownloadText: "Download", btnSmartClearText: "Clear",
+            descTokenExtractor: "Paste Hotmail/Outlook tokens to extract rows into <b>Col A: Email</b>, <b>Col B: Password</b> & <b>Col C: Recovery</b>.",
+            labelTokenRawInput: "Paste Hotmail / Outlook Tokens", btnRunTokenExtractText: "Extract All Tokens",
+            labelTokenOutput: "Extracted Accounts (Col A: Email | Col B: Pass | Col C: Recovery)",
+            btnTokenCopyAllText: "Copy All", btnTokenDownloadCsvText: "Download CSV", btnTokenDownloadTxtText: "Download TXT",
+            btnTokenClearText: "Clear", btnTokenCopySheetText: "Copy for Sheet (Col A / B / C)",
+            descPipe: "Paste accounts separated by <b>|</b> to split every row into <b>Col A, Col B, Col C...</b> for CSV or Google Sheet.",
+            labelPipeRawInput: "Paste Pipe (|) Separated Data", btnRunPipeSplitText: "Split All Rows (A, B, C...)",
+            labelPipePreview: "Full Column Preview (Tap Any Cell to Copy)", btnPipeDownloadCsvText: "Download CSV",
+            btnPipeClearText: "Clear", btnPipeCopySheetText: "Copy for Google Sheet (Col A, B, C...)",
+            footerText: '<a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, IG Check, identity & notes.'
+        },
+        bn: {
+            tabCode: "মেইল ওটিপি", tab2fa: "২এফএ কি", tabFb: "এফবি চেক", tabIg: "আইজি চেক", tabFake: "ফেক নাম", tabNote: "নোট",
+            studioNavText: "থিম",
+            titleHotmailCode: "হটমেইল / আউটলুক কোড",
+            descHotmailCode: "এক বা একাধিক লাইনে <b>email|password|token|client_id</b> পেস্ট করে <b>Get Code</b> চাপুন — অরিজিনাল ইমেইল কপি, ওটিপি ও সম্পূর্ণ মেসেজ দেখুন।",
+            labelHotmailInput: "ক্রেডেনশিয়াল (প্রতি লাইনে একটি)",
+            btnGetHotmailCodeText: "Get Code",
+            btnClearHotmailText: "মুছুন",
+            labelHotmailResults: "অরিজিনাল ইমেইল, ওটিপি ও সম্পূর্ণ মেসেজ (কপি করতে ট্যাপ করুন)",
+            title2fa: "২এফএ সিক্রেট কি",
+            desc2fa: "আপনার Base32 সিক্রেট কি দিয়ে Get Code চাপুন, অথবা FB Check / IG Check ট্যাপ করুন।",
+            btn2fa: "কোড পান", btn2faFbCheckText: "FB Check", btn2faIgCheckText: "IG Check", btnClear: "মুছুন",
+            activeTokenText: "সক্রিয় টোকেন", copyText: "কোড কপি করুন",
+            titleFbCheck: "এফবি ইউআইডি লাইভ চেক",
+            descFbCheck: "এক বা একাধিক Facebook UID, <b>c_user=...</b> বা <b>UID|password</b> লাইন পেস্ট করে <b>FB Check</b> চাপুন।",
+            labelFbInput: "ফেসবুক ইউআইডি (প্রতি লাইনে একটি)",
+            btnFbCheckText: "FB Check", btnCopyLiveFbText: "লাইভ কপি", btnClearFbText: "মুছুন",
+            labelFbResults: "লাইভ / ডেড ফলাফল (কপি করতে ট্যাপ করুন)",
+            titleIgCheck: "আইজি ইউজারনেম চেক",
+            descIgCheck: "এক বা একাধিক Instagram username পেস্ট করে <b>IG Check</b> চাপুন এবং অ্যাক্টিভ অ্যাকাউন্ট যাচাই করুন।",
+            labelIgInput: "ইনস্টাগ্রাম ইউজারনেম (প্রতি লাইনে একটি)",
+            btnIgCheckText: "IG Check", btnCopyActiveIgText: "অ্যাক্টিভ কপি", btnClearIgText: "মুছুন",
+            labelIgResults: "আইজি চেক ফলাফল (কপি করতে ইউজারনেমে ট্যাপ করুন)",
+            titleFake: "ফেক আইডেন্টিটি জেনারেটর",
+            descFake: "নাম, জন্মতারিখ এবং ঠিকানা তৈরি করুন সহজেই।",
+            labelGender: "লিঙ্গ", labelNameSet: "নামের ধরন", labelCountry: "দেশ",
+            btnGenerateFake: "আইডেন্টিটি তৈরি করুন", resIdentityTitle: "আপনার তৈরি করা আইডেন্টিটি",
+            resLabelName: "পুরো নাম", resLabelDob: "জন্মতারিখ",
+            titleNote: "স্মার্ট নোটপ্যাড", txtModeLabel: "টেক্সট", fmtModeLabel: "পোস্ট", smartFmtTabLabel: "ফরম্যাট", tokenExtTabLabel: "টোকেন", pipeSplitTabLabel: "পাইপ স্প্লিট",
+            descNote: "আপনার নোট লিখুন এবং TXT, PDF অথবা DOCX ফরম্যাটে ডাউনলোড করুন।",
+            formatLabel: "ফাইল ফরম্যাট নির্বাচন করুন:", btnDownload: "ডাউনলোড", btnClearNote: "মুছুন",
+            descFormatInterface: "Google Sheet থেকে কলাম পেস্ট করে <b>Post</b> চাপুন — ভেতরের স্পেস দূর হয়ে <b>:</b> যুক্ত হবে।",
+            labelCredRawInput: "এখানে ডেটা পেস্ট করুন (শিটের কলাম সাপোর্টেড)", btnPostLabel: "Post",
+            labelCredCleanOutput: "পোস্ট আউটপুট", btnCopyFormat: "কপি", btnDownloadFormat: "ডাউনলোড", btnDeleteFormat: "ডিলিট",
+            descSmartExtractor: "অর্ডার মেসেজ বা অ্যাকাউন্ট পোস্ট পেস্ট করে <b>Format All</b> চাপুন এবং <b>mail:password</b> বের করুন।",
+            labelSmartRawInput: "অর্ডার / অ্যাকাউন্ট পোস্ট পেস্ট করুন", btnSmartFormatText: "Format All",
+            labelSmartOutput: "সংগৃহীত Email:Password (কপি করতে লাইনে ট্যাপ করুন)", btnSmartCopyAllText: "সব কপি করুন", btnSmartDownloadText: "ডাউনলোড", btnSmartClearText: "মুছুন",
+            descTokenExtractor: "হটমেইল/আউটলুক টোকেন পেস্ট করে <b>Col A: Email</b>, <b>Col B: Password</b> ও <b>Col C: Recovery</b> বের করুন।",
+            labelTokenRawInput: "হটমেইল / আউটলুক টোকেন পেস্ট করুন", btnRunTokenExtractText: "সব টোকেন বের করুন",
+            labelTokenOutput: "সংগৃহীত অ্যাকাউন্ট (Col A: Email | Col B: Pass | Col C: Recovery)",
+            btnTokenCopyAllText: "সব কপি করুন", btnTokenDownloadCsvText: "CSV ডাউনলোড", btnTokenDownloadTxtText: "TXT ডাউনলোড",
+            btnTokenClearText: "মুছুন", btnTokenCopySheetText: "শিটে পেস্ট করার জন্য কপি (Col A / B / C)",
+            descPipe: "<b>|</b> চিহ্ন দিয়ে আলাদা করা অ্যাকাউন্ট পেস্ট করে <b>Col A, Col B, Col C...</b> কলামে ভাগ করুন।",
+            labelPipeRawInput: "পাইপ (|) যুক্ত ডেটা পেস্ট করুন", btnRunPipeSplitText: "সব সারি ভাগ করুন (A, B, C...)",
+            labelPipePreview: "সম্পূর্ণ কলাম প্রিভিউ (কপি করতে যেকোনো ঘরে ট্যাপ করুন)", btnPipeDownloadCsvText: "CSV ডাউনলোড",
+            btnPipeClearText: "মুছুন", btnPipeCopySheetText: "Google Sheet-এ কপি করুন (Col A, B, C...)",
+            footerText: '<a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> ওয়ার্কস্পেস টুলস — Mail OTP, 2FA, FB Check, IG Check, আইডেন্টিটি ও নোট।'
+        }
+    };
+
+    function changeLanguage() {
+        const lang = document.getElementById('langSelect').value;
+        localStorage.setItem('selectedLang', lang);
+        const dict = i18n[lang] || i18n.en;
+
+        Object.keys(dict).forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (id === 'descHotmailCode' || id === 'descFbCheck' || id === 'descIgCheck' || id === 'descFormatInterface' || id === 'descSmartExtractor' || id === 'descTokenExtractor' || id === 'descPipe' || id === 'footerText') {
+                el.innerHTML = dict[id];
+            } else {
+                el.innerText = dict[id];
             }
-
-            const savedTokenRaw = localStorage.getItem('hotmail_token_raw');
-            const tokenRawEl = document.getElementById('tokenRawInput');
-            if (savedTokenRaw && tokenRawEl) {
-                tokenRawEl.value = savedTokenRaw;
-                runHotmailTokenExtractor(true);
-            }
-
-            const savedPipeRaw = localStorage.getItem('pipe_splitter_raw');
-            const pipeRawEl = document.getElementById('pipeRawInput');
-            if (savedPipeRaw && pipeRawEl) {
-                pipeRawEl.value = savedPipeRaw;
-                runPipeColumnSplitter(true);
-            }
-        } catch (_) {}
+        });
 
         updateNoteStats();
-        updateHotmailLineCount();
+        updateSepToggleButtonUI();
+        updateSmartAccountCounter(latestFormattedLines.length);
+        updateTokenCounter(latestExtractedTokens.length);
+        updatePipeRowCounter(latestPipeRows.length);
         updateFbUidCount();
+        updateFbStats(latestFbResults);
         updateIgUserCount();
+        updateIgStats(latestIgResults);
+        updateHotmailLineCount();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedSound = localStorage.getItem('fms_tap_sound');
+        if (savedSound === '0') {
+            tapSoundEnabled = false;
+        }
+        updateSoundIconUI();
+
+        const savedTheme = localStorage.getItem('fms_color_theme');
+        if (savedTheme) applyColorTheme(savedTheme);
+
+        const savedTabs = localStorage.getItem('fms_visible_tabs');
+        if (savedTabs) {
+            try {
+                const parsedTabs = JSON.parse(savedTabs);
+                if (parsedTabs && typeof parsedTabs === 'object') {
+                    visibleTabsState = { ...visibleTabsState, ...parsedTabs };
+                }
+            } catch (_) {}
+        }
+        syncTabBarLayout();
+
+        const savedCompact = localStorage.getItem('fms_compact_btns');
+        if (savedCompact === '1') setButtonDensity(true);
+
+        const isDark = localStorage.getItem('darkMode') === 'enabled';
+        if (isDark) {
+            document.body.classList.add('dark-mode');
+        }
+        updateMoonIcon(isDark);
+
+        const savedLang = localStorage.getItem('selectedLang') || 'en';
+        const langSelect = document.getElementById('langSelect');
+        if (langSelect) langSelect.value = savedLang;
+
+        const savedSymbol = localStorage.getItem('fms_middle_symbol');
+        if (savedSymbol === '0') middleSymbolEnabled = false;
+
+        const savedNote = localStorage.getItem('saved_note_text');
+        if (savedNote) document.getElementById('noteArea').value = savedNote;
+
+        const savedRawCred = localStorage.getItem('cred_raw_input');
+        const savedCleanCred = localStorage.getItem('cred_clean_formatted');
+        if (savedRawCred) document.getElementById('credRawInput').value = savedRawCred;
+        if (savedCleanCred) document.getElementById('credCleanOutput').value = savedCleanCred;
+
+        const savedSmartRaw = localStorage.getItem('smart_acct_raw');
+        const savedSmartList = localStorage.getItem('smart_acct_formatted');
+        if (savedSmartRaw) document.getElementById('smartAcctRawInput').value = savedSmartRaw;
+        if (savedSmartList) {
+            try {
+                const parsedList = JSON.parse(savedSmartList);
+                if (Array.isArray(parsedList) && parsedList.length > 0) {
+                    renderSmartFormattedList(parsedList);
+                    updateSmartAccountCounter(parsedList.length);
+                }
+            } catch (_) {}
+        }
+
+        const savedTokenRaw = localStorage.getItem('hotmail_token_raw');
+        const savedTokenList = localStorage.getItem('hotmail_token_extracted');
+        if (savedTokenRaw) document.getElementById('tokenRawInput').value = savedTokenRaw;
+        if (savedTokenList) {
+            try {
+                const parsedTokens = JSON.parse(savedTokenList);
+                if (Array.isArray(parsedTokens) && parsedTokens.length > 0) {
+                    renderExtractedTokenList(parsedTokens);
+                    updateTokenCounter(parsedTokens.length);
+                }
+            } catch (_) {}
+        }
+
+        const savedPipeRaw = localStorage.getItem('pipe_splitter_raw');
+        if (savedPipeRaw) {
+            document.getElementById('pipeRawInput').value = savedPipeRaw;
+            runPipeColumnSplitter(true);
+        }
+
+        changeLanguage();
     });
 </script>
 </body>
