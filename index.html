@@ -1283,10 +1283,10 @@
             border-radius: 12px;
             background: var(--bg-surface);
             padding: 12px 14px;
-            max-height: 240px;
-            overflow-y: auto;
+            max-height: 260px;
+            overflow: auto;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 600;
             color: var(--text-primary);
             line-height: 1.75;
@@ -1297,11 +1297,17 @@
             border-color: var(--border-hairline);
         }
 
+        .result-group-line {
+            white-space: pre;
+            tab-size: 8;
+        }
+
         .result-group-empty {
             color: var(--text-muted);
             font-family: inherit;
             font-size: 0.8rem;
             font-weight: 500;
+            white-space: normal;
         }
 
         .results-feed {
@@ -2086,15 +2092,15 @@
                 <div class="section-head">
                     <div>
                         <h2 id="titleFbCheck">FB UID Live Check</h2>
-                        <p class="section-desc" id="descFbCheck">Paste Facebook UID(s), <b>UID\tPass\t2FA</b>, <b>UID|Pass</b>, or <b>c_user=...</b> lines and run <b>FB Check</b>.</p>
+                        <p class="section-desc" id="descFbCheck">Paste <b>UID\tPass\t2FA</b>, <b>UID|Pass|2FA</b>, <b>UID|Pass|Cookie</b>, or <b>c_user=...</b> lines and click <b>FB Check</b> — live lines stay in exact format for Google Sheet.</p>
                     </div>
-                    <span class="meta-tag" id="fbUidCountText">0 UIDs</span>
+                    <span class="meta-tag" id="fbUidCountText">0 Accounts</span>
                 </div>
 
                 <div class="field-label-row">
-                    <label class="field-label-text" for="fbUidInput" id="labelFbInput">Facebook UIDs / Accounts / Cookies</label>
+                    <label class="field-label-text" for="fbUidInput" id="labelFbInput">Accounts / UIDs / Cookies (One Per Line)</label>
                 </div>
-                <textarea id="fbUidInput" class="app-textarea tall-editor" style="margin-bottom: 14px;" oninput="updateFbUidCount()" placeholder="100012345678901&#10;61597108994352	afsana@10	XXQDVMPL6ZZ4Q3RJ&#10;61596394451939akash@16&#10;c_user=61596394451939; xs=...;"></textarea>
+                <textarea id="fbUidInput" class="app-textarea tall-editor" style="margin-bottom: 14px;" oninput="updateFbUidCount()" placeholder="61597108994352	afsana@10	XXQDVMPL6ZZ4Q3RJ&#10;61596394451939akash@16&#10;100098765432109|Pass#123|c_user=100098765432109; xs=...;"></textarea>
 
                 <div class="stats-strip">
                     <div class="stat-box total" id="fbStatTotal">Total: 0</div>
@@ -2131,7 +2137,7 @@
                     <span class="field-label-text" id="labelFbResults">Verification Results</span>
                 </div>
                 <div id="fbCheckResultList" class="results-feed grouped-results-stack">
-                    <div class="feed-placeholder" id="fbEmptyHint">Paste UID(s) above and click FB Check to verify profile status.</div>
+                    <div class="feed-placeholder" id="fbEmptyHint">Paste accounts or UIDs above and click FB Check to verify profile status.</div>
                 </div>
             </section>
 
@@ -3208,7 +3214,7 @@
     }
 
     /* =========================================================================
-       FACEBOOK UID LIVE CHECKER (SUPPORTS ANY FORMAT & COOKIES)
+       FACEBOOK UID LIVE CHECKER (PRESERVES FULL ORIGINAL LINE FORMAT)
        ========================================================================= */
     const FB_LIVE_API_BASE = 'https://live.yamin.bd';
 
@@ -3242,19 +3248,14 @@
             const line = rawLine.trim();
             if (!line) continue;
 
-            // Match one or multiple c_user=... cookie entries on a line
-            const cUserMatches = [...line.matchAll(/c_user=(\d+)/gi)];
-            if (cUserMatches.length > 0) {
-                for (const m of cUserMatches) {
-                    entries.push({ raw: line, uid: m[1] });
-                }
+            // Keep the full original line (e.g. UID\tPass\t2FA or UID|Pass|Cookie)
+            // and extract UID solely for API checking
+            const cUserMatch = line.match(/c_user=(\d+)/i);
+            if (cUserMatch) {
+                entries.push({ raw: line, uid: cUserMatch[1] });
                 continue;
             }
 
-            // Extract leading or standalone numeric Facebook UID from formats like:
-            // 61597108994352\tafsana@10\tXXQDVMPL6ZZ4Q3RJ
-            // 61596394451939akash@16
-            // 100098765432109|Pass#123
             const leadingNum = line.match(/^(\d{4,})/);
             if (leadingNum) {
                 entries.push({ raw: line, uid: leadingNum[1] });
@@ -3275,7 +3276,7 @@
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!input || !countEl) return;
         const parsed = parseFbInputEntries(input.value);
-        countEl.innerText = lang === 'bn' ? `${parsed.length}টি UID` : `${parsed.length} ${parsed.length === 1 ? 'UID' : 'UIDs'}`;
+        countEl.innerText = lang === 'bn' ? `${parsed.length}টি অ্যাকাউন্ট` : `${parsed.length} ${parsed.length === 1 ? 'Account' : 'Accounts'}`;
     }
 
     function updateFbStats(results) {
@@ -3376,13 +3377,14 @@
         listEl.innerHTML = '';
 
         if (!latestFbResults.length) {
-            listEl.innerHTML = `<div class="feed-placeholder">${lang === 'bn' ? 'উপরে UID পেস্ট করে FB Check বাটনে ক্লিক করুন।' : 'Paste UID(s) above and click FB Check to verify profile status.'}</div>`;
+            listEl.innerHTML = `<div class="feed-placeholder">${lang === 'bn' ? 'উপরে অ্যাকাউন্ট/UID পেস্ট করে FB Check বাটনে ক্লিক করুন।' : 'Paste accounts or UIDs above and click FB Check to verify profile status.'}</div>`;
             return;
         }
 
-        const extractedValues = latestFbResults.map(it => it.uid || it.raw).filter(Boolean);
-        const liveValues = latestFbResults.filter(it => it.isLive === true).map(it => it.uid || it.raw).filter(Boolean);
-        const deadValues = latestFbResults.filter(it => it.isLive === false).map(it => it.uid || it.raw).filter(Boolean);
+        // Preserve exact original user format (UID|Pass|2FA, UID\tPass\t2FA, UID|Pass|Cookie, etc.)
+        const extractedValues = latestFbResults.map(it => it.raw || it.uid).filter(Boolean);
+        const liveValues = latestFbResults.filter(it => it.isLive === true).map(it => it.raw || it.uid).filter(Boolean);
+        const deadValues = latestFbResults.filter(it => it.isLive === false).map(it => it.raw || it.uid).filter(Boolean);
 
         const groups = [
             {
@@ -3392,7 +3394,7 @@
                 values: extractedValues,
                 iconHref: '#ico-funnel',
                 iconColor: '#0284c7',
-                emptyText: lang === 'bn' ? 'কোনো UID পাওয়া যায়নি।' : 'No extracted UIDs.'
+                emptyText: lang === 'bn' ? 'কোনো অ্যাকাউন্ট পাওয়া যায়নি।' : 'No extracted accounts.'
             },
             {
                 id: 'fbGroupLive',
@@ -3401,7 +3403,7 @@
                 values: liveValues,
                 iconHref: '#ico-check-circle',
                 iconColor: '#059669',
-                emptyText: lang === 'bn' ? 'কোনো Live UID নেই।' : 'No live UIDs found.'
+                emptyText: lang === 'bn' ? 'কোনো Live অ্যাকাউন্ট নেই।' : 'No live accounts found.'
             },
             {
                 id: 'fbGroupDead',
@@ -3410,7 +3412,7 @@
                 values: deadValues,
                 iconHref: '#ico-x-circle',
                 iconColor: '#dc2626',
-                emptyText: lang === 'bn' ? 'কোনো Dead UID নেই।' : 'No dead UIDs found.'
+                emptyText: lang === 'bn' ? 'কোনো Dead অ্যাকাউন্ট নেই।' : 'No dead accounts found.'
             }
         ];
 
@@ -3419,7 +3421,7 @@
             card.className = 'result-group-card';
 
             const listContentHtml = grp.values.length
-                ? grp.values.map(v => `<div>${escapeHtmlSafe(v)}</div>`).join('')
+                ? grp.values.map(v => `<div class="result-group-line">${escapeHtmlSafe(v)}</div>`).join('')
                 : `<div class="result-group-empty">${escapeHtmlSafe(grp.emptyText)}</div>`;
 
             card.innerHTML = `
@@ -3444,9 +3446,8 @@
     async function copyFbGroupValues(boxId, btnEl) {
         const box = document.getElementById(boxId);
         if (!box) return;
-        const lines = Array.from(box.querySelectorAll('div'))
-            .filter(d => !d.classList.contains('result-group-empty'))
-            .map(d => d.innerText.trim())
+        const lines = Array.from(box.querySelectorAll('.result-group-line'))
+            .map(d => d.textContent)
             .filter(Boolean);
         if (!lines.length) return;
 
@@ -3474,7 +3475,7 @@
 
         if (btn) btn.disabled = true;
         setTurnLineProgress('fb', 4, lang === 'bn' ? 'এফবি চেক শুরু হচ্ছে...' : 'Starting FB check...');
-        listEl.innerHTML = `<div class="feed-row"><span class="row-text">${lang === 'bn' ? 'UID চেক চলছে...' : 'Checking Facebook UIDs...'}</span><span class="status-tag wait">4%</span></div>`;
+        listEl.innerHTML = `<div class="feed-row"><span class="row-text">${lang === 'bn' ? 'অ্যাকাউন্ট চেক চলছে...' : 'Checking Facebook accounts...'}</span><span class="status-tag wait">4%</span></div>`;
 
         const collected = [];
 
@@ -3542,7 +3543,7 @@
 
     async function copyAllLiveFbUids(btnEl) {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const liveItems = latestFbResults.filter(r => r.isLive === true).map(r => r.uid || r.raw);
+        const liveItems = latestFbResults.filter(r => r.isLive === true).map(r => r.raw || r.uid);
         if (!liveItems.length) return;
         await safeCopyToClipboard(liveItems.join('\n'));
         playCopyHitEffect(btnEl);
@@ -5262,8 +5263,8 @@
             doc.save(`Note_${dateStr}.pdf`);
         } else if (format === 'docx') {
             const safeHtml = content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
-            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body>${safeHtml}</body></html>`;
-            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body>${safeHtml}</body></html>`;
+            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
             triggerDownload(URL.createObjectURL(blob), `Note_${dateStr}.doc`);
         }
     }
@@ -5281,121 +5282,214 @@
     function toggleDarkMode() {
         document.body.classList.toggle('dark-mode');
         const isDark = document.body.classList.contains('dark-mode');
-        document.getElementById('moonIcon').innerText = isDark ? '☀️' : '🌙';
         localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+        const moonIcon = document.getElementById('moonIcon');
+        if (moonIcon) moonIcon.innerText = isDark ? '☀️' : '🌙';
     }
 
     function changeLanguage() {
         const lang = document.getElementById('langSelect').value;
-        localStorage.setItem('preferredLang', lang);
-        const isBn = lang === 'bn';
+        localStorage.setItem('siteLanguage', lang);
 
-        document.getElementById('tabTextCode').innerText = isBn ? 'মেইল ওটিপি' : 'Mail OTP';
-        document.getElementById('tabText2fa').innerText = isBn ? '২এফএ কি' : '2FA Key';
-        document.getElementById('tabTextFb').innerText = isBn ? 'এফবি চেক' : 'FB Check';
-        document.getElementById('tabTextIg').innerText = isBn ? 'আইজি চেক' : 'IG Check';
-        document.getElementById('tabTextFake').innerText = isBn ? 'ফেক নাম' : 'Fake Name';
-        document.getElementById('tabTextNote').innerText = isBn ? 'নোট' : 'Note';
+        const setText = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.innerText = val;
+        };
 
-        document.getElementById('titleHotmailCode').innerText = isBn ? 'হটমেইল / আউটলুক কোড' : 'Hotmail / Outlook Code';
-        document.getElementById('btnGetHotmailCodeText').innerText = isBn ? 'কোড নিন' : 'Get Code';
-        document.getElementById('btnClearHotmailText').innerText = isBn ? 'ক্লিয়ার' : 'Clear';
+        if (lang === 'bn') {
+            setText('tabTextCode', 'মেইল ওটিপি');
+            setText('tabText2fa', '২এফএ কি');
+            setText('tabTextFb', 'এফবি চেক');
+            setText('tabTextIg', 'আইজি চেক');
+            setText('tabTextFake', 'ফেইক নাম');
+            setText('tabTextNote', 'নোট');
 
-        document.getElementById('title2fa').innerText = isBn ? '২এফএ সিক্রেট কি' : '2FA Secret Key';
-        document.getElementById('btn2fa').innerText = isBn ? 'কোড নিন' : 'Get Code';
-        document.getElementById('btn2faFbCheckText').innerText = isBn ? 'এফবি চেক' : 'FB Check';
-        document.getElementById('btn2faIgCheckText').innerText = isBn ? 'আইজি চেক' : 'IG Check';
-        document.getElementById('btnClear').innerText = isBn ? 'ক্লিয়ার' : 'Clear';
-        document.getElementById('activeTokenText').innerText = isBn ? 'সক্রিয় টোকেন' : 'Active Token';
-        document.getElementById('copyText').innerText = isBn ? 'কোড কপি করুন' : 'Copy Code';
+            setText('titleHotmailCode', 'হটমেইল / আউটলুক কোড');
+            setText('btnGetHotmailCodeText', 'কোড নিন');
+            setText('btnClearHotmailText', 'ক্লিয়ার');
+            setText('labelHotmailResults', 'সর্বশেষ কোড ও ইনবক্স');
 
-        document.getElementById('titleFbCheck').innerText = isBn ? 'এফবি ইউআইডি লাইভ চেক' : 'FB UID Live Check';
-        document.getElementById('btnFbCheckText').innerText = isBn ? 'এফবি চেক' : 'FB Check';
-        document.getElementById('btnCopyLiveFbText').innerText = isBn ? 'লাইভ কপি' : 'Copy Live';
-        document.getElementById('btnClearFbText').innerText = isBn ? 'ক্লিয়ার' : 'Clear';
+            setText('title2fa', '২এফএ সিক্রেট কি');
+            setText('desc2fa', 'Base32 সিক্রেট কি লিখে Get Code চাপুন এবং ৬ ডিজিটের কোড পান।');
+            setText('btn2fa', 'কোড নিন');
+            setText('btn2faFbCheckText', 'এফবি চেক');
+            setText('btn2faIgCheckText', 'আইজি চেক');
+            setText('btnClear', 'ক্লিয়ার');
+            setText('activeTokenText', 'সক্রিয় কোড');
+            setText('copyText', 'কোড কপি');
 
-        document.getElementById('titleIgCheck').innerText = isBn ? 'আইজি ইউজারনেম চেক' : 'IG Username Check';
-        document.getElementById('btnIgCheckText').innerText = isBn ? 'আইজি চেক' : 'IG Check';
-        document.getElementById('btnCopyActiveIgText').innerText = isBn ? 'অ্যাক্টিভ কপি' : 'Copy Active';
-        document.getElementById('btnClearIgText').innerText = isBn ? 'ক্লিয়ার' : 'Clear';
+            setText('titleFbCheck', 'এফবি ইউআইডি লাইভ চেক');
+            setText('descFbCheck', 'UID\\tPass\\t2FA, UID|Pass|2FA, UID|Pass|Cookie বা c_user=... লাইন পেস্ট করে FB Check চাপুন — লাইভ অ্যাকাউন্ট হুবহু ওই ফরম্যাটেই থাকবে।');
+            setText('labelFbInput', 'অ্যাকাউন্ট / UID / কুকিজ (প্রতি লাইনে একটি)');
+            setText('btnFbCheckText', 'এফবি চেক');
+            setText('btnCopyLiveFbText', 'লাইভ কপি');
+            setText('btnClearFbText', 'ক্লিয়ার');
+            setText('labelFbResults', 'যাচাইয়ের ফলাফল');
 
-        document.getElementById('titleFake').innerText = isBn ? 'ফেক আইডেন্টিটি জেনারেটর' : 'Fake Identity Generator';
-        document.getElementById('btnGenerateFake').innerText = isBn ? 'আইডেন্টিটি তৈরি করুন' : 'Generate Identity';
-        document.getElementById('resLabelName').innerText = isBn ? 'পূর্ণ নাম' : 'Full Name';
-        document.getElementById('resLabelDob').innerText = isBn ? 'জন্ম তারিখ' : 'Date of Birth';
+            setText('titleIgCheck', 'আইজি ইউজারনেম চেক');
+            setText('descIgCheck', 'ইনস্টাগ্রাম ইউজারনেম (প্রতি লাইনে একটি) লিখে IG Check চাপুন।');
+            setText('labelIgInput', 'ইনস্টাগ্রাম ইউজারনেম (প্রতি লাইনে একটি)');
+            setText('btnIgCheckText', 'আইজি চেক');
+            setText('btnCopyActiveIgText', 'অ্যাক্টিভ কপি');
+            setText('btnClearIgText', 'ক্লিয়ার');
+            setText('labelIgResults', 'ইউজারনেম চেক ফলাফল');
 
-        document.getElementById('titleNote').innerText = isBn ? 'স্মার্ট নোটপ্যাড' : 'Smart Notepad';
-        document.getElementById('txtModeLabel').innerText = isBn ? 'টেক্সট' : 'Text';
-        document.getElementById('fmtModeLabel').innerText = isBn ? 'পোস্ট' : 'Post';
-        document.getElementById('smartFmtTabLabel').innerText = isBn ? 'ফরম্যাট' : 'Format';
-        document.getElementById('tokenExtTabLabel').innerText = isBn ? 'টোকেন' : 'Tokens';
-        document.getElementById('pipeSplitTabLabel').innerText = isBn ? 'পাইপ স্প্লিট' : 'Pipe Split';
-        document.getElementById('btnDownload').innerText = isBn ? 'ডাউনলোড' : 'Download';
-        document.getElementById('btnClearNote').innerText = isBn ? 'ক্লিয়ার' : 'Clear';
+            setText('titleFake', 'ফেইক আইডেন্টিটি জেনারেটর');
+            setText('descFake', 'টেস্টিংয়ের জন্য নাম, জন্মতারিখ ও ঠিকানা তৈরি করুন।');
+            setText('resIdentityTitle', 'প্রোফাইল রেকর্ড');
+            setText('labelGender', 'লিঙ্গ');
+            setText('labelNameSet', 'নামের ধরন');
+            setText('labelCountry', 'দেশ');
+            setText('btnGenerateFake', 'আইডেন্টিটি তৈরি করুন');
+            setText('resLabelName', 'পুরো নাম');
+            setText('resLabelDob', 'জন্মতারিখ');
 
-        updateNoteStats();
+            setText('titleNote', 'স্মার্ট নোটপ্যাড');
+            setText('txtModeLabel', 'টেক্সট');
+            setText('fmtModeLabel', 'পোস্ট');
+            setText('smartFmtTabLabel', 'ফরম্যাট');
+            setText('tokenExtTabLabel', 'টোকেন');
+            setText('pipeSplitTabLabel', 'পাইপ স্প্লিট');
+            setText('descNote', 'নোট লিখুন এবং TXT, PDF অথবা DOCX ফাইলে ডাউনলোড করুন।');
+            setText('formatLabel', 'ফাইলের ধরন নির্বাচন করুন:');
+            setText('btnDownload', 'ডাউনলোড');
+            setText('btnClearNote', 'ক্লিয়ার');
+
+            setText('descFormatInterface', 'Google Sheet থেকে কলাম পেস্ট করে Post চাপুন — ভেতরের স্পেস সরে : দিয়ে যুক্ত হবে।');
+            setText('labelCredRawInput', 'ডাটা পেস্ট করুন (শিটের কলাম সাপোর্টেড)');
+            setText('btnPostLabel', 'পোস্ট');
+            setText('labelCredCleanOutput', 'পোস্টকৃত আউটপুট');
+            setText('btnCopyFormat', 'কপি');
+            setText('btnDownloadFormat', 'ডাউনলোড');
+            setText('btnDeleteFormat', 'ডিলিট');
+        } else {
+            setText('tabTextCode', 'Mail OTP');
+            setText('tabText2fa', '2FA Key');
+            setText('tabTextFb', 'FB Check');
+            setText('tabTextIg', 'IG Check');
+            setText('tabTextFake', 'Fake Name');
+            setText('tabTextNote', 'Note');
+
+            setText('titleHotmailCode', 'Hotmail / Outlook Code');
+            setText('btnGetHotmailCodeText', 'Get Code');
+            setText('btnClearHotmailText', 'Clear');
+            setText('labelHotmailResults', 'Latest Code & Inbox');
+
+            setText('title2fa', '2FA Secret Key');
+            setText('desc2fa', 'Enter a Base32 secret key and click Get Code to generate a live 6-digit authenticator token.');
+            setText('btn2fa', 'Get Code');
+            setText('btn2faFbCheckText', 'FB Check');
+            setText('btn2faIgCheckText', 'IG Check');
+            setText('btnClear', 'Clear');
+            setText('activeTokenText', 'Active Token');
+            setText('copyText', 'Copy Code');
+
+            setText('titleFbCheck', 'FB UID Live Check');
+            setText('descFbCheck', 'Paste UID\\tPass\\t2FA, UID|Pass|2FA, UID|Pass|Cookie, or c_user=... lines and click FB Check — live lines stay in exact format for Google Sheet.');
+            setText('labelFbInput', 'Accounts / UIDs / Cookies (One Per Line)');
+            setText('btnFbCheckText', 'FB Check');
+            setText('btnCopyLiveFbText', 'Copy Live');
+            setText('btnClearFbText', 'Clear');
+            setText('labelFbResults', 'Verification Results');
+
+            setText('titleIgCheck', 'IG Username Check');
+            setText('descIgCheck', 'Paste Instagram username(s) (one per line) and run IG Check to verify account availability.');
+            setText('labelIgInput', 'Instagram Usernames (One Per Line)');
+            setText('btnIgCheckText', 'IG Check');
+            setText('btnCopyActiveIgText', 'Copy Active');
+            setText('btnClearIgText', 'Clear');
+            setText('labelIgResults', 'Username Check Results');
+
+            setText('titleFake', 'Fake Identity Generator');
+            setText('descFake', 'Generate clean profile records, dates of birth, and addresses for testing.');
+            setText('resIdentityTitle', 'Profile Record');
+            setText('labelGender', 'Gender');
+            setText('labelNameSet', 'Name Set');
+            setText('labelCountry', 'Country');
+            setText('btnGenerateFake', 'Generate Identity');
+            setText('resLabelName', 'Full Name');
+            setText('resLabelDob', 'Date of Birth');
+
+            setText('titleNote', 'Smart Notepad');
+            setText('txtModeLabel', 'Text');
+            setText('fmtModeLabel', 'Post');
+            setText('smartFmtTabLabel', 'Format');
+            setText('tokenExtTabLabel', 'Tokens');
+            setText('pipeSplitTabLabel', 'Pipe Split');
+            setText('descNote', 'Write or paste notes and export as TXT, PDF, or DOCX.');
+            setText('formatLabel', 'Select File Format:');
+            setText('btnDownload', 'Download');
+            setText('btnClearNote', 'Clear');
+
+            setText('descFormatInterface', 'Paste columns from Google Sheet and click Post to remove inner spaces and join with :.');
+            setText('labelCredRawInput', 'Paste Data Here (Sheet Columns Supported)');
+            setText('btnPostLabel', 'Post');
+            setText('labelCredCleanOutput', 'Posted Output');
+            setText('btnCopyFormat', 'Copy');
+            setText('btnDownloadFormat', 'Download');
+            setText('btnDeleteFormat', 'Delete');
+        }
+
+        updateSepToggleButtonUI();
         updateHotmailLineCount();
         updateFbUidCount();
-        updateFbStats(latestFbResults);
-        renderFbCheckResults(latestFbResults);
         updateIgUserCount();
-        updateIgStats(latestIgResults);
+        updateNoteStats();
+        renderFbCheckResults(latestFbResults);
         renderIgCheckResults(latestIgResults);
-        updateSmartAccountCounter(latestFormattedLines.length);
-        updateTokenCounter(latestExtractedTokens.length);
-        updatePipeRowCounter(latestPipeRows.length);
-        updateSepToggleButtonUI();
     }
 
-    function startLiveUsersCounter() {
-        const usersEl = document.getElementById('active-users');
-        if (!usersEl) return;
-        let current = parseInt(usersEl.innerText, 10) || 26204;
-        setInterval(() => {
-            const delta = Math.floor(Math.random() * 5) - 2;
-            current = Math.max(25800, current + delta);
-            usersEl.innerText = current;
-        }, 4200);
+    let currentUsers = 26204;
+    function updateUserCount() {
+        const el = document.getElementById('active-users');
+        if (!el) return;
+        const delta = Math.floor(Math.random() * 9) - 4;
+        currentUsers = Math.max(25800, Math.min(26900, currentUsers + delta));
+        el.innerText = currentUsers;
     }
 
-    function initApp() {
-        try {
-            const savedSound = localStorage.getItem('fms_tap_sound');
-            if (savedSound !== null) tapSoundEnabled = savedSound === '1';
-        } catch (_) {}
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedSound = localStorage.getItem('fms_tap_sound');
+        if (savedSound === '0') tapSoundEnabled = false;
         updateSoundIconUI();
 
         if (localStorage.getItem('darkMode') === 'enabled') {
             document.body.classList.add('dark-mode');
-            document.getElementById('moonIcon').innerText = '☀️';
+            const m = document.getElementById('moonIcon');
+            if (m) m.innerText = '☀️';
         }
 
-        const savedLang = localStorage.getItem('preferredLang');
+        const savedLang = localStorage.getItem('siteLanguage');
         if (savedLang) {
-            document.getElementById('langSelect').value = savedLang;
-            changeLanguage();
+            const ls = document.getElementById('langSelect');
+            if (ls) ls.value = savedLang;
         }
 
-        const savedNote = localStorage.getItem('saved_note_text');
-        if (savedNote) {
-            document.getElementById('noteArea').value = savedNote;
-        }
-        updateNoteStats();
-
-        const savedSymbolPref = localStorage.getItem('fms_middle_symbol');
-        if (savedSymbolPref !== null) {
-            middleSymbolEnabled = savedSymbolPref === '1';
-        }
+        const savedSep = localStorage.getItem('fms_middle_symbol');
+        if (savedSep === '0') middleSymbolEnabled = false;
         updateSepToggleButtonUI();
 
-        const savedRaw = localStorage.getItem('cred_raw_input');
-        const savedClean = localStorage.getItem('cred_clean_formatted');
-        if (savedRaw) document.getElementById('credRawInput').value = savedRaw;
-        if (savedClean) document.getElementById('credCleanOutput').value = savedClean;
+        const savedNote = localStorage.getItem('saved_note_text');
+        if (savedNote !== null) {
+            const na = document.getElementById('noteArea');
+            if (na) na.value = savedNote;
+        }
+
+        const savedCredRaw = localStorage.getItem('cred_raw_input');
+        const savedCredClean = localStorage.getItem('cred_clean_formatted');
+        if (savedCredRaw !== null) {
+            const rEl = document.getElementById('credRawInput');
+            if (rEl) rEl.value = savedCredRaw;
+        }
+        if (savedCredClean !== null) {
+            const cEl = document.getElementById('credCleanOutput');
+            if (cEl) cEl.value = savedCredClean;
+        }
 
         const savedSmartRaw = localStorage.getItem('smart_acct_raw');
         if (savedSmartRaw) {
-            document.getElementById('smartAcctRawInput').value = savedSmartRaw;
+            const sRawEl = document.getElementById('smartAcctRawInput');
+            if (sRawEl) sRawEl.value = savedSmartRaw;
             const { formattedLines, warnings } = parseAllVpnAndAccountPosts(savedSmartRaw);
             renderSmartFormattedList(formattedLines);
             updateSmartAccountCounter(formattedLines.length);
@@ -5404,7 +5498,8 @@
 
         const savedTokenRaw = localStorage.getItem('hotmail_token_raw');
         if (savedTokenRaw) {
-            document.getElementById('tokenRawInput').value = savedTokenRaw;
+            const tRawEl = document.getElementById('tokenRawInput');
+            if (tRawEl) tRawEl.value = savedTokenRaw;
             const extracted = parseHotmailOutlookTokens(savedTokenRaw);
             renderExtractedTokenList(extracted);
             updateTokenCounter(extracted.length);
@@ -5412,22 +5507,16 @@
 
         const savedPipeRaw = localStorage.getItem('pipe_splitter_raw');
         if (savedPipeRaw) {
-            document.getElementById('pipeRawInput').value = savedPipeRaw;
+            const pRawEl = document.getElementById('pipeRawInput');
+            if (pRawEl) pRawEl.value = savedPipeRaw;
             const { rows, maxCols } = parsePipeLines(savedPipeRaw);
             renderPipeColumnTable(rows, maxCols);
             updatePipeRowCounter(rows.length);
         }
 
-        updateHotmailLineCount();
-        updateFbUidCount();
-        renderFbCheckResults([]);
-        updateIgUserCount();
-        renderIgCheckResults([]);
-        startLiveUsersCounter();
-    }
-
-    window.addEventListener('DOMContentLoaded', initApp);
+        changeLanguage();
+        setInterval(updateUserCount, 3000);
+    });
 </script>
-
 </body>
 </html>
