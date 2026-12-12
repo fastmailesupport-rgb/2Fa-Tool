@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0ea5a4">
+    <meta name="theme-color" content="#0f766e">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>Fast Mail Shop — Official 3D Workspace Suite</title>
@@ -12,42 +12,49 @@
 
     <style>
         :root {
-            --bg-app: #d4f1f0;
-            --bg-surface: #f4fbfb;
-            --bg-subtle: #e3f5f4;
+            --bg-app: #e7f2f3;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1f7f9;
             --bg-input: #ffffff;
             --text-primary: #0f172a;
             --text-secondary: #334155;
-            --text-muted: #52667a;
-            --border-hairline: #b7e2e0;
-            --border-strong: #99d1cf;
+            --text-muted: #64748b;
+            --border-hairline: #cfe0e6;
+            --border-strong: #b6ccd6;
 
-            --accent: #2563eb;
-            --accent-hover: #3b82f6;
-            --accent-deep: #1d4ed8;
-            --accent-glow: rgba(37, 99, 235, 0.22);
-            --accent-soft: rgba(37, 99, 235, 0.11);
+            /* Fixed Screenshot Teal + 3D Blue Rim Palette */
+            --brand-teal-light: #14968c;
+            --brand-teal: #0f766e;
+            --brand-teal-dark: #115e59;
+            --brand-3d-blue: #1d4ed8;
+            --brand-3d-blue-soft: rgba(29, 78, 216, 0.24);
+
+            --accent: #0f766e;
+            --accent-hover: #14968c;
+            --accent-deep: #115e59;
+            --accent-glow: rgba(15, 118, 110, 0.24);
+            --accent-soft: rgba(15, 118, 110, 0.12);
 
             --success: #059669;
             --success-soft: rgba(5, 150, 105, 0.12);
             --danger: #dc2626;
-            --danger-soft: rgba(220, 38, 38, 0.11);
+            --danger-soft: rgba(220, 38, 38, 0.12);
 
             --3d-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.92), inset 0 -1.5px 0 rgba(15, 23, 42, 0.06);
             --shadow-3d-panel:
-                0 6px 0 #99d1cf,
-                0 16px 34px rgba(15, 23, 42, 0.09),
-                0 0 0 1px var(--accent-glow),
-                0 0 24px rgba(37, 99, 235, 0.06);
+                0 6px 0 #b8ced8,
+                0 16px 32px rgba(15, 23, 42, 0.09),
+                0 0 0 1px rgba(15, 118, 110, 0.14),
+                0 0 22px rgba(15, 118, 110, 0.08);
             --shadow-3d-card:
-                0 3px 0 #99d1cf,
+                0 3.5px 0 #b8ced8,
                 0 8px 18px rgba(15, 23, 42, 0.06),
-                0 0 12px rgba(37, 99, 235, 0.05);
+                0 0 12px rgba(15, 118, 110, 0.06);
             --shadow-3d-btn:
                 0 4px 0 var(--accent-deep),
-                0 9px 18px var(--accent-glow),
+                0 8px 18px var(--accent-glow),
                 0 0 14px var(--accent-glow),
-                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+                inset 0 1px 0 rgba(255, 255, 255, 0.42);
             --shadow-lg: 0 24px 54px rgba(15, 23, 42, 0.24);
             --radius-lg: 18px;
             --radius-md: 13px;
@@ -55,21 +62,21 @@
         }
 
         body.dark-mode {
-            --bg-app: #081c20;
-            --bg-surface: #0f292e;
-            --bg-subtle: #15363d;
-            --bg-input: #09181c;
-            --text-primary: #f0fdfc;
-            --text-secondary: #cbe7e5;
-            --text-muted: #8cb6b4;
-            --border-hairline: #1d444c;
-            --border-strong: #2a5c66;
+            --bg-app: #061015;
+            --bg-surface: #0d1b22;
+            --bg-subtle: #132630;
+            --bg-input: #081318;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-hairline: #1e3540;
+            --border-strong: #2b4958;
 
-            --accent: #3b82f6;
-            --accent-hover: #60a5fa;
-            --accent-deep: #1d4ed8;
-            --accent-glow: rgba(59, 130, 246, 0.34);
-            --accent-soft: rgba(59, 130, 246, 0.18);
+            --accent: #14b8a6;
+            --accent-hover: #2dd4bf;
+            --accent-deep: #0f766e;
+            --accent-glow: rgba(20, 184, 166, 0.32);
+            --accent-soft: rgba(20, 184, 166, 0.16);
 
             --success: #10b981;
             --success-soft: rgba(16, 185, 129, 0.16);
@@ -78,43 +85,19 @@
 
             --3d-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.09), inset 0 -1.5px 0 rgba(0, 0, 0, 0.45);
             --shadow-3d-panel:
-                0 6px 0 #041013,
-                0 20px 42px rgba(0, 0, 0, 0.65),
-                0 0 26px rgba(59, 130, 246, 0.12);
+                0 6px 0 #030a0e,
+                0 20px 40px rgba(0, 0, 0, 0.65),
+                0 0 24px rgba(20, 184, 166, 0.12);
             --shadow-3d-card:
-                0 3px 0 #041013,
-                0 10px 22px rgba(0, 0, 0, 0.45),
-                0 0 14px rgba(59, 130, 246, 0.08);
+                0 3.5px 0 #030a0e,
+                0 10px 20px rgba(0, 0, 0, 0.45),
+                0 0 12px rgba(20, 184, 166, 0.08);
             --shadow-3d-btn:
-                0 4px 0 #1e3a8a,
-                0 10px 22px var(--accent-glow),
-                0 0 18px var(--accent-glow),
-                inset 0 1px 0 rgba(255, 255, 255, 0.28);
+                0 4px 0 #0f766e,
+                0 10px 20px var(--accent-glow),
+                0 0 16px var(--accent-glow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
             --shadow-lg: 0 26px 56px rgba(0, 0, 0, 0.82);
-        }
-
-        body[data-theme="corporate"] {
-            --accent: #1e3a8a;
-            --accent-hover: #2563eb;
-            --accent-deep: #172554;
-            --accent-glow: rgba(30, 58, 138, 0.26);
-            --accent-soft: rgba(30, 58, 138, 0.13);
-        }
-
-        body[data-theme="teal"] {
-            --accent: #0d9488;
-            --accent-hover: #14b8a6;
-            --accent-deep: #115e59;
-            --accent-glow: rgba(13, 148, 136, 0.26);
-            --accent-soft: rgba(13, 148, 136, 0.13);
-        }
-
-        body[data-theme="emerald"] {
-            --accent: #059669;
-            --accent-hover: #10b981;
-            --accent-deep: #065f46;
-            --accent-glow: rgba(5, 150, 105, 0.26);
-            --accent-soft: rgba(5, 150, 105, 0.13);
         }
 
         * {
@@ -127,22 +110,16 @@
         html, body {
             width: 100%;
             min-height: 100vh;
-            background-color: var(--bg-app);
-            background-image:
-                radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.55), transparent 42%),
-                radial-gradient(circle at 88% 18%, rgba(165, 232, 229, 0.65), transparent 46%);
+            background:
+                radial-gradient(circle at 12% 8%, var(--accent-soft), transparent 42%),
+                radial-gradient(circle at 88% 18%, var(--brand-3d-blue-soft), transparent 46%),
+                var(--bg-app);
             color: var(--text-primary);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
             font-size: 14px;
             line-height: 1.5;
             transition: background 0.25s ease, color 0.22s ease;
             overflow-x: hidden;
-        }
-
-        body.dark-mode {
-            background-image:
-                radial-gradient(circle at 12% 8%, var(--accent-soft), transparent 42%),
-                radial-gradient(circle at 88% 18%, var(--accent-soft), transparent 46%);
         }
 
         /* 3D Animated Icons */
@@ -183,7 +160,31 @@
             100% { transform: scale(1.1) rotate(0deg); }
         }
 
-        /* Top 3D Header */
+        /* Action Hit Effects (Copy & Delete) */
+        @keyframes copyHitPulse {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.08) translateY(-1px); box-shadow: 0 0 18px rgba(5, 150, 105, 0.55); }
+            70% { transform: scale(0.96); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes deleteHitShake {
+            0% { transform: translateX(0) scale(1); }
+            20% { transform: translateX(-4px) scale(0.96); box-shadow: 0 0 18px rgba(220, 38, 38, 0.55); }
+            45% { transform: translateX(4px) scale(0.96); }
+            70% { transform: translateX(-2px) scale(0.98); }
+            100% { transform: translateX(0) scale(1); }
+        }
+
+        .copy-hit-effect {
+            animation: copyHitPulse 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+        }
+
+        .delete-hit-effect {
+            animation: deleteHitShake 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+        }
+
+        /* Top 3D Header (Shop Icon + Brand Left | Icon Controls Right) */
         .app-topbar {
             position: sticky;
             top: 0;
@@ -191,7 +192,7 @@
             width: 100%;
             background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
             border-bottom: 1px solid var(--border-hairline);
-            box-shadow: 0 4px 0 var(--border-strong), 0 10px 26px rgba(15, 23, 42, 0.08), 0 0 18px var(--accent-soft);
+            box-shadow: 0 4px 0 var(--border-strong), 0 10px 24px rgba(15, 23, 42, 0.08), 0 0 16px var(--accent-soft);
         }
 
         .app-topbar-inner {
@@ -207,7 +208,7 @@
         .brand-lockup {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             text-decoration: none;
             color: var(--text-primary);
             min-width: 0;
@@ -218,41 +219,27 @@
             transform: translateY(2px) scale(0.98);
         }
 
-        /* Bot Icon Direct Link Badge */
-        .bot-icon-btn {
-            display: inline-flex;
+        .shop-icon-3d {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, var(--brand-teal-light), var(--brand-teal), var(--brand-teal-dark));
+            color: #ffffff;
+            display: flex;
             align-items: center;
             justify-content: center;
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background-color: #d4f1f0;
-            border: 1.5px solid var(--border-strong);
-            box-shadow: 0 3.5px 0 var(--border-strong), 0 8px 18px rgba(15, 23, 42, 0.12), 0 0 14px var(--accent-soft), var(--3d-rim);
-            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow:
+                0 4px 0 var(--brand-3d-blue),
+                0 8px 16px rgba(15, 118, 110, 0.28),
+                0 0 14px var(--brand-3d-blue-soft),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
             flex-shrink: 0;
-            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, border-color 0.16s ease;
         }
 
-        .bot-icon-btn:hover {
-            transform: translateY(-2px) scale(1.06);
-            border-color: var(--accent);
-            box-shadow: 0 5px 0 var(--border-strong), 0 12px 22px var(--accent-glow), 0 0 18px var(--accent-glow);
-        }
-
-        .bot-icon-btn:active {
-            transform: translateY(2px) scale(0.96);
-            box-shadow: 0 1px 0 var(--border-strong);
-        }
-
-        .bot-icon-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 36% 42%;
-            transform: scale(1.42);
-            display: block;
-            pointer-events: none;
+        .shop-icon-3d svg {
+            width: 21px;
+            height: 21px;
         }
 
         .brand-titles {
@@ -278,7 +265,7 @@
             text-overflow: ellipsis;
         }
 
-        /* Icon-Only Top Controls */
+        /* Icon-Only Top Controls (No Text Labels) */
         .topbar-icon-group {
             display: flex;
             align-items: center;
@@ -373,7 +360,7 @@
             }
         }
 
-        /* Full 3D Navigation Rail */
+        /* Full 3D Navigation Rail with Subtle All-Around Glow */
         .nav-rail {
             background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
             border: 1px solid var(--border-strong);
@@ -384,7 +371,7 @@
             flex-direction: column;
             gap: 6px;
             position: sticky;
-            top: 72px;
+            top: 74px;
         }
 
         @media (max-width: 820px) {
@@ -592,7 +579,7 @@
             font-family: inherit;
         }
 
-        /* Full 3D Buttons */
+        /* Full 3D Buttons Matched to Teal + 3D Rim */
         .btn-soft {
             display: inline-flex;
             align-items: center;
@@ -653,7 +640,7 @@
         .btn-primary:hover {
             filter: brightness(1.06);
             transform: translateY(-1.5px);
-            box-shadow: 0 5px 0 var(--accent-deep), 0 12px 24px var(--accent-glow), 0 0 22px var(--accent-glow);
+            box-shadow: 0 5px 0 var(--accent-deep), 0 12px 22px var(--accent-glow), 0 0 20px var(--accent-glow);
         }
 
         .btn-primary:active {
@@ -760,7 +747,7 @@
             background: linear-gradient(145deg, #10b981, var(--success));
             border-color: var(--success);
             color: #ffffff;
-            box-shadow: 0 3px 0 #047857, 0 0 14px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 3px 0 #047857, 0 0 16px rgba(16, 185, 129, 0.42);
         }
 
         body.compact-buttons .btn-copy-inline,
@@ -834,7 +821,7 @@
             letter-spacing: 0.14em;
             color: var(--text-primary);
             cursor: pointer;
-            transition: transform 0.15s ease;
+            transition: transform 0.15s ease, color 0.15s ease;
         }
 
         .official-code-digits:active {
@@ -847,7 +834,7 @@
             gap: 6px;
         }
 
-        /* 3D List / Table Cards */
+        /* 3D List / Table Cards with Subtle All-Around Glow */
         .results-feed {
             background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
             border: 1px solid var(--border-strong);
@@ -1141,14 +1128,23 @@
             box-shadow: var(--shadow-3d-card), var(--3d-rim);
         }
 
-        .identity-avatar {
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--accent);
-            box-shadow: 0 5px 14px var(--accent-glow);
+        .identity-avatar-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, var(--brand-teal-light), var(--brand-teal), var(--brand-teal-dark));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 0 var(--brand-3d-blue), 0 8px 16px var(--accent-glow);
             flex-shrink: 0;
+        }
+
+        .identity-avatar-badge svg {
+            width: 24px;
+            height: 24px;
         }
 
         .identity-name-large {
@@ -1309,6 +1305,7 @@
             text-overflow: ellipsis;
             white-space: nowrap;
             cursor: pointer;
+            transition: background-color 0.14s ease, transform 0.14s ease;
         }
 
         .data-grid-table td:hover {
@@ -1318,6 +1315,7 @@
         .data-grid-table td.cell-copied {
             background-color: var(--success) !important;
             color: #ffffff !important;
+            transform: scale(0.98);
         }
 
         /* Footer */
@@ -1340,7 +1338,7 @@
             font-weight: 700;
         }
 
-        /* Modals */
+        /* Modals (Email View & Tab Visibility Settings Only) */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -1430,15 +1428,10 @@
             margin-bottom: 8px;
         }
 
-        .swatch-row {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 6px;
-        }
-
         .swatch-btn {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 7px;
             padding: 7px 10px;
             border-radius: var(--radius-sm);
@@ -1456,12 +1449,6 @@
             background-color: var(--accent-soft);
             color: var(--accent);
             box-shadow: 0 2px 0 var(--accent-deep), 0 0 10px var(--accent-soft);
-        }
-
-        .swatch-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
         }
 
         .chip-row {
@@ -1495,24 +1482,19 @@
             grid-template-columns: 1fr 1fr;
             gap: 8px;
         }
-
-        .confirm-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 4px;
-        }
-
-        .confirm-actions button {
-            flex: 1;
-        }
     </style>
 </head>
-<body data-theme="indigo">
+<body>
 
     <input type="file" id="bulkFileUploader" accept=".txt,.csv,.json,.log" style="display:none;" onchange="handleBulkFileUpload(event)">
 
     <!-- SVG Icon Spritesheet -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+        <symbol id="ico-shop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+        </symbol>
         <symbol id="ico-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="4" width="20" height="16" rx="3"/>
             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
@@ -1562,11 +1544,16 @@
             <polyline points="17 8 12 3 7 8"/>
             <line x1="12" y1="3" x2="12" y2="15"/>
         </symbol>
-        <symbol id="ico-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"/>
-            <circle cx="9" cy="10" r="1.2" fill="currentColor" stroke="none"/>
-            <circle cx="15" cy="10" r="1.2" fill="currentColor" stroke="none"/>
-            <circle cx="10" cy="15" r="1.2" fill="currentColor" stroke="none"/>
+        <symbol id="ico-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"/>
+            <line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/>
+            <line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/>
+            <line x1="9" y1="8" x2="15" y2="8"/>
+            <line x1="17" y1="16" x2="23" y2="16"/>
         </symbol>
         <symbol id="ico-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
@@ -1586,26 +1573,26 @@
         </symbol>
     </svg>
 
-    <!-- Single-Row 3D Header (Bot Icon Link Left + Icon Controls Right) -->
+    <!-- Single-Row 3D Header (3D Shop Icon + Brand Left | Icon Controls Right) -->
     <header class="app-topbar">
         <div class="app-topbar-inner">
-            <div class="brand-lockup">
-                <a href="#bot-redirect" id="botIconLink" class="bot-icon-btn" title="Open Bot" aria-label="Open Bot">
-                    <img id="botLogoImg" class="bot-icon-img" src="30863.png" alt="Bot Icon">
-                </a>
-                <a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer" class="brand-titles" style="text-decoration:none; color:inherit;">
+            <a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer" class="brand-lockup">
+                <div class="shop-icon-3d" aria-hidden="true">
+                    <svg><use href="#ico-shop"></use></svg>
+                </div>
+                <div class="brand-titles">
                     <span class="brand-title-main">Fast Mail Shop</span>
                     <span class="brand-title-sub">Official 3D Workspace Suite</span>
-                </a>
-            </div>
+                </div>
+            </a>
 
             <div class="topbar-icon-group">
                 <div class="user-count-3d" aria-label="Active Users">
                     <svg class="ui-ico"><use href="#ico-users"></use></svg>
                     <span id="active-users">26162</span>
                 </div>
-                <button type="button" class="icon-pill" onclick="openStudioModal()" id="studioNavBtn" aria-label="Theme & Tabs">
-                    <svg class="ui-ico"><use href="#ico-palette"></use></svg>
+                <button type="button" class="icon-pill" onclick="openStudioModal()" id="studioNavBtn" aria-label="Tabs & Layout">
+                    <svg class="ui-ico"><use href="#ico-sliders"></use></svg>
                 </button>
                 <button type="button" class="icon-pill" id="soundToggleBtn" onclick="toggleTapSound()" aria-label="Toggle Sound">
                     <span id="soundStatusGlyph" class="ui-ico" style="display:inline-flex;align-items:center;justify-content:center;">🔊</span>
@@ -1690,7 +1677,7 @@
                         <svg class="ui-ico"><use href="#ico-bolt"></use></svg>
                         <span id="btnGetHotmailCodeText">Get Code</span>
                     </button>
-                    <button type="button" class="btn-danger-outline" onclick="clearHotmailCodeChecker()">
+                    <button type="button" class="btn-danger-outline" id="btnClearHotmailAction" onclick="clearHotmailCodeChecker(this)">
                         <svg class="ui-ico"><use href="#ico-trash"></use></svg>
                         <span id="btnClearHotmailText">Clear</span>
                     </button>
@@ -1734,7 +1721,7 @@
                         <svg class="ui-ico"><use href="#ico-ig"></use></svg>
                         <span id="btn2faIgCheckText">IG Check</span>
                     </button>
-                    <button type="button" class="btn-danger-outline" onclick="clear2FA()">
+                    <button type="button" class="btn-danger-outline" id="btnClear2faAction" onclick="clear2FA(this)">
                         <svg class="ui-ico"><use href="#ico-trash"></use></svg>
                         <span id="btnClear">Clear</span>
                     </button>
@@ -1749,7 +1736,7 @@
                         <div class="field-label-text" id="activeTokenText" style="margin-bottom: 2px;">Active Token</div>
                         <div id="code-display">000000</div>
                     </div>
-                    <button type="button" class="btn-primary" style="flex: 0 0 auto;" onclick="copyCode()">
+                    <button type="button" class="btn-primary" style="flex: 0 0 auto;" id="btnCopy2faCode" onclick="copyCode(this)">
                         <svg class="ui-ico"><use href="#ico-copy"></use></svg>
                         <span id="copyText">Copy Code</span>
                     </button>
@@ -1795,7 +1782,7 @@
                         <svg class="ui-ico"><use href="#ico-copy"></use></svg>
                         <span id="btnCopyLiveFbText">Copy Live</span>
                     </button>
-                    <button type="button" class="btn-danger-outline" onclick="clearFbChecker()">
+                    <button type="button" class="btn-danger-outline" id="btnClearFbAction" onclick="clearFbChecker(this)">
                         <svg class="ui-ico"><use href="#ico-trash"></use></svg>
                         <span id="btnClearFbText">Clear</span>
                     </button>
@@ -1858,7 +1845,7 @@
                         <svg class="ui-ico"><use href="#ico-copy"></use></svg>
                         <span id="btnCopyActiveIgText">Copy Active</span>
                     </button>
-                    <button type="button" class="btn-danger-outline" onclick="clearIgChecker()">
+                    <button type="button" class="btn-danger-outline" id="btnClearIgAction" onclick="clearIgChecker(this)">
                         <svg class="ui-ico"><use href="#ico-trash"></use></svg>
                         <span id="btnClearIgText">Clear</span>
                     </button>
@@ -1939,7 +1926,9 @@
                 </div>
 
                 <div class="identity-header-row">
-                    <img id="fakeAvatarImg" class="identity-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" alt="Profile Avatar">
+                    <div class="identity-avatar-badge" aria-hidden="true">
+                        <svg><use href="#ico-user"></use></svg>
+                    </div>
                     <div style="flex:1; min-width:0;">
                         <div class="field-label-text" id="resLabelName">Full Name</div>
                         <div class="identity-name-large" id="resName">Mary Davis</div>
@@ -2099,7 +2088,7 @@
                             <svg class="ui-ico"><use href="#ico-download"></use></svg>
                             <span id="btnDownload">Download</span>
                         </button>
-                        <button type="button" class="btn-danger-outline" onclick="clearNote()">
+                        <button type="button" class="btn-danger-outline" id="btnClearNoteAction" onclick="clearNote(this)">
                             <svg class="ui-ico"><use href="#ico-trash"></use></svg>
                             <span id="btnClearNote">Clear</span>
                         </button>
@@ -2140,7 +2129,7 @@
                             <svg class="ui-ico"><use href="#ico-download"></use></svg>
                             <span id="btnDownloadFormat">Download</span>
                         </button>
-                        <button type="button" class="btn-danger-outline" style="flex:1;" onclick="deleteFormattedData()">
+                        <button type="button" class="btn-danger-outline" style="flex:1;" id="btnDeleteFormatAction" onclick="deleteFormattedData(this)">
                             <svg class="ui-ico"><use href="#ico-trash"></use></svg>
                             <span id="btnDeleteFormat">Delete</span>
                         </button>
@@ -2190,7 +2179,7 @@
                             <svg class="ui-ico"><use href="#ico-download"></use></svg>
                             <span id="btnSmartDownloadText">Download</span>
                         </button>
-                        <button type="button" class="btn-danger-outline" style="flex:1;" id="btnSmartClear" onclick="clearSmartAccounts()">
+                        <button type="button" class="btn-danger-outline" style="flex:1;" id="btnSmartClear" onclick="clearSmartAccounts(this)">
                             <svg class="ui-ico"><use href="#ico-trash"></use></svg>
                             <span id="btnSmartClearText">Clear</span>
                         </button>
@@ -2246,7 +2235,7 @@
                             <svg class="ui-ico"><use href="#ico-download"></use></svg>
                             <span id="btnTokenDownloadTxtText">Download TXT</span>
                         </button>
-                        <button type="button" class="btn-danger-outline" id="btnTokenClear" onclick="clearExtractedTokens()">
+                        <button type="button" class="btn-danger-outline" id="btnTokenClear" onclick="clearExtractedTokens(this)">
                             <svg class="ui-ico"><use href="#ico-trash"></use></svg>
                             <span id="btnTokenClearText">Clear</span>
                         </button>
@@ -2299,7 +2288,7 @@
                             <svg class="ui-ico"><use href="#ico-download"></use></svg>
                             <span id="btnPipeDownloadCsvText">Download CSV</span>
                         </button>
-                        <button type="button" class="btn-danger-outline" id="btnPipeClear" onclick="clearPipeData()">
+                        <button type="button" class="btn-danger-outline" id="btnPipeClear" onclick="clearPipeData(this)">
                             <svg class="ui-ico"><use href="#ico-trash"></use></svg>
                             <span id="btnPipeClearText">Clear</span>
                         </button>
@@ -2334,30 +2323,12 @@
         </div>
     </div>
 
-    <!-- Theme & Tab Settings Modal -->
+    <!-- Tabs & Button Density Modal (Color Changer Removed) -->
     <div id="colorBtnStudioModal" class="modal-overlay" onclick="if(event.target===this) closeStudioModal()">
         <div class="modal-card">
             <div class="modal-header">
-                <span class="modal-title" id="studioModalTitle">Theme & Tab Settings</span>
+                <span class="modal-title" id="studioModalTitle">Tabs & Button Size</span>
                 <button type="button" class="modal-close-btn" onclick="closeStudioModal()">✕</button>
-            </div>
-
-            <div class="studio-block">
-                <span class="studio-label" id="studioColorTitle">Accent Color</span>
-                <div class="swatch-row">
-                    <button type="button" class="swatch-btn active" data-theme-val="indigo" onclick="applyColorTheme('indigo', this)">
-                        <span class="swatch-dot" style="background:#2563eb;"></span>Blue
-                    </button>
-                    <button type="button" class="swatch-btn" data-theme-val="corporate" onclick="applyColorTheme('corporate', this)">
-                        <span class="swatch-dot" style="background:#1e3a8a;"></span>Navy
-                    </button>
-                    <button type="button" class="swatch-btn" data-theme-val="teal" onclick="applyColorTheme('teal', this)">
-                        <span class="swatch-dot" style="background:#0d9488;"></span>Teal
-                    </button>
-                    <button type="button" class="swatch-btn" data-theme-val="emerald" onclick="applyColorTheme('emerald', this)">
-                        <span class="swatch-dot" style="background:#059669;"></span>Emerald
-                    </button>
-                </div>
             </div>
 
             <div class="studio-block">
@@ -2382,45 +2353,7 @@
         </div>
     </div>
 
-    <!-- Alert Modal -->
-    <div id="customThemeAlertModal" class="modal-overlay" onclick="if(event.target===this) closeThemeAlert()">
-        <div class="modal-card" style="max-width: 360px;">
-            <div class="modal-header">
-                <span class="modal-title" id="themeAlertTitleText">Notice</span>
-                <button type="button" class="modal-close-btn" onclick="closeThemeAlert()">✕</button>
-            </div>
-            <div class="modal-body-scroll" id="themeAlertMsgText">Please paste your data first!</div>
-            <button type="button" class="btn-primary" onclick="closeThemeAlert()" id="themeAlertOkBtnText">OK</button>
-        </div>
-    </div>
-
-    <!-- Confirm Modal -->
-    <div id="customConfirmModal" class="modal-overlay">
-        <div class="modal-card" style="max-width: 360px;">
-            <div class="modal-header">
-                <span class="modal-title" id="confirmTitleText">Clear Notes?</span>
-            </div>
-            <div class="modal-body-scroll" id="confirmMsgText">Are you sure you want to clear all text from the notepad?</div>
-            <div class="confirm-actions">
-                <button type="button" class="btn-secondary" onclick="closeCustomConfirm(false)" id="confirmCancelBtnText">Cancel</button>
-                <button type="button" class="btn-danger-outline" onclick="closeCustomConfirm(true)" id="confirmOkBtnText">Clear All</button>
-            </div>
-        </div>
-    </div>
-
 <script>
-    const BOT_REDIRECT_URL = "https://t.me/FastSubmitBot";
-
-    function initBotIconLink() {
-        const linkEl = document.getElementById('botIconLink');
-        if (!linkEl) return;
-        const savedBotUrl = localStorage.getItem('fms_bot_url');
-        const targetUrl = (savedBotUrl && savedBotUrl.trim()) ? savedBotUrl.trim() : BOT_REDIRECT_URL;
-        linkEl.href = targetUrl;
-        linkEl.target = "_blank";
-        linkEl.rel = "noopener noreferrer";
-    }
-
     function renderCopyIconHtml() {
         return `<svg class="ui-ico"><use href="#ico-copy"></use></svg>`;
     }
@@ -2432,6 +2365,22 @@
         ico.classList.remove('ico-pop');
         void ico.offsetWidth;
         ico.classList.add('ico-pop');
+    }
+
+    function playCopyHitEffect(el) {
+        if (!el) return;
+        el.classList.remove('copy-hit-effect');
+        void el.offsetWidth;
+        el.classList.add('copy-hit-effect');
+        setTimeout(() => el.classList.remove('copy-hit-effect'), 420);
+    }
+
+    function playDeleteHitEffect(el) {
+        if (!el) return;
+        el.classList.remove('delete-hit-effect');
+        void el.offsetWidth;
+        el.classList.add('delete-hit-effect');
+        setTimeout(() => el.classList.remove('delete-hit-effect'), 420);
     }
 
     let tapSoundEnabled = true;
@@ -2549,21 +2498,10 @@
         if (modal) modal.style.display = 'none';
     }
 
-    function applyColorTheme(themeName) {
-        document.body.setAttribute('data-theme', themeName);
-        document.querySelectorAll('.swatch-btn[data-theme-val]').forEach(b => {
-            b.classList.toggle('active', b.getAttribute('data-theme-val') === themeName);
-        });
-        try { localStorage.setItem('fms_color_theme', themeName); } catch (_) {}
-    }
-
     function toggleTabVisibility(tabKey) {
         const currentlyVisible = visibleTabsState[tabKey];
         const visibleCount = Object.values(visibleTabsState).filter(Boolean).length;
-        if (currentlyVisible && visibleCount <= 1) {
-            showThemeAlert('At least 1 tab must remain visible!', 'Tab Quantity');
-            return;
-        }
+        if (currentlyVisible && visibleCount <= 1) return;
         visibleTabsState[tabKey] = !currentlyVisible;
         syncTabBarLayout();
         try { localStorage.setItem('fms_visible_tabs', JSON.stringify(visibleTabsState)); } catch (_) {}
@@ -2625,24 +2563,6 @@
             }
         };
         reader.readAsText(file, 'utf-8');
-    }
-
-    function showThemeAlert(message, customTitle = null) {
-        const modal = document.getElementById('customThemeAlertModal');
-        const titleEl = document.getElementById('themeAlertTitleText');
-        const msgEl = document.getElementById('themeAlertMsgText');
-        const okBtn = document.getElementById('themeAlertOkBtnText');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-
-        if (titleEl) titleEl.innerText = customTitle || (lang === 'bn' ? 'সতর্কতা' : 'Notice');
-        if (msgEl) msgEl.innerText = message;
-        if (okBtn) okBtn.innerText = lang === 'bn' ? 'ঠিক আছে' : 'OK';
-        if (modal) modal.style.display = 'flex';
-    }
-
-    function closeThemeAlert() {
-        const modal = document.getElementById('customThemeAlertModal');
-        if (modal) modal.style.display = 'none';
     }
 
     function switchTab(tab) {
@@ -2924,10 +2844,7 @@
         if (!input || !listEl) return;
 
         const users = input.value.split(/\r?\n/).map(cleanIgUsername).filter(Boolean);
-        if (!users.length) {
-            showThemeAlert(lang === 'bn' ? 'আগে অন্তত একটি Instagram username পেস্ট করুন!' : 'Please paste at least one Instagram username first!', lang === 'bn' ? 'ইউজারনেম প্রয়োজন' : 'Username Required');
-            return;
-        }
+        if (!users.length) return;
 
         if (btn) btn.disabled = true;
         setTurnLineProgress('ig', 5, lang === 'bn' ? 'চেক শুরু হচ্ছে...' : 'Starting IG check...');
@@ -3002,6 +2919,7 @@
 
     async function copyIgSingleItem(val, btnEl) {
         await safeCopyToClipboard(val);
+        playCopyHitEffect(btnEl);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (btnEl) {
             const labelEl = btnEl.querySelector('span') || btnEl;
@@ -3015,18 +2933,21 @@
     async function copyAllActiveIgUsers(btnEl) {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         const activeItems = latestIgResults.filter(r => r.isActive === true).map(r => r.username);
-        if (!activeItems.length) {
-            showThemeAlert(lang === 'bn' ? 'কপি করার মতো কোনো Active username পাওয়া যায়নি!' : 'No Active usernames available to copy!', lang === 'bn' ? 'কোনো Active ইউজার নেই' : 'No Active Usernames');
-            return;
-        }
+        if (!activeItems.length) return;
         await safeCopyToClipboard(activeItems.join('\n'));
+        playCopyHitEffect(btnEl);
         const span = btnEl ? btnEl.querySelector('span') : null;
         const orig = span ? span.innerText : 'Copy Active';
+        if (btnEl) btnEl.classList.add('copied');
         if (span) span.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
-        setTimeout(() => { if (span) span.innerText = orig; }, 1500);
+        setTimeout(() => {
+            if (btnEl) btnEl.classList.remove('copied');
+            if (span) span.innerText = orig;
+        }, 1500);
     }
 
-    function clearIgChecker() {
+    function clearIgChecker(btnEl) {
+        playDeleteHitEffect(btnEl || document.getElementById('btnClearIgAction'));
         const input = document.getElementById('igUserInput');
         const filter = document.getElementById('igFilterInput');
         if (input) input.value = '';
@@ -3231,10 +3152,7 @@
         if (!input || !listEl) return;
 
         const lines = input.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-        if (!lines.length) {
-            showThemeAlert(lang === 'bn' ? 'আগে অন্তত একটি Facebook UID পেস্ট করুন!' : 'Please paste at least one Facebook UID first!', lang === 'bn' ? 'UID প্রয়োজন' : 'UID Required');
-            return;
-        }
+        if (!lines.length) return;
 
         if (btn) btn.disabled = true;
         setTurnLineProgress('fb', 4, lang === 'bn' ? 'এফবি চেক শুরু হচ্ছে...' : 'Starting FB check...');
@@ -3305,6 +3223,7 @@
 
     async function copyFbSingleItem(val, btnEl) {
         await safeCopyToClipboard(val);
+        playCopyHitEffect(btnEl);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (btnEl) {
             const labelEl = btnEl.querySelector('span') || btnEl;
@@ -3318,18 +3237,21 @@
     async function copyAllLiveFbUids(btnEl) {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         const liveItems = latestFbResults.filter(r => r.isLive === true).map(r => r.raw || r.uid);
-        if (!liveItems.length) {
-            showThemeAlert(lang === 'bn' ? 'কপি করার মতো কোনো LIVE UID পাওয়া যায়নি!' : 'No LIVE UIDs available to copy!', lang === 'bn' ? 'কোনো লাইভ UID নেই' : 'No Live UIDs');
-            return;
-        }
+        if (!liveItems.length) return;
         await safeCopyToClipboard(liveItems.join('\n'));
+        playCopyHitEffect(btnEl);
         const span = btnEl ? btnEl.querySelector('span') : null;
         const orig = span ? span.innerText : 'Copy Live';
+        if (btnEl) btnEl.classList.add('copied');
         if (span) span.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
-        setTimeout(() => { if (span) span.innerText = orig; }, 1500);
+        setTimeout(() => {
+            if (btnEl) btnEl.classList.remove('copied');
+            if (span) span.innerText = orig;
+        }, 1500);
     }
 
-    function clearFbChecker() {
+    function clearFbChecker(btnEl) {
+        playDeleteHitEffect(btnEl || document.getElementById('btnClearFbAction'));
         const input = document.getElementById('fbUidInput');
         const filter = document.getElementById('fbFilterInput');
         if (input) input.value = '';
@@ -3378,7 +3300,7 @@
         const val = txtEl ? txtEl.innerText.trim() : '';
         if (!val) return;
         await safeCopyToClipboard(val);
-        showThemeAlert('Copied to clipboard', 'Copied');
+        playCopyHitEffect(btnEl);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (btnEl) {
             const labelEl = btnEl.querySelector('span') || btnEl;
@@ -3572,7 +3494,7 @@
                     <div class="official-code-actions">
                         <button type="button" class="btn-copy-inline" onclick="copyHotmailText('${safeTopCode}', this)">${renderCopyIconHtml()}<span>${lang === 'bn' ? 'কপি' : 'Copy'}</span></button>
                         <button type="button" class="btn-soft" onclick="fetchHotmailOtpCodes()"><span>${lang === 'bn' ? 'রিফ্রেশ' : 'Refresh'}</span></button>
-                        <button type="button" class="btn-danger-outline" style="padding:5px 9px; font-size:0.72rem;" onclick="clearHotmailCodeChecker()"><span>${lang === 'bn' ? 'ডিলিট' : 'Delete'}</span></button>
+                        <button type="button" class="btn-danger-outline" style="padding:5px 9px; font-size:0.72rem;" onclick="clearHotmailCodeChecker(this)"><span>${lang === 'bn' ? 'ডিলিট' : 'Delete'}</span></button>
                     </div>
                 </div>
                 <div class="feed-summary-bar">INBOX (${data.messages.length})</div>
@@ -3634,11 +3556,7 @@
 
         if (!input || !listEl) return;
         const lines = input.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-
-        if (!lines.length) {
-            showThemeAlert(lang === 'bn' ? 'আগে email|password|token|client_id ফরম্যাটে ডেটা পেস্ট করুন!' : 'Please paste your email|password|token|client_id credentials first!', lang === 'bn' ? 'ডেটা প্রয়োজন' : 'Credentials Required');
-            return;
-        }
+        if (!lines.length) return;
 
         listEl.innerHTML = '';
         if (fetchBtn) fetchBtn.disabled = true;
@@ -3700,7 +3618,7 @@
 
     async function copyHotmailUsername(usernameVal, btnEl) {
         await safeCopyToClipboard(usernameVal);
-        showThemeAlert('Copied to clipboard', 'Copied');
+        playCopyHitEffect(btnEl);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (btnEl) {
             const labelEl = btnEl.querySelector('span') || btnEl;
@@ -3714,7 +3632,7 @@
     async function copyHotmailText(textVal, triggerEl) {
         if (!textVal) return;
         await safeCopyToClipboard(textVal);
-        showThemeAlert(`Code: ${textVal}`, 'Copied');
+        playCopyHitEffect(triggerEl);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (triggerEl && triggerEl.classList.contains('btn-copy-inline')) {
             const labelEl = triggerEl.querySelector('span') || triggerEl;
@@ -3725,7 +3643,8 @@
         }
     }
 
-    function clearHotmailCodeChecker() {
+    function clearHotmailCodeChecker(btnEl) {
+        playDeleteHitEffect(btnEl || document.getElementById('btnClearHotmailAction'));
         const input = document.getElementById('hotmailCredInput');
         const listEl = document.getElementById('hotmailCodeResultList');
         const bar = document.getElementById('liveDetectedUsernameBar');
@@ -3954,7 +3873,6 @@
 
     function runPipeColumnSplitter(silent = false) {
         const rawInput = document.getElementById('pipeRawInput');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!rawInput) return;
 
         const rawText = rawInput.value;
@@ -3962,9 +3880,6 @@
             renderPipeColumnTable([], 0);
             updatePipeRowCounter(0);
             localStorage.removeItem('pipe_splitter_raw');
-            if (!silent) {
-                showThemeAlert(lang === 'bn' ? 'আগে ফাঁকা ঘরে পাইপলাইন (|) যুক্ত ডাটা পেস্ট করুন!' : 'Please paste your pipe (|) separated data first!', lang === 'bn' ? 'ডাটা পাওয়া যায়নি' : 'Empty Input');
-            }
             return;
         }
 
@@ -3984,11 +3899,7 @@
     }
 
     function downloadPipeCsv() {
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!latestPipeRows.length) {
-            showThemeAlert(lang === 'bn' ? 'CSV ডাউনলোড করার আগে Split বাটনে ক্লিক করুন!' : 'Please click Split All Rows first before downloading CSV!', lang === 'bn' ? 'আউটপুট তৈরি হয়নি' : 'Output Not Generated');
-            return;
-        }
+        if (!latestPipeRows.length) return;
 
         const csvLines = [];
         const headers = [];
@@ -4011,10 +3922,7 @@
 
     async function copyPipeForGoogleSheet(btnElement) {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!latestPipeRows.length) {
-            showThemeAlert(lang === 'bn' ? 'Google Sheet-এ পেস্ট করার মতো কোনো ডাটা নেই! আগে Split বাটন চাপুন।' : 'No split columns to copy! Please click Split All Rows first.', lang === 'bn' ? 'ডাটা নেই' : 'No Data Available');
-            return;
-        }
+        if (!latestPipeRows.length) return;
 
         const tsvLines = [];
         for (let r = 0; r < latestPipeRows.length; r++) {
@@ -4027,13 +3935,19 @@
         }
 
         await safeCopyToClipboard(tsvLines.join('\n'));
+        playCopyHitEffect(btnElement);
         const labelSpan = btnElement ? btnElement.querySelector('span') : null;
         const origText = labelSpan ? labelSpan.innerText : 'Copy for Google Sheet (Col A, B, C...)';
+        if (btnElement) btnElement.classList.add('copied');
         if (labelSpan) labelSpan.innerText = lang === 'bn' ? 'শিটে পেস্ট করার জন্য কপিড!' : 'Copied for Google Sheet!';
-        setTimeout(() => { if (labelSpan) labelSpan.innerText = origText; }, 1600);
+        setTimeout(() => {
+            if (btnElement) btnElement.classList.remove('copied');
+            if (labelSpan) labelSpan.innerText = origText;
+        }, 1600);
     }
 
-    function clearPipeData() {
+    function clearPipeData(btnEl) {
+        playDeleteHitEffect(btnEl || document.getElementById('btnPipeClear'));
         const rawInput = document.getElementById('pipeRawInput');
         const filterInput = document.getElementById('pipeFilterInput');
         if (rawInput) rawInput.value = '';
@@ -4231,6 +4145,7 @@
 
             btn.addEventListener('click', async () => {
                 await safeCopyToClipboard(displayLine);
+                playCopyHitEffect(btn);
                 const lbl = btn.querySelector('span') || btn;
                 btn.classList.add('copied');
                 lbl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
@@ -4249,7 +4164,6 @@
 
     function runHotmailTokenExtractor(silent = false) {
         const rawInput = document.getElementById('tokenRawInput');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!rawInput) return;
 
         const rawText = rawInput.value;
@@ -4258,9 +4172,6 @@
             updateTokenCounter(0);
             localStorage.removeItem('hotmail_token_raw');
             localStorage.removeItem('hotmail_token_extracted');
-            if (!silent) {
-                showThemeAlert(lang === 'bn' ? 'আগে ফাঁকা ঘরে হটমেইল বা আউটলুক টোকেন পেস্ট করুন!' : 'Please paste your Hotmail or Outlook tokens first!', lang === 'bn' ? 'টোকেন পাওয়া যায়নি' : 'Empty Token Input');
-            }
             return;
         }
 
@@ -4268,9 +4179,6 @@
         if (!extracted.length) {
             renderExtractedTokenList([]);
             updateTokenCounter(0);
-            if (!silent) {
-                showThemeAlert(lang === 'bn' ? 'সঠিক হটমেইল/আউটলুক টোকেন বা ইউজার:পাসওয়ার্ড পাওয়া যায়নি!' : 'No valid Hotmail/Outlook token or user:password found!', lang === 'bn' ? 'ফরম্যাট সঠিক নয়' : 'Invalid Format');
-            }
             return;
         }
 
@@ -4286,28 +4194,27 @@
 
     async function copyAllExtractedTokens(btnElement) {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!latestExtractedTokens.length) {
-            showThemeAlert(lang === 'bn' ? 'কপি করার মতো কোনো ডেটা নেই! আগে Extract All Tokens চাপুন।' : 'No extracted accounts to copy! Please click Extract All Tokens first.', lang === 'bn' ? 'ডেটা নেই' : 'No Data Available');
-            return;
-        }
+        if (!latestExtractedTokens.length) return;
 
         const textLines = latestExtractedTokens.map(item =>
             item.recovery ? `${item.email}:${item.password}:${item.recovery}` : `${item.email}:${item.password}`
         );
 
         await safeCopyToClipboard(textLines.join('\n'));
+        playCopyHitEffect(btnElement);
         const labelSpan = btnElement ? btnElement.querySelector('span') : null;
         const origText = labelSpan ? labelSpan.innerText : 'Copy All';
+        if (btnElement) btnElement.classList.add('copied');
         if (labelSpan) labelSpan.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied All!';
-        setTimeout(() => { if (labelSpan) labelSpan.innerText = origText; }, 1500);
+        setTimeout(() => {
+            if (btnElement) btnElement.classList.remove('copied');
+            if (labelSpan) labelSpan.innerText = origText;
+        }, 1500);
     }
 
     async function copyExtractedTokensForSheet(btnElement) {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!latestExtractedTokens.length) {
-            showThemeAlert(lang === 'bn' ? 'শিটে পেস্ট করার মতো কোনো ডেটা নেই! আগে Extract All Tokens চাপুন।' : 'No extracted accounts to copy for Sheet! Please click Extract All Tokens first.', lang === 'bn' ? 'ডেটা নেই' : 'No Data Available');
-            return;
-        }
+        if (!latestExtractedTokens.length) return;
 
         const hasAnyRecovery = latestExtractedTokens.some(item => item.recovery && item.recovery.trim().length > 0);
         const sheetLines = latestExtractedTokens.map(item =>
@@ -4315,10 +4222,15 @@
         );
 
         await safeCopyToClipboard(sheetLines.join('\n'));
+        playCopyHitEffect(btnElement);
         const labelSpan = btnElement ? btnElement.querySelector('span') : null;
         const origText = labelSpan ? labelSpan.innerText : 'Copy for Sheet (Col A / B / C)';
+        if (btnElement) btnElement.classList.add('copied');
         if (labelSpan) labelSpan.innerText = lang === 'bn' ? 'শিটে পেস্ট করার জন্য কপিড!' : 'Copied for Sheet Paste!';
-        setTimeout(() => { if (labelSpan) labelSpan.innerText = origText; }, 1600);
+        setTimeout(() => {
+            if (btnElement) btnElement.classList.remove('copied');
+            if (labelSpan) labelSpan.innerText = origText;
+        }, 1600);
     }
 
     function escapeCsvCell(val) {
@@ -4330,11 +4242,7 @@
     }
 
     function downloadExtractedTokensCsv() {
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!latestExtractedTokens.length) {
-            showThemeAlert(lang === 'bn' ? 'CSV ডাউনলোড করার আগে Extract All Tokens বাটনে ক্লিক করুন!' : 'Please click Extract All Tokens first before downloading CSV!', lang === 'bn' ? 'আউটপুট তৈরি হয়নি' : 'Output Not Generated');
-            return;
-        }
+        if (!latestExtractedTokens.length) return;
 
         const hasAnyRecovery = latestExtractedTokens.some(item => item.recovery && item.recovery.trim().length > 0);
         const csvRows = [hasAnyRecovery ? 'Email,Password,Recovery Email' : 'Email,Password'];
@@ -4353,11 +4261,7 @@
     }
 
     function downloadExtractedTokensTxt() {
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!latestExtractedTokens.length) {
-            showThemeAlert(lang === 'bn' ? 'TXT ডাউনলোড করার আগে Extract All Tokens বাটনে ক্লিক করুন!' : 'Please click Extract All Tokens first before downloading TXT!', lang === 'bn' ? 'আউটপুট তৈরি হয়নি' : 'Output Not Generated');
-            return;
-        }
+        if (!latestExtractedTokens.length) return;
 
         const txtLines = latestExtractedTokens.map(item =>
             item.recovery ? `${item.email}:${item.password}:${item.recovery}` : `${item.email}:${item.password}`
@@ -4368,7 +4272,8 @@
         triggerDownload(URL.createObjectURL(blob), fileName);
     }
 
-    function clearExtractedTokens() {
+    function clearExtractedTokens(btnEl) {
+        playDeleteHitEffect(btnEl || document.getElementById('btnTokenClear'));
         const rawInput = document.getElementById('tokenRawInput');
         const filterInput = document.getElementById('tokenFilterInput');
         if (rawInput) rawInput.value = '';
@@ -4601,6 +4506,7 @@
 
             btn.addEventListener('click', async () => {
                 await safeCopyToClipboard(lineStr);
+                playCopyHitEffect(btn);
                 const lbl = btn.querySelector('span') || btn;
                 btn.classList.add('copied');
                 lbl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
@@ -4619,7 +4525,6 @@
 
     function runSmartAccountFormatter(silent = false) {
         const rawInput = document.getElementById('smartAcctRawInput');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!rawInput) return;
 
         const rawText = rawInput.value;
@@ -4629,9 +4534,6 @@
             showSmartWarning([]);
             localStorage.removeItem('smart_acct_raw');
             localStorage.removeItem('smart_acct_formatted');
-            if (!silent) {
-                showThemeAlert(lang === 'bn' ? 'আগে ফাঁকা ঘরে অর্ডার বা অ্যাকাউন্ট মেসেজ পেস্ট করুন!' : 'Please paste your order message or account post first!', lang === 'bn' ? 'ডেটা পাওয়া যায়নি' : 'Empty Input');
-            }
             return;
         }
 
@@ -4640,9 +4542,6 @@
             renderSmartFormattedList([]);
             updateSmartAccountCounter(0);
             showSmartWarning(warnings);
-            if (!silent) {
-                showThemeAlert(lang === 'bn' ? 'পেস্ট করা টেক্সটে কোনো Mail ও Password জোড়া পাওয়া যায়নি!' : 'No valid Mail and Password pairs found in the pasted text!', lang === 'bn' ? 'কোনো অ্যাকাউন্ট মেলেনি' : 'No Accounts Found');
-            }
             return;
         }
 
@@ -4659,31 +4558,30 @@
 
     async function copyAllSmartAccounts(btnElement) {
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!latestFormattedLines.length) {
-            showThemeAlert(lang === 'bn' ? 'কপি করার মতো কোনো ফরম্যাট করা অ্যাকাউন্ট নেই! আগে Format All চাপুন।' : 'No formatted accounts to copy! Please click Format All first.', lang === 'bn' ? 'ডেটা নেই' : 'No Data Available');
-            return;
-        }
+        if (!latestFormattedLines.length) return;
 
         await safeCopyToClipboard(latestFormattedLines.join('\n'));
+        playCopyHitEffect(btnElement);
         const labelSpan = btnElement ? btnElement.querySelector('span') : null;
         const origText = labelSpan ? labelSpan.innerText : 'Copy All';
+        if (btnElement) btnElement.classList.add('copied');
         if (labelSpan) labelSpan.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied All!';
-        setTimeout(() => { if (labelSpan) labelSpan.innerText = origText; }, 1500);
+        setTimeout(() => {
+            if (btnElement) btnElement.classList.remove('copied');
+            if (labelSpan) labelSpan.innerText = origText;
+        }, 1500);
     }
 
     function downloadSmartAccountsTxt() {
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!latestFormattedLines.length) {
-            showThemeAlert(lang === 'bn' ? 'TXT ডাউনলোড করার আগে Format All বাটনে ক্লিক করুন!' : 'Please click Format All first before downloading the TXT file!', lang === 'bn' ? 'আউটপুট তৈরি হয়নি' : 'Output Not Generated');
-            return;
-        }
+        if (!latestFormattedLines.length) return;
 
         const fileName = `Formatted_Accounts_${new Date().toISOString().slice(0, 10)}.txt`;
         const blob = new Blob([latestFormattedLines.join('\n')], { type: 'text/plain;charset=utf-8' });
         triggerDownload(URL.createObjectURL(blob), fileName);
     }
 
-    function clearSmartAccounts() {
+    function clearSmartAccounts(btnEl) {
+        playDeleteHitEffect(btnEl || document.getElementById('btnSmartClear'));
         const rawInput = document.getElementById('smartAcctRawInput');
         const filterInput = document.getElementById('smartFilterInput');
         if (rawInput) rawInput.value = '';
@@ -4732,16 +4630,12 @@
     function postFormattedData(silent = false) {
         const rawInput = document.getElementById('credRawInput');
         const cleanOutput = document.getElementById('credCleanOutput');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!rawInput || !cleanOutput) return;
 
         if (!rawInput.value.trim()) {
             cleanOutput.value = '';
             localStorage.removeItem('cred_clean_formatted');
             localStorage.removeItem('cred_raw_input');
-            if (!silent) {
-                showThemeAlert(lang === 'bn' ? 'আগে ফাঁকা ঘরে কলাম বা ডেটা পেস্ট করুন!' : 'Please paste your sheet columns or data first!', lang === 'bn' ? 'ডেটা পাওয়া যায়নি' : 'Empty Input');
-            }
             return;
         }
 
@@ -4754,30 +4648,29 @@
     async function copyCleanFormat(btnElement) {
         const cleanOutput = document.getElementById('credCleanOutput');
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!cleanOutput || !cleanOutput.value.trim()) {
-            showThemeAlert(lang === 'bn' ? 'কপি করার মতো কোনো পোস্ট ডেটা নেই! আগে Post বাটনে ক্লিক করুন।' : 'No posted data to copy! Please click Post first.', lang === 'bn' ? 'আউটপুট খালি' : 'Empty Output');
-            return;
-        }
+        if (!cleanOutput || !cleanOutput.value.trim()) return;
         await safeCopyToClipboard(cleanOutput.value);
+        playCopyHitEffect(btnElement);
         const labelSpan = btnElement ? btnElement.querySelector('span') : null;
         const origText = labelSpan ? labelSpan.innerText : 'Copy';
+        if (btnElement) btnElement.classList.add('copied');
         if (labelSpan) labelSpan.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
-        setTimeout(() => { if (labelSpan) labelSpan.innerText = origText; }, 1500);
+        setTimeout(() => {
+            if (btnElement) btnElement.classList.remove('copied');
+            if (labelSpan) labelSpan.innerText = origText;
+        }, 1500);
     }
 
     function downloadCleanFormatTxt() {
         const cleanOutput = document.getElementById('credCleanOutput');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!cleanOutput || !cleanOutput.value.trim()) {
-            showThemeAlert(lang === 'bn' ? 'TXT ডাউনলোড করার আগে Post বাটনে ক্লিক করুন!' : 'Please click Post first before downloading the TXT file!', lang === 'bn' ? 'আউটপুট তৈরি হয়নি' : 'Output Not Generated');
-            return;
-        }
+        if (!cleanOutput || !cleanOutput.value.trim()) return;
         const fileName = `Formatted_Credentials_${new Date().toISOString().slice(0, 10)}.txt`;
         const blob = new Blob([cleanOutput.value], { type: 'text/plain;charset=utf-8' });
         triggerDownload(URL.createObjectURL(blob), fileName);
     }
 
-    function deleteFormattedData() {
+    function deleteFormattedData(btnEl) {
+        playDeleteHitEffect(btnEl || document.getElementById('btnDeleteFormatAction'));
         const rawInput = document.getElementById('credRawInput');
         const cleanOutput = document.getElementById('credCleanOutput');
         if (rawInput) rawInput.value = '';
@@ -4878,17 +4771,6 @@
         ]
     };
 
-    const maleAvatars = [
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80"
-    ];
-    const femaleAvatars = [
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
-        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
-        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80"
-    ];
-
     function randItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
     function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
@@ -4910,10 +4792,6 @@
         const loc = randItem(locPool);
         const phone = `${loc.phonePrefix}-${randInt(100, 999)}-${randInt(1000, 9999)}`;
 
-        const avatarPool = actualGender === 'male' ? maleAvatars : femaleAvatars;
-        const avatarImg = document.getElementById('fakeAvatarImg');
-        if (avatarImg) avatarImg.src = randItem(avatarPool);
-
         document.getElementById('resName').innerText = fullName;
         document.getElementById('resDob').innerText = dob;
         document.getElementById('resStreet').innerText = loc.street;
@@ -4933,6 +4811,7 @@
         if (!textToCopy) return;
 
         await safeCopyToClipboard(textToCopy);
+        playCopyHitEffect(btnEl);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (btnEl) {
             const labelEl = btnEl.querySelector('span') || btnEl;
@@ -4954,14 +4833,9 @@
         const timerDisplay = document.getElementById('timer-display');
         const progressContainer = document.getElementById('progressContainer');
         const progressBar = document.getElementById('progressBar');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
 
         if (totpInterval) clearInterval(totpInterval);
-
-        if (!secretInput) {
-            showThemeAlert(lang === 'bn' ? 'আগে আপনার 2FA Secret Key লিখুন!' : 'Please enter a Base32 Secret Key first!', lang === 'bn' ? 'সিক্রেট কি প্রয়োজন' : 'Secret Key Required');
-            return;
-        }
+        if (!secretInput) return;
 
         try {
             const totp = new OTPAuth.TOTP({
@@ -4983,11 +4857,317 @@
             updateToken();
             totpInterval = setInterval(updateToken, 1000);
         } catch (e) {
-            showThemeAlert(lang === 'bn' ? 'সঠিক Base32 2FA Secret Key দিন।' : 'Invalid Base32 Secret Key.', lang === 'bn' ? 'ভুল কি' : 'Invalid Key');
+            codeDisplay.innerText = 'INVALID';
         }
     }
 
-    function clear2FA() {
+    function clear2FA(btnEl) {
+        playDeleteHitEffect(btnEl || document.getElementById('btnClear2faAction'));
         if (totpInterval) clearInterval(totpInterval);
         document.getElementById('secret').value = '';
-        document.getElementBy
+        document.getElementById('code-display').innerText = '000000';
+        document.getElementById('timer-display').innerText = '30s';
+        document.getElementById('progressContainer').style.display = 'none';
+    }
+
+    async function copyCode(btnEl) {
+        const code = document.getElementById('code-display').innerText.trim();
+        const copyTextEl = document.getElementById('copyText');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!code || code === '000000' || code === 'INVALID') return;
+        await safeCopyToClipboard(code);
+        playCopyHitEffect(btnEl || document.getElementById('btnCopy2faCode'));
+        const orig = copyTextEl.innerText;
+        if (btnEl) btnEl.classList.add('copied');
+        copyTextEl.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
+        setTimeout(() => {
+            if (btnEl) btnEl.classList.remove('copied');
+            copyTextEl.innerText = orig;
+        }, 1500);
+    }
+
+    function updateNoteStats() {
+        const noteArea = document.getElementById('noteArea');
+        const wordCount = document.getElementById('wordCount');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!noteArea || !wordCount) return;
+        const text = noteArea.value;
+        localStorage.setItem('saved_note_text', text);
+        wordCount.innerText = lang === 'bn' ? `${text.length}টি অক্ষর` : `${text.length} Characters`;
+    }
+
+    function clearNote(btnEl) {
+        playDeleteHitEffect(btnEl || document.getElementById('btnClearNoteAction'));
+        const noteArea = document.getElementById('noteArea');
+        if (!noteArea) return;
+        noteArea.value = '';
+        localStorage.removeItem('saved_note_text');
+        updateNoteStats();
+    }
+
+    function downloadNoteFile() {
+        const noteArea = document.getElementById('noteArea');
+        if (!noteArea || !noteArea.value.trim()) return;
+
+        const text = noteArea.value;
+        const selectedFormat = document.querySelector('input[name="fileFormat"]:checked').value;
+        const dateStamp = new Date().toISOString().slice(0, 10);
+
+        if (selectedFormat === 'txt') {
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            triggerDownload(URL.createObjectURL(blob), `Note_${dateStamp}.txt`);
+        } else if (selectedFormat === 'docx') {
+            const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body><p style="font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;">${escaped}</p></body></html>`;
+            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+            triggerDownload(URL.createObjectURL(blob), `Note_${dateStamp}.doc`);
+        } else if (selectedFormat === 'pdf') {
+            if (!window.jspdf || !window.jspdf.jsPDF) return;
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const margin = 40;
+            const usableWidth = pageWidth - margin * 2;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(11);
+            const lines = doc.splitTextToSize(text, usableWidth);
+            let y = margin + 10;
+            const lineHeight = 16;
+            for (let i = 0; i < lines.length; i++) {
+                if (y + lineHeight > pageHeight - margin) { doc.addPage(); y = margin + 10; }
+                doc.text(lines[i], margin, y);
+                y += lineHeight;
+            }
+            doc.save(`Note_${dateStamp}.pdf`);
+        }
+    }
+
+    function triggerDownload(url, filename) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+        updateMoonIcon(isDark);
+    }
+
+    function updateMoonIcon(isDark) {
+        const moonIcon = document.getElementById('moonIcon');
+        if (moonIcon) moonIcon.innerText = isDark ? '☀️' : '🌙';
+    }
+
+    const i18n = {
+        en: {
+            tabCode: "Mail OTP", tab2fa: "2FA Key", tabFb: "FB Check", tabIg: "IG Check", tabFake: "Fake Name", tabNote: "Note",
+            titleHotmailCode: "Hotmail / Outlook Code",
+            descHotmailCode: "Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to copy email, read OTP, and view messages.",
+            labelHotmailInput: "Credentials (One Per Line)",
+            btnGetHotmailCodeText: "Get Code",
+            btnClearHotmailText: "Clear",
+            labelHotmailResults: "Latest Code & Inbox",
+            title2fa: "2FA Secret Key",
+            desc2fa: "Enter a Base32 secret key and click Get Code to generate a live 6-digit authenticator token.",
+            btn2fa: "Get Code", btn2faFbCheckText: "FB Check", btn2faIgCheckText: "IG Check", btnClear: "Clear",
+            activeTokenText: "Active Token", copyText: "Copy Code",
+            titleFbCheck: "FB UID Live Check",
+            descFbCheck: "Paste Facebook UID(s), <b>c_user=...</b>, or <b>UID|password</b> lines (one per line) and run <b>FB Check</b>.",
+            labelFbInput: "Facebook UIDs (One Per Line)", btnFbCheckText: "FB Check", btnCopyLiveFbText: "Copy Live", btnClearFbText: "Clear", labelFbResults: "Verification Results",
+            titleIgCheck: "IG Username Check",
+            descIgCheck: "Paste Instagram username(s) (one per line) and run <b>IG Check</b> to verify account availability.",
+            labelIgInput: "Instagram Usernames (One Per Line)", btnIgCheckText: "IG Check", btnCopyActiveIgText: "Copy Active", btnClearIgText: "Clear", labelIgResults: "Username Check Results",
+            titleFake: "Fake Identity Generator", descFake: "Generate clean profile records, dates of birth, and addresses for testing.",
+            labelGender: "Gender", labelNameSet: "Name Set", labelCountry: "Country", btnGenerateFake: "Generate Identity",
+            resIdentityTitle: "Profile Record", resLabelName: "Full Name", resLabelDob: "Date of Birth",
+            titleNote: "Smart Notepad", txtModeLabel: "Text", fmtModeLabel: "Post", smartFmtTabLabel: "Format", tokenExtTabLabel: "Tokens", pipeSplitTabLabel: "Pipe Split",
+            descNote: "Write or paste notes and export as TXT, PDF, or DOCX.", formatLabel: "Select File Format:", btnDownload: "Download", btnClearNote: "Clear",
+            descFormatInterface: "Paste columns from Google Sheet and click <b>Post</b> to remove inner spaces and join with <b>:</b>.",
+            labelCredRawInput: "Paste Data Here (Sheet Columns Supported)", btnPostLabel: "Post", labelCredCleanOutput: "Posted Output",
+            btnCopyFormat: "Copy", btnDownloadFormat: "Download", btnDeleteFormat: "Delete",
+            descSmartExtractor: "Paste order messages or account posts and click <b>Format All</b> to extract <b>mail:password</b> lines.",
+            labelSmartRawInput: "Paste Order / Account Post", btnSmartFormatText: "Format All", labelSmartOutput: "Extracted Email:Password",
+            btnSmartCopyAllText: "Copy All", btnSmartDownloadText: "Download", btnSmartClearText: "Clear",
+            descTokenExtractor: "Paste Hotmail/Outlook tokens to extract rows into <b>Col A: Email</b>, <b>Col B: Password</b> & <b>Col C: Recovery</b>.",
+            labelTokenRawInput: "Paste Hotmail / Outlook Tokens", btnRunTokenExtractText: "Extract All Tokens", labelTokenOutput: "Extracted Accounts (Col A | Col B | Col C)",
+            btnTokenCopyAllText: "Copy All", btnTokenDownloadCsvText: "Download CSV", btnTokenDownloadTxtText: "Download TXT", btnTokenClearText: "Clear", btnTokenCopySheetText: "Copy for Sheet (Col A / B / C)",
+            descPipe: "Paste accounts separated by <b>|</b> to split every row into <b>Col A, Col B, Col C...</b> for CSV or Google Sheet.",
+            labelPipeRawInput: "Paste Pipe (|) Separated Data", btnRunPipeSplitText: "Split All Rows (A, B, C...)",
+            labelPipePreview: "Column Grid Preview (Tap Cell to Copy)", btnPipeDownloadCsvText: "Download CSV", btnPipeClearText: "Clear", btnPipeCopySheetText: "Copy for Google Sheet (Col A, B, C...)",
+            footerText: '<a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> workspace suite for Mail OTP, 2FA, FB Check, IG Check, identity & notes.'
+        },
+        bn: {
+            tabCode: "মেইল ওটিপি", tab2fa: "২এফএ কি", tabFb: "এফবি চেক", tabIg: "আইজি চেক", tabFake: "ফেক নাম", tabNote: "নোট",
+            titleHotmailCode: "হটমেইল / আউটলুক কোড",
+            descHotmailCode: "<b>email|password|token|client_id</b> ফরম্যাটে ডেটা পেস্ট করে <b>Get Code</b> চাপুন—ইমেইল কপি, ওটিপি ও ইনবক্স মেসেজ দেখতে পারবেন।",
+            labelHotmailInput: "ক্রেডেনশিয়াল (প্রতি লাইনে একটি)",
+            btnGetHotmailCodeText: "কোড আনুন",
+            btnClearHotmailText: "মুছুন",
+            labelHotmailResults: "সর্বশেষ কোড ও ইনবক্স",
+            title2fa: "২এফএ সিক্রেট কি",
+            desc2fa: "Base32 Secret Key দিয়ে ৬ ডিজিটের লাইভ অথেনটিকেটর কোড তৈরি করুন।",
+            btn2fa: "কোড আনুন", btn2faFbCheckText: "এফবি চেক", btn2faIgCheckText: "আইজি চেক", btnClear: "মুছুন",
+            activeTokenText: "সক্রিয় টোকেন", copyText: "কোড কপি",
+            titleFbCheck: "এফবি ইউআইডি লাইভ চেক",
+            descFbCheck: "Facebook UID, <b>c_user=...</b> বা <b>UID|password</b> (প্রতি লাইনে একটি) পেস্ট করে <b>FB Check</b> চাপুন।",
+            labelFbInput: "ফেসবুক ইউআইডি (প্রতি লাইনে একটি)", btnFbCheckText: "এফবি চেক", btnCopyLiveFbText: "লাইভ কপি", btnClearFbText: "মুছুন", labelFbResults: "যাচাইয়ের ফলাফল",
+            titleIgCheck: "আইজি ইউজারনেম চেক",
+            descIgCheck: "Instagram username (প্রতি লাইনে একটি) পেস্ট করে <b>IG Check</b> চাপুন।",
+            labelIgInput: "ইনস্টাগ্রাম ইউজারনেম (প্রতি লাইনে একটি)", btnIgCheckText: "আইজি চেক", btnCopyActiveIgText: "অ্যাক্টিভ কপি", btnClearIgText: "মুছুন", labelIgResults: "ইউজারনেম ফলাফল",
+            titleFake: "ফেক আইডেন্টিটি জেনারেটর", descFake: "টেস্টিংয়ের জন্য প্রোফাইল তথ্য, জন্মতারিখ ও ঠিকানা তৈরি করুন।",
+            labelGender: "লিঙ্গ", labelNameSet: "নামের সেট", labelCountry: "দেশ", btnGenerateFake: "আইডেন্টিটি তৈরি করুন",
+            resIdentityTitle: "প্রোফাইল তথ্য", resLabelName: "পুরো নাম", resLabelDob: "জন্মতারিখ",
+            titleNote: "স্মার্ট নোটপ্যাড", txtModeLabel: "টেক্সট", fmtModeLabel: "পোস্ট", smartFmtTabLabel: "ফরম্যাট", tokenExtTabLabel: "টোকেন", pipeSplitTabLabel: "পাইপ স্প্লিট",
+            descNote: "নোট লিখে বা পেস্ট করে TXT, PDF বা DOCX হিসেবে ডাউনলোড করুন।", formatLabel: "ফাইল ফরম্যাট নির্বাচন করুন:", btnDownload: "ডাউনলোড", btnClearNote: "মুছুন",
+            descFormatInterface: "Google Sheet-এর কলাম পেস্ট করে <b>Post</b> চাপুন—ভেতরের স্পেস মুছে <b>:</b> দিয়ে যুক্ত হবে।",
+            labelCredRawInput: "এখানে ডেটা পেস্ট করুন (শিট কলাম সাপোর্টেড)", btnPostLabel: "পোস্ট", labelCredCleanOutput: "পোস্ট আউটপুট",
+            btnCopyFormat: "কপি", btnDownloadFormat: "ডাউনলোড", btnDeleteFormat: "ডিলিট",
+            descSmartExtractor: "অর্ডার মেসেজ বা অ্যাকাউন্ট পোস্ট পেস্ট করে <b>Format All</b> চাপুন।",
+            labelSmartRawInput: "অর্ডার / অ্যাকাউন্ট পোস্ট পেস্ট করুন", btnSmartFormatText: "সব ফরম্যাট করুন", labelSmartOutput: "বের করা ইমেইল:পাসওয়ার্ড",
+            btnSmartCopyAllText: "সব কপি করুন", btnSmartDownloadText: "ডাউনলোড", btnSmartClearText: "মুছুন",
+            descTokenExtractor: "Hotmail/Outlook টোকেন পেস্ট করে <b>Col A: Email</b>, <b>Col B: Password</b> ও <b>Col C: Recovery</b> আলাদা করুন।",
+            labelTokenRawInput: "Hotmail / Outlook টোকেন পেস্ট করুন", btnRunTokenExtractText: "সব টোকেন বের করুন", labelTokenOutput: "বের করা অ্যাকাউন্ট (Col A | Col B | Col C)",
+            btnTokenCopyAllText: "সব কপি করুন", btnTokenDownloadCsvText: "CSV ডাউনলোড", btnTokenDownloadTxtText: "TXT ডাউনলোড", btnTokenClearText: "মুছুন", btnTokenCopySheetText: "শিটের জন্য কপি (Col A / B / C)",
+            descPipe: "<b>|</b> চিহ্ন দিয়ে আলাদা করা অ্যাকাউন্টগুলোকে <b>Col A, Col B, Col C...</b> কলামে ভাগ করুন।",
+            labelPipeRawInput: "পাইপ (|) যুক্ত ডেটা পেস্ট করুন", btnRunPipeSplitText: "সব সারি ভাগ করুন (A, B, C...)",
+            labelPipePreview: "কলাম গ্রিড প্রিভিউ (সেল ট্যাপ করে কপি করুন)", btnPipeDownloadCsvText: "CSV ডাউনলোড", btnPipeClearText: "মুছুন", btnPipeCopySheetText: "Google Sheet-এর জন্য কপি (Col A, B, C...)",
+            footerText: '<a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> ওয়ার্কস্পেস স্যুট — মেইল ওটিপি, ২এফএ, এফবি চেক, আইজি চেক, আইডেন্টিটি ও নোট।'
+        }
+    };
+
+    function changeLanguage() {
+        const lang = document.getElementById('langSelect').value;
+        localStorage.setItem('appLanguage', lang);
+        const t = i18n[lang] || i18n.en;
+
+        for (const key in t) {
+            const el = document.getElementById(key);
+            if (!el) continue;
+            if (key.startsWith('desc') || key === 'footerText') el.innerHTML = t[key];
+            else el.innerText = t[key];
+        }
+
+        const tabMap = {
+            tabCode: 'tabTextCode',
+            tab2fa: 'tabText2fa',
+            tabFb: 'tabTextFb',
+            tabIg: 'tabTextIg',
+            tabFake: 'tabTextFake',
+            tabNote: 'tabTextNote'
+        };
+        for (const k in tabMap) {
+            const spanEl = document.getElementById(tabMap[k]);
+            if (spanEl && t[k]) spanEl.innerText = t[k];
+        }
+
+        updateNoteStats();
+        updateSepToggleButtonUI();
+        updateSmartAccountCounter(latestFormattedLines.length);
+        updateTokenCounter(latestExtractedTokens.length);
+        updatePipeRowCounter(latestPipeRows.length);
+        updateHotmailLineCount();
+        updateFbUidCount();
+        updateIgUserCount();
+        updateFbStats(latestFbResults);
+        updateIgStats(latestIgResults);
+    }
+
+    function updateUserCounter() {
+        const el = document.getElementById('active-users');
+        if (!el) return;
+        const base = 26162;
+        const delta = Math.floor(Math.random() * 140) - 55;
+        el.innerText = String(base + delta);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            updateMoonIcon(true);
+        }
+
+        const savedSound = localStorage.getItem('fms_tap_sound');
+        if (savedSound === '0') tapSoundEnabled = false;
+        updateSoundIconUI();
+
+        const savedTabs = localStorage.getItem('fms_visible_tabs');
+        if (savedTabs) {
+            try { visibleTabsState = { ...visibleTabsState, ...JSON.parse(savedTabs) }; } catch (_) {}
+        }
+        syncTabBarLayout();
+
+        if (localStorage.getItem('fms_compact_btns') === '1') {
+            setButtonDensity(true);
+        }
+
+        const savedLang = localStorage.getItem('appLanguage');
+        if (savedLang && i18n[savedLang]) {
+            document.getElementById('langSelect').value = savedLang;
+        }
+
+        const savedSep = localStorage.getItem('fms_middle_symbol');
+        if (savedSep === '0') middleSymbolEnabled = false;
+
+        changeLanguage();
+        updateUserCounter();
+        setInterval(updateUserCounter, 5000);
+
+        const savedNote = localStorage.getItem('saved_note_text');
+        if (savedNote !== null) {
+            document.getElementById('noteArea').value = savedNote;
+            updateNoteStats();
+        }
+
+        const savedRaw = localStorage.getItem('cred_raw_input');
+        const savedClean = localStorage.getItem('cred_clean_formatted');
+        if (savedRaw) document.getElementById('credRawInput').value = savedRaw;
+        if (savedClean) document.getElementById('credCleanOutput').value = savedClean;
+
+        const savedSmartRaw = localStorage.getItem('smart_acct_raw');
+        const savedSmartFormatted = localStorage.getItem('smart_acct_formatted');
+        if (savedSmartRaw) document.getElementById('smartAcctRawInput').value = savedSmartRaw;
+        if (savedSmartFormatted) {
+            try {
+                const parsedList = JSON.parse(savedSmartFormatted);
+                if (Array.isArray(parsedList) && parsedList.length > 0) {
+                    renderSmartFormattedList(parsedList);
+                    updateSmartAccountCounter(parsedList.length);
+                }
+            } catch (_) {}
+        }
+
+        const savedTokenRaw = localStorage.getItem('hotmail_token_raw');
+        const savedTokenExtracted = localStorage.getItem('hotmail_token_extracted');
+        if (savedTokenRaw) document.getElementById('tokenRawInput').value = savedTokenRaw;
+        if (savedTokenExtracted) {
+            try {
+                const parsedTokens = JSON.parse(savedTokenExtracted);
+                if (Array.isArray(parsedTokens) && parsedTokens.length > 0) {
+                    renderExtractedTokenList(parsedTokens);
+                    updateTokenCounter(parsedTokens.length);
+                }
+            } catch (_) {}
+        }
+
+        const savedPipeRaw = localStorage.getItem('pipe_splitter_raw');
+        if (savedPipeRaw) {
+            document.getElementById('pipeRawInput').value = savedPipeRaw;
+            runPipeColumnSplitter(true);
+        }
+
+        updateHotmailLineCount();
+        updateFbUidCount();
+        updateIgUserCount();
+        updateFbStats([]);
+        updateIgStats([]);
+    });
+</script>
+</body>
+</html>
