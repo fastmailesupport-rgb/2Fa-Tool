@@ -9,7 +9,7 @@
 
     <style>
         :root {
-            --bg-body: #eef2f7;
+            --bg-body: #e8eef6;
             --bg-card: #ffffff;
             --bg-input: #f8fafc;
             --bg-subcard: #f1f5f9;
@@ -22,13 +22,13 @@
             --primary-hover: #364fc7;
             --primary-dark: #253b99;
             --primary-light: rgba(59, 91, 219, 0.12);
-            --card-shadow-3d: 0 8px 0 #cbd5e1, 0 14px 26px rgba(15, 23, 42, 0.09);
-            --subcard-shadow-3d: 0 3px 0 #cbd5e1, 0 5px 10px rgba(15, 23, 42, 0.05);
-            --btn-shadow-3d: 0 4px 0 var(--primary-dark), 0 6px 12px rgba(59, 91, 219, 0.25);
+            --card-shadow-3d: 0 9px 0 #cbd5e1, 0 18px 34px rgba(15, 23, 42, 0.11);
+            --subcard-shadow-3d: 0 4px 0 #cbd5e1, 0 6px 12px rgba(15, 23, 42, 0.06);
+            --btn-shadow-3d: 0 4px 0 var(--primary-dark), 0 8px 16px rgba(59, 91, 219, 0.25);
         }
 
         body.dark-mode {
-            --bg-body: #090d16;
+            --bg-body: #070b14;
             --bg-card: #111827;
             --bg-input: #0b1120;
             --bg-subcard: #162033;
@@ -36,14 +36,14 @@
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
             --border-color: #263348;
-            --border-bottom-3d: #060911;
+            --border-bottom-3d: #050810;
             --primary: #5c7cfa;
             --primary-hover: #4c6ef5;
             --primary-dark: #2b44a8;
             --primary-light: rgba(92, 124, 250, 0.18);
-            --card-shadow-3d: 0 8px 0 #050810, 0 16px 32px rgba(0, 0, 0, 0.65);
-            --subcard-shadow-3d: 0 3px 0 #050810, 0 6px 12px rgba(0, 0, 0, 0.4);
-            --btn-shadow-3d: 0 4px 0 #1e3282, 0 6px 14px rgba(0, 0, 0, 0.5);
+            --card-shadow-3d: 0 9px 0 #050810, 0 20px 38px rgba(0, 0, 0, 0.72);
+            --subcard-shadow-3d: 0 4px 0 #050810, 0 6px 14px rgba(0, 0, 0, 0.45);
+            --btn-shadow-3d: 0 4px 0 #1e3282, 0 8px 16px rgba(0, 0, 0, 0.55);
         }
 
         body[data-theme="corporate"] {
@@ -74,6 +74,7 @@
 
         body {
             background-color: var(--bg-body);
+            background-image: radial-gradient(circle at 50% 0%, var(--primary-light), transparent 62%);
             color: var(--text-main);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             display: flex;
@@ -81,7 +82,7 @@
             align-items: center;
             min-height: 100vh;
             transition: background-color 0.25s, color 0.25s;
-            padding-bottom: 32px;
+            padding-bottom: 36px;
         }
 
         @keyframes iconMailBounce {
@@ -149,7 +150,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 6px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .brand-container {
@@ -165,6 +167,10 @@
             border-radius: 12px;
             box-shadow: var(--subcard-shadow-3d);
             flex-shrink: 0;
+        }
+
+        .brand-container:hover {
+            transform: translateY(-1px);
         }
 
         .brand-container:active {
@@ -194,6 +200,7 @@
         .nav-controls {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 5px;
         }
 
@@ -214,6 +221,10 @@
             box-shadow: var(--subcard-shadow-3d);
             cursor: pointer;
             white-space: nowrap;
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-1px);
         }
 
         .nav-pill:active {
@@ -246,7 +257,7 @@
             max-width: 440px;
             background-color: var(--tab-bg);
             padding: 5px;
-            border-radius: 14px;
+            border-radius: 15px;
             display: grid;
             grid-template-columns: repeat(6, 1fr);
             gap: 4px;
@@ -271,6 +282,8 @@
             justify-content: center;
             gap: 4px;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .tab-btn.hidden-by-qty {
@@ -279,6 +292,11 @@
 
         .tab-btn:hover {
             color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        body.dark-mode .tab-btn:hover {
+            background-color: rgba(255, 255, 255, 0.05);
         }
 
         .tab-btn.active {
@@ -286,7 +304,7 @@
             color: var(--primary);
             border-color: var(--border-color);
             border-bottom: 3px solid var(--primary);
-            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
         }
 
         .tab-btn:active {
@@ -296,12 +314,12 @@
         .container {
             background-color: var(--bg-card);
             padding: 1.35rem;
-            border-radius: 18px;
+            border-radius: 20px;
             box-shadow: var(--card-shadow-3d);
             width: calc(100% - 32px);
             max-width: 440px;
             border: 1px solid var(--border-color);
-            border-bottom: 5px solid var(--border-bottom-3d);
+            border-bottom: 6px solid var(--border-bottom-3d);
         }
 
         .tab-content {
@@ -336,7 +354,9 @@
             justify-content: center;
             border: 1px solid rgba(59, 91, 219, 0.25);
             border-bottom: 3px solid var(--primary);
+            box-shadow: 0 3px 6px rgba(15, 23, 42, 0.08);
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .header-icon:active {
@@ -362,18 +382,19 @@
             background-color: var(--bg-input);
             border: 1px solid var(--border-color);
             border-top: 2px solid var(--border-color);
+            border-bottom: 2px solid var(--border-color);
             border-radius: 11px;
             color: var(--text-main);
             padding: 10px 12px;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             line-height: 1.45;
-            box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04);
+            box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
         }
 
         #secret:focus, #noteArea:focus, .custom-format-textarea:focus, .dotted-output-box:focus, .smart-acct-textarea:focus, .bulk-filter-input:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-light);
+            box-shadow: 0 0 0 3px var(--primary-light), inset 0 2px 4px rgba(15, 23, 42, 0.04);
         }
 
         #secret { height: 92px; resize: none; font-size: 0.84rem; margin-bottom: 0.95rem; }
@@ -390,6 +411,7 @@
             border-radius: 11px;
             padding: 9px 11px;
             margin-bottom: 10px;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .check-turn-progress-box.active {
@@ -435,11 +457,13 @@
             overflow-y: auto;
             background-color: var(--bg-input);
             border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--border-bottom-3d);
             border-radius: 12px;
             padding: 8px;
             display: flex;
             flex-direction: column;
             gap: 10px;
+            box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.04);
         }
 
         .hm-res-card {
@@ -449,6 +473,7 @@
             border-radius: 11px;
             padding: 10px 11px;
             overflow: hidden;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .hm-res-card.success-card { border-left: 4px solid #10b981; }
@@ -484,7 +509,6 @@
         .hm-pill-err { background: #fee2e2; color: #991b1b; }
         .hm-pill-wait { background: var(--primary-light); color: var(--primary); }
 
-        /* Dedicated Original Email Copy Bar */
         .hm-username-bar {
             display: flex;
             justify-content: space-between;
@@ -492,6 +516,7 @@
             gap: 8px;
             background-color: var(--bg-subcard);
             border: 1px solid var(--border-color);
+            border-bottom: 2px solid var(--border-bottom-3d);
             border-left: 4px solid var(--primary);
             border-radius: 9px;
             padding: 8px 10px;
@@ -507,22 +532,26 @@
             flex: 1;
         }
 
-        /* Prominent OTP Box */
         .hm-otp-box {
             display: flex;
             justify-content: space-between;
             align-items: center;
             background: var(--primary-light);
             border: 1px dashed var(--primary);
-            border-bottom: 2px solid var(--primary);
+            border-bottom: 3px solid var(--primary);
             border-radius: 9px;
             padding: 8px 11px;
             margin: 6px 0 8px 0;
             cursor: pointer;
         }
 
+        .hm-otp-box:hover {
+            transform: translateY(-1px);
+        }
+
         .hm-otp-box:active {
-            transform: translateY(1px);
+            transform: translateY(2px);
+            border-bottom-width: 1px;
         }
 
         .hm-otp-code {
@@ -541,14 +570,14 @@
             word-break: break-word;
         }
 
-        /* Official-Style Message Viewer */
         .hm-mail-item {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
+            border-bottom: 2px solid var(--border-bottom-3d);
             border-radius: 10px;
             padding: 9px 10px;
             margin-top: 8px;
-            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
         }
 
         .hm-mail-header-bar {
@@ -586,6 +615,7 @@
             max-height: 205px;
             overflow-y: auto;
             margin-top: 6px;
+            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
         }
 
         body.dark-mode .hm-official-msg-box {
@@ -619,6 +649,7 @@
             font-weight: 800;
             text-align: center;
             color: var(--text-main);
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .fb-stat-live { border-left: 3px solid #10b981; color: #059669; }
@@ -647,6 +678,7 @@
             align-items: center;
             gap: 4px;
             white-space: nowrap;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .bulk-file-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
@@ -669,6 +701,7 @@
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .bulk-dedupe-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
@@ -678,6 +711,7 @@
             overflow-y: auto;
             background-color: var(--bg-input);
             border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--border-bottom-3d);
             border-radius: 11px;
             padding: 8px;
             margin-bottom: 10px;
@@ -716,8 +750,10 @@
             border-radius: 9px;
             padding: 7px 9px;
             cursor: pointer;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
+        .smart-line-card:hover { transform: translateY(-1px); }
         .smart-line-card:active { transform: translateY(2px); border-bottom-width: 1px; }
 
         .smart-serial-badge {
@@ -734,6 +770,7 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            box-shadow: 0 2px 0 var(--primary-dark);
         }
 
         .smart-line-card.line-copied {
@@ -744,6 +781,7 @@
 
         .smart-line-card.line-copied .smart-serial-badge {
             background-color: #10b981;
+            box-shadow: 0 2px 0 #047857;
         }
 
         .smart-line-text {
@@ -787,6 +825,7 @@
             overflow: auto;
             background-color: var(--bg-input);
             border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--border-bottom-3d);
             border-radius: 11px;
             margin-bottom: 10px;
         }
@@ -856,7 +895,7 @@
             white-space: nowrap;
         }
 
-        .action-btn:hover { background-color: var(--primary-hover); }
+        .action-btn:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
         .action-btn:active {
             transform: translateY(3px);
             border-bottom-width: 1px;
@@ -878,8 +917,10 @@
             justify-content: center;
             gap: 4px;
             white-space: nowrap;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
+        .fb-shortcut-btn:hover { transform: translateY(-1px); }
         .fb-shortcut-btn:active {
             transform: translateY(3px);
             border-bottom-width: 1px;
@@ -898,10 +939,11 @@
             display: flex;
             align-items: center;
             gap: 5px;
-            box-shadow: 0 3px 8px rgba(220, 38, 38, 0.12);
+            box-shadow: 0 3px 8px rgba(220, 38, 38, 0.14);
             white-space: nowrap;
         }
 
+        .clear-btn:hover { transform: translateY(-1px); }
         .clear-btn:active {
             transform: translateY(3px);
             border-bottom-width: 1px;
@@ -911,7 +953,7 @@
 
         .token-card {
             background-color: var(--bg-input);
-            border-radius: 14px;
+            border-radius: 15px;
             padding: 1.15rem;
             text-align: center;
             border: 1px solid var(--border-color);
@@ -968,8 +1010,10 @@
             justify-content: center;
             align-items: center;
             gap: 6px;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
+        .copy-btn:hover { transform: translateY(-1px); }
         .copy-btn:active {
             transform: translateY(3px);
             border-bottom-width: 1px;
@@ -983,6 +1027,7 @@
             border-bottom: 3px solid var(--border-bottom-3d);
             border-radius: 10px;
             padding: 6px 8px;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .fake-label-row { font-size: 0.62rem; font-weight: 700; color: var(--text-muted); margin-bottom: 2px; text-transform: uppercase; }
@@ -1022,7 +1067,7 @@
             box-shadow: var(--btn-shadow-3d);
         }
 
-        .generate-id-btn:hover { background-color: var(--primary-hover); }
+        .generate-id-btn:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
         .generate-id-btn:active {
             transform: translateY(3px);
             border-bottom-width: 1px;
@@ -1033,9 +1078,10 @@
             background-color: var(--bg-input);
             border: 1px solid var(--border-color);
             border-bottom: 4px solid var(--border-bottom-3d);
-            border-radius: 14px;
+            border-radius: 15px;
             padding: 1rem;
             text-align: center;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .avatar-img-container {
@@ -1045,7 +1091,7 @@
             overflow: hidden;
             margin: 0 auto 8px auto;
             border: 3px solid var(--primary);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
             background-color: var(--bg-card);
         }
 
@@ -1064,6 +1110,7 @@
             margin-bottom: 7px;
             font-size: 0.8rem;
             text-align: left;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .field-box.name-highlight-box {
@@ -1093,6 +1140,7 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            box-shadow: 0 3px 6px rgba(15, 23, 42, 0.14);
         }
 
         .copy-icon-btn:active, .copy-sm-btn:active {
@@ -1121,6 +1169,7 @@
             display: inline-flex;
             align-items: center;
             gap: 3px;
+            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
         }
 
         .note-mode-switch-bar {
@@ -1129,10 +1178,11 @@
             gap: 4px;
             background-color: var(--tab-bg);
             padding: 5px;
-            border-radius: 11px;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
             border-bottom: 3px solid var(--border-bottom-3d);
             margin-bottom: 12px;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .note-mode-btn {
@@ -1149,6 +1199,8 @@
             justify-content: center;
             gap: 3px;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .note-mode-btn:hover { color: var(--text-main); }
@@ -1158,7 +1210,7 @@
             color: var(--primary);
             border-color: var(--border-color);
             border-bottom: 2px solid var(--primary);
-            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.1);
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.12);
         }
 
         .note-mode-btn:active { transform: translateY(1px); }
@@ -1184,6 +1236,7 @@
             font-size: 0.78rem;
             font-weight: 700;
             color: var(--text-main);
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .format-option input { accent-color: var(--primary); margin-right: 4px; }
@@ -1214,6 +1267,7 @@
             box-shadow: var(--btn-shadow-3d);
         }
 
+        .notepad-download-btn:hover { transform: translateY(-1px); }
         .notepad-download-btn:active { transform: translateY(3px); border-bottom-width: 1px; }
 
         .notepad-clear-btn {
@@ -1231,6 +1285,7 @@
             justify-content: center;
             align-items: center;
             gap: 5px;
+            box-shadow: 0 3px 8px rgba(220, 38, 38, 0.14);
         }
 
         .notepad-clear-btn:active { transform: translateY(3px); border-bottom-width: 1px; }
@@ -1241,8 +1296,9 @@
             background-color: var(--bg-subcard);
             border: 1px solid var(--border-color);
             border-bottom: 4px solid var(--border-bottom-3d);
-            border-radius: 13px;
+            border-radius: 14px;
             padding: 11px;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .smart-status-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; gap: 6px; }
@@ -1279,6 +1335,7 @@
             box-shadow: var(--btn-shadow-3d);
         }
 
+        .smart-format-action-btn:hover, .token-extract-action-btn:hover, .pipe-split-action-btn:hover { transform: translateY(-1px); }
         .smart-format-action-btn:active, .token-extract-action-btn:active, .pipe-split-action-btn:active {
             transform: translateY(3px);
             border-bottom-width: 1px;
@@ -1302,6 +1359,7 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
+            box-shadow: var(--btn-shadow-3d);
         }
 
         .token-btn-sheet:active { transform: translateY(3px); border-bottom-width: 1px; }
@@ -1320,6 +1378,7 @@
             align-items: center;
             justify-content: center;
             gap: 4px;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .smart-btn-copy-all:active, .smart-btn-download:active, .token-btn-txt:active {
@@ -1341,6 +1400,7 @@
             align-items: center;
             justify-content: center;
             gap: 4px;
+            box-shadow: 0 2px 5px rgba(220, 38, 38, 0.12);
         }
 
         .smart-btn-clear:active { transform: translateY(2px); border-bottom-width: 1px; }
@@ -1400,6 +1460,7 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
+            box-shadow: var(--btn-shadow-3d);
         }
 
         .post-format-btn:active { transform: translateY(3px); border-bottom-width: 1px; }
@@ -1419,6 +1480,7 @@
             justify-content: center;
             gap: 4px;
             white-space: nowrap;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .small-sep-toggle-btn:active { transform: translateY(3px); border-bottom-width: 1px; }
@@ -1436,6 +1498,7 @@
             align-items: center;
             justify-content: center;
             gap: 4px;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .fmt-action-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
@@ -1471,8 +1534,9 @@
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
             border-bottom: 4px solid var(--border-bottom-3d);
-            border-radius: 13px;
+            border-radius: 14px;
             text-align: center;
+            box-shadow: var(--subcard-shadow-3d);
         }
 
         .footer-text { font-size: 0.73rem; color: var(--text-muted); line-height: 1.4; }
@@ -1498,10 +1562,10 @@
             color: var(--text-main);
             width: 100%;
             max-width: 350px;
-            border-radius: 16px;
+            border-radius: 18px;
             box-shadow: var(--card-shadow-3d);
             border: 1px solid var(--border-color);
-            border-bottom: 5px solid var(--border-bottom-3d);
+            border-bottom: 6px solid var(--border-bottom-3d);
             padding: 18px 16px;
             text-align: center;
             animation: fadeIn 0.18s ease;
@@ -1559,6 +1623,7 @@
             font-size: 0.84rem;
             font-weight: 700;
             cursor: pointer;
+            box-shadow: var(--btn-shadow-3d);
         }
 
         .theme-alert-ok-btn:active { transform: translateY(3px); border-bottom-width: 1px; }
@@ -1567,6 +1632,7 @@
             text-align: left;
             background-color: var(--bg-input);
             border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--border-bottom-3d);
             border-radius: 11px;
             padding: 9px 10px;
             margin-bottom: 10px;
@@ -1673,7 +1739,7 @@
     <input type="file" id="bulkFileUploader" accept=".txt,.csv,.json,.log" style="display:none;" onchange="handleBulkFileUpload(event)">
 
     <div class="navbar">
-        <a href="https://fastmailshop.com" target="_blank" class="brand-container" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-mail-pop')">
+        <a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer" class="brand-container" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-mail-pop')">
             <div class="brand-logo">
                 <span class="anim-icon">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1857,7 +1923,7 @@
             <div class="token-card">
                 <div class="token-header-row">
                     <div class="token-label" id="activeTokenText">Active Token</div>
-                    <div id="timer-display" class="timer-badge">15s</div>
+                    <div id="timer-display" class="timer-badge">30s</div>
                 </div>
                 <div class="progress-container" id="progressContainer">
                     <div class="progress-bar" id="progressBar"></div>
@@ -2394,7 +2460,7 @@
 
     <div class="site-footer">
         <p class="footer-text" id="footerText">
-            <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, IG Check, identity & notes.
+            <a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, IG Check, identity & notes.
         </p>
     </div>
 
@@ -2764,6 +2830,14 @@
         }, delayMs);
     }
 
+    function escapeJsSingleQuote(str) {
+        return String(str || '')
+            .replace(/\\/g, '\\\\')
+            .replace(/'/g, "\\'")
+            .replace(/\r/g, '\\r')
+            .replace(/\n/g, '\\n');
+    }
+
     /* =========================================================================
        INSTAGRAM USERNAME CHECKER
        ========================================================================= */
@@ -2945,7 +3019,7 @@
                     <span class="hm-email-label">#${idx + 1} @${escapeHtmlSafe(item.username)}</span>
                     <span class="hm-status-pill ${badgeClass}">${escapeHtmlSafe(badgeText)}</span>
                 </div>
-                <div class="hm-otp-box" onclick="copyIgSingleItem('${escapeHtmlSafe(item.username).replace(/'/g, "\\'")}', this)">
+                <div class="hm-otp-box" onclick="copyIgSingleItem('${escapeJsSingleQuote(item.username)}', this)">
                     <span class="hm-otp-code" style="font-size: 0.95rem; letter-spacing: 0.5px;">${escapeHtmlSafe(item.username)}</span>
                     <span class="smart-line-badge">${lang === 'bn' ? 'কপি' : 'Copy'}</span>
                 </div>
@@ -3293,7 +3367,7 @@
                     <span class="hm-email-label">#${idx + 1} ${escapeHtmlSafe(item.uid)}</span>
                     <span class="hm-status-pill ${badgeClass}">${escapeHtmlSafe(badgeText)}</span>
                 </div>
-                <div class="hm-otp-box" onclick="copyFbSingleItem('${escapeHtmlSafe(copyValue).replace(/'/g, "\\'")}', this)">
+                <div class="hm-otp-box" onclick="copyFbSingleItem('${escapeJsSingleQuote(copyValue)}', this)">
                     <span class="hm-otp-code" style="font-size: 0.95rem; letter-spacing: 0.5px;">${escapeHtmlSafe(copyValue)}</span>
                     <span class="smart-line-badge">${lang === 'bn' ? 'কপি' : 'Copy'}</span>
                 </div>
@@ -3515,7 +3589,7 @@
 
     function buildUsernameCopyBarHtml(username, lang) {
         const safeUser = String(username || '').trim();
-        const safeAttr = escapeHtmlSafe(safeUser).replace(/'/g, "\\'");
+        const safeAttr = escapeJsSingleQuote(safeUser);
         return `
             <div class="hm-username-bar">
                 <span class="hm-username-val">${escapeHtmlSafe(safeUser)}</span>
@@ -3539,7 +3613,7 @@
         const fullMessageBody = parsedBody || snippetText || (lang === 'bn' ? 'মেসেজের বিস্তারিত কন্টেন্ট নেই।' : 'No message body available.');
         const otpCode = extractOtpFromMessage(m, `${subject} ${fullMessageBody} ${snippetText}`);
 
-        const safeOtpAttr = escapeHtmlSafe(otpCode).replace(/'/g, "\\'");
+        const safeOtpAttr = escapeJsSingleQuote(otpCode);
         const otpBlockHtml = otpCode
             ? `<div class="hm-otp-box" onclick="copyHotmailText('${safeOtpAttr}', this)">
                     <span class="hm-otp-code">${escapeHtmlSafe(otpCode)}</span>
@@ -3627,7 +3701,7 @@
 
                 if (data && data.status && Array.isArray(data.messages) && data.messages.length > 0) {
                     const topCode = data.code ? String(data.code).trim() : '';
-                    const safeTopCode = escapeHtmlSafe(topCode).replace(/'/g, "\\'");
+                    const safeTopCode = escapeJsSingleQuote(topCode);
                     card.className = 'hm-res-card success-card';
 
                     const topCodeBanner = topCode
@@ -3652,7 +3726,7 @@
                     `;
                 } else if (data && data.status && data.code) {
                     card.className = 'hm-res-card success-card';
-                    const safeCode = escapeHtmlSafe(String(data.code)).replace(/'/g, "\\'");
+                    const safeCode = escapeJsSingleQuote(String(data.code));
                     card.innerHTML = `
                         <div class="hm-res-top">
                             <span class="hm-email-label">#${i + 1}</span>
@@ -4965,19 +5039,20 @@
             setTxt('btnDensityCompact', 'কম্প্যাক্ট');
             setTxt('studioDoneBtn', 'ঠিক আছে');
             setTxt('title2fa', '২এফএ সিক্রেট কি');
-            setTxt('desc2fa', 'সিক্রেট কি দিয়ে গেট কোড বাটনে ক্লিক করলে লাইভ 2FA কোড পাবেন, অথবা FB Check / IG Check চাপুন।');
-            setTxt('btn2fa', 'গেট কোড');
+            setTxt('desc2fa', 'আপনার Base32 সিক্রেট কি লিখে Get Code চাপুন এবং লাইভ ২এফএ কোড পান, অথবা FB Check / IG Check চাপুন।');
+            setTxt('btn2fa', 'কোড পান');
+            setTxt('btn2faFbCheckText', 'এফবি চেক');
             setTxt('btnClear', 'ক্লিয়ার');
             setTxt('activeTokenText', 'অ্যাক্টিভ টোকেন');
             setTxt('copyText', 'কোড কপি করুন');
-            setTxt('titleFake', 'ফেক আইডি জেনারেটর');
-            setTxt('descFake', 'সহজেই রেন্ডম নাম, জন্মতারিখ এবং আন্তর্জাতিক ঠিকানা জেনারেট করুন।');
+            setTxt('titleFake', 'ফেক আইডেন্টিটি জেনারেটর');
+            setTxt('descFake', 'সহজেই নাম, জন্মতারিখ এবং আন্তর্জাতিক ঠিকানা তৈরি করুন।');
             setTxt('labelGender', 'লিঙ্গ');
-            setTxt('labelNameSet', 'সেট');
+            setTxt('labelNameSet', 'নাম সেট');
             setTxt('labelCountry', 'দেশ');
-            setTxt('btnGenerateFake', 'আইডেন্টিটি জেনারেট করুন');
-            setTxt('resIdentityTitle', 'আপনার জেনারেটেড আইডি');
-            setTxt('resLabelName', 'পূর্ণ নাম');
+            setTxt('btnGenerateFake', 'আইডেন্টিটি তৈরি করুন');
+            setTxt('resIdentityTitle', 'আপনার র‍্যান্ডম আইডেন্টিটি');
+            setTxt('resLabelName', 'পুরো নাম');
             setTxt('resLabelDob', 'জন্মতারিখ');
             setTxt('titleNote', 'স্মার্ট নোটপ্যাড');
             setTxt('txtModeLabel', 'টেক্সট');
@@ -4985,46 +5060,41 @@
             setTxt('smartFmtTabLabel', 'ফরম্যাট');
             setTxt('tokenExtTabLabel', 'টোকেন');
             setTxt('pipeSplitTabLabel', 'পাইপ স্প্লিট');
-            setTxt('descNote', 'নোট লিখে TXT, PDF বা DOCX ফাইল সিলেক্ট করে ডাউনলোড করুন।');
-            setHtml('descFormatInterface', 'গুগল শিট থেকে কলাম পেস্ট করে <b>Post</b> চাপলে স্পেস রিমুভ হয়ে <b>:</b> দিয়ে সাজবে।');
-            setHtml('descSmartExtractor', 'অর্ডার বা অ্যাকাউন্ট পোস্ট পেস্ট করে <b>Format All</b> চাপলে <b>mail:password</b> আলাদা হবে।');
-            setHtml('descTokenExtractor', 'হটমেইল/আউটলুক টোকেন পেস্ট করে <b>Extract All Tokens</b> চাপলে <b>Col A: Email</b>, <b>Col B: Pass</b> ও <b>Col C: Recovery</b> আলাদা হবে।');
-            setTxt('labelTokenRawInput', 'হটমেইল / আউটলুক টোকেন পেস্ট করুন');
-            setTxt('btnRunTokenExtractText', 'সব টোকেন আলাদা করুন');
-            setTxt('labelTokenOutput', 'আলাদা করা অ্যাকাউন্ট (Col A: Email | Col B: Pass | Col C: Recovery)');
-            setTxt('btnTokenCopyAllText', 'সব কপি');
-            setTxt('btnTokenDownloadCsvText', 'Download CSV');
-            setTxt('btnTokenDownloadTxtText', 'Download TXT');
-            setTxt('btnTokenClearText', 'ক্লিয়ার');
-            setTxt('btnTokenCopySheetText', 'শিটে পেস্ট করার জন্য কপি (Col A / B / C)');
-            setTxt('labelSmartRawInput', 'অর্ডার / অ্যাকাউন্ট পোস্ট');
-            setTxt('btnSmartFormatText', 'সব ফরম্যাট করুন');
-            setTxt('labelSmartOutput', 'আলাদা করা Email:Password (কপি করতে ট্যাপ করুন)');
-            setTxt('btnSmartCopyAllText', 'সব কপি');
-            setTxt('btnSmartDownloadText', 'ডাউনলোড');
-            setTxt('btnSmartClearText', 'ক্লিয়ার');
+            setTxt('descNote', 'আপনার নোট লিখুন বা পেস্ট করুন এবং TXT, PDF অথবা DOCX ফরম্যাট বেছে নিয়ে ডাউনলোড করুন।');
+            setTxt('formatLabel', 'ফাইল ফরম্যাট নির্বাচন করুন:');
+            setTxt('btnDownload', 'ডাউনলোড');
+            setTxt('btnClearNote', 'ক্লিয়ার');
+            setHtml('descFormatInterface', 'Google Sheet থেকে কলাম কপি করে পেস্ট করুন এবং <b>Post</b> চাপলে ভেতরের স্পেস মুছে <b>:</b> দিয়ে যুক্ত হবে।');
+            setTxt('labelCredRawInput', 'এখানে ডেটা পেস্ট করুন (শিট কলাম সাপোর্টেড)');
             setTxt('btnPostLabel', 'পোস্ট');
-            setTxt('sepToggleText', useMiddleSymbol ? 'চিহ্ন: চালু' : 'চিহ্ন: বন্ধ');
+            setTxt('labelCredCleanOutput', 'পোস্টেড আউটপুট');
             setTxt('btnCopyFormat', 'কপি');
             setTxt('btnDownloadFormat', 'ডাউনলোড');
             setTxt('btnDeleteFormat', 'ডিলিট');
-            setTxt('formatLabel', 'ফাইল ফরম্যাট সিলেক্ট করুন:');
-            setTxt('btnDownload', 'ডাউনলোড');
-            setTxt('btnClearNote', 'ক্লিয়ার');
-            setHtml('descPipe', 'পাইপলাইন (<b>|</b>) যুক্ত ডাটা পেস্ট করে <b>Col A, Col B, Col C...</b> কলামে সাজান CSV বা Google Sheet-এর জন্য।');
-            setTxt('labelPipeRawInput', 'পাইপলাইন (|) যুক্ত ডাটা পেস্ট করুন');
-            setTxt('btnRunPipeSplitText', 'সব সারি কলামে সাজান (A, B, C...)');
-            setTxt('labelPipePreview', 'কলাম প্রিভিউ (কপি করতে যেকোনো ঘরে ট্যাপ করুন)');
-            setTxt('btnPipeDownloadCsvText', 'Download CSV');
+            setHtml('descSmartExtractor', 'অর্ডার মেসেজ বা অ্যাকাউন্ট পোস্ট পেস্ট করে <b>Format All</b> চাপলে <b>mail:password</b> লাইন আলাদা হবে।');
+            setTxt('labelSmartRawInput', 'অর্ডার / অ্যাকাউন্ট পোস্ট পেস্ট করুন');
+            setTxt('btnSmartFormatText', 'সব ফরম্যাট করুন');
+            setTxt('labelSmartOutput', 'আলাদা হওয়া Email:Password (কপি করতে লাইনে ট্যাপ করুন)');
+            setTxt('btnSmartCopyAllText', 'সব কপি করুন');
+            setTxt('btnSmartDownloadText', 'ডাউনলোড');
+            setTxt('btnSmartClearText', 'ক্লিয়ার');
+            setHtml('descTokenExtractor', 'হটমেইল/আউটলুক টোকেন পেস্ট করে <b>Col A: Email</b>, <b>Col B: Password</b> ও <b>Col C: Recovery</b> আলাদা করুন।');
+            setTxt('labelTokenRawInput', 'হটমেইল / আউটলুক টোকেন পেস্ট করুন');
+            setTxt('btnRunTokenExtractText', 'সব টোকেন আলাদা করুন');
+            setTxt('labelTokenOutput', 'আলাদা হওয়া অ্যাকাউন্ট (Col A: Email | Col B: Pass | Col C: Recovery)');
+            setTxt('btnTokenCopyAllText', 'সব কপি করুন');
+            setTxt('btnTokenDownloadCsvText', 'CSV ডাউনলোড');
+            setTxt('btnTokenDownloadTxtText', 'TXT ডাউনলোড');
+            setTxt('btnTokenClearText', 'ক্লিয়ার');
+            setTxt('btnTokenCopySheetText', 'শিটের জন্য কপি (Col A / B / C)');
+            setHtml('descPipe', '<b>|</b> চিহ্ন দিয়ে আলাদা করা অ্যাকাউন্ট পেস্ট করে প্রতিটি সারি <b>Col A, Col B, Col C...</b> এ ভাগ করুন।');
+            setTxt('labelPipeRawInput', 'পাইপ (|) দিয়ে আলাদা করা ডেটা পেস্ট করুন');
+            setTxt('btnRunPipeSplitText', 'সব সারি ভাগ করুন (A, B, C...)');
+            setTxt('labelPipePreview', 'সম্পূর্ণ কলাম প্রিভিউ (কপি করতে যেকোনো ঘরে ট্যাপ করুন)');
+            setTxt('btnPipeDownloadCsvText', 'CSV ডাউনলোড');
             setTxt('btnPipeClearText', 'ক্লিয়ার');
-            setTxt('btnPipeCopySheetText', 'Google Sheet-এর জন্য কপি (Col A, B, C...)');
-            document.querySelectorAll('.lblUploadFile').forEach(el => { el.innerText = 'ফাইল'; });
-            document.querySelectorAll('.lblDedupe').forEach(el => { el.innerText = 'ডুপ্লিকেট বাদ'; });
-            setTxt('confirmTitleText', 'নোট মুছে ফেলতে চান?');
-            setTxt('confirmMsgText', 'আপনি কি নিশ্চিত যে আপনি নোটপ্যাডের লেখা মুছে ফেলতে চান?');
-            setTxt('confirmCancelBtnText', 'বাতিল');
-            setTxt('confirmOkBtnText', 'মুছে ফেলুন');
-            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> এর মেইল ওটিপি, ২এফএ, এফবি চেক, আইজি চেক, আইডেন্টিটি ও নোটপ্যাড টুলস।');
+            setTxt('btnPipeCopySheetText', 'Google Sheet এর জন্য কপি (Col A, B, C...)');
+            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> ওয়ার্কস্পেস টুলস — Mail OTP, 2FA, FB Check, IG Check, আইডেন্টিটি ও নোট।');
         } else {
             setTxt('tabTextCode', 'Mail OTP');
             setTxt('tabText2fa', '2FA Key');
@@ -5066,6 +5136,7 @@
             setTxt('title2fa', '2FA Secret Key');
             setTxt('desc2fa', 'Enter your Base32 secret key and click Get Code to generate your live 2FA token, or tap FB Check / IG Check.');
             setTxt('btn2fa', 'Get Code');
+            setTxt('btn2faFbCheckText', 'FB Check');
             setTxt('btnClear', 'Clear');
             setTxt('activeTokenText', 'Active Token');
             setTxt('copyText', 'Copy Code');
@@ -5085,8 +5156,23 @@
             setTxt('tokenExtTabLabel', 'Tokens');
             setTxt('pipeSplitTabLabel', 'Pipe Split');
             setTxt('descNote', 'Write or paste your notes and select TXT, PDF, or DOCX file format to download.');
+            setTxt('formatLabel', 'Select File Format:');
+            setTxt('btnDownload', 'Download');
+            setTxt('btnClearNote', 'Clear');
             setHtml('descFormatInterface', 'Paste columns from Google Sheet and click <b>Post</b> to remove inner spaces and join with <b>:</b>.');
+            setTxt('labelCredRawInput', 'Paste Data Here (Sheet Columns Supported)');
+            setTxt('btnPostLabel', 'Post');
+            setTxt('labelCredCleanOutput', 'Posted Output');
+            setTxt('btnCopyFormat', 'Copy');
+            setTxt('btnDownloadFormat', 'Download');
+            setTxt('btnDeleteFormat', 'Delete');
             setHtml('descSmartExtractor', 'Paste order messages or account posts and click <b>Format All</b> to extract <b>mail:password</b> lines.');
+            setTxt('labelSmartRawInput', 'Paste Order / Account Post');
+            setTxt('btnSmartFormatText', 'Format All');
+            setTxt('labelSmartOutput', 'Extracted Email:Password (Tap Line to Copy)');
+            setTxt('btnSmartCopyAllText', 'Copy All');
+            setTxt('btnSmartDownloadText', 'Download');
+            setTxt('btnSmartClearText', 'Clear');
             setHtml('descTokenExtractor', 'Paste Hotmail/Outlook tokens to extract rows into <b>Col A: Email</b>, <b>Col B: Password</b> & <b>Col C: Recovery</b>.');
             setTxt('labelTokenRawInput', 'Paste Hotmail / Outlook Tokens');
             setTxt('btnRunTokenExtractText', 'Extract All Tokens');
@@ -5096,20 +5182,6 @@
             setTxt('btnTokenDownloadTxtText', 'Download TXT');
             setTxt('btnTokenClearText', 'Clear');
             setTxt('btnTokenCopySheetText', 'Copy for Sheet (Col A / B / C)');
-            setTxt('labelSmartRawInput', 'Paste Order / Account Post');
-            setTxt('btnSmartFormatText', 'Format All');
-            setTxt('labelSmartOutput', 'Extracted Email:Password (Tap Line to Copy)');
-            setTxt('btnSmartCopyAllText', 'Copy All');
-            setTxt('btnSmartDownloadText', 'Download');
-            setTxt('btnSmartClearText', 'Clear');
-            setTxt('btnPostLabel', 'Post');
-            setTxt('sepToggleText', useMiddleSymbol ? 'Symbol: On' : 'Symbol: Off');
-            setTxt('btnCopyFormat', 'Copy');
-            setTxt('btnDownloadFormat', 'Download');
-            setTxt('btnDeleteFormat', 'Delete');
-            setTxt('formatLabel', 'Select File Format:');
-            setTxt('btnDownload', 'Download');
-            setTxt('btnClearNote', 'Clear');
             setHtml('descPipe', 'Paste accounts separated by <b>|</b> to split every row into <b>Col A, Col B, Col C...</b> for CSV or Google Sheet.');
             setTxt('labelPipeRawInput', 'Paste Pipe (|) Separated Data');
             setTxt('btnRunPipeSplitText', 'Split All Rows (A, B, C...)');
@@ -5117,331 +5189,361 @@
             setTxt('btnPipeDownloadCsvText', 'Download CSV');
             setTxt('btnPipeClearText', 'Clear');
             setTxt('btnPipeCopySheetText', 'Copy for Google Sheet (Col A, B, C...)');
-            document.querySelectorAll('.lblUploadFile').forEach(el => { el.innerText = 'File'; });
-            document.querySelectorAll('.lblDedupe').forEach(el => { el.innerText = 'Dedupe'; });
-            setTxt('confirmTitleText', 'Clear Notes?');
-            setTxt('confirmMsgText', 'Are you sure you want to clear all text from the notepad?');
-            setTxt('confirmCancelBtnText', 'Cancel');
-            setTxt('confirmOkBtnText', 'Clear All');
-            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, IG Check, identity & notes.');
+            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, IG Check, identity & notes.');
         }
 
+        const sepTxt = document.getElementById('sepToggleText');
+        if (sepTxt) {
+            sepTxt.innerText = lang === 'bn'
+                ? (useMiddleSymbol ? 'চিহ্ন: চালু' : 'চিহ্ন: বন্ধ')
+                : (useMiddleSymbol ? 'Symbol: On' : 'Symbol: Off');
+        }
+
+        updateNoteStats();
         updateHotmailLineCount();
         updateFbUidCount();
         updateIgUserCount();
-        updateFbStats(latestFbResults);
-        updateIgStats(latestIgResults);
-        updateNoteStats();
         updateSmartAccountCounter(latestFormattedLines.length);
         updateTokenCounter(latestExtractedTokens.length);
         updatePipeRowCounter(latestPipeRows.length);
     }
 
     let totpInterval = null;
-
     function start2FA() {
         const secretEl = document.getElementById('secret');
+        const secretVal = secretEl ? secretEl.value.replace(/\s+/g, '').toUpperCase().trim() : '';
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const secret = secretEl ? secretEl.value.replace(/\s+/g, '').toUpperCase() : '';
-        if (!secret) {
+
+        if (!secretVal) {
             showThemeAlert(
-                lang === 'bn' ? 'আগে আপনার 2FA সিক্রেট কি পেস্ট করুন!' : 'Please paste your Secret Key first!',
+                lang === 'bn' ? 'আগে আপনার 2FA Secret Key পেস্ট করুন!' : 'Please enter your 2FA Secret Key first!',
                 lang === 'bn' ? 'সিক্রেট কি প্রয়োজন' : 'Secret Key Required'
             );
             return;
         }
-        try {
-            if (!window.OTPAuth || !OTPAuth.TOTP) {
-                throw new Error('OTP library not loaded');
-            }
-            const totp = new OTPAuth.TOTP({ algorithm: 'SHA1', digits: 6, period: 30, secret: OTPAuth.Secret.fromBase32(secret) });
-            const pCont = document.getElementById('progressContainer');
-            if (pCont) pCont.style.display = 'block';
-            if (totpInterval) clearInterval(totpInterval);
 
-            const updateToken = () => {
+        clearInterval(totpInterval);
+        const progressContainer = document.getElementById('progressContainer');
+        if (progressContainer) progressContainer.style.display = 'block';
+
+        const updateToken = () => {
+            try {
+                if (!window.OTPAuth) return;
+                const totp = new OTPAuth.TOTP({ secret: OTPAuth.Secret.fromBase32(secretVal), digits: 6, period: 30 });
                 const token = totp.generate();
-                const remaining = 30 - (Math.floor(Date.now() / 1000) % 30);
-                const codeEl = document.getElementById('code-display');
-                const timerEl = document.getElementById('timer-display');
-                const barEl = document.getElementById('progressBar');
-                if (codeEl) codeEl.innerText = token;
-                if (timerEl) timerEl.innerText = remaining + 's';
-                if (barEl) barEl.style.width = ((remaining / 30) * 100) + '%';
-            };
-            updateToken();
-            totpInterval = setInterval(updateToken, 1000);
-        } catch (err) {
-            showThemeAlert(
-                lang === 'bn' ? '2FA সিক্রেট কি সঠিক নয়!' : 'Invalid Secret Key format!',
-                lang === 'bn' ? 'ভুল সিক্রেট কি' : 'Invalid Secret Key'
-            );
-        }
+                const codeDisplay = document.getElementById('code-display');
+                if (codeDisplay) codeDisplay.innerText = token;
+
+                const seconds = Math.floor(Date.now() / 1000);
+                const remaining = 30 - (seconds % 30);
+                const timerDisplay = document.getElementById('timer-display');
+                if (timerDisplay) timerDisplay.innerText = `${remaining}s`;
+
+                const pct = (remaining / 30) * 100;
+                const progressBar = document.getElementById('progressBar');
+                if (progressBar) progressBar.style.width = `${pct}%`;
+            } catch (_) {
+                const codeDisplay = document.getElementById('code-display');
+                if (codeDisplay) codeDisplay.innerText = 'INVALID';
+            }
+        };
+
+        updateToken();
+        totpInterval = setInterval(updateToken, 1000);
+    }
+
+    function clear2FA() {
+        clearInterval(totpInterval);
+        const secretEl = document.getElementById('secret');
+        const codeDisplay = document.getElementById('code-display');
+        const timerDisplay = document.getElementById('timer-display');
+        const progressContainer = document.getElementById('progressContainer');
+        if (secretEl) secretEl.value = '';
+        if (codeDisplay) codeDisplay.innerText = '000000';
+        if (timerDisplay) timerDisplay.innerText = '30s';
+        if (progressContainer) progressContainer.style.display = 'none';
     }
 
     async function copyCode() {
         const codeEl = document.getElementById('code-display');
-        const copySpan = document.getElementById('copyText');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         const code = codeEl ? codeEl.innerText : '';
-        if (!code || code === '000000') return;
+        if (!code || code === '000000' || code === 'INVALID') return;
+
         await safeCopyToClipboard(code);
-        if (copySpan) {
-            copySpan.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
-            setTimeout(() => { copySpan.innerText = lang === 'bn' ? 'কোড কপি করুন' : 'Copy Code'; }, 1500);
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const copyTextEl = document.getElementById('copyText');
+        if (copyTextEl) {
+            copyTextEl.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
+            setTimeout(() => { copyTextEl.innerText = lang === 'bn' ? 'কোড কপি করুন' : 'Copy Code'; }, 1500);
         }
     }
 
-    function clear2FA() {
-        if (totpInterval) clearInterval(totpInterval);
-        const sEl = document.getElementById('secret');
-        const cEl = document.getElementById('code-display');
-        const tEl = document.getElementById('timer-display');
-        const pEl = document.getElementById('progressContainer');
-        if (sEl) sEl.value = '';
-        if (cEl) cEl.innerText = '000000';
-        if (tEl) tEl.innerText = '15s';
-        if (pEl) pEl.style.display = 'none';
-    }
-
-    const MALE_AVATARS = [
-        'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
-        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
-        'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80'
-    ];
-    const FEMALE_AVATARS = [
-        'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
-        'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
-        'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80'
-    ];
-    const NAME_SETS = {
-        american: { male: ['Liam', 'Noah', 'Oliver', 'James', 'William', 'Henry'], female: ['Olivia', 'Emma', 'Charlotte', 'Amelia', 'Sophia', 'Mary'], last: ['Smith', 'Johnson', 'Brown', 'Davis', 'Miller', 'Wilson', 'Taylor'] },
-        british: { male: ['Harry', 'George', 'Jack', 'Charlie', 'Thomas', 'Arthur'], female: ['Poppy', 'Isla', 'Grace', 'Freya', 'Millie', 'Sophie'], last: ['Davies', 'Evans', 'Roberts', 'Walker', 'Wright', 'Thompson'] },
-        australian: { male: ['Lachlan', 'Cooper', 'Harrison', 'Finn', 'Xavier', 'Archer'], female: ['Ruby', 'Chloe', 'Harper', 'Zoe', 'Sienna', 'Evie'], last: ['Anderson', 'Harris', 'Martin', 'Jackson', 'White', 'Lee'] },
-        canadian: { male: ['Ethan', 'Jacob', 'Logan', 'Lucas', 'Jackson', 'Mason'], female: ['Emma', 'Chloe', 'Ella', 'Lea', 'Maya', 'Hannah'], last: ['Roy', 'Tremblay', 'Gagnon', 'Cote', 'Bouchard', 'Gauthier'] },
-        german: { male: ['Ben', 'Jonas', 'Leon', 'Finn', 'Noah', 'Elias'], female: ['Mia', 'Hannah', 'Emilia', 'Sophia', 'Emma', 'Lina'], last: ['Muller', 'Schmidt', 'Schneider', 'Fischer', 'Weber', 'Meyer'] },
-        french: { male: ['Lucas', 'Leo', 'Gabriel', 'Raphael', 'Arthur', 'Louis'], female: ['Emma', 'Jade', 'Louise', 'Alice', 'Chloe', 'Lina'], last: ['Martin', 'Bernard', 'Thomas', 'Petit', 'Robert', 'Richard'] },
-        japanese: { male: ['Haruto', 'Ren', 'Sota', 'Yuto', 'Riku', 'Hinata'], female: ['Himari', 'Hina', 'Yui', 'Sakura', 'Aoi', 'Mei'], last: ['Sato', 'Suzuki', 'Takahashi', 'Tanaka', 'Watanabe', 'Ito'] },
-        indian: { male: ['Aarav', 'Vivaan', 'Aditya', 'Vihaan', 'Arjun', 'Rohan'], female: ['Diya', 'Ananya', 'Aadhya', 'Pari', 'Myra', 'Riya'], last: ['Sharma', 'Verma', 'Patel', 'Reddy', 'Nair', 'Gupta'] },
-        bangladeshi: { male: ['Rafi', 'Tanvir', 'Nabil', 'Sabbir', 'Arif', 'Fahim'], female: ['Nusrat', 'Mim', 'Tanjina', 'Farhana', 'Maliha', 'Sadia'], last: ['Rahman', 'Islam', 'Ahmed', 'Hossain', 'Khan', 'Chowdhury'] }
+    const identityDB = {
+        maleFirst: ["James", "John", "Robert", "Michael", "William", "David", "Liam", "Noah", "Oliver", "Ethan", "Tariq", "Rafi", "Tanvir", "Aarav", "Rohan"],
+        femaleFirst: ["Mary", "Patricia", "Jennifer", "Linda", "Elizabeth", "Emma", "Olivia", "Sophia", "Isabella", "Mia", "Nusrat", "Maliha", "Ananya", "Priya", "Sadia"],
+        lastNames: ["Davis", "Smith", "Johnson", "Brown", "Jones", "Garcia", "Miller", "Wilson", "Anderson", "Taylor", "Rahman", "Islam", "Chowdhury", "Patel", "Sharma"],
+        streets: ["1483 Better Street", "742 Evergreen Terrace", "221B Baker Street", "405 Maple Avenue", "88 Bayshore Road", "19 Lakeview Drive", "63 Station Road"],
+        cities: {
+            "United States": ["Overland Park", "Austin", "Denver", "Seattle", "Columbus", "Orlando"],
+            "United Kingdom": ["London", "Manchester", "Bristol", "Leeds", "Birmingham"],
+            "Canada": ["Toronto", "Vancouver", "Calgary", "Ottawa"],
+            "Australia": ["Sydney", "Melbourne", "Brisbane", "Perth"],
+            "Germany": ["Berlin", "Munich", "Hamburg", "Frankfurt"],
+            "France": ["Paris", "Lyon", "Marseille", "Nice"],
+            "Japan": ["Tokyo", "Osaka", "Kyoto", "Yokohama"],
+            "India": ["Mumbai", "Bengaluru", "Delhi", "Pune"],
+            "Bangladesh": ["Dhaka", "Chattogram", "Rajshahi", "Sylhet"]
+        },
+        states: {
+            "United States": ["Kansas (KS)", "Texas (TX)", "Colorado (CO)", "Washington (WA)", "Ohio (OH)"],
+            "United Kingdom": ["Greater London", "Greater Manchester", "South West England"],
+            "Canada": ["Ontario (ON)", "British Columbia (BC)", "Alberta (AB)"],
+            "Australia": ["New South Wales (NSW)", "Victoria (VIC)", "Queensland (QLD)"],
+            "Germany": ["Berlin", "Bavaria", "Hamburg"],
+            "France": ["Ile-de-France", "Auvergne-Rhone-Alpes", "Provence-Alpes-Cote d'Azur"],
+            "Japan": ["Kanto", "Kansai", "Chubu"],
+            "India": ["Maharashtra", "Karnataka", "Delhi"],
+            "Bangladesh": ["Dhaka Division", "Rajshahi Division", "Chattogram Division"]
+        },
+        phones: {
+            "United States": "+1 913-555-",
+            "United Kingdom": "+44 20 7946 ",
+            "Canada": "+1 416-555-",
+            "Australia": "+61 2 5550 ",
+            "Germany": "+49 30 90182",
+            "France": "+33 1 42 68 ",
+            "Japan": "+81 3-5550-",
+            "India": "+91 98201 ",
+            "Bangladesh": "+880 1711-"
+        },
+        avatarsFemale: [
+            "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80"
+        ],
+        avatarsMale: [
+            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+            "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80"
+        ]
     };
-    const COUNTRY_DATA = {
-        'United States': { streets: ['Better Street', 'Maple Avenue', 'Oak Lane', 'Cedar Drive'], cities: ['Overland Park', 'Austin', 'Denver', 'Columbus'], states: ['Kansas (KS)', 'Texas (TX)', 'Colorado (CO)', 'Ohio (OH)'], zips: ['66210', '78701', '80202', '43215'], phonePrefix: '+1', latRange: [30.0, 44.0], lngRange: [-110.0, -76.0] },
-        'United Kingdom': { streets: ['High Street', 'Victoria Road', 'Church Lane', 'King Street'], cities: ['London', 'Manchester', 'Birmingham', 'Leeds'], states: ['Greater London', 'Greater Manchester', 'West Midlands', 'West Yorkshire'], zips: ['SW1A 1AA', 'M1 1AE', 'B1 1BB', 'LS1 1UR'], phonePrefix: '+44', latRange: [51.3, 53.9], lngRange: [-2.3, 0.2] },
-        'Canada': { streets: ['Queen Street', 'Yonge Street', 'King Street', 'Main Street'], cities: ['Toronto', 'Vancouver', 'Calgary', 'Montreal'], states: ['Ontario (ON)', 'British Columbia (BC)', 'Alberta (AB)', 'Quebec (QC)'], zips: ['M5H 2N2', 'V6B 1A1', 'T2P 1J9', 'H2Y 1C6'], phonePrefix: '+1', latRange: [43.6, 51.0], lngRange: [-114.1, -73.5] },
-        'Australia': { streets: ['George Street', 'Collins Street', 'Elizabeth Street', 'Pitt Street'], cities: ['Sydney', 'Melbourne', 'Brisbane', 'Perth'], states: ['NSW', 'VIC', 'QLD', 'WA'], zips: ['2000', '3000', '4000', '6000'], phonePrefix: '+61', latRange: [-37.8, -27.4], lngRange: [115.8, 153.0] },
-        'Germany': { streets: ['Hauptstrasse', 'Bahnhofstrasse', 'Gartenstrasse', 'Berliner Strasse'], cities: ['Berlin', 'Munich', 'Hamburg', 'Frankfurt'], states: ['Berlin', 'Bavaria', 'Hamburg', 'Hesse'], zips: ['10115', '80331', '20095', '60311'], phonePrefix: '+49', latRange: [48.1, 53.5], lngRange: [8.6, 13.4] },
-        'France': { streets: ['Rue de Rivoli', 'Avenue des Champs', 'Rue de la Paix', 'Boulevard Haussmann'], cities: ['Paris', 'Lyon', 'Marseille', 'Nice'], states: ['Ile-de-France', 'Auvergne-Rhone-Alpes', 'Provence-Alpes', 'PACA'], zips: ['75001', '69001', '13001', '06000'], phonePrefix: '+33', latRange: [43.2, 48.8], lngRange: [2.3, 7.2] },
-        'Japan': { streets: ['Shibuya Dori', 'Ginza Street', 'Sakura Avenue', 'Meiji Street'], cities: ['Tokyo', 'Osaka', 'Kyoto', 'Yokohama'], states: ['Tokyo', 'Osaka', 'Kyoto', 'Kanagawa'], zips: ['150-0002', '530-0001', '600-8216', '220-0012'], phonePrefix: '+81', latRange: [34.6, 35.6], lngRange: [135.5, 139.7] },
-        'India': { streets: ['MG Road', 'Park Street', 'Brigade Road', 'Connaught Place'], cities: ['Mumbai', 'Bengaluru', 'New Delhi', 'Kolkata'], states: ['Maharashtra', 'Karnataka', 'Delhi', 'West Bengal'], zips: ['400001', '560001', '110001', '700001'], phonePrefix: '+91', latRange: [12.9, 28.6], lngRange: [72.8, 88.3] },
-        'Bangladesh': { streets: ['Gulshan Avenue', 'Banani Road', 'Dhanmondi Road', 'Uttara Sector'], cities: ['Dhaka', 'Chattogram', 'Sylhet', 'Rajshahi'], states: ['Dhaka Division', 'Chattogram Division', 'Sylhet Division', 'Rajshahi Division'], zips: ['1212', '4000', '3100', '6000'], phonePrefix: '+880', latRange: [22.3, 24.9], lngRange: [88.6, 91.9] }
-    };
-    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-    function randItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
     function generateFakeIdentity() {
-        const gSel = document.getElementById('fakeGender').value;
-        const nSet = document.getElementById('fakeNameSet').value;
-        const cKey = document.getElementById('fakeCountry').value;
-        const gender = gSel === 'random' ? (Math.random() > 0.5 ? 'male' : 'female') : gSel;
-        const setObj = NAME_SETS[nSet] || NAME_SETS.american;
-        const cObj = COUNTRY_DATA[cKey] || COUNTRY_DATA['United States'];
+        const genderSel = document.getElementById('fakeGender');
+        const countrySel = document.getElementById('fakeCountry');
+        const genderChoice = genderSel ? genderSel.value : 'female';
+        const country = countrySel ? countrySel.value : 'United States';
 
-        const firstName = randItem(gender === 'male' ? setObj.male : setObj.female);
-        const lastName = randItem(setObj.last);
-        const idx = randInt(0, cObj.cities.length - 1);
-        const streetNum = randInt(100, 9999);
-        const dob = `${randInt(1, 28)} ${randItem(MONTHS)} ${randInt(1982, 2003)}`;
-        const phone = `${cObj.phonePrefix} ${randInt(200, 999)}-${randInt(200, 999)}-${randInt(1000, 9999)}`;
-        const lat = (cObj.latRange[0] + Math.random() * (cObj.latRange[1] - cObj.latRange[0])).toFixed(4);
-        const lng = (cObj.lngRange[0] + Math.random() * (cObj.lngRange[1] - cObj.lngRange[0])).toFixed(4);
+        const actualGender = genderChoice === 'random' ? (Math.random() > 0.5 ? 'male' : 'female') : genderChoice;
+        const first = actualGender === 'male' ? pickRandom(identityDB.maleFirst) : pickRandom(identityDB.femaleFirst);
+        const last = pickRandom(identityDB.lastNames);
+
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const day = Math.floor(Math.random() * 28) + 1;
+        const month = pickRandom(months);
+        const year = Math.floor(Math.random() * 18) + 1984;
+
+        const city = pickRandom(identityDB.cities[country] || ["Metro City"]);
+        const state = pickRandom(identityDB.states[country] || ["Central"]);
+        const zip = String(Math.floor(10000 + Math.random() * 89999));
+        const phonePrefix = identityDB.phones[country] || "+1 555-";
+        const phone = `${phonePrefix}${String(Math.floor(1000 + Math.random() * 8999))}`;
+        const lat = (Math.random() * 60 - 10).toFixed(4);
+        const lng = (Math.random() * 140 - 70).toFixed(4);
+
+        const setElText = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+        setElText('resName', `${first} ${last}`);
+        setElText('resDob', `${day} ${month} ${year}`);
+        setElText('resStreet', pickRandom(identityDB.streets));
+        setElText('resCity', city);
+        setElText('resState', state);
+        setElText('resZip', zip);
+        setElText('resPhone', phone);
+        setElText('resCountry', country);
+        setElText('resLat', lat);
+        setElText('resLng', lng);
 
         const avatarImg = document.getElementById('fakeAvatarImg');
-        if (avatarImg) avatarImg.src = randItem(gender === 'male' ? MALE_AVATARS : FEMALE_AVATARS);
-
-        document.getElementById('resName').innerText = `${firstName} ${lastName}`;
-        document.getElementById('resDob').innerText = dob;
-        document.getElementById('resStreet').innerText = `${streetNum} ${cObj.streets[idx]}`;
-        document.getElementById('resCity').innerText = cObj.cities[idx];
-        document.getElementById('resState').innerText = cObj.states[idx];
-        document.getElementById('resZip').innerText = cObj.zips[idx];
-        document.getElementById('resPhone').innerText = phone;
-        document.getElementById('resCountry').innerText = cKey;
-        document.getElementById('resLat').innerText = lat;
-        document.getElementById('resLng').innerText = lng;
+        if (avatarImg) {
+            avatarImg.src = actualGender === 'male' ? pickRandom(identityDB.avatarsMale) : pickRandom(identityDB.avatarsFemale);
+        }
     }
 
-    async function copyFakeText(elementId, btnElement) {
+    async function copyFakeText(elementId, btnEl) {
         const el = document.getElementById(elementId);
         if (!el) return;
         await safeCopyToClipboard(el.innerText);
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const fieldBox = btnElement.closest('.field-box');
 
-        if (fieldBox) fieldBox.classList.add('copied-highlight');
-        if (btnElement.classList.contains('copy-icon-btn')) {
-            btnElement.classList.add('copied-success');
-            setTimeout(() => {
-                btnElement.classList.remove('copied-success');
-                if (fieldBox) fieldBox.classList.remove('copied-highlight');
-            }, 1400);
-        } else {
-            const orig = btnElement.innerText;
-            btnElement.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
-            btnElement.classList.add('copied-success');
-            setTimeout(() => {
-                btnElement.innerText = orig;
-                btnElement.classList.remove('copied-success');
-                if (fieldBox) fieldBox.classList.remove('copied-highlight');
-            }, 1400);
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const box = btnEl ? btnEl.closest('.field-box') : null;
+        if (box) {
+            box.classList.add('copied-highlight');
+            setTimeout(() => box.classList.remove('copied-highlight'), 1400);
+        }
+
+        if (btnEl && btnEl.classList.contains('copy-sm-btn')) {
+            const orig = btnEl.innerText;
+            btnEl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+            btnEl.classList.add('copied-success');
+            setTimeout(() => { btnEl.innerText = orig; btnEl.classList.remove('copied-success'); }, 1400);
+        } else if (btnEl) {
+            btnEl.classList.add('copied-success');
+            setTimeout(() => btnEl.classList.remove('copied-success'), 1400);
         }
     }
 
     function updateNoteStats() {
         const noteArea = document.getElementById('noteArea');
-        const wordCountEl = document.getElementById('wordCount');
+        const len = noteArea ? noteArea.value.length : 0;
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!noteArea || !wordCountEl) return;
-        const len = noteArea.value.length;
-        wordCountEl.innerText = lang === 'bn' ? `${len} অক্ষর` : `${len} Characters`;
-        try {
-            if (len <= 500000) localStorage.setItem('smart_notepad_content', noteArea.value);
-        } catch (_) {}
+        const wordCountEl = document.getElementById('wordCount');
+        if (wordCountEl) {
+            wordCountEl.innerText = lang === 'bn' ? `${len}টি অক্ষর` : `${len} Characters`;
+        }
     }
 
-    let pendingConfirmAction = null;
+    let pendingConfirmCallback = null;
+    function showCustomConfirm(onConfirm) {
+        pendingConfirmCallback = onConfirm;
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const titleEl = document.getElementById('confirmTitleText');
+        const msgEl = document.getElementById('confirmMsgText');
+        const cancelEl = document.getElementById('confirmCancelBtnText');
+        const okEl = document.getElementById('confirmOkBtnText');
 
-    function openCustomConfirm(title, message, onConfirm) {
-        document.getElementById('confirmTitleText').innerText = title;
-        document.getElementById('confirmMsgText').innerText = message;
-        pendingConfirmAction = onConfirm;
-        document.getElementById('customConfirmModal').style.display = 'flex';
+        if (titleEl) titleEl.innerText = lang === 'bn' ? 'নোট মুছে ফেলবেন?' : 'Clear Notes?';
+        if (msgEl) msgEl.innerText = lang === 'bn' ? 'আপনি কি নিশ্চিত যে আপনি নোটপ্যাডের সব লেখা মুছে ফেলতে চান?' : 'Are you sure you want to clear all text from the notepad?';
+        if (cancelEl) cancelEl.innerText = lang === 'bn' ? 'বাতিল' : 'Cancel';
+        if (okEl) okEl.innerText = lang === 'bn' ? 'সব মুছুন' : 'Clear All';
+
+        const modal = document.getElementById('customConfirmModal');
+        if (modal) modal.style.display = 'flex';
     }
 
     function closeCustomConfirm(confirmed) {
-        document.getElementById('customConfirmModal').style.display = 'none';
-        if (confirmed && typeof pendingConfirmAction === 'function') pendingConfirmAction();
-        pendingConfirmAction = null;
+        const modal = document.getElementById('customConfirmModal');
+        if (modal) modal.style.display = 'none';
+        if (confirmed && typeof pendingConfirmCallback === 'function') pendingConfirmCallback();
+        pendingConfirmCallback = null;
     }
 
     function clearNote() {
         const noteArea = document.getElementById('noteArea');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         if (!noteArea || !noteArea.value.trim()) return;
-        openCustomConfirm(
-            lang === 'bn' ? 'নোট মুছে ফেলতে চান?' : 'Clear Notes?',
-            lang === 'bn' ? 'আপনি কি নিশ্চিত যে আপনি নোটপ্যাডের লেখা মুছে ফেলতে চান?' : 'Are you sure you want to clear all text from the notepad?',
-            () => { noteArea.value = ''; updateNoteStats(); }
-        );
+        showCustomConfirm(() => {
+            noteArea.value = '';
+            updateNoteStats();
+            localStorage.removeItem('smart_notepad_draft');
+        });
     }
 
     function downloadNoteFile() {
         const noteArea = document.getElementById('noteArea');
+        const text = noteArea ? noteArea.value : '';
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        const content = noteArea ? noteArea.value : '';
-        if (!content.trim()) {
+        if (!text.trim()) {
             showThemeAlert(
-                lang === 'bn' ? 'আগে নোটপ্যাডে কিছু লিখুন বা পেস্ট করুন!' : 'Please write or paste some text first!',
-                lang === 'bn' ? 'নোট খালি' : 'Empty Note'
+                lang === 'bn' ? 'ডাউনলোড করার আগে নোটপ্যাডে কিছু লিখুন বা পেস্ট করুন!' : 'Please type or paste some notes before downloading!',
+                lang === 'bn' ? 'খালি নোটপ্যাড' : 'Empty Notepad'
             );
             return;
         }
-        const selected = document.querySelector('input[name="fileFormat"]:checked');
-        const format = selected ? selected.value : 'txt';
-        const fileName = `Notepad_${new Date().toISOString().slice(0, 10)}.${format}`;
+
+        const checkedFormat = document.querySelector('input[name="fileFormat"]:checked');
+        const format = checkedFormat ? checkedFormat.value : 'txt';
+        const fileName = `FastMailShop_Note_${new Date().toISOString().slice(0, 10)}`;
 
         if (format === 'txt') {
-            triggerDownload(URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' })), fileName);
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            triggerDownload(URL.createObjectURL(blob), `${fileName}.txt`);
         } else if (format === 'docx') {
-            const esc = content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
-            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body><p style="font-family:Calibri,sans-serif;font-size:12pt;">${esc}</p></body></html>`;
-            triggerDownload(URL.createObjectURL(new Blob(['\ufeff', docHtml], { type: 'application/msword' })), fileName);
+            const escaped = text.split('\n').map(line => `<p style="font-family:Calibri,sans-serif;font-size:11pt;margin:0 0 6pt 0;">${escapeHtmlSafe(line)}</p>`).join('');
+            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body>${escaped}</body></html>`;
+            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+            triggerDownload(URL.createObjectURL(blob), `${fileName}.doc`);
         } else if (format === 'pdf') {
             if (!window.jspdf || !window.jspdf.jsPDF) {
-                showThemeAlert('PDF library failed to load.', 'Error');
+                showThemeAlert('PDF generator library failed to load.', 'PDF Error');
                 return;
             }
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-            const lines = doc.splitTextToSize(content, 515);
-            let y = 45;
+            const margin = 42;
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const maxWidth = doc.internal.pageSize.getWidth() - margin * 2;
+            doc.setFont('helvetica', 'normal');
             doc.setFontSize(11);
+            const lines = doc.splitTextToSize(text, maxWidth);
+            let cursorY = margin;
             for (let i = 0; i < lines.length; i++) {
-                if (y > 780) { doc.addPage(); y = 45; }
-                doc.text(lines[i], 40, y);
-                y += 16;
+                if (cursorY > pageHeight - margin) {
+                    doc.addPage();
+                    cursorY = margin;
+                }
+                doc.text(lines[i], margin, cursorY);
+                cursorY += 16;
             }
-            doc.save(fileName);
+            doc.save(`${fileName}.pdf`);
         }
     }
 
-    function triggerDownload(url, fileName) {
+    function triggerDownload(url, filename) {
         const a = document.createElement('a');
         a.href = url;
-        a.download = fileName;
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    window.onload = () => {
-        const savedNote = localStorage.getItem('smart_notepad_content');
-        if (savedNote) document.getElementById('noteArea').value = savedNote;
-        updateNoteStats();
+    window.addEventListener('DOMContentLoaded', () => {
+        try {
+            const savedNote = localStorage.getItem('smart_notepad_draft');
+            const noteArea = document.getElementById('noteArea');
+            if (savedNote && noteArea) noteArea.value = savedNote;
+            if (noteArea) noteArea.addEventListener('input', () => {
+                try {
+                    if (noteArea.value.length <= 500000) localStorage.setItem('smart_notepad_draft', noteArea.value);
+                } catch (_) {}
+            });
 
-        const savedCredRaw = localStorage.getItem('smart_notepad_cred_raw');
-        const savedCredClean = localStorage.getItem('smart_notepad_cred_clean');
-        if (savedCredRaw) document.getElementById('credRawInput').value = savedCredRaw;
-        if (savedCredClean) document.getElementById('credCleanOutput').value = savedCredClean;
+            const savedCredRaw = localStorage.getItem('smart_notepad_cred_raw');
+            const savedCredClean = localStorage.getItem('smart_notepad_cred_clean');
+            const credRawEl = document.getElementById('credRawInput');
+            const credCleanEl = document.getElementById('credCleanOutput');
+            if (savedCredRaw && credRawEl) credRawEl.value = savedCredRaw;
+            if (savedCredClean && credCleanEl) credCleanEl.value = savedCredClean;
 
-        const savedSmartRaw = localStorage.getItem('smart_acct_extractor_raw');
-        const savedSmartOut = localStorage.getItem('smart_acct_extractor_out');
-        if (savedSmartRaw) {
-            document.getElementById('smartAcctRawInput').value = savedSmartRaw;
-            if (savedSmartOut) {
-                const lines = savedSmartOut.split(/\r?\n/).filter(Boolean);
-                renderSmartFormattedList(lines);
-                updateSmartAccountCounter(lines.length);
-            } else {
+            const savedSmartRaw = localStorage.getItem('smart_acct_extractor_raw');
+            const smartRawEl = document.getElementById('smartAcctRawInput');
+            if (savedSmartRaw && smartRawEl) {
+                smartRawEl.value = savedSmartRaw;
                 runSmartAccountFormatter(true);
             }
-        }
 
-        const savedTokenRaw = localStorage.getItem('hotmail_token_raw');
-        const savedTokenExtracted = localStorage.getItem('hotmail_token_extracted');
-        if (savedTokenRaw) {
-            document.getElementById('tokenRawInput').value = savedTokenRaw;
-            if (savedTokenExtracted) {
-                try {
-                    const parsed = JSON.parse(savedTokenExtracted);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        renderExtractedTokenList(parsed);
-                        updateTokenCounter(parsed.length);
-                    }
-                } catch (_) {
-                    runHotmailTokenExtractor(true);
-                }
-            } else {
+            const savedTokenRaw = localStorage.getItem('hotmail_token_raw');
+            const tokenRawEl = document.getElementById('tokenRawInput');
+            if (savedTokenRaw && tokenRawEl) {
+                tokenRawEl.value = savedTokenRaw;
                 runHotmailTokenExtractor(true);
             }
-        }
 
-        const savedPipeRaw = localStorage.getItem('pipe_splitter_raw');
-        if (savedPipeRaw) {
-            document.getElementById('pipeRawInput').value = savedPipeRaw;
-            runPipeColumnSplitter(true);
-        }
+            const savedPipeRaw = localStorage.getItem('pipe_splitter_raw');
+            const pipeRawEl = document.getElementById('pipeRawInput');
+            if (savedPipeRaw && pipeRawEl) {
+                pipeRawEl.value = savedPipeRaw;
+                runPipeColumnSplitter(true);
+            }
+        } catch (_) {}
 
+        updateNoteStats();
         updateHotmailLineCount();
         updateFbUidCount();
         updateIgUserCount();
-        updateFbStats([]);
-        updateIgStats([]);
-        updateSoundIconUI();
-    };
+    });
 </script>
 </body>
 </html>
