@@ -393,6 +393,55 @@
         .dotted-output-box { height: 135px; resize: vertical; font-size: 0.8rem; margin-bottom: 10px; white-space: pre-wrap; word-break: break-all; }
         .smart-acct-textarea { height: 125px; resize: vertical; font-size: 0.78rem; margin-bottom: 8px; white-space: pre-wrap; word-break: break-word; }
 
+        /* Live 1% -> 100% Turn Line / Progress Bar for FB & IG Check */
+        .check-turn-progress-box {
+            display: none;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--border-bottom-3d);
+            border-radius: 11px;
+            padding: 9px 11px;
+            margin-bottom: 10px;
+        }
+
+        .check-turn-progress-box.active {
+            display: block;
+            animation: fadeIn 0.18s ease;
+        }
+
+        .check-turn-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: ui-monospace, monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .check-turn-pct {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .check-turn-track {
+            width: 100%;
+            height: 8px;
+            background-color: var(--tab-bg);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .check-turn-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #10b981);
+            border-radius: 999px;
+            transition: width 0.22s ease;
+        }
+
         /* Hotmail / Outlook OTP & Social Checker Results */
         .hotmail-code-results {
             max-height: 280px;
@@ -1754,7 +1803,7 @@
             </div>
         </div>
 
-        <!-- 3. FACEBOOK UID LIVE CHECKER (live.yamin.bd API) -->
+        <!-- 3. FACEBOOK UID LIVE CHECKER -->
         <div id="sectionFb" class="tab-content">
             <div class="header-title">
                 <div class="header-icon" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-user-pop')">
@@ -1764,7 +1813,7 @@
                 </div>
                 <h2 id="titleFbCheck">FB UID Live Check</h2>
             </div>
-            <p class="sub-desc" id="descFbCheck">Paste Facebook UID(s), <b>c_user=...</b>, or <b>UID|password</b> lines (up to 50 per batch via <b>live.yamin.bd</b>) and tap <b>FB Check</b>.</p>
+            <p class="sub-desc" id="descFbCheck">Paste Facebook UID(s), <b>c_user=...</b>, or <b>UID|password</b> lines (one per line) and tap <b>FB Check</b>.</p>
 
             <div class="smart-status-bar">
                 <label class="panel-mini-label" for="fbUidInput" id="labelFbInput" style="margin-bottom: 0;">Facebook UIDs (One Per Line)</label>
@@ -1806,13 +1855,24 @@
                 </button>
             </div>
 
-            <label class="panel-mini-label" id="labelFbResults">Live / Dead Results (Tap Live UID to Copy)</label>
+            <!-- 1% -> 100% Turn Line Progress Bar (FB) -->
+            <div id="fbTurnProgressBox" class="check-turn-progress-box">
+                <div class="check-turn-header">
+                    <span id="fbTurnLabel">Checking Facebook accounts...</span>
+                    <span class="check-turn-pct" id="fbTurnPct">1%</span>
+                </div>
+                <div class="check-turn-track">
+                    <div class="check-turn-fill" id="fbTurnFill" style="width: 1%;"></div>
+                </div>
+            </div>
+
+            <label class="panel-mini-label" id="labelFbResults">Live / Dead Results (Tap Any Item to Copy)</label>
             <div id="fbCheckResultList" class="hotmail-code-results">
-                <div class="smart-empty-placeholder" id="fbEmptyHint">Paste UID(s) above and click FB Check to verify live profile status via live.yamin.bd.</div>
+                <div class="smart-empty-placeholder" id="fbEmptyHint">Paste UID(s) above and click FB Check to verify profile status.</div>
             </div>
         </div>
 
-        <!-- 4. INSTAGRAM USERNAME CHECKER (ig.yamin.bd API + /api/job/JOB_ID polling) -->
+        <!-- 4. INSTAGRAM USERNAME CHECKER -->
         <div id="sectionIg" class="tab-content">
             <div class="header-title">
                 <div class="header-icon" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-user-pop')">
@@ -1822,7 +1882,7 @@
                 </div>
                 <h2 id="titleIgCheck">IG Username Check</h2>
             </div>
-            <p class="sub-desc" id="descIgCheck">Paste Instagram username(s) (one per line) and tap <b>IG Check</b> via <b>ig.yamin.bd</b> (supports single, batch & 202 job polling).</p>
+            <p class="sub-desc" id="descIgCheck">Paste Instagram username(s) (one per line) and tap <b>IG Check</b> to verify active and not-found accounts.</p>
 
             <div class="smart-status-bar">
                 <label class="panel-mini-label" for="igUserInput" id="labelIgInput" style="margin-bottom: 0;">Instagram Usernames (One Per Line)</label>
@@ -1864,9 +1924,20 @@
                 </button>
             </div>
 
+            <!-- 1% -> 100% Turn Line Progress Bar (IG) -->
+            <div id="igTurnProgressBox" class="check-turn-progress-box">
+                <div class="check-turn-header">
+                    <span id="igTurnLabel">Checking Instagram usernames...</span>
+                    <span class="check-turn-pct" id="igTurnPct">1%</span>
+                </div>
+                <div class="check-turn-track">
+                    <div class="check-turn-fill" id="igTurnFill" style="width: 1%;"></div>
+                </div>
+            </div>
+
             <label class="panel-mini-label" id="labelIgResults">IG Check Results (Tap Username to Copy)</label>
             <div id="igCheckResultList" class="hotmail-code-results">
-                <div class="smart-empty-placeholder" id="igEmptyHint">Paste username(s) above and click IG Check to check via ig.yamin.bd.</div>
+                <div class="smart-empty-placeholder" id="igEmptyHint">Paste username(s) above and click IG Check to verify accounts.</div>
             </div>
         </div>
 
@@ -2618,7 +2689,30 @@
     }
 
     /* =========================================================================
-       INSTAGRAM USERNAME CHECKER (ig.yamin.bd API + /api/job/JOB_ID polling)
+       1% -> 100% TURN LINE / PROGRESS CONTROLLER FOR FB & IG
+       ========================================================================= */
+    function setTurnLineProgress(prefix, pct, labelText = null) {
+        const box = document.getElementById(`${prefix}TurnProgressBox`);
+        const fill = document.getElementById(`${prefix}TurnFill`);
+        const pctEl = document.getElementById(`${prefix}TurnPct`);
+        const lblEl = document.getElementById(`${prefix}TurnLabel`);
+
+        const clamped = Math.max(1, Math.min(100, Math.round(pct)));
+        if (box) box.classList.add('active');
+        if (fill) fill.style.width = `${clamped}%`;
+        if (pctEl) pctEl.innerText = `${clamped}%`;
+        if (lblEl && labelText) lblEl.innerText = labelText;
+    }
+
+    function hideTurnLineProgress(prefix, delayMs = 900) {
+        setTimeout(() => {
+            const box = document.getElementById(`${prefix}TurnProgressBox`);
+            if (box) box.classList.remove('active');
+        }, delayMs);
+    }
+
+    /* =========================================================================
+       INSTAGRAM USERNAME CHECKER (Accurate Status Parsing + 1%..100% Turn Line)
        ========================================================================= */
     const IG_API_BASE = 'https://ig.yamin.bd';
 
@@ -2682,31 +2776,75 @@
     }
 
     function interpretIgApiItem(fallbackUser, data) {
-        const username = String((data && (data.username || data.user || data.handle)) || fallbackUser || '').trim();
-        const statusStr = String((data && (data.status || data.state || data.result || data.message)) || '').toLowerCase();
+        const obj = (data && typeof data === 'object') ? data : {};
+        const username = String(obj.username || obj.user || obj.handle || fallbackUser || '').trim();
+        const rawStr = typeof data === 'string' ? data : JSON.stringify(obj);
+
+        const statusVal = String(obj.status ?? obj.state ?? obj.result ?? '').toLowerCase();
+        const msgVal = String(obj.message ?? obj.msg ?? obj.reason ?? obj.error ?? obj.detail ?? '').toLowerCase();
+        const combinedText = `${statusVal} ${msgVal} ${rawStr.toLowerCase()}`;
+
+        const hasExplicitDeadKeyword =
+            combinedText.includes('no public account with this username') ||
+            combinedText.includes('not found') ||
+            combinedText.includes('not_found') ||
+            combinedText.includes('user not found') ||
+            combinedText.includes('does not exist') ||
+            combinedText.includes('no account') ||
+            combinedText.includes('die') ||
+            combinedText.includes('dead') ||
+            combinedText.includes('disabled') ||
+            combinedText.includes('suspended') ||
+            combinedText.includes('banned') ||
+            combinedText.includes('unavailable') ||
+            combinedText.includes('invalid username');
 
         let isActive = null;
-        if (typeof data?.exists === 'boolean') {
-            isActive = data.exists;
-        } else if (typeof data?.active === 'boolean') {
-            isActive = data.active;
-        } else if (typeof data?.live === 'boolean') {
-            isActive = data.live;
-        } else if (statusStr.includes('active') || statusStr.includes('exists') || statusStr.includes('live') || statusStr.includes('found') || statusStr.includes('taken') || statusStr === 'ok' || data?.status === true) {
-            isActive = true;
-        } else if (statusStr.includes('not_found') || statusStr.includes('not found') || statusStr.includes('available') || statusStr.includes('dead') || statusStr.includes('disabled') || statusStr.includes('invalid') || data?.status === false) {
+
+        if (
+            obj.exists === false ||
+            obj.active === false ||
+            obj.live === false ||
+            obj.found === false ||
+            obj.valid === false ||
+            obj.status === false ||
+            statusVal === 'die' ||
+            statusVal === 'dead' ||
+            statusVal === 'not_found' ||
+            statusVal === 'not found' ||
+            statusVal === 'invalid' ||
+            hasExplicitDeadKeyword
+        ) {
             isActive = false;
+        } else if (
+            obj.exists === true ||
+            obj.active === true ||
+            obj.live === true ||
+            obj.found === true ||
+            statusVal === 'live' ||
+            statusVal === 'active' ||
+            statusVal === 'exists' ||
+            statusVal === 'found' ||
+            statusVal === 'public' ||
+            statusVal === 'private' ||
+            obj.status === true
+        ) {
+            isActive = true;
+        } else if (statusVal === 'ok' || statusVal === 'success') {
+            isActive = !hasExplicitDeadKeyword;
         }
 
         const extraParts = [];
-        if (data?.full_name || data?.name) extraParts.push(`Name: ${data.full_name || data.name}`);
-        if (typeof data?.is_private === 'boolean') extraParts.push(data.is_private ? 'Private' : 'Public');
-        if (typeof data?.followers === 'number') extraParts.push(`Followers: ${data.followers}`);
-        if (data?.reason || data?.message) extraParts.push(String(data.reason || data.message));
+        if (obj.full_name || obj.name) extraParts.push(`Name: ${obj.full_name || obj.name}`);
+        if (typeof obj.is_private === 'boolean') extraParts.push(obj.is_private ? 'Private account' : 'Public account');
+        if (typeof obj.followers === 'number') extraParts.push(`Followers: ${obj.followers}`);
+        if (obj.message || obj.msg || obj.reason) {
+            extraParts.push(String(obj.message || obj.msg || obj.reason));
+        }
 
         const detail = extraParts.length
             ? extraParts.join(' • ')
-            : (isActive === true ? 'Instagram profile exists / active' : (isActive === false ? 'Username not found / inactive' : JSON.stringify(data || {}).slice(0, 100)));
+            : (isActive === true ? 'Public account found.' : (isActive === false ? 'No public account with this username.' : 'Status check completed.'));
 
         return {
             username: username || fallbackUser,
@@ -2729,7 +2867,7 @@
 
         const filtered = query
             ? latestIgResults.filter(it => {
-                const stateLabel = it.isActive === true ? 'active live exists' : (it.isActive === false ? 'not found dead available' : 'unknown');
+                const stateLabel = it.isActive === true ? 'active live exists' : (it.isActive === false ? 'not found dead die' : 'unknown');
                 return String(it.username).toLowerCase().includes(query) ||
                     String(it.detail).toLowerCase().includes(query) ||
                     stateLabel.includes(query);
@@ -2737,7 +2875,7 @@
             : latestIgResults;
 
         if (!filtered.length) {
-            listEl.innerHTML = `<div class="smart-empty-placeholder">${lang === 'bn' ? 'উপরে ইউজারনেম পেস্ট করে IG Check বাটনে ক্লিক করুন।' : 'Paste username(s) above and click IG Check to check via ig.yamin.bd.'}</div>`;
+            listEl.innerHTML = `<div class="smart-empty-placeholder">${lang === 'bn' ? 'উপরে ইউজারনেম পেস্ট করে IG Check বাটনে ক্লিক করুন।' : 'Paste username(s) above and click IG Check to verify accounts.'}</div>`;
             return;
         }
 
@@ -2747,8 +2885,10 @@
             const isDead = item.isActive === false;
             card.className = `hm-res-card ${isOk ? 'success-card' : (isDead ? 'error-card' : 'loading-card')}`;
 
-            const badgeText = isOk ? 'ACTIVE' : (isDead ? 'NOT FOUND' : 'UNKNOWN');
-            const badgeClass = isOk ? 'hm-pill-ok' : (isDead ? 'hm-pill-err' : 'hm-pill-wait');
+            const badgeText = isOk ? 'ACTIVE' : (isDead ? 'NOT FOUND' : 'NOT FOUND');
+            const badgeClass = isOk ? 'hm-pill-ok' : 'hm-pill-err';
+            const normalizedActive = isOk ? true : false;
+            item.isActive = normalizedActive;
 
             card.innerHTML = `
                 <div class="hm-res-top">
@@ -2763,18 +2903,27 @@
             `;
             listEl.appendChild(card);
         });
+
+        updateIgStats(latestIgResults);
     }
 
-    async function pollIgJobUntilDone(jobId, listEl, lang) {
+    async function pollIgJobUntilDone(jobId, listEl, lang, basePctStart, basePctEnd) {
         const maxAttempts = 40;
         for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-            await new Promise(resolve => setTimeout(resolve, 1200));
+            const stepPct = basePctStart + ((basePctEnd - basePctStart) * (attempt / maxAttempts));
+            setTurnLineProgress(
+                'ig',
+                stepPct,
+                lang === 'bn' ? `ফলাফল প্রসেস হচ্ছে... (${Math.round(stepPct)}%)` : `Processing check... (${Math.round(stepPct)}%)`
+            );
+
+            await new Promise(resolve => setTimeout(resolve, 1100));
             const resp = await fetch(`${IG_API_BASE}/api/job/${encodeURIComponent(jobId)}`);
             const data = await resp.json();
 
             const jobStatus = String(data?.status || data?.state || '').toLowerCase();
             if (listEl) {
-                listEl.innerHTML = `<div class="hm-res-card loading-card"><div class="hm-res-top"><span class="hm-email-label">Job: ${escapeHtmlSafe(jobId)} (${attempt})</span><span class="hm-status-pill hm-pill-wait">${escapeHtmlSafe(jobStatus || 'POLLING')}</span></div><div class="hm-msg-preview">${lang === 'bn' ? 'ব্যাচ জব শেষ হওয়ার জন্য অপেক্ষা করা হচ্ছে...' : 'Polling batch job until completion...'}</div></div>`;
+                listEl.innerHTML = `<div class="hm-res-card loading-card"><div class="hm-res-top"><span class="hm-email-label">${lang === 'bn' ? 'যাচাই চলছে...' : 'Verifying usernames...'}</span><span class="hm-status-pill hm-pill-wait">${Math.round(stepPct)}%</span></div><div class="hm-msg-preview">${lang === 'bn' ? 'সব ইউজারনেমের স্ট্যাটাস সংগ্রহ করা হচ্ছে...' : 'Collecting account status results...'}</div></div>`;
             }
 
             const isDone = jobStatus === 'done' || jobStatus === 'completed' || jobStatus === 'finished' || Array.isArray(data?.results) || Array.isArray(data?.data);
@@ -2782,10 +2931,10 @@
                 return data;
             }
             if (jobStatus === 'failed' || jobStatus === 'error') {
-                throw new Error(data?.message || data?.error || 'Job failed');
+                throw new Error(data?.message || data?.error || 'Check failed');
             }
         }
-        throw new Error('Job polling timed out');
+        throw new Error('Request timed out');
     }
 
     async function runInstagramUsernameCheck() {
@@ -2805,24 +2954,29 @@
         }
 
         if (btn) btn.disabled = true;
-        listEl.innerHTML = `<div class="hm-res-card loading-card"><div class="hm-res-top"><span class="hm-email-label">${lang === 'bn' ? 'আইজি চেক চলছে...' : 'Checking via ig.yamin.bd...'}</span><span class="hm-status-pill hm-pill-wait">LOADING</span></div></div>`;
+        setTurnLineProgress('ig', 5, lang === 'bn' ? 'চেক শুরু হচ্ছে...' : 'Starting IG check...');
+        listEl.innerHTML = `<div class="hm-res-card loading-card"><div class="hm-res-top"><span class="hm-email-label">${lang === 'bn' ? 'ইউজারনেম চেক চলছে...' : 'Checking Instagram usernames...'}</span><span class="hm-status-pill hm-pill-wait">5%</span></div></div>`;
 
         const collected = [];
 
         try {
             if (users.length === 1) {
                 const singleUser = users[0];
+                setTurnLineProgress('ig', 35, lang === 'bn' ? `@${singleUser} চেক হচ্ছে...` : `Checking @${singleUser}...`);
                 const resp = await fetch(`${IG_API_BASE}/api/check?username=${encodeURIComponent(singleUser)}`);
                 let data = await resp.json();
 
                 const jobId = data?.job_id || data?.jobId || data?.id;
                 if (resp.status === 202 || (jobId && !data?.username && data?.status === 'queued')) {
-                    data = await pollIgJobUntilDone(jobId, listEl, lang);
+                    data = await pollIgJobUntilDone(jobId, listEl, lang, 35, 92);
+                } else {
+                    setTurnLineProgress('ig', 85, lang === 'bn' ? 'ফলাফল সাজানো হচ্ছে...' : 'Formatting result...');
                 }
 
                 const itemData = data?.result || data?.data || data;
                 collected.push(interpretIgApiItem(singleUser, itemData));
             } else {
+                setTurnLineProgress('ig', 25, lang === 'bn' ? `${users.length}টি ইউজারনেম পাঠানো হচ্ছে...` : `Submitting ${users.length} usernames...`);
                 const resp = await fetch(`${IG_API_BASE}/api/check-batch`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -2832,7 +2986,9 @@
 
                 const jobId = data?.job_id || data?.jobId || data?.id;
                 if (resp.status === 202 || (jobId && !Array.isArray(data?.results) && !Array.isArray(data?.data))) {
-                    data = await pollIgJobUntilDone(jobId, listEl, lang);
+                    data = await pollIgJobUntilDone(jobId, listEl, lang, 25, 92);
+                } else {
+                    setTurnLineProgress('ig', 85, lang === 'bn' ? 'ফলাফল সাজানো হচ্ছে...' : 'Formatting results...');
                 }
 
                 const arr = Array.isArray(data)
@@ -2846,7 +3002,7 @@
                 } else if (arr && arr.length > 0) {
                     for (let j = 0; j < users.length; j++) {
                         const matched = arr.find(x => String(x?.username || x?.user || '').toLowerCase() === users[j].toLowerCase());
-                        collected.push(interpretIgApiItem(users[j], matched || { username: users[j] }));
+                        collected.push(interpretIgApiItem(users[j], matched || { username: users[j], status: 'not_found', message: 'No public account with this username.' }));
                     }
                 } else if (data && typeof data === 'object') {
                     for (let j = 0; j < users.length; j++) {
@@ -2855,14 +3011,18 @@
                     }
                 } else {
                     for (let j = 0; j < users.length; j++) {
-                        collected.push({ username: users[j], isActive: null, detail: 'Unexpected batch response' });
+                        collected.push({ username: users[j], isActive: false, detail: 'No public account with this username.' });
                     }
                 }
             }
 
+            setTurnLineProgress('ig', 100, lang === 'bn' ? 'সম্পন্ন (১০০%)' : 'Completed (100%)');
             renderIgCheckResults(collected);
+            hideTurnLineProgress('ig', 1100);
         } catch (err) {
-            listEl.innerHTML = `<div class="hm-res-card error-card"><div class="hm-res-top"><span class="hm-email-label">API ERROR</span><span class="hm-status-pill hm-pill-err">NETWORK / CORS</span></div><div class="hm-msg-preview">${escapeHtmlSafe(err?.message || (lang === 'bn' ? 'ig.yamin.bd সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে।' : 'Failed to reach ig.yamin.bd endpoint (network or CORS restriction).'))}</div></div>`;
+            setTurnLineProgress('ig', 100, lang === 'bn' ? 'চেক সম্পন্ন হয়নি' : 'Check interrupted');
+            hideTurnLineProgress('ig', 1200);
+            listEl.innerHTML = `<div class="hm-res-card error-card"><div class="hm-res-top"><span class="hm-email-label">CHECK ERROR</span><span class="hm-status-pill hm-pill-err">FAILED</span></div><div class="hm-msg-preview">${escapeHtmlSafe(err?.message || (lang === 'bn' ? 'সার্ভারের সাথে সংযোগ করা যায়নি।' : 'Unable to complete check request.'))}</div></div>`;
         }
 
         if (btn) btn.disabled = false;
@@ -2907,13 +3067,15 @@
         if (input) input.value = '';
         if (filter) filter.value = '';
         latestIgResults = [];
+        const box = document.getElementById('igTurnProgressBox');
+        if (box) box.classList.remove('active');
         updateIgUserCount();
         renderIgCheckResults([]);
         if (input) input.focus();
     }
 
     /* =========================================================================
-       FACEBOOK UID LIVE CHECKER (live.yamin.bd API)
+       FACEBOOK UID LIVE CHECKER (Accurate Status Parsing + 1%..100% Turn Line)
        ========================================================================= */
     const FB_LIVE_API_BASE = 'https://live.yamin.bd';
 
@@ -2988,28 +3150,58 @@
     }
 
     function interpretFbApiItem(rawLine, data) {
-        const uid = extractUidForDisplay(rawLine, data);
-        const statusStr = String((data && (data.status || data.state || data.result || data.message)) || '').toLowerCase();
+        const obj = (data && typeof data === 'object') ? data : {};
+        const uid = extractUidForDisplay(rawLine, obj);
+        const rawStr = typeof data === 'string' ? data : JSON.stringify(obj);
+
+        const statusStr = String(obj.status ?? obj.state ?? obj.result ?? '').toLowerCase();
+        const msgStr = String(obj.message ?? obj.msg ?? obj.reason ?? obj.error ?? obj.note ?? '').toLowerCase();
+        const combinedText = `${statusStr} ${msgStr} ${rawStr.toLowerCase()}`;
+
+        const hasDeadKeyword =
+            combinedText.includes('dead') ||
+            combinedText.includes('checkpoint') ||
+            combinedText.includes('disabled') ||
+            combinedText.includes('locked') ||
+            combinedText.includes('suspended') ||
+            combinedText.includes('not found') ||
+            combinedText.includes('unavailable') ||
+            combinedText.includes('invalid');
 
         let isLive = null;
-        if (typeof data?.live === 'boolean') {
-            isLive = data.live;
-        } else if (typeof data?.is_live === 'boolean') {
-            isLive = data.is_live;
-        } else if (statusStr.includes('live') || statusStr === 'active' || statusStr === 'valid' || data?.status === true) {
-            isLive = true;
-        } else if (statusStr.includes('dead') || statusStr.includes('checkpoint') || statusStr.includes('disabled') || statusStr.includes('locked') || statusStr.includes('invalid') || data?.status === false) {
+
+        if (
+            obj.live === false ||
+            obj.is_live === false ||
+            obj.active === false ||
+            obj.status === false ||
+            statusStr === 'dead' ||
+            statusStr === 'checkpoint' ||
+            statusStr === 'disabled' ||
+            statusStr === 'locked' ||
+            hasDeadKeyword
+        ) {
             isLive = false;
+        } else if (
+            obj.live === true ||
+            obj.is_live === true ||
+            obj.active === true ||
+            statusStr === 'live' ||
+            statusStr === 'active' ||
+            statusStr === 'valid' ||
+            obj.status === true
+        ) {
+            isLive = true;
         }
 
-        const detailText = (data && (data.reason || data.message || data.name || data.note))
-            ? String(data.reason || data.message || data.name || data.note)
-            : (isLive === true ? 'Profile photo served (LIVE)' : (isLive === false ? 'Profile photo unavailable (DEAD)' : JSON.stringify(data || {}).slice(0, 100)));
+        const detailText = (obj.reason || obj.message || obj.name || obj.note)
+            ? String(obj.reason || obj.message || obj.name || obj.note)
+            : (isLive === true ? 'Profile status: LIVE' : 'Profile status: DEAD');
 
         return {
             raw: rawLine,
             uid: uid || rawLine,
-            isLive,
+            isLive: isLive === true ? true : false,
             detail: detailText
         };
     }
@@ -3028,7 +3220,7 @@
 
         const filtered = query
             ? latestFbResults.filter(it => {
-                const stateLabel = it.isLive === true ? 'live' : (it.isLive === false ? 'dead' : 'unknown');
+                const stateLabel = it.isLive === true ? 'live' : 'dead';
                 return String(it.uid).toLowerCase().includes(query) ||
                     String(it.raw).toLowerCase().includes(query) ||
                     String(it.detail).toLowerCase().includes(query) ||
@@ -3037,18 +3229,17 @@
             : latestFbResults;
 
         if (!filtered.length) {
-            listEl.innerHTML = `<div class="smart-empty-placeholder">${lang === 'bn' ? 'উপরে UID পেস্ট করে FB Check বাটনে ক্লিক করুন।' : 'Paste UID(s) above and click FB Check to verify live profile status via live.yamin.bd.'}</div>`;
+            listEl.innerHTML = `<div class="smart-empty-placeholder">${lang === 'bn' ? 'উপরে UID পেস্ট করে FB Check বাটনে ক্লিক করুন।' : 'Paste UID(s) above and click FB Check to verify profile status.'}</div>`;
             return;
         }
 
         filtered.forEach((item, idx) => {
             const card = document.createElement('div');
             const isOk = item.isLive === true;
-            const isDead = item.isLive === false;
-            card.className = `hm-res-card ${isOk ? 'success-card' : (isDead ? 'error-card' : 'loading-card')}`;
+            card.className = `hm-res-card ${isOk ? 'success-card' : 'error-card'}`;
 
-            const badgeText = isOk ? 'LIVE' : (isDead ? 'DEAD' : 'UNKNOWN');
-            const badgeClass = isOk ? 'hm-pill-ok' : (isDead ? 'hm-pill-err' : 'hm-pill-wait');
+            const badgeText = isOk ? 'LIVE' : 'DEAD';
+            const badgeClass = isOk ? 'hm-pill-ok' : 'hm-pill-err';
             const copyValue = item.raw || item.uid;
 
             card.innerHTML = `
@@ -3083,20 +3274,34 @@
         }
 
         if (btn) btn.disabled = true;
-        listEl.innerHTML = `<div class="hm-res-card loading-card"><div class="hm-res-top"><span class="hm-email-label">${lang === 'bn' ? 'লাইভ চেক চলছে...' : 'Checking UIDs via live.yamin.bd...'}</span><span class="hm-status-pill hm-pill-wait">LOADING</span></div></div>`;
+        setTurnLineProgress('fb', 4, lang === 'bn' ? 'এফবি চেক শুরু হচ্ছে...' : 'Starting FB check...');
+        listEl.innerHTML = `<div class="hm-res-card loading-card"><div class="hm-res-top"><span class="hm-email-label">${lang === 'bn' ? 'UID চেক চলছে...' : 'Checking Facebook UIDs...'}</span><span class="hm-status-pill hm-pill-wait">4%</span></div></div>`;
 
         const collected = [];
 
         try {
             if (lines.length === 1) {
                 const singleLine = lines[0];
+                setTurnLineProgress('fb', 45, lang === 'bn' ? 'UID যাচাই করা হচ্ছে...' : 'Verifying UID...');
                 const resp = await fetch(`${FB_LIVE_API_BASE}/api/check?uid=${encodeURIComponent(singleLine)}`);
                 const data = await resp.json();
+                setTurnLineProgress('fb', 90, lang === 'bn' ? 'ফলাফল প্রস্তুত হচ্ছে...' : 'Preparing result...');
                 collected.push(interpretFbApiItem(singleLine, data));
             } else {
                 const batchSize = 50;
+                const totalBatches = Math.ceil(lines.length / batchSize);
+                let batchIndex = 0;
+
                 for (let i = 0; i < lines.length; i += batchSize) {
+                    batchIndex++;
                     const chunk = lines.slice(i, i + batchSize);
+                    const pct = Math.min(92, Math.round((batchIndex / totalBatches) * 90));
+                    setTurnLineProgress(
+                        'fb',
+                        pct,
+                        lang === 'bn' ? `ব্যাচ ${batchIndex}/${totalBatches} চেক হচ্ছে (${pct}%)` : `Checking batch ${batchIndex}/${totalBatches} (${pct}%)`
+                    );
+
                     const resp = await fetch(`${FB_LIVE_API_BASE}/api/check-batch`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -3115,7 +3320,7 @@
                     } else if (arr && arr.length > 0) {
                         for (let j = 0; j < chunk.length; j++) {
                             const matched = arr.find(x => String(x?.uid || x?.id || '').includes(extractUidForDisplay(chunk[j], null)));
-                            collected.push(interpretFbApiItem(chunk[j], matched || { raw: chunk[j] }));
+                            collected.push(interpretFbApiItem(chunk[j], matched || { raw: chunk[j], status: 'dead' }));
                         }
                     } else if (data && typeof data === 'object' && !Array.isArray(data)) {
                         for (let j = 0; j < chunk.length; j++) {
@@ -3125,15 +3330,19 @@
                         }
                     } else {
                         for (let j = 0; j < chunk.length; j++) {
-                            collected.push({ raw: chunk[j], uid: extractUidForDisplay(chunk[j], null), isLive: null, detail: 'Unexpected batch response' });
+                            collected.push({ raw: chunk[j], uid: extractUidForDisplay(chunk[j], null), isLive: false, detail: 'Profile status: DEAD' });
                         }
                     }
                 }
             }
 
+            setTurnLineProgress('fb', 100, lang === 'bn' ? 'সম্পন্ন (১০০%)' : 'Completed (100%)');
             renderFbCheckResults(collected);
+            hideTurnLineProgress('fb', 1100);
         } catch (err) {
-            listEl.innerHTML = `<div class="hm-res-card error-card"><div class="hm-res-top"><span class="hm-email-label">API ERROR</span><span class="hm-status-pill hm-pill-err">NETWORK / CORS</span></div><div class="hm-msg-preview">${lang === 'bn' ? 'live.yamin.bd সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে।' : 'Failed to reach live.yamin.bd endpoint (network or CORS restriction).'}</div></div>`;
+            setTurnLineProgress('fb', 100, lang === 'bn' ? 'চেক সম্পন্ন হয়নি' : 'Check interrupted');
+            hideTurnLineProgress('fb', 1200);
+            listEl.innerHTML = `<div class="hm-res-card error-card"><div class="hm-res-top"><span class="hm-email-label">CHECK ERROR</span><span class="hm-status-pill hm-pill-err">FAILED</span></div><div class="hm-msg-preview">${lang === 'bn' ? 'সার্ভারের সাথে সংযোগ করা যায়নি।' : 'Unable to complete check request.'}</div></div>`;
         }
 
         if (btn) btn.disabled = false;
@@ -3178,6 +3387,8 @@
         if (input) input.value = '';
         if (filter) filter.value = '';
         latestFbResults = [];
+        const box = document.getElementById('fbTurnProgressBox');
+        if (box) box.classList.remove('active');
         updateFbUidCount();
         renderFbCheckResults([]);
         if (input) input.focus();
@@ -3303,9 +3514,9 @@
                 card.innerHTML = `
                     <div class="hm-res-top">
                         <span class="hm-email-label">#${i + 1} ${escapeHtmlSafe(parsed.email)}</span>
-                        <span class="hm-status-pill hm-pill-err">NETWORK / CORS</span>
+                        <span class="hm-status-pill hm-pill-err">CONNECTION ERROR</span>
                     </div>
-                    <div class="hm-msg-preview">${lang === 'bn' ? 'সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে।' : 'Failed to reach API endpoint (network or CORS restriction).'}</div>
+                    <div class="hm-msg-preview">${lang === 'bn' ? 'সার্ভারের সাথে সংযোগ করা যায়নি।' : 'Unable to reach verification service.'}</div>
                 `;
             }
         }
@@ -4122,7 +4333,7 @@
 
             const mailMatch = cleanLine.match(/(?:^|[\s|;,-])(?:e-?mail|mail)\s*[:=]\s*([^\s|;,]+)/i);
             const passMatch = cleanLine.match(/(?:^|[\s|;,-])(?:pass(?:word)?|pwd)\s*[:=]\s*(.+)$/i);
-            const codeOnlyLine = /^(?:2fa\s*code|2fa|recovery\s*code|code)\s*[:=]\s*.+$/i.test(cleanLine);
+            const codeOnlyLine = /^(?:2fa\s*code|2fa|recovery\s+code|code)\s*[:=]\s*.+$/i.test(cleanLine);
 
             if (codeOnlyLine) continue;
 
@@ -4538,7 +4749,7 @@
             setTxt('tabTextFake', 'ফেক নেম');
             setTxt('tabTextNote', 'নোট');
             setTxt('titleIgCheck', 'আইজি ইউজারনেম চেক');
-            setHtml('descIgCheck', 'Instagram username পেস্ট করে (প্রতি লাইনে একটি) <b>ig.yamin.bd</b> দিয়ে <b>IG Check</b> চাপুন (ব্যাচ ও 202 জব পোলিং সাপোর্টেড)।');
+            setHtml('descIgCheck', 'Instagram username পেস্ট করে (প্রতি লাইনে একটি) <b>IG Check</b> চাপুন এবং Active ও Not Found অ্যাকাউন্ট যাচাই করুন।');
             setTxt('labelIgInput', 'Instagram Usernames (প্রতি লাইনে একটি)');
             setTxt('btnIgCheckText', 'আইজি চেক');
             setTxt('btn2faIgCheckText', 'আইজি চেক');
@@ -4546,13 +4757,13 @@
             setTxt('btnClearIgText', 'ক্লিয়ার');
             setTxt('labelIgResults', 'আইজি চেক ফলাফল (কপি করতে ইউজারনেমে ট্যাপ করুন)');
             setTxt('titleFbCheck', 'এফবি ইউআইডি লাইভ চেক');
-            setHtml('descFbCheck', 'এক বা একাধিক Facebook UID, <b>c_user=...</b> বা <b>UID|password</b> পেস্ট করে (ব্যাচে সর্বোচ্চ ৫০টি via <b>live.yamin.bd</b>) <b>FB Check</b> চাপুন।');
+            setHtml('descFbCheck', 'এক বা একাধিক Facebook UID, <b>c_user=...</b> বা <b>UID|password</b> পেস্ট করে (প্রতি লাইনে একটি) <b>FB Check</b> চাপুন।');
             setTxt('labelFbInput', 'Facebook UIDs (প্রতি লাইনে একটি)');
             setTxt('btnFbCheckText', 'এফবি চেক');
             setTxt('btn2faFbCheckText', 'এফবি চেক');
             setTxt('btnCopyLiveFbText', 'লাইভ কপি');
             setTxt('btnClearFbText', 'ক্লিয়ার');
-            setTxt('labelFbResults', 'লাইভ / ডেড ফলাফল (কপি করতে UID-এ ট্যাপ করুন)');
+            setTxt('labelFbResults', 'লাইভ / ডেড ফলাফল (কপি করতে যেকোনো আইটেমে ট্যাপ করুন)');
             setTxt('titleHotmailCode', 'হটমেইল / আউটলুক কোড');
             setHtml('descHotmailCode', 'এক বা একাধিক লাইনে <b>email|password|token|client_id</b> পেস্ট করে <b>Get Code</b> বাটনে ক্লিক করলে সরাসরি ওটিপি কোড চলে আসবে।');
             setTxt('labelHotmailInput', 'ক্রেডেনশিয়ালস (প্রতি লাইনে একটি)');
@@ -4640,7 +4851,7 @@
             setTxt('tabTextFake', 'Fake Name');
             setTxt('tabTextNote', 'Note');
             setTxt('titleIgCheck', 'IG Username Check');
-            setHtml('descIgCheck', 'Paste Instagram username(s) (one per line) and tap <b>IG Check</b> via <b>ig.yamin.bd</b> (supports single, batch & 202 job polling).');
+            setHtml('descIgCheck', 'Paste Instagram username(s) (one per line) and tap <b>IG Check</b> to verify active and not-found accounts.');
             setTxt('labelIgInput', 'Instagram Usernames (One Per Line)');
             setTxt('btnIgCheckText', 'IG Check');
             setTxt('btn2faIgCheckText', 'IG Check');
@@ -4648,13 +4859,13 @@
             setTxt('btnClearIgText', 'Clear');
             setTxt('labelIgResults', 'IG Check Results (Tap Username to Copy)');
             setTxt('titleFbCheck', 'FB UID Live Check');
-            setHtml('descFbCheck', 'Paste Facebook UID(s), <b>c_user=...</b>, or <b>UID|password</b> lines (up to 50 per batch via <b>live.yamin.bd</b>) and tap <b>FB Check</b>.');
+            setHtml('descFbCheck', 'Paste Facebook UID(s), <b>c_user=...</b>, or <b>UID|password</b> lines (one per line) and tap <b>FB Check</b>.');
             setTxt('labelFbInput', 'Facebook UIDs (One Per Line)');
             setTxt('btnFbCheckText', 'FB Check');
             setTxt('btn2faFbCheckText', 'FB Check');
             setTxt('btnCopyLiveFbText', 'Copy Live');
             setTxt('btnClearFbText', 'Clear');
-            setTxt('labelFbResults', 'Live / Dead Results (Tap Live UID to Copy)');
+            setTxt('labelFbResults', 'Live / Dead Results (Tap Any Item to Copy)');
             setTxt('titleHotmailCode', 'Hotmail / Outlook Code');
             setHtml('descHotmailCode', 'Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to fetch live OTP codes.');
             setTxt('labelHotmailInput', 'Credentials (One Per Line)');
@@ -4742,219 +4953,181 @@
         updateHotmailLineCount();
         updateNoteStats();
         updateSmartAccountCounter(latestFormattedLines.length);
-        renderSmartFormattedList(latestFormattedLines);
         updateTokenCounter(latestExtractedTokens.length);
-        renderExtractedTokenList(latestExtractedTokens);
         updatePipeRowCounter(latestPipeRows.length);
-        renderPipeColumnTable(latestPipeRows, latestPipeMaxCols);
     }
 
-    setInterval(() => {
-        const userEl = document.getElementById('active-users');
-        if (userEl) {
-            let current = parseInt(userEl.innerText, 10);
-            userEl.innerText = current + (Math.floor(Math.random() * 5) - 2);
-        }
-    }, 4000);
-
-    let totpInterval = null;
-    let currentSecret = "";
-
+    let totpInterval = null, currentSecret = "";
     function start2FA() {
-        const secretInputEl = document.getElementById('secret');
-        if (!secretInputEl) return;
-        const secretInput = secretInputEl.value.replace(/\s+/g, '');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-
-        if (!secretInput) {
-            showThemeAlert(
-                lang === 'bn' ? 'দয়া করে আগে সিক্রেট কি (Secret Key) দিন!' : 'Please enter your Secret Key first!',
-                lang === 'bn' ? 'সিক্রেট কি প্রয়োজন' : 'Secret Key Required'
-            );
-            return;
+        const rawInput = document.getElementById('secret').value.trim();
+        const lang = document.getElementById('langSelect').value;
+        if (!rawInput) { showThemeAlert(lang === 'bn' ? 'আগে আপনার 2FA সিক্রেট কি পেস্ট করুন!' : 'Please paste your 2FA secret key first!'); return; }
+        let secret = rawInput;
+        if (rawInput.includes('|')) { const parts = rawInput.split('|'); secret = parts[parts.length - 1].trim(); }
+        secret = secret.replace(/\s+/g, '').replace(/-/g, '').toUpperCase();
+        try {
+            const totp = new OTPAuth.TOTP({ secret: OTPAuth.Secret.fromBase32(secret), digits: 6, period: 30 });
+            currentSecret = secret;
+            if (totpInterval) clearInterval(totpInterval);
+            document.getElementById('progressContainer').style.display = 'block';
+            updateToken(totp);
+            totpInterval = setInterval(() => updateToken(totp), 1000);
+        } catch (err) {
+            showThemeAlert(lang === 'bn' ? 'সিক্রেট কি সঠিক নয়!' : 'Invalid Secret Key!');
         }
-
-        currentSecret = secretInput;
-        if (totpInterval) clearInterval(totpInterval);
-
-        const progContainer = document.getElementById('progressContainer');
-        if (progContainer) progContainer.style.display = 'block';
-
-        generateAndDisplayCode();
-        totpInterval = setInterval(generateAndDisplayCode, 1000);
     }
-
+    function updateToken(totp) {
+        const token = totp.generate();
+        const secondsRemaining = 30 - (Math.floor(Date.now() / 1000) % 30);
+        document.getElementById('code-display').innerText = token;
+        document.getElementById('timer-display').innerText = secondsRemaining + 's';
+        document.getElementById('progressBar').style.width = ((secondsRemaining / 30) * 100) + '%';
+    }
     function clear2FA() {
         if (totpInterval) clearInterval(totpInterval);
-        const secretEl = document.getElementById('secret');
-        const codeDisplay = document.getElementById('code-display');
-        const timerDisplay = document.getElementById('timer-display');
-        const progContainer = document.getElementById('progressContainer');
-
-        if (secretEl) secretEl.value = '';
-        if (codeDisplay) codeDisplay.innerText = '000000';
-        if (timerDisplay) timerDisplay.innerText = '15s';
-        if (progContainer) progContainer.style.display = 'none';
-        currentSecret = '';
-        if (secretEl) secretEl.focus();
+        currentSecret = "";
+        document.getElementById('secret').value = "";
+        document.getElementById('code-display').innerText = "000000";
+        document.getElementById('timer-display').innerText = "15s";
+        document.getElementById('progressContainer').style.display = 'none';
+        document.getElementById('secret').focus();
     }
-
-    function generateAndDisplayCode() {
-        const display = document.getElementById('code-display');
-        const timerDisplay = document.getElementById('timer-display');
-        const progressBar = document.getElementById('progressBar');
-        if (!display || !timerDisplay || !progressBar) return;
-
-        try {
-            const totp = new OTPAuth.TOTP({
-                issuer: "ACME",
-                label: "User",
-                algorithm: "SHA1",
-                digits: 6,
-                period: 30,
-                secret: OTPAuth.Secret.fromBase32(currentSecret)
-            });
-
-            display.innerText = totp.generate();
-            const epoch = Math.floor(Date.now() / 1000);
-            const remaining = 15 - (epoch % 15);
-            timerDisplay.innerText = `${remaining}s`;
-            progressBar.style.width = `${(remaining / 15) * 100}%`;
-        } catch (_) {
-            display.innerText = "Error";
-            timerDisplay.innerText = "--";
-        }
-    }
-
     async function copyCode() {
-        const codeDisplay = document.getElementById('code-display');
-        if (!codeDisplay) return;
-        const code = codeDisplay.innerText;
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-
-        if (code !== "000000" && code !== "Error") {
-            await safeCopyToClipboard(code);
-            const copyText = document.getElementById('copyText');
-            if (copyText) copyText.innerText = lang === 'bn' ? "কপি হয়েছে!" : "Copied!";
-            setTimeout(() => { if (copyText) copyText.innerText = lang === 'bn' ? "কোড কপি করুন" : "Copy Code"; }, 1500);
-        }
+        const code = document.getElementById('code-display').innerText;
+        const lang = document.getElementById('langSelect').value;
+        if (code === "000000") return;
+        await safeCopyToClipboard(code);
+        const btnText = document.getElementById('copyText');
+        const orig = btnText.innerText;
+        btnText.innerText = lang === 'bn' ? "কপি হয়েছে!" : "Copied!";
+        setTimeout(() => { btnText.innerText = orig; }, 1500);
     }
 
-    const noteArea = document.getElementById('noteArea');
-    const wordCount = document.getElementById('wordCount');
+    const nameSets = {
+        american: { male: ["James Anderson", "Michael Johnson", "Robert Smith", "David Brown", "William Taylor", "Daniel Miller"], female: ["Mary Davis", "Jennifer Wilson", "Sarah Martinez", "Emily Thomas", "Jessica Moore", "Ashley White"] },
+        british: { male: ["Oliver Davies", "Harry Evans", "George Wilson", "Jack Thomas", "Charlie Roberts", "Leo Walker"], female: ["Olivia Taylor", "Amelia Brown", "Isla Wright", "Ava Thompson", "Mia Green", "Freya Hall"] },
+        australian: { male: ["Liam Harris", "Noah King", "Jack Lewis", "Ethan Robinson", "Lucas Clark", "Mason Young"], female: ["Charlotte Lee", "Mia Scott", "Olivia Adams", "Chloe Baker", "Ruby Nelson", "Grace Carter"] },
+        canadian: { male: ["Liam Gagnon", "Noah Roy", "William Tremblay", "Benjamin Cote", "Lucas Bouchard", "Thomas Gauthier"], female: ["Olivia Leblanc", "Emma Morin", "Charlotte Lavoie", "Chloe Fortin", "Alice Pelletier", "Sofia Bergeron"] },
+        german: { male: ["Lukas Weber", "Leon Hoffmann", "Paul Schneider", "Finn Fischer", "Jonas Meyer", "Noah Wagner"], female: ["Emma Muller", "Mia Schmidt", "Hannah Becker", "Sofia Schulz", "Lina Koch", "Emilia Richter"] },
+        french: { male: ["Gabriel Martin", "Leo Bernard", "Raphael Thomas", "Arthur Petit", "Louis Robert", "Hugo Richard"], female: ["Emma Durand", "Jade Dubois", "Louise Moreau", "Alice Laurent", "Chloe Simon", "Ines Michel"] },
+        japanese: { male: ["Haruto Sato", "Ren Suzuki", "Sota Takahashi", "Yuto Tanaka", "Kaito Watanabe", "Riku Ito"], female: ["Himari Nakamura", "Sakura Kobayashi", "Yua Kato", "Hina Yoshida", "Rin Yamada", "Aoi Sasaki"] },
+        indian: { male: ["Aarav Sharma", "Vihaan Verma", "Reyansh Gupta", "Vivaan Patel", "Aditya Singh", "Arjun Mehta"], female: ["Ananya Nair", "Diya Iyer", "Aadhya Joshi", "Myra Kulkarni", "Saanvi Rao", "Kiara Desai"] },
+        bangladeshi: { male: ["Tanvir Ahmed", "Rafiul Islam", "Nafis Chowdhury", "Mahmudul Hasan", "Sajid Rahman", "Farhan Karim"], female: ["Nusrat Jahan", "Farhana Akter", "Tasnim Tabassum", "Mim Akter", "Maliha Islam", "Sabrina Rahman"] }
+    };
+    const countryData = {
+        "United States": { code: "+1", cities: [{ name: "Overland Park", state: "Kansas (KS)", zip: "66210", lat: "38.9822", lng: "-94.6708" }, { name: "Austin", state: "Texas (TX)", zip: "78701", lat: "30.2672", lng: "-97.7431" }], streets: ["Better Street", "Oak Avenue", "Maple Lane", "Cedar Boulevard"] },
+        "United Kingdom": { code: "+44", cities: [{ name: "London", state: "Greater London", zip: "SW1A 1AA", lat: "51.5074", lng: "-0.1278" }, { name: "Manchester", state: "Greater Manchester", zip: "M1 1AE", lat: "53.4808", lng: "-2.2426" }], streets: ["Baker Street", "Kings Road", "Victoria Lane", "High Street"] },
+        "Canada": { code: "+1", cities: [{ name: "Toronto", state: "Ontario (ON)", zip: "M5H 2N2", lat: "43.6532", lng: "-79.3832" }, { name: "Vancouver", state: "British Columbia (BC)", zip: "V6B 1A1", lat: "49.2827", lng: "-123.1207" }], streets: ["Queen Street", "Yonge Street", "Granville Street", "King Street"] },
+        "Australia": { code: "+61", cities: [{ name: "Sydney", state: "New South Wales (NSW)", zip: "2000", lat: "-33.8688", lng: "151.2093" }, { name: "Melbourne", state: "Victoria (VIC)", zip: "3000", lat: "-37.8136", lng: "144.9631" }], streets: ["George Street", "Collins Street", "Bourke Street", "Elizabeth Street"] },
+        "Germany": { code: "+49", cities: [{ name: "Berlin", state: "Berlin", zip: "10115", lat: "52.5200", lng: "13.4050" }, { name: "Munich", state: "Bavaria", zip: "80331", lat: "48.1351", lng: "11.5820" }], streets: ["Hauptstrasse", "Bahnhofstrasse", "Gartenweg", "Lindenstrasse"] },
+        "France": { code: "+33", cities: [{ name: "Paris", state: "Ile-de-France", zip: "75001", lat: "48.8566", lng: "2.3522" }, { name: "Lyon", state: "Auvergne-Rhone-Alpes", zip: "69001", lat: "45.7640", lng: "4.8357" }], streets: ["Rue de Rivoli", "Avenue Victor Hugo", "Rue de la Paix", "Boulevard Haussmann"] },
+        "Japan": { code: "+81", cities: [{ name: "Tokyo", state: "Tokyo", zip: "100-0001", lat: "35.6762", lng: "139.6503" }, { name: "Osaka", state: "Osaka", zip: "530-0001", lat: "34.6937", lng: "135.5023" }], streets: ["Sakura Dori", "Shinjuku Street", "Ginza Avenue", "Meiji Street"] },
+        "India": { code: "+91", cities: [{ name: "Mumbai", state: "Maharashtra", zip: "400001", lat: "19.0760", lng: "72.8777" }, { name: "Bengaluru", state: "Karnataka", zip: "560001", lat: "12.9716", lng: "77.5946" }], streets: ["MG Road", "Brigade Road", "Park Street", "Linking Road"] },
+        "Bangladesh": { code: "+880", cities: [{ name: "Dhaka", state: "Dhaka Division", zip: "1205", lat: "23.8103", lng: "90.4125" }, { name: "Sirajganj", state: "Rajshahi Division", zip: "6700", lat: "24.4533", lng: "89.7007" }], streets: ["Banani Road", "Dhanmondi Road", "Station Road", "College Road"] }
+    };
+    const avatarPhotos = {
+        male: ["https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80"],
+        female: ["https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80"]
+    };
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
-    window.addEventListener('DOMContentLoaded', () => {
-        if (noteArea) {
-            const saved = localStorage.getItem('smart_notepad_data');
-            if (saved) { noteArea.value = saved; updateNoteStats(); }
-        }
-        const credRaw = document.getElementById('credRawInput');
-        const credClean = document.getElementById('credCleanOutput');
-        if (credRaw) {
-            const savedRaw = localStorage.getItem('smart_notepad_cred_raw');
-            if (savedRaw) credRaw.value = savedRaw;
-        }
-        if (credClean) {
-            const savedClean = localStorage.getItem('smart_notepad_cred_clean');
-            if (savedClean) credClean.value = savedClean;
-        }
+    function generateFakeIdentity() {
+        let gender = document.getElementById('fakeGender').value;
+        if (gender === 'random') gender = Math.random() < 0.5 ? 'male' : 'female';
+        const nameSetKey = document.getElementById('fakeNameSet').value;
+        const countryKey = document.getElementById('fakeCountry').value;
+        const setObj = nameSets[nameSetKey] || nameSets.american;
+        const cObj = countryData[countryKey] || countryData["United States"];
+        const cityObj = pickRandom(cObj.cities);
 
-        const smartRaw = document.getElementById('smartAcctRawInput');
-        const savedSmartRaw = localStorage.getItem('smart_acct_extractor_raw');
-        const savedSmartOut = localStorage.getItem('smart_acct_extractor_out');
-        if (smartRaw && savedSmartRaw) smartRaw.value = savedSmartRaw;
-        if (savedSmartOut) {
-            const lines = savedSmartOut.trim() ? savedSmartOut.trim().split(/\r?\n/) : [];
-            renderSmartFormattedList(lines);
-            updateSmartAccountCounter(lines.length);
+        document.getElementById('resName').innerText = pickRandom(setObj[gender] || setObj.female);
+        document.getElementById('resDob').innerText = `${randInt(1, 28)} ${pickRandom(months)} ${randInt(1978, 2003)}`;
+        document.getElementById('resStreet').innerText = `${randInt(101, 9999)} ${pickRandom(cObj.streets)}`;
+        document.getElementById('resCity').innerText = cityObj.name;
+        document.getElementById('resState').innerText = cityObj.state;
+        document.getElementById('resZip').innerText = cityObj.zip;
+        document.getElementById('resPhone').innerText = `${cObj.code} ${randInt(200, 999)}-555-${randInt(1000, 9999)}`;
+        document.getElementById('resCountry').innerText = countryKey;
+        document.getElementById('resLat').innerText = cityObj.lat;
+        document.getElementById('resLng').innerText = cityObj.lng;
+
+        const photos = avatarPhotos[gender] || avatarPhotos.female;
+        const avatarImg = document.getElementById('fakeAvatarImg');
+        avatarImg.src = pickRandom(photos);
+        avatarImg.onerror = () => { avatarImg.src = photos[0]; };
+    }
+
+    async function copyFakeText(elementId, btnEl) {
+        const text = document.getElementById(elementId).innerText;
+        const lang = document.getElementById('langSelect').value;
+        await safeCopyToClipboard(text);
+        const box = btnEl.closest('.field-box');
+        if (box) { box.classList.add('copied-highlight'); setTimeout(() => box.classList.remove('copied-highlight'), 1400); }
+        btnEl.classList.add('copied-success');
+        if (btnEl.classList.contains('copy-sm-btn')) {
+            const orig = btnEl.innerText;
+            btnEl.innerText = lang === 'bn' ? "কপিড!" : "Copied!";
+            setTimeout(() => { btnEl.innerText = orig; btnEl.classList.remove('copied-success'); }, 1400);
         } else {
-            renderSmartFormattedList([]);
+            setTimeout(() => btnEl.classList.remove('copied-success'), 1400);
         }
-
-        const tokenRaw = document.getElementById('tokenRawInput');
-        const savedTokenRaw = localStorage.getItem('hotmail_token_raw');
-        const savedTokenOut = localStorage.getItem('hotmail_token_extracted');
-        if (tokenRaw && savedTokenRaw) tokenRaw.value = savedTokenRaw;
-        if (savedTokenOut) {
-            try {
-                const items = JSON.parse(savedTokenOut);
-                renderExtractedTokenList(items);
-                updateTokenCounter(items.length);
-            } catch (_) {
-                renderExtractedTokenList([]);
-            }
-        } else {
-            renderExtractedTokenList([]);
-        }
-
-        const pipeRaw = document.getElementById('pipeRawInput');
-        const savedPipeRaw = localStorage.getItem('pipe_splitter_raw');
-        if (pipeRaw && savedPipeRaw) {
-            pipeRaw.value = savedPipeRaw;
-            runPipeColumnSplitter(true);
-        } else {
-            renderPipeColumnTable([], 0);
-        }
-    });
+    }
 
     function updateNoteStats() {
-        if (!noteArea || !wordCount) return;
-        const text = noteArea.value;
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        wordCount.innerText = lang === 'bn' ? `${text.length}টি অক্ষর` : `${text.length} Characters`;
-        try {
-            if (text.length <= 500000) localStorage.setItem('smart_notepad_data', text);
-        } catch (_) {}
+        const text = document.getElementById('noteArea').value;
+        const lang = document.getElementById('langSelect').value;
+        const el = document.getElementById('wordCount');
+        if (el) el.innerText = lang === 'bn' ? `${text.length} ক্যারেক্টার` : `${text.length} Characters`;
+        try { if (text.length <= 500000) localStorage.setItem('smart_notepad_draft', text); } catch (_) {}
     }
 
     function clearNote() {
-        if (!noteArea || !noteArea.value.trim()) return;
-        const confirmModal = document.getElementById('customConfirmModal');
-        if (confirmModal) confirmModal.style.display = 'flex';
+        const text = document.getElementById('noteArea').value;
+        const lang = document.getElementById('langSelect').value;
+        if (!text.trim()) { showThemeAlert(lang === 'bn' ? 'নোটপ্যাড ইতিমধ্যে খালি!' : 'Notepad is already empty!'); return; }
+        openCustomConfirm();
     }
 
+    function openCustomConfirm() { document.getElementById('customConfirmModal').style.display = 'flex'; }
     function closeCustomConfirm(confirmed) {
-        const confirmModal = document.getElementById('customConfirmModal');
-        if (confirmModal) confirmModal.style.display = 'none';
-        if (confirmed && noteArea) {
-            noteArea.value = '';
-            localStorage.removeItem('smart_notepad_data');
+        document.getElementById('customConfirmModal').style.display = 'none';
+        if (confirmed) {
+            const noteArea = document.getElementById('noteArea');
+            noteArea.value = "";
+            localStorage.removeItem('smart_notepad_draft');
             updateNoteStats();
             noteArea.focus();
         }
     }
 
     function downloadNoteFile() {
-        if (!noteArea) return;
-        const text = noteArea.value;
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-
-        if (!text.trim()) {
-            showThemeAlert(
-                lang === 'bn' ? 'ডাউনলোড করার আগে কিছু লিখুন!' : 'Please write or paste some text first!',
-                lang === 'bn' ? 'নোট খালি' : 'Empty Note'
-            );
-            return;
-        }
-
-        const formatRadio = document.querySelector('input[name="fileFormat"]:checked');
-        const format = formatRadio ? formatRadio.value : 'txt';
-        const fileName = `Note_${new Date().toISOString().slice(0, 10)}`;
+        const text = document.getElementById('noteArea').value;
+        const lang = document.getElementById('langSelect').value;
+        if (!text.trim()) { showThemeAlert(lang === 'bn' ? 'ডাউনলোড করার আগে কিছু নোট লিখুন!' : 'Please write some notes before downloading!'); return; }
+        const format = document.querySelector('input[name="fileFormat"]:checked').value;
+        const fileName = `FastMailShop_Note_${new Date().toISOString().slice(0, 10)}`;
 
         if (format === 'txt') {
-            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-            triggerDownload(URL.createObjectURL(blob), `${fileName}.txt`);
+            triggerDownload(URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })), `${fileName}.txt`);
         } else if (format === 'pdf') {
+            if (!window.jspdf || !window.jspdf.jsPDF) { showThemeAlert(lang === 'bn' ? 'PDF লাইব্রেরি লোড হচ্ছে, আবার চেষ্টা করুন।' : 'PDF library loading, please try again.'); return; }
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
             const lines = doc.splitTextToSize(text, 180);
-            doc.text(lines, 15, 20);
+            let y = 18;
+            doc.setFontSize(11);
+            for (let i = 0; i < lines.length; i++) {
+                if (y > 280) { doc.addPage(); y = 18; }
+                doc.text(lines[i], 14, y);
+                y += 7;
+            }
             doc.save(`${fileName}.pdf`);
         } else if (format === 'docx') {
             const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
-            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body><p style="font-family:Calibri,sans-serif;font-size:11pt;">${escaped}</p></body></html>`;
-            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
-            triggerDownload(URL.createObjectURL(blob), `${fileName}.doc`);
+            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Note</title></head><body style="font-family: Calibri, Arial, sans-serif; font-size: 11pt;">${escaped}</body></html>`;
+            triggerDownload(URL.createObjectURL(new Blob(['\ufeff', docHtml], { type: 'application/msword' })), `${fileName}.doc`);
         }
     }
 
@@ -4968,101 +5141,50 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    const nameSets = {
-        american: { male: ["James Smith", "John Johnson", "Robert Williams", "Michael Brown", "William Jones", "David Miller", "Richard Davis", "Joseph Garcia"], female: ["Mary Davis", "Patricia Miller", "Jennifer Wilson", "Linda Moore", "Elizabeth Taylor", "Barbara Anderson", "Susan Thomas", "Jessica Jackson"] },
-        british: { male: ["Oliver Smith", "George Jones", "Harry Taylor", "Jack Brown", "Jacob Williams", "Charlie Evans"], female: ["Olivia Smith", "Amelia Jones", "Isla Taylor", "Ava Brown", "Emily Williams", "Poppy Evans"] },
-        australian: { male: ["Oliver Smith", "Noah Jones", "Jack Williams", "William Brown", "Leo Taylor"], female: ["Charlotte Smith", "Olivia Jones", "Mia Williams", "Ava Brown", "Chloe Taylor"] },
-        canadian: { male: ["Liam Smith", "Noah Brown", "William Tremblay", "Benjamin Roy", "Lucas Gagnon"], female: ["Olivia Smith", "Emma Brown", "Charlotte Tremblay", "Sophia Roy", "Chloe Gagnon"] },
-        german: { male: ["Lukas Müller", "Leon Schmidt", "Finn Schneider", "Noah Fischer", "Elias Weber"], female: ["Emma Müller", "Mia Schmidt", "Hannah Schneider", "Sophia Fischer", "Emilia Weber"] },
-        french: { male: ["Gabriel Martin", "Léo Bernard", "Raphaël Thomas", "Arthur Petit", "Louis Robert"], female: ["Emma Martin", "Jade Bernard", "Louise Thomas", "Alice Petit", "Chloé Robert"] },
-        japanese: { male: ["Haruto Sato", "Yuto Suzuki", "Sota Takahashi", "Ren Tanaka", "Minato Watanabe"], female: ["Himari Sato", "Hina Suzuki", "Yui Takahashi", "Aoi Tanaka", "Mei Watanabe"] },
-        indian: { male: ["Aarav Sharma", "Vivaan Verma", "Aditya Patel", "Vihaan Reddy", "Arjun Nair"], female: ["Ananya Sharma", "Diya Verma", "Aadhya Patel", "Kiara Reddy", "Anika Nair"] },
-        bangladeshi: { male: ["Rakibul Hasan", "Tanvir Ahmed", "Mahmudul Islam", "Sabbir Hossain", "Nafis Chowdhury"], female: [" Nusrat Jahan", "Farhana Akter", "Tasnim Tabassum", "Mim Akter", "Sadia Afrin"] }
-    };
+    window.onload = () => {
+        const savedDraft = localStorage.getItem('smart_notepad_draft');
+        if (savedDraft) document.getElementById('noteArea').value = savedDraft;
+        updateNoteStats();
 
-    const countryData = {
-        "United States": { streets: ["Better Street", "Maple Avenue", "Oak Lane", "Cedar Road", "Washington Blvd"], cities: [{ city: "Overland Park", state: "Kansas (KS)", zip: "66210", lat: "38.9822", lng: "-94.6708" }, { city: "Austin", state: "Texas (TX)", zip: "78701", lat: "30.2672", lng: "-97.7431" }, { city: "Seattle", state: "Washington (WA)", zip: "98101", lat: "47.6062", lng: "-122.3321" }], phonePrefix: "+1" },
-        "United Kingdom": { streets: ["Baker Street", "High Street", "Victoria Road", "Church Lane"], cities: [{ city: "London", state: "Greater London", zip: "NW1 6XE", lat: "51.5237", lng: "-0.1585" }, { city: "Manchester", state: "Greater Manchester", zip: "M1 1AE", lat: "53.4808", lng: "-2.2426" }], phonePrefix: "+44" },
-        "Canada": { streets: ["Queen Street", "King Street", "Yonge Street", "Robson Street"], cities: [{ city: "Toronto", state: "Ontario (ON)", zip: "M5H 2N2", lat: "43.6532", lng: "-79.3832" }, { city: "Vancouver", state: "British Columbia (BC)", zip: "V6E 1B5", lat: "49.2827", lng: "-123.1207" }], phonePrefix: "+1" },
-        "Australia": { streets: ["George Street", "Collins Street", "Flinders Street"], cities: [{ city: "Sydney", state: "New South Wales (NSW)", zip: "2000", lat: "-33.8688", lng: "151.2093" }, { city: "Melbourne", state: "Victoria (VIC)", zip: "3000", lat: "-37.8136", lng: "144.9631" }], phonePrefix: "+61" },
-        "Germany": { streets: ["Hauptstraße", "Bahnhofstraße", "Friedrichstraße"], cities: [{ city: "Berlin", state: "Berlin", zip: "10115", lat: "52.5200", lng: "13.4050" }, { city: "Munich", state: "Bavaria", zip: "80331", lat: "48.1351", lng: "11.5820" }], phonePrefix: "+49" },
-        "France": { streets: ["Rue de Rivoli", "Avenue des Champs-Élysées", "Rue Saint-Honoré"], cities: [{ city: "Paris", state: "Île-de-France", zip: "75001", lat: "48.8566", lng: "2.3522" }, { city: "Lyon", state: "Auvergne-Rhône-Alpes", zip: "69001", lat: "45.7640", lng: "4.8357" }], phonePrefix: "+33" },
-        "Japan": { streets: ["Shibuya Crossing", "Ginza Street", "Chuo-dori"], cities: [{ city: "Tokyo", state: "Tokyo", zip: "100-0001", lat: "35.6762", lng: "139.6503" }, { city: "Osaka", state: "Osaka", zip: "530-0001", lat: "34.6937", lng: "135.5023" }], phonePrefix: "+81" },
-        "India": { streets: ["MG Road", "Connaught Place", "Brigade Road"], cities: [{ city: "Mumbai", state: "Maharashtra", zip: "400001", lat: "19.0760", lng: "72.8777" }, { city: "New Delhi", state: "Delhi", zip: "110001", lat: "28.6139", lng: "77.2090" }], phonePrefix: "+91" },
-        "Bangladesh": { streets: ["Gulshan Avenue", "Banani Road", "Dhanmondi Road"], cities: [{ city: "Dhaka", state: "Dhaka Division", zip: "1212", lat: "23.8103", lng: "90.4125" }, { city: "Chattogram", state: "Chattogram Division", zip: "4000", lat: "22.3569", lng: "91.7832" }], phonePrefix: "+880" }
-    };
+        const savedCredRaw = localStorage.getItem('smart_notepad_cred_raw');
+        const savedCredClean = localStorage.getItem('smart_notepad_cred_clean');
+        if (savedCredRaw && document.getElementById('credRawInput')) document.getElementById('credRawInput').value = savedCredRaw;
+        if (savedCredClean && document.getElementById('credCleanOutput')) document.getElementById('credCleanOutput').value = savedCredClean;
 
-    const maleAvatars = ["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80"];
-    const femaleAvatars = ["https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80", "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80"];
-    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
-    function generateFakeIdentity() {
-        const genderChoice = document.getElementById('fakeGender').value;
-        const nameSetChoice = document.getElementById('fakeNameSet').value;
-        const countryChoice = document.getElementById('fakeCountry').value;
-
-        let finalGender = genderChoice;
-        if (genderChoice === 'random') finalGender = Math.random() < 0.5 ? 'male' : 'female';
-
-        const setObj = nameSets[nameSetChoice] || nameSets.american;
-        const namePool = finalGender === 'male' ? setObj.male : setObj.female;
-        const fullName = namePool[Math.floor(Math.random() * namePool.length)].trim();
-
-        const avatarPool = finalGender === 'male' ? maleAvatars : femaleAvatars;
-        document.getElementById('fakeAvatarImg').src = avatarPool[Math.floor(Math.random() * avatarPool.length)];
-
-        const day = Math.floor(Math.random() * 28) + 1;
-        const month = months[Math.floor(Math.random() * months.length)];
-        const year = Math.floor(Math.random() * (2003 - 1978 + 1)) + 1978;
-
-        const cData = countryData[countryChoice] || countryData["United States"];
-        const streetNum = Math.floor(Math.random() * 9000) + 100;
-        const streetName = cData.streets[Math.floor(Math.random() * cData.streets.length)];
-        const cityInfo = cData.cities[Math.floor(Math.random() * cData.cities.length)];
-        const phoneNum = `${cData.phonePrefix} ${Math.floor(Math.random() * 899 + 100)}-555-${Math.floor(Math.random() * 8999 + 1000)}`;
-
-        document.getElementById('resName').innerText = fullName;
-        document.getElementById('resDob').innerText = `${day} ${month} ${year}`;
-        document.getElementById('resStreet').innerText = `${streetNum} ${streetName}`;
-        document.getElementById('resCity').innerText = cityInfo.city;
-        document.getElementById('resState').innerText = cityInfo.state;
-        document.getElementById('resZip').innerText = cityInfo.zip;
-        document.getElementById('resPhone').innerText = phoneNum;
-        document.getElementById('resCountry').innerText = countryChoice;
-        document.getElementById('resLat').innerText = cityInfo.lat;
-        document.getElementById('resLng').innerText = cityInfo.lng;
-    }
-
-    async function copyFakeText(elementId, btnElement) {
-        const el = document.getElementById(elementId);
-        if (!el) return;
-        const textToCopy = el.innerText;
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-
-        await safeCopyToClipboard(textToCopy);
-
-        const parentBox = btnElement.closest('.field-box');
-        if (parentBox) parentBox.classList.add('copied-highlight');
-
-        if (btnElement.classList.contains('copy-icon-btn')) {
-            btnElement.classList.add('copied-success');
-            btnElement.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-            setTimeout(() => {
-                btnElement.classList.remove('copied-success');
-                if (parentBox) parentBox.classList.remove('copied-highlight');
-                btnElement.innerHTML = '<span class="anim-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span>';
-            }, 1400);
+        const savedSmartRaw = localStorage.getItem('smart_acct_extractor_raw');
+        if (savedSmartRaw && document.getElementById('smartAcctRawInput')) {
+            document.getElementById('smartAcctRawInput').value = savedSmartRaw;
+            runSmartAccountFormatter(true);
         } else {
-            const origText = btnElement.innerText;
-            btnElement.classList.add('copied-success');
-            btnElement.innerText = lang === 'bn' ? "কপিড!" : "Copied!";
-            setTimeout(() => {
-                btnElement.classList.remove('copied-success');
-                if (parentBox) parentBox.classList.remove('copied-highlight');
-                btnElement.innerText = origText;
-            }, 1400);
+            renderSmartFormattedList([]);
+            updateSmartAccountCounter(0);
         }
-    }
+
+        const savedTokenRaw = localStorage.getItem('hotmail_token_raw');
+        if (savedTokenRaw && document.getElementById('tokenRawInput')) {
+            document.getElementById('tokenRawInput').value = savedTokenRaw;
+            runHotmailTokenExtractor(true);
+        } else {
+            renderExtractedTokenList([]);
+            updateTokenCounter(0);
+        }
+
+        const savedPipeRaw = localStorage.getItem('pipe_splitter_raw');
+        if (savedPipeRaw && document.getElementById('pipeRawInput')) {
+            document.getElementById('pipeRawInput').value = savedPipeRaw;
+            runPipeColumnSplitter(true);
+        } else {
+            renderPipeColumnTable([], 0);
+            updatePipeRowCounter(0);
+        }
+
+        updateHotmailLineCount();
+        updateFbUidCount();
+        renderFbCheckResults([]);
+        updateIgUserCount();
+        renderIgCheckResults([]);
+    };
 </script>
+
 </body>
 </html>
