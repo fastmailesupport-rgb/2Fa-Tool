@@ -253,13 +253,13 @@
         /* 3D Tab Bar */
         .tab-wrapper {
             width: calc(100% - 32px);
-            max-width: 408px;
+            max-width: 420px;
             background-color: var(--tab-bg);
             padding: 5px;
             border-radius: 14px;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 5px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
             margin: 10px 0 16px 0;
             border: 1px solid var(--border-color);
             border-bottom: 4px solid var(--border-bottom-3d);
@@ -269,9 +269,9 @@
         .tab-btn {
             border: 1px solid transparent;
             background: transparent;
-            padding: 8px 4px;
+            padding: 8px 2px;
             border-radius: 10px;
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
@@ -310,7 +310,7 @@
             border-radius: 18px;
             box-shadow: var(--card-shadow-3d);
             width: calc(100% - 32px);
-            max-width: 408px;
+            max-width: 420px;
             border: 1px solid var(--border-color);
             border-bottom: 5px solid var(--border-bottom-3d);
         }
@@ -393,7 +393,7 @@
         .dotted-output-box { height: 135px; resize: vertical; font-size: 0.8rem; margin-bottom: 10px; white-space: pre-wrap; word-break: break-all; }
         .smart-acct-textarea { height: 125px; resize: vertical; font-size: 0.78rem; margin-bottom: 8px; white-space: pre-wrap; word-break: break-word; }
 
-        /* Hotmail / Outlook OTP Results */
+        /* Hotmail / Outlook OTP & FB Checker Results */
         .hotmail-code-results {
             max-height: 280px;
             overflow-y: auto;
@@ -479,6 +479,29 @@
             line-height: 1.35;
             word-break: break-word;
         }
+
+        .fb-stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 9px;
+        }
+
+        .fb-stat-pill {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--border-bottom-3d);
+            border-radius: 9px;
+            padding: 6px 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--text-main);
+        }
+
+        .fb-stat-live { border-left: 3px solid #10b981; color: #059669; }
+        .fb-stat-dead { border-left: 3px solid #ef4444; color: #dc2626; }
+        .fb-stat-total { border-left: 3px solid var(--primary); color: var(--primary); }
 
         /* Bulk Utility Strip */
         .bulk-utility-row {
@@ -690,25 +713,27 @@
             width: 34px;
         }
 
-        .btn-row { display: flex; gap: 9px; margin-bottom: 1.15rem; }
+        .btn-row { display: flex; gap: 7px; margin-bottom: 1.15rem; flex-wrap: wrap; }
 
         /* 3D Primary & Secondary Action Buttons */
         .action-btn {
             flex: 1;
+            min-width: 96px;
             background-color: var(--primary);
             color: #ffffff;
             border: 1px solid var(--primary-dark);
             border-bottom: 4px solid var(--primary-dark);
-            padding: 10px 12px;
+            padding: 10px 10px;
             border-radius: 11px;
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             box-shadow: var(--btn-shadow-3d);
+            white-space: nowrap;
         }
 
         .action-btn:hover { background-color: var(--primary-hover); }
@@ -718,20 +743,43 @@
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
         }
 
+        .fb-shortcut-btn {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-bottom: 4px solid var(--primary);
+            padding: 10px 11px;
+            border-radius: 11px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .fb-shortcut-btn:active {
+            transform: translateY(3px);
+            border-bottom-width: 1px;
+        }
+
         .clear-btn {
             background-color: var(--bg-card);
             color: #dc2626;
             border: 1px solid #fca5a5;
             border-bottom: 4px solid #ef4444;
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-radius: 11px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 5px;
             box-shadow: 0 3px 8px rgba(220, 38, 38, 0.12);
+            white-space: nowrap;
         }
 
         .clear-btn:active {
@@ -1298,7 +1346,7 @@
 
         .site-footer {
             width: calc(100% - 32px);
-            max-width: 408px;
+            max-width: 420px;
             margin-top: 14px;
             padding: 10px 12px;
             background-color: var(--bg-card);
@@ -1529,7 +1577,7 @@
 
             <button class="nav-pill" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-key-pop'); openStudioModal()" id="studioNavBtn" title="Color & Tab Quantity">
                 <span class="anim-icon" style="color: var(--primary);">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 </span>
                 <span id="studioNavText">Theme</span>
             </button>
@@ -1565,28 +1613,35 @@
     <div class="tab-wrapper" id="mainTabWrapper">
         <button class="tab-btn active" id="tabBtnCode" onclick="switchTab('code')">
             <span class="anim-icon" id="iconTabCode">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             </span>
-            <span id="tabTextCode">Hotmail Code</span>
+            <span id="tabTextCode">Mail OTP</span>
         </button>
 
         <button class="tab-btn" id="tabBtn2fa" onclick="switchTab('2fa')">
             <span class="anim-icon" id="iconTab2fa">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
             </span>
             <span id="tabText2fa">2FA Key</span>
         </button>
 
+        <button class="tab-btn" id="tabBtnFb" onclick="switchTab('fb')">
+            <span class="anim-icon" id="iconTabFb">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </span>
+            <span id="tabTextFb">FB Check</span>
+        </button>
+
         <button class="tab-btn" id="tabBtnFake" onclick="switchTab('fake')">
             <span class="anim-icon" id="iconTabFake">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             </span>
             <span id="tabTextFake">Fake Name</span>
         </button>
 
         <button class="tab-btn" id="tabBtnNote" onclick="switchTab('note')">
             <span class="anim-icon" id="iconTabNote">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             </span>
             <span id="tabTextNote">Note</span>
         </button>
@@ -1640,7 +1695,7 @@
             </div>
         </div>
 
-        <!-- 2. 2FA KEY GENERATOR -->
+        <!-- 2. 2FA KEY GENERATOR (INCLUDES DIRECT FB CHECK BUTTON) -->
         <div id="section2fa" class="tab-content">
             <div class="header-title">
                 <div class="header-icon" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-key-pop')">
@@ -1650,7 +1705,7 @@
                 </div>
                 <h2 id="title2fa">2FA Secret Key</h2>
             </div>
-            <p class="sub-desc" id="desc2fa">Enter your Base32 secret key and click Get Code to generate your live 2FA token.</p>
+            <p class="sub-desc" id="desc2fa">Enter your Base32 secret key and click Get Code to generate your live 2FA token, or tap FB Check.</p>
 
             <textarea id="secret" placeholder="Paste your Secret Key here..."></textarea>
 
@@ -1660,6 +1715,10 @@
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
                     </span>
                     <span id="btn2fa">Get Code</span>
+                </button>
+                <button type="button" class="fb-shortcut-btn" id="btn2faFbCheck" onclick="openFbCheckFrom2fa()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    <span id="btn2faFbCheckText">FB Check</span>
                 </button>
                 <button type="button" class="clear-btn" onclick="clear2FA()">
                     <span id="btnClear">Clear</span>
@@ -1684,7 +1743,65 @@
             </div>
         </div>
 
-        <!-- 3. FAKE NAME GENERATOR -->
+        <!-- 3. FACEBOOK UID LIVE CHECKER (live.yamin.bd API) -->
+        <div id="sectionFb" class="tab-content">
+            <div class="header-title">
+                <div class="header-icon" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-user-pop')">
+                    <span class="anim-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </span>
+                </div>
+                <h2 id="titleFbCheck">FB UID Live Check</h2>
+            </div>
+            <p class="sub-desc" id="descFbCheck">Paste Facebook UID(s), <b>c_user=...</b>, or <b>UID|password</b> lines (up to 50 per batch via <b>live.yamin.bd</b>) and tap <b>FB Check</b>.</p>
+
+            <div class="smart-status-bar">
+                <label class="panel-mini-label" for="fbUidInput" id="labelFbInput" style="margin-bottom: 0;">Facebook UIDs (One Per Line)</label>
+                <span class="account-counter-pill" id="fbUidCounterPill">
+                    <span id="fbUidCountText">0 UIDs</span>
+                </span>
+            </div>
+
+            <textarea id="fbUidInput" class="smart-acct-textarea" oninput="updateFbUidCount()" placeholder="100012345678901&#10;100098765432109|Pass#123&#10;c_user=100011223344556;"></textarea>
+
+            <div class="bulk-utility-row">
+                <button type="button" class="bulk-file-btn" onclick="triggerBulkFileUpload('fbUidInput', () => updateFbUidCount())">
+                    <span class="lblUploadFile">File</span>
+                </button>
+                <input type="text" id="fbFilterInput" class="bulk-filter-input" placeholder="Filter UID / LIVE / DEAD..." oninput="renderFbCheckResults(latestFbResults)">
+                <button type="button" class="bulk-dedupe-btn" onclick="dedupeFbUids()">
+                    <span class="lblDedupe">Dedupe</span>
+                </button>
+            </div>
+
+            <div class="fb-stats-bar">
+                <div class="fb-stat-pill fb-stat-total" id="fbStatTotal">Total: 0</div>
+                <div class="fb-stat-pill fb-stat-live" id="fbStatLive">Live: 0</div>
+                <div class="fb-stat-pill fb-stat-dead" id="fbStatDead">Dead: 0</div>
+            </div>
+
+            <div class="btn-row">
+                <button type="button" class="action-btn" id="btnRunFbCheck" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-user-pop'); runFacebookUidCheck()">
+                    <span class="anim-icon">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </span>
+                    <span id="btnFbCheckText">FB Check</span>
+                </button>
+                <button type="button" class="fb-shortcut-btn" id="btnCopyLiveFb" onclick="copyAllLiveFbUids(this)">
+                    <span id="btnCopyLiveFbText">Copy Live</span>
+                </button>
+                <button type="button" class="clear-btn" onclick="clearFbChecker()">
+                    <span id="btnClearFbText">Clear</span>
+                </button>
+            </div>
+
+            <label class="panel-mini-label" id="labelFbResults">Live / Dead Results (Tap Live UID to Copy)</label>
+            <div id="fbCheckResultList" class="hotmail-code-results">
+                <div class="smart-empty-placeholder" id="fbEmptyHint">Paste UID(s) above and click FB Check to verify live profile status via live.yamin.bd.</div>
+            </div>
+        </div>
+
+        <!-- 4. FAKE NAME GENERATOR -->
         <div id="sectionFake" class="tab-content">
             <div class="header-title">
                 <div class="header-icon" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-user-pop')">
@@ -1816,7 +1933,7 @@
             </div>
         </div>
 
-        <!-- 4. NOTEPAD (CONTAINS NOTE + FORMAT & POST + FORMAT + TOKEN EXTRACTOR + PIPE SPLIT) -->
+        <!-- 5. NOTEPAD (CONTAINS NOTE + FORMAT & POST + FORMAT + TOKEN EXTRACTOR + PIPE SPLIT) -->
         <div id="sectionNote" class="tab-content">
             <div class="header-title">
                 <div class="header-icon" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-note-pop')">
@@ -2075,7 +2192,7 @@
 
     <div class="site-footer">
         <p class="footer-text" id="footerText">
-            <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> workspace tools for Hotmail code, 2FA, identity & notes.
+            <a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, identity & notes.
         </p>
     </div>
 
@@ -2105,8 +2222,9 @@
             <div class="studio-section">
                 <span class="studio-section-title" id="studioTabQtyTitle">Top Tab Quantity (Toggle Visible Tabs)</span>
                 <div class="tab-toggle-chips">
-                    <button type="button" class="chip-toggle-btn" id="chipCode" onclick="toggleTabVisibility('code', this)">Hotmail Code</button>
+                    <button type="button" class="chip-toggle-btn" id="chipCode" onclick="toggleTabVisibility('code', this)">Mail OTP</button>
                     <button type="button" class="chip-toggle-btn" id="chip2fa" onclick="toggleTabVisibility('2fa', this)">2FA Key</button>
+                    <button type="button" class="chip-toggle-btn" id="chipFb" onclick="toggleTabVisibility('fb', this)">FB Check</button>
                     <button type="button" class="chip-toggle-btn" id="chipFake" onclick="toggleTabVisibility('fake', this)">Fake Name</button>
                     <button type="button" class="chip-toggle-btn" id="chipNote" onclick="toggleTabVisibility('note', this)">Note</button>
                 </div>
@@ -2173,7 +2291,6 @@
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
 
-            // Soft low-pass filter so the sound feels warm & velvety, never harsh
             const filter = ctx.createBiquadFilter();
             filter.type = 'lowpass';
             filter.frequency.setValueAtTime(1400, now);
@@ -2181,7 +2298,6 @@
             osc.type = 'sine';
 
             if (type === 'tab') {
-                // Smooth warm marimba/bubble pop for tab switches
                 osc.frequency.setValueAtTime(420, now);
                 osc.frequency.exponentialRampToValueAtTime(640, now + 0.055);
                 gain.gain.setValueAtTime(0.0001, now);
@@ -2193,7 +2309,6 @@
                 osc.start(now);
                 osc.stop(now + 0.08);
             } else if (type === 'copy') {
-                // Gentle pleasant chime for copy/success actions
                 osc.frequency.setValueAtTime(560, now);
                 osc.frequency.exponentialRampToValueAtTime(840, now + 0.065);
                 gain.gain.setValueAtTime(0.0001, now);
@@ -2205,7 +2320,6 @@
                 osc.start(now);
                 osc.stop(now + 0.09);
             } else {
-                // Ultra-soft droplet tap for buttons & cards
                 osc.frequency.setValueAtTime(480, now);
                 osc.frequency.exponentialRampToValueAtTime(310, now + 0.045);
                 gain.gain.setValueAtTime(0.0001, now);
@@ -2244,12 +2358,10 @@
         try { localStorage.setItem('fms_tap_sound', tapSoundEnabled ? '1' : '0'); } catch (_) {}
     }
 
-    // Global delegated listener so every tap on buttons, tabs, cards, cells, and options plays a soft sound
     document.addEventListener('pointerdown', (e) => {
         const target = e.target;
         if (!target) return;
 
-        // Skip sound toggle button itself (it handles its own feedback)
         if (target.closest('#soundToggleBtn')) return;
 
         if (target.closest('.tab-btn, .note-mode-btn')) {
@@ -2257,7 +2369,7 @@
             return;
         }
 
-        if (target.closest('.copy-btn, .copy-icon-btn, .copy-sm-btn, .hm-otp-box, .smart-line-card, .pipe-col-table td, .fmt-btn-copy, .smart-btn-copy-all, .token-btn-sheet')) {
+        if (target.closest('.copy-btn, .copy-icon-btn, .copy-sm-btn, .hm-otp-box, .smart-line-card, .pipe-col-table td, .fmt-btn-copy, .smart-btn-copy-all, .token-btn-sheet, #btnCopyLiveFb')) {
             playSoftTapSound('copy');
             return;
         }
@@ -2271,17 +2383,17 @@
     let latestExtractedTokens = [];
     let latestPipeRows = [];
     let latestPipeMaxCols = 0;
+    let latestFbResults = [];
 
     let activeFileTargetId = null;
     let activeFileCallback = null;
 
-    let visibleTabsState = { code: true, '2fa': true, fake: true, note: true };
+    let visibleTabsState = { code: true, '2fa': true, fb: true, fake: true, note: true };
 
-    /* Trigger Tap Motion on Any Animated Icon */
     function triggerIconMotion(iconEl, animClass) {
         if (!iconEl) return;
         iconEl.classList.remove('anim-mail-pop', 'anim-key-pop', 'anim-user-pop', 'anim-note-pop');
-        void iconEl.offsetWidth; // force reflow so repeated taps re-trigger smoothly
+        void iconEl.offsetWidth;
         iconEl.classList.add(animClass);
         clearTimeout(iconEl._animTimer);
         iconEl._animTimer = setTimeout(() => {
@@ -2320,7 +2432,7 @@
     }
 
     function syncTabBarLayout() {
-        const keys = ['code', '2fa', 'fake', 'note'];
+        const keys = ['code', '2fa', 'fb', 'fake', 'note'];
         let visibleTotal = 0;
         let firstVisible = null;
 
@@ -2407,7 +2519,7 @@
     }
 
     function switchTab(tab) {
-        ['code', '2fa', 'fake', 'note'].forEach(t => {
+        ['code', '2fa', 'fb', 'fake', 'note'].forEach(t => {
             const cap = t.charAt(0).toUpperCase() + t.slice(1);
             const btn = document.getElementById(`tabBtn${cap}`);
             const sec = document.getElementById(`section${cap}`);
@@ -2424,12 +2536,284 @@
         const animMap = {
             code: { iconId: 'iconTabCode', cls: 'anim-mail-pop' },
             '2fa': { iconId: 'iconTab2fa', cls: 'anim-key-pop' },
+            fb: { iconId: 'iconTabFb', cls: 'anim-user-pop' },
             fake: { iconId: 'iconTabFake', cls: 'anim-user-pop' },
             note: { iconId: 'iconTabNote', cls: 'anim-note-pop' }
         };
         if (animMap[tab]) {
             triggerIconMotion(document.getElementById(animMap[tab].iconId), animMap[tab].cls);
         }
+    }
+
+    /* =========================================================================
+       FACEBOOK UID LIVE CHECKER (live.yamin.bd API)
+       ========================================================================= */
+    const FB_LIVE_API_BASE = 'https://live.yamin.bd';
+
+    function openFbCheckFrom2fa() {
+        const secretEl = document.getElementById('secret');
+        const fbInputEl = document.getElementById('fbUidInput');
+        const val = secretEl ? secretEl.value.trim() : '';
+
+        if (val && fbInputEl && !fbInputEl.value.trim()) {
+            const lines = val.split(/\r?\n/).filter(l => /\d{4,}|c_user=/i.test(l));
+            if (lines.length > 0) {
+                fbInputEl.value = lines.join('\n');
+                updateFbUidCount();
+            }
+        }
+
+        switchTab('fb');
+        if (fbInputEl && fbInputEl.value.trim()) {
+            runFacebookUidCheck();
+        }
+    }
+
+    function updateFbUidCount() {
+        const input = document.getElementById('fbUidInput');
+        const countEl = document.getElementById('fbUidCountText');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!input || !countEl) return;
+        const lines = input.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        countEl.innerText = lang === 'bn' ? `${lines.length}টি UID` : `${lines.length} ${lines.length === 1 ? 'UID' : 'UIDs'}`;
+    }
+
+    function dedupeFbUids() {
+        const input = document.getElementById('fbUidInput');
+        if (!input || !input.value.trim()) return;
+        const seen = new Set();
+        const unique = [];
+        input.value.split(/\r?\n/).forEach(l => {
+            const t = l.trim();
+            if (t && !seen.has(t)) {
+                seen.add(t);
+                unique.push(t);
+            }
+        });
+        input.value = unique.join('\n');
+        updateFbUidCount();
+    }
+
+    function updateFbStats(results) {
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const total = results.length;
+        const live = results.filter(r => r.isLive === true).length;
+        const dead = results.filter(r => r.isLive === false).length;
+
+        const tEl = document.getElementById('fbStatTotal');
+        const lEl = document.getElementById('fbStatLive');
+        const dEl = document.getElementById('fbStatDead');
+
+        if (tEl) tEl.innerText = lang === 'bn' ? `মোট: ${total}` : `Total: ${total}`;
+        if (lEl) lEl.innerText = lang === 'bn' ? `লাইভ: ${live}` : `Live: ${live}`;
+        if (dEl) dEl.innerText = lang === 'bn' ? `ডেড: ${dead}` : `Dead: ${dead}`;
+    }
+
+    function extractUidForDisplay(rawLine, apiObj) {
+        if (apiObj && (apiObj.uid || apiObj.id || apiObj.user_id)) {
+            return String(apiObj.uid || apiObj.id || apiObj.user_id).trim();
+        }
+        const cMatch = String(rawLine || '').match(/c_user=(\d+)/i);
+        if (cMatch) return cMatch[1];
+        const firstPart = String(rawLine || '').split('|')[0].trim();
+        const numMatch = firstPart.match(/(\d{4,})/);
+        return numMatch ? numMatch[1] : firstPart;
+    }
+
+    function interpretFbApiItem(rawLine, data) {
+        const uid = extractUidForDisplay(rawLine, data);
+        const statusStr = String((data && (data.status || data.state || data.result || data.message)) || '').toLowerCase();
+
+        let isLive = null;
+        if (typeof data?.live === 'boolean') {
+            isLive = data.live;
+        } else if (typeof data?.is_live === 'boolean') {
+            isLive = data.is_live;
+        } else if (statusStr.includes('live') || statusStr === 'active' || statusStr === 'valid' || data?.status === true) {
+            isLive = true;
+        } else if (statusStr.includes('dead') || statusStr.includes('checkpoint') || statusStr.includes('disabled') || statusStr.includes('locked') || statusStr.includes('invalid') || data?.status === false) {
+            isLive = false;
+        }
+
+        const detailText = (data && (data.reason || data.message || data.name || data.note))
+            ? String(data.reason || data.message || data.name || data.note)
+            : (isLive === true ? 'Profile photo served (LIVE)' : (isLive === false ? 'Profile photo unavailable (DEAD)' : JSON.stringify(data || {}).slice(0, 100)));
+
+        return {
+            raw: rawLine,
+            uid: uid || rawLine,
+            isLive,
+            detail: detailText
+        };
+    }
+
+    function renderFbCheckResults(items) {
+        latestFbResults = Array.isArray(items) ? items : [];
+        updateFbStats(latestFbResults);
+
+        const listEl = document.getElementById('fbCheckResultList');
+        const filterEl = document.getElementById('fbFilterInput');
+        const query = (filterEl ? filterEl.value : '').trim().toLowerCase();
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!listEl) return;
+
+        listEl.innerHTML = '';
+
+        const filtered = query
+            ? latestFbResults.filter(it => {
+                const stateLabel = it.isLive === true ? 'live' : (it.isLive === false ? 'dead' : 'unknown');
+                return String(it.uid).toLowerCase().includes(query) ||
+                    String(it.raw).toLowerCase().includes(query) ||
+                    String(it.detail).toLowerCase().includes(query) ||
+                    stateLabel.includes(query);
+            })
+            : latestFbResults;
+
+        if (!filtered.length) {
+            listEl.innerHTML = `<div class="smart-empty-placeholder">${lang === 'bn' ? 'উপরে UID পেস্ট করে FB Check বাটনে ক্লিক করুন।' : 'Paste UID(s) above and click FB Check to verify live profile status via live.yamin.bd.'}</div>`;
+            return;
+        }
+
+        filtered.forEach((item, idx) => {
+            const card = document.createElement('div');
+            const isOk = item.isLive === true;
+            const isDead = item.isLive === false;
+            card.className = `hm-res-card ${isOk ? 'success-card' : (isDead ? 'error-card' : 'loading-card')}`;
+
+            const badgeText = isOk ? 'LIVE' : (isDead ? 'DEAD' : 'UNKNOWN');
+            const badgeClass = isOk ? 'hm-pill-ok' : (isDead ? 'hm-pill-err' : 'hm-pill-wait');
+            const copyValue = item.raw || item.uid;
+
+            card.innerHTML = `
+                <div class="hm-res-top">
+                    <span class="hm-email-label">#${idx + 1} ${escapeHtmlSafe(item.uid)}</span>
+                    <span class="hm-status-pill ${badgeClass}">${escapeHtmlSafe(badgeText)}</span>
+                </div>
+                <div class="hm-otp-box" onclick="copyFbSingleItem('${escapeHtmlSafe(copyValue).replace(/'/g, "\\'")}', this)">
+                    <span class="hm-otp-code" style="font-size: 0.95rem; letter-spacing: 0.5px;">${escapeHtmlSafe(copyValue)}</span>
+                    <span class="smart-line-badge">${lang === 'bn' ? 'কপি' : 'Copy'}</span>
+                </div>
+                <div class="hm-msg-preview">${escapeHtmlSafe(item.detail)}</div>
+            `;
+            listEl.appendChild(card);
+        });
+    }
+
+    async function runFacebookUidCheck() {
+        const input = document.getElementById('fbUidInput');
+        const listEl = document.getElementById('fbCheckResultList');
+        const btn = document.getElementById('btnRunFbCheck');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!input || !listEl) return;
+
+        const lines = input.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (!lines.length) {
+            showThemeAlert(
+                lang === 'bn' ? 'আগে অন্তত একটি Facebook UID পেস্ট করুন!' : 'Please paste at least one Facebook UID first!',
+                lang === 'bn' ? 'UID প্রয়োজন' : 'UID Required'
+            );
+            return;
+        }
+
+        if (btn) btn.disabled = true;
+        listEl.innerHTML = `<div class="hm-res-card loading-card"><div class="hm-res-top"><span class="hm-email-label">${lang === 'bn' ? 'লাইভ চেক চলছে...' : 'Checking UIDs via live.yamin.bd...'}</span><span class="hm-status-pill hm-pill-wait">LOADING</span></div></div>`;
+
+        const collected = [];
+
+        try {
+            if (lines.length === 1) {
+                const singleLine = lines[0];
+                const resp = await fetch(`${FB_LIVE_API_BASE}/api/check?uid=${encodeURIComponent(singleLine)}`);
+                const data = await resp.json();
+                collected.push(interpretFbApiItem(singleLine, data));
+            } else {
+                const batchSize = 50;
+                for (let i = 0; i < lines.length; i += batchSize) {
+                    const chunk = lines.slice(i, i + batchSize);
+                    const resp = await fetch(`${FB_LIVE_API_BASE}/api/check-batch`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ uids: chunk })
+                    });
+                    const data = await resp.json();
+
+                    const arr = Array.isArray(data)
+                        ? data
+                        : (Array.isArray(data?.results) ? data.results : (Array.isArray(data?.data) ? data.data : null));
+
+                    if (arr && arr.length === chunk.length) {
+                        for (let j = 0; j < chunk.length; j++) {
+                            collected.push(interpretFbApiItem(chunk[j], arr[j]));
+                        }
+                    } else if (arr && arr.length > 0) {
+                        for (let j = 0; j < chunk.length; j++) {
+                            const matched = arr.find(x => String(x?.uid || x?.id || '').includes(extractUidForDisplay(chunk[j], null)));
+                            collected.push(interpretFbApiItem(chunk[j], matched || { raw: chunk[j] }));
+                        }
+                    } else if (data && typeof data === 'object' && !Array.isArray(data)) {
+                        for (let j = 0; j < chunk.length; j++) {
+                            const uKey = extractUidForDisplay(chunk[j], null);
+                            const mapVal = data[uKey] || data[chunk[j]] || data;
+                            collected.push(interpretFbApiItem(chunk[j], typeof mapVal === 'object' ? mapVal : { status: mapVal }));
+                        }
+                    } else {
+                        for (let j = 0; j < chunk.length; j++) {
+                            collected.push({ raw: chunk[j], uid: extractUidForDisplay(chunk[j], null), isLive: null, detail: 'Unexpected batch response' });
+                        }
+                    }
+                }
+            }
+
+            renderFbCheckResults(collected);
+        } catch (err) {
+            listEl.innerHTML = `<div class="hm-res-card error-card"><div class="hm-res-top"><span class="hm-email-label">API ERROR</span><span class="hm-status-pill hm-pill-err">NETWORK / CORS</span></div><div class="hm-msg-preview">${lang === 'bn' ? 'live.yamin.bd সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে।' : 'Failed to reach live.yamin.bd endpoint (network or CORS restriction).'}</div></div>`;
+        }
+
+        if (btn) btn.disabled = false;
+    }
+
+    async function copyFbSingleItem(val, boxEl) {
+        await safeCopyToClipboard(val);
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const badge = boxEl ? boxEl.querySelector('.smart-line-badge') : null;
+        if (badge) {
+            badge.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+            badge.style.backgroundColor = '#10b981';
+            badge.style.color = '#ffffff';
+            setTimeout(() => {
+                badge.innerText = lang === 'bn' ? 'কপি' : 'Copy';
+                badge.style.backgroundColor = '';
+                badge.style.color = '';
+            }, 1400);
+        }
+    }
+
+    async function copyAllLiveFbUids(btnEl) {
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const liveItems = latestFbResults.filter(r => r.isLive === true).map(r => r.raw || r.uid);
+        if (!liveItems.length) {
+            showThemeAlert(
+                lang === 'bn' ? 'কপি করার মতো কোনো LIVE UID পাওয়া যায়নি!' : 'No LIVE UIDs available to copy!',
+                lang === 'bn' ? 'কোনো লাইভ UID নেই' : 'No Live UIDs'
+            );
+            return;
+        }
+        await safeCopyToClipboard(liveItems.join('\n'));
+        const span = btnEl ? btnEl.querySelector('span') : null;
+        const orig = span ? span.innerText : 'Copy Live';
+        if (span) span.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+        setTimeout(() => { if (span) span.innerText = orig; }, 1500);
+    }
+
+    function clearFbChecker() {
+        const input = document.getElementById('fbUidInput');
+        const filter = document.getElementById('fbFilterInput');
+        if (input) input.value = '';
+        if (filter) filter.value = '';
+        latestFbResults = [];
+        updateFbUidCount();
+        renderFbCheckResults([]);
+        if (input) input.focus();
     }
 
     /* =========================================================================
@@ -3780,10 +4164,19 @@
         const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
         if (lang === 'bn') {
-            setTxt('tabTextCode', 'হটমেইল কোড');
+            setTxt('tabTextCode', 'মেইল ওটিপি');
             setTxt('tabText2fa', '২এফএ কি');
+            setTxt('tabTextFb', 'এফবি চেক');
             setTxt('tabTextFake', 'ফেক নেম');
             setTxt('tabTextNote', 'নোট');
+            setTxt('titleFbCheck', 'এফবি ইউআইডি লাইভ চেক');
+            setHtml('descFbCheck', 'এক বা একাধিক Facebook UID, <b>c_user=...</b> বা <b>UID|password</b> পেস্ট করে (ব্যাচে সর্বোচ্চ ৫০টি via <b>live.yamin.bd</b>) <b>FB Check</b> চাপুন।');
+            setTxt('labelFbInput', 'Facebook UIDs (প্রতি লাইনে একটি)');
+            setTxt('btnFbCheckText', 'এফবি চেক');
+            setTxt('btn2faFbCheckText', 'এফবি চেক');
+            setTxt('btnCopyLiveFbText', 'লাইভ কপি');
+            setTxt('btnClearFbText', 'ক্লিয়ার');
+            setTxt('labelFbResults', 'লাইভ / ডেড ফলাফল (কপি করতে UID-এ ট্যাপ করুন)');
             setTxt('titleHotmailCode', 'হটমেইল / আউটলুক কোড');
             setHtml('descHotmailCode', 'এক বা একাধিক লাইনে <b>email|password|token|client_id</b> পেস্ট করে <b>Get Code</b> বাটনে ক্লিক করলে সরাসরি ওটিপি কোড চলে আসবে।');
             setTxt('labelHotmailInput', 'ক্রেডেনশিয়ালস (প্রতি লাইনে একটি)');
@@ -3800,7 +4193,7 @@
             setTxt('btnDensityCompact', 'কম্প্যাক্ট');
             setTxt('studioDoneBtn', 'ঠিক আছে');
             setTxt('title2fa', '২এফএ সিক্রেট কি');
-            setTxt('desc2fa', 'সিক্রেট কি দিয়ে গেট কোড বাটনে ক্লিক করলে লাইভ 2FA কোড দেখতে পাবেন।');
+            setTxt('desc2fa', 'সিক্রেট কি দিয়ে গেট কোড বাটনে ক্লিক করলে লাইভ 2FA কোড পাবেন, অথবা এফবি চেক চাপুন।');
             setTxt('btn2fa', 'গেট কোড');
             setTxt('btnClear', 'ক্লিয়ার');
             setTxt('activeTokenText', 'অ্যাক্টিভ টোকেন');
@@ -3864,10 +4257,19 @@
             document.getElementById('noteArea').placeholder = 'এখানে আপনার নোট পেস্ট বা টাইপ করুন...';
             setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> ওয়ার্কস্পেস টুলস।');
         } else {
-            setTxt('tabTextCode', 'Hotmail Code');
+            setTxt('tabTextCode', 'Mail OTP');
             setTxt('tabText2fa', '2FA Key');
+            setTxt('tabTextFb', 'FB Check');
             setTxt('tabTextFake', 'Fake Name');
             setTxt('tabTextNote', 'Note');
+            setTxt('titleFbCheck', 'FB UID Live Check');
+            setHtml('descFbCheck', 'Paste Facebook UID(s), <b>c_user=...</b>, or <b>UID|password</b> lines (up to 50 per batch via <b>live.yamin.bd</b>) and tap <b>FB Check</b>.');
+            setTxt('labelFbInput', 'Facebook UIDs (One Per Line)');
+            setTxt('btnFbCheckText', 'FB Check');
+            setTxt('btn2faFbCheckText', 'FB Check');
+            setTxt('btnCopyLiveFbText', 'Copy Live');
+            setTxt('btnClearFbText', 'Clear');
+            setTxt('labelFbResults', 'Live / Dead Results (Tap Live UID to Copy)');
             setTxt('titleHotmailCode', 'Hotmail / Outlook Code');
             setHtml('descHotmailCode', 'Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to fetch live OTP codes.');
             setTxt('labelHotmailInput', 'Credentials (One Per Line)');
@@ -3884,7 +4286,7 @@
             setTxt('btnDensityCompact', 'Compact');
             setTxt('studioDoneBtn', 'Done');
             setTxt('title2fa', '2FA Secret Key');
-            setTxt('desc2fa', 'Enter your Base32 secret key and click Get Code to generate your live 2FA token.');
+            setTxt('desc2fa', 'Enter your Base32 secret key and click Get Code to generate your live 2FA token, or tap FB Check.');
             setTxt('btn2fa', 'Get Code');
             setTxt('btnClear', 'Clear');
             setTxt('activeTokenText', 'Active Token');
@@ -3946,8 +4348,10 @@
             setTxt('themeAlertOkBtnText', 'OK');
             document.getElementById('secret').placeholder = 'Paste your Secret Key here...';
             document.getElementById('noteArea').placeholder = 'Paste or type your notes here...';
-            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> workspace tools for Hotmail code, 2FA, identity & notes.');
+            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, identity & notes.');
         }
+        updateFbUidCount();
+        updateFbStats(latestFbResults);
         updateHotmailLineCount();
         updateNoteStats();
         updateSmartAccountCounter(latestFormattedLines.length);
