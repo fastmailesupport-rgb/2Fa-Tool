@@ -730,7 +730,7 @@
             box-shadow: 0 3px 0 #047857, 0 0 18px rgba(16, 185, 129, 0.52);
         }
 
-        /* 3D Bold Top Email Strip & Code Banner */
+        /* 3D Bold Top Email Strip & Digit-Box Latest Code Card */
         .official-copy-strip {
             display: none;
             align-items: center;
@@ -761,53 +761,165 @@
             min-width: 0;
         }
 
-        .official-code-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 12px 14px;
-            margin: 10px 0 12px 0;
-            border-radius: var(--radius-md);
-            background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
-            border: 1px solid var(--border-strong);
-            border-left: 4px solid var(--success);
-            box-shadow: 0 3px 0 var(--border-strong), 0 0 14px var(--accent-soft), var(--3d-rim);
-            flex-wrap: wrap;
+        .latest-code-showcase {
+            padding: 14px;
+            background: var(--bg-surface);
         }
 
-        .official-code-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .official-code-caption {
-            font-size: 0.68rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--success);
-        }
-
-        .official-code-digits {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 1.35rem;
-            font-weight: 800;
-            letter-spacing: 0.14em;
-            color: var(--text-primary);
+        .latest-code-box-card {
+            background: #e9f8f1;
+            border: 1.5px solid #9bd8bd;
+            border-radius: 16px;
+            padding: 16px 14px 18px 14px;
             cursor: pointer;
-            transition: transform 0.15s ease, color 0.15s ease;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.08);
         }
 
-        .official-code-digits:active {
-            transform: scale(0.96);
+        body.dark-mode .latest-code-box-card {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.35);
         }
 
-        .official-code-actions {
+        .latest-code-box-card:hover {
+            border-color: #059669;
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.14);
+        }
+
+        .latest-code-box-card:active {
+            transform: scale(0.99);
+        }
+
+        .latest-code-header-row {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding-left: 2px;
+        }
+
+        .latest-code-shield {
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            border: 1.5px solid #059669;
+            color: #059669;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .latest-code-title {
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #475569;
+        }
+
+        body.dark-mode .latest-code-title {
+            color: var(--text-secondary);
+        }
+
+        .otp-digit-tiles {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .otp-digit-tile {
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: 66px;
+            height: 70px;
+            border-radius: 14px;
+            background: #daf3e8;
+            border: 1.5px solid #8fd2b5;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #047857;
+            line-height: 1;
+            user-select: all;
+            transition: transform 0.14s ease, background 0.14s ease;
+        }
+
+        body.dark-mode .otp-digit-tile {
+            background: rgba(16, 185, 129, 0.16);
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #34d399;
+        }
+
+        @media (max-width: 440px) {
+            .otp-digit-tiles {
+                gap: 5px;
+            }
+            .otp-digit-tile {
+                height: 58px;
+                border-radius: 11px;
+                font-size: 1.55rem;
+            }
+        }
+
+        .latest-code-action-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .code-action-pill-btn {
+            height: 44px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 0.92rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+            transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+        }
+
+        body.dark-mode .code-action-pill-btn {
+            background: var(--bg-subtle);
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+
+        .code-action-pill-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .code-action-pill-btn:active {
+            transform: translateY(1px);
+        }
+
+        .code-action-pill-btn.copied {
+            background: #059669;
+            border-color: #059669;
+            color: #ffffff;
+        }
+
+        .code-action-pill-btn.delete-pill {
+            color: #dc2626;
+        }
+
+        body.dark-mode .code-action-pill-btn.delete-pill {
+            color: #f87171;
         }
 
         /* 3D List / Table Cards with Subtle All-Around Glow */
@@ -1437,6 +1549,10 @@
         <symbol id="ico-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="3 6 5 6 21 6"/>
             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </symbol>
+        <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
         </symbol>
         <symbol id="ico-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -2213,6 +2329,14 @@
         return `<svg class="ui-ico"><use href="#ico-copy"></use></svg>`;
     }
 
+    function renderRefreshIconHtml() {
+        return `<svg class="ui-ico"><use href="#ico-refresh"></use></svg>`;
+    }
+
+    function renderTrashIconHtml() {
+        return `<svg class="ui-ico"><use href="#ico-trash"></use></svg>`;
+    }
+
     function triggerIconTapPop(el) {
         if (!el) return;
         const ico = el.querySelector('.ui-ico');
@@ -2324,7 +2448,7 @@
         if (btn) triggerIconTapPop(btn);
         if (target.closest('.tab-btn, .note-mode-btn')) {
             playSoftTapSound('tab');
-        } else if (target.closest('.btn-copy-inline, .official-code-digits, #btnCopyLiveFb, #btnCopyActiveIg, #btnCopyLiveDetectedUser, .data-grid-table td')) {
+        } else if (target.closest('.btn-copy-inline, .latest-code-box-card, .code-action-pill-btn:not(.delete-pill), #btnCopyLiveFb, #btnCopyActiveIg, #btnCopyLiveDetectedUser, .data-grid-table td')) {
             playSoftTapSound('copy');
         } else if (target.closest('button, select')) {
             playSoftTapSound('tap');
@@ -3251,6 +3375,42 @@
         `;
     }
 
+    function buildLatestCodeShowcaseHtml(codeVal, lang) {
+        const cleanCode = String(codeVal || '').trim();
+        const chars = cleanCode ? cleanCode.split('') : ['-', '-', '-', '-', '-', '-'];
+        const safeCode = escapeJsSingleQuote(cleanCode);
+
+        const tilesHtml = chars.map(ch =>
+            `<span class="otp-digit-tile">${escapeHtmlSafe(ch)}</span>`
+        ).join('');
+
+        return `
+            <div class="latest-code-showcase">
+                <div class="latest-code-box-card" onclick="copyHotmailText('${safeCode}', this)" title="${lang === 'bn' ? 'কপি করতে ক্লিক করুন' : 'Click to copy code'}">
+                    <div class="latest-code-header-row">
+                        <span class="latest-code-shield">✓</span>
+                        <span class="latest-code-title">LATEST CODE</span>
+                    </div>
+                    <div class="otp-digit-tiles">
+                        ${tilesHtml}
+                    </div>
+                </div>
+                <div class="latest-code-action-row">
+                    <button type="button" class="code-action-pill-btn" onclick="copyHotmailText('${safeCode}', this)">
+                        ${renderCopyIconHtml()}
+                        <span>${lang === 'bn' ? 'কপি' : 'Copy'}</span>
+                    </button>
+                    <button type="button" class="code-action-pill-btn" onclick="fetchHotmailOtpCodes()" aria-label="${lang === 'bn' ? 'রিফ্রেশ' : 'Refresh'}">
+                        ${renderRefreshIconHtml()}
+                    </button>
+                    <button type="button" class="code-action-pill-btn delete-pill" onclick="clearHotmailCodeChecker(this)" aria-label="${lang === 'bn' ? 'ডিলিট' : 'Delete'}">
+                        ${renderTrashIconHtml()}
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
     function renderHotmailSingleCardResult(container, cardIdx, parsed, data, lang) {
         const targetEmail = (data && data.email && String(data.email).includes('@')) ? String(data.email).trim() : parsed.email;
         const storeKey = `hm_${cardIdx}_${Date.now()}`;
@@ -3276,39 +3436,14 @@
                 }
             }
 
-            const safeTopCode = escapeJsSingleQuote(topCode);
-
             block.innerHTML = `
-                <div class="official-code-banner">
-                    <div class="official-code-meta">
-                        <span class="official-code-caption">LATEST CODE</span>
-                        <span class="official-code-digits" onclick="copyHotmailText('${safeTopCode}', this)">${topCode ? escapeHtmlSafe(topCode) : '------'}</span>
-                    </div>
-                    <div class="official-code-actions">
-                        <button type="button" class="btn-copy-inline" onclick="copyHotmailText('${safeTopCode}', this)">${renderCopyIconHtml()}<span>${lang === 'bn' ? 'কপি' : 'Copy'}</span></button>
-                        <button type="button" class="btn-soft" onclick="fetchHotmailOtpCodes()"><span>${lang === 'bn' ? 'রিফ্রেশ' : 'Refresh'}</span></button>
-                        <button type="button" class="btn-danger-outline" style="padding:5px 9px; font-size:0.72rem;" onclick="clearHotmailCodeChecker(this)"><span>${lang === 'bn' ? 'ডিলিট' : 'Delete'}</span></button>
-                    </div>
-                </div>
+                ${buildLatestCodeShowcaseHtml(topCode, lang)}
                 <div class="feed-summary-bar">INBOX (${data.messages.length})</div>
                 ${data.messages.map((msgItem, mIdx) => buildInboxRowHtml(msgItem, mIdx, storeKey, lang)).join('')}
             `;
         } else if (data && data.status && data.code) {
             const codeVal = String(data.code).trim();
-            const safeCode = escapeJsSingleQuote(codeVal);
-
-            block.innerHTML = `
-                <div class="official-code-banner">
-                    <div class="official-code-meta">
-                        <span class="official-code-caption">LATEST CODE</span>
-                        <span class="official-code-digits" onclick="copyHotmailText('${safeCode}', this)">${escapeHtmlSafe(codeVal)}</span>
-                    </div>
-                    <div class="official-code-actions">
-                        <button type="button" class="btn-copy-inline" onclick="copyHotmailText('${safeCode}', this)">${renderCopyIconHtml()}<span>${lang === 'bn' ? 'কপি' : 'Copy'}</span></button>
-                        <button type="button" class="btn-soft" onclick="fetchHotmailOtpCodes()"><span>${lang === 'bn' ? 'রিফ্রেশ' : 'Refresh'}</span></button>
-                    </div>
-                </div>
-            `;
+            block.innerHTML = buildLatestCodeShowcaseHtml(codeVal, lang);
         } else {
             const errCode = (data && (data.error_code || data.message || data.error)) ? String(data.error_code || data.message || data.error) : 'NO MESSAGES';
             const safeEmail = escapeJsSingleQuote(targetEmail);
@@ -3418,12 +3553,14 @@
         await safeCopyToClipboard(textVal);
         playCopyHitEffect(triggerEl);
         const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (triggerEl && triggerEl.classList.contains('btn-copy-inline')) {
-            const labelEl = triggerEl.querySelector('span') || triggerEl;
-            const orig = labelEl.innerText;
-            labelEl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
-            triggerEl.classList.add('copied');
-            setTimeout(() => { labelEl.innerText = orig; triggerEl.classList.remove('copied'); }, 1400);
+        if (triggerEl && (triggerEl.classList.contains('btn-copy-inline') || triggerEl.classList.contains('code-action-pill-btn'))) {
+            const labelEl = triggerEl.querySelector('span');
+            if (labelEl) {
+                const orig = labelEl.innerText;
+                labelEl.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+                triggerEl.classList.add('copied');
+                setTimeout(() => { labelEl.innerText = orig; triggerEl.classList.remove('copied'); }, 1400);
+            }
         }
     }
 
