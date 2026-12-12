@@ -431,7 +431,7 @@
         }
 
         .hotmail-code-results {
-            max-height: 440px;
+            max-height: 460px;
             overflow-y: auto;
             background-color: var(--bg-input);
             border: 1px solid var(--border-color);
@@ -460,14 +460,14 @@
             justify-content: space-between;
             align-items: center;
             gap: 6px;
-            margin-bottom: 7px;
+            margin-bottom: 6px;
         }
 
         .hm-email-label {
             font-family: ui-monospace, monospace;
-            font-size: 0.73rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            color: var(--text-main);
+            color: var(--text-muted);
             word-break: break-all;
         }
 
@@ -484,7 +484,7 @@
         .hm-pill-err { background: #fee2e2; color: #991b1b; }
         .hm-pill-wait { background: var(--primary-light); color: var(--primary); }
 
-        /* Dedicated Username Copy Bar */
+        /* Dedicated Original Email Copy Bar */
         .hm-username-bar {
             display: flex;
             justify-content: space-between;
@@ -492,9 +492,10 @@
             gap: 8px;
             background-color: var(--bg-subcard);
             border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary);
             border-radius: 9px;
-            padding: 7px 10px;
-            margin-bottom: 8px;
+            padding: 8px 10px;
+            margin: 6px 0 8px 0;
         }
 
         .hm-username-val {
@@ -506,6 +507,7 @@
             flex: 1;
         }
 
+        /* Prominent OTP Box */
         .hm-otp-box {
             display: flex;
             justify-content: space-between;
@@ -514,8 +516,8 @@
             border: 1px dashed var(--primary);
             border-bottom: 2px solid var(--primary);
             border-radius: 9px;
-            padding: 7px 10px;
-            margin-top: 5px;
+            padding: 8px 11px;
+            margin: 6px 0 8px 0;
             cursor: pointer;
         }
 
@@ -532,10 +534,10 @@
         }
 
         .hm-msg-preview {
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
             margin-top: 5px;
-            line-height: 1.35;
+            line-height: 1.4;
             word-break: break-word;
         }
 
@@ -575,13 +577,13 @@
             color: #1e293b;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
-            padding: 10px 11px;
+            padding: 10px 12px;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 0.75rem;
-            line-height: 1.58;
+            line-height: 1.55;
             white-space: pre-line;
             word-break: break-word;
-            max-height: 210px;
+            max-height: 205px;
             overflow-y: auto;
             margin-top: 6px;
         }
@@ -1109,7 +1111,7 @@
             background-color: var(--primary);
             border: 1px solid var(--primary-dark);
             border-bottom: 3px solid var(--primary-dark);
-            padding: 4px 9px;
+            padding: 5px 9px;
             border-radius: 7px;
             cursor: pointer;
             color: #ffffff;
@@ -1782,7 +1784,7 @@
                 </div>
                 <h2 id="titleHotmailCode">Hotmail / Outlook Code</h2>
             </div>
-            <p class="sub-desc" id="descHotmailCode">Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to copy username, view OTP, and read full messages.</p>
+            <p class="sub-desc" id="descHotmailCode">Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to copy original email, view OTP, and read full messages.</p>
 
             <div class="smart-status-bar">
                 <label class="panel-mini-label" for="hotmailCredInput" id="labelHotmailInput" style="margin-bottom: 0;">Credentials (One Per Line)</label>
@@ -1812,9 +1814,9 @@
                 </button>
             </div>
 
-            <label class="panel-mini-label" id="labelHotmailResults">Username, OTP & Full Messages (Tap to Copy)</label>
+            <label class="panel-mini-label" id="labelHotmailResults">Original Email, OTP & Full Messages (Tap to Copy)</label>
             <div id="hotmailCodeResultList" class="hotmail-code-results">
-                <div class="smart-empty-placeholder" id="hotmailEmptyHint">Paste credentials above and click Get Code to copy username, view OTP codes, and read full messages.</div>
+                <div class="smart-empty-placeholder" id="hotmailEmptyHint">Paste credentials above and click Get Code to copy original email, view OTP codes, and read full messages.</div>
             </div>
         </div>
 
@@ -3439,7 +3441,7 @@
     }
 
     /* =========================================================================
-       HOTMAIL / OUTLOOK USERNAME, OTP & OFFICIAL MESSAGE VIEWER
+       HOTMAIL / OUTLOOK ORIGINAL EMAIL, OTP & OFFICIAL MESSAGE VIEWER
        ========================================================================= */
 
     function updateHotmailLineCount() {
@@ -3483,9 +3485,8 @@
 
     function cleanOfficialMessageText(htmlOrText) {
         if (!htmlOrText) return '';
-        const str = String(htmlOrText);
+        let str = String(htmlOrText);
 
-        let text = '';
         if (str.includes('<')) {
             try {
                 const temp = document.createElement('div');
@@ -3494,33 +3495,32 @@
                     .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
                     .replace(/<br\s*\/?>/gi, '\n')
                     .replace(/<\/(p|div|h1|h2|h3|h4|h5|h6|li|tr)>/gi, '\n')
-                    .replace(/<\/(td|th)>/gi, '  ');
-                text = temp.textContent || temp.innerText || '';
+                    .replace(/<\/(td|th)>/gi, ' ');
+                str = temp.textContent || temp.innerText || '';
             } catch (_) {
-                text = str.replace(/<[^>]+>/g, ' ');
+                str = str.replace(/<[^>]+>/g, ' ');
             }
-        } else {
-            text = str;
         }
 
-        return text
+        return str
             .replace(/\r\n/g, '\n')
             .replace(/\r/g, '\n')
-            .replace(/[ \t]+\|[ \t]*$/gm, '')
-            .replace(/^\s*\|\s*$/gm, '')
+            .replace(/^[ \t]*[\|\-_=~•·]+[ \t]*$/gm, '')
+            .replace(/[ \t]*\|[ \t]*/g, ' ')
             .replace(/[ \t]{2,}/g, ' ')
-            .replace(/\n[ \t]+/g, '\n')
-            .replace(/\n{3,}/g, '\n\n')
+            .replace(/^[ \t]+|[ \t]+$/gm, '')
+            .replace(/\n{2,}/g, '\n\n')
             .trim();
     }
 
     function buildUsernameCopyBarHtml(username, lang) {
-        const safeUserAttr = escapeHtmlSafe(username).replace(/'/g, "\\'");
+        const safeUser = String(username || '').trim();
+        const safeAttr = escapeHtmlSafe(safeUser).replace(/'/g, "\\'");
         return `
             <div class="hm-username-bar">
-                <span class="hm-username-val">${escapeHtmlSafe(username)}</span>
-                <button type="button" class="copy-sm-btn" onclick="copyHotmailUsername('${safeUserAttr}', this)">
-                    ${lang === 'bn' ? 'ইউজারনেম কপি' : 'Copy Username'}
+                <span class="hm-username-val">${escapeHtmlSafe(safeUser)}</span>
+                <button type="button" class="copy-sm-btn" onclick="copyHotmailUsername('${safeAttr}', this)">
+                    ${lang === 'bn' ? 'ইমেইল কপি' : 'Copy Email'}
                 </button>
             </div>
         `;
@@ -3537,12 +3537,13 @@
         const parsedBody = cleanOfficialMessageText(m.message || '');
         const snippetText = cleanOfficialMessageText(m.snippet || '');
         const fullMessageBody = parsedBody || snippetText || (lang === 'bn' ? 'মেসেজের বিস্তারিত কন্টেন্ট নেই।' : 'No message body available.');
-        const otpCode = extractOtpFromMessage(m, `${fullMessageBody} ${snippetText}`);
+        const otpCode = extractOtpFromMessage(m, `${subject} ${fullMessageBody} ${snippetText}`);
 
+        const safeOtpAttr = escapeHtmlSafe(otpCode).replace(/'/g, "\\'");
         const otpBlockHtml = otpCode
-            ? `<div class="hm-otp-box" onclick="copyHotmailText('${escapeHtmlSafe(otpCode).replace(/'/g, "\\'")}', this)">
+            ? `<div class="hm-otp-box" onclick="copyHotmailText('${safeOtpAttr}', this)">
                     <span class="hm-otp-code">${escapeHtmlSafe(otpCode)}</span>
-                    <span class="smart-line-badge">${lang === 'bn' ? 'ওটিপি কপি' : 'Copy OTP'}</span>
+                    <span class="smart-line-badge">${lang === 'bn' ? 'ওটিপি কপি' : 'Copy Code'}</span>
                </div>`
             : '';
 
@@ -3558,7 +3559,7 @@
                 ${otpBlockHtml}
                 <div class="hm-official-msg-box">${escapeHtmlSafe(fullMessageBody)}</div>
                 <div class="hm-mail-actions">
-                    <span style="font-size: 0.63rem; color: var(--text-muted);">${lang === 'bn' ? 'অফিসিয়াল ফুল মেসেজ' : 'Official Full Message'}</span>
+                    <span style="font-size: 0.63rem; color: var(--text-muted);">${lang === 'bn' ? 'অফিসিয়াল ফুল মেসেজ' : 'Full Message'}</span>
                     <button type="button" class="copy-sm-btn" onclick="copyHotmailFullMsg(this)">
                         ${lang === 'bn' ? 'মেসেজ কপি' : 'Copy Message'}
                     </button>
@@ -3609,7 +3610,7 @@
 
             card.innerHTML = `
                 <div class="hm-res-top">
-                    <span class="hm-email-label">#${i + 1} ${escapeHtmlSafe(parsed.email)}</span>
+                    <span class="hm-email-label">#${i + 1}</span>
                     <span class="hm-status-pill hm-pill-wait">${lang === 'bn' ? 'লোড হচ্ছে...' : 'Fetching...'}</span>
                 </div>
                 ${buildUsernameCopyBarHtml(parsed.email, lang)}
@@ -3622,16 +3623,17 @@
                     body: JSON.stringify(parsed)
                 });
                 const data = await response.json();
-                const targetEmail = data && data.email ? String(data.email).trim() : parsed.email;
+                const targetEmail = (data && data.email && String(data.email).includes('@')) ? String(data.email).trim() : parsed.email;
 
                 if (data && data.status && Array.isArray(data.messages) && data.messages.length > 0) {
                     const topCode = data.code ? String(data.code).trim() : '';
+                    const safeTopCode = escapeHtmlSafe(topCode).replace(/'/g, "\\'");
                     card.className = 'hm-res-card success-card';
 
                     const topCodeBanner = topCode
-                        ? `<div class="hm-otp-box" onclick="copyHotmailText('${escapeHtmlSafe(topCode).replace(/'/g, "\\'")}', this)">
+                        ? `<div class="hm-otp-box" onclick="copyHotmailText('${safeTopCode}', this)">
                                 <span class="hm-otp-code">${escapeHtmlSafe(topCode)}</span>
-                                <span class="smart-line-badge">${lang === 'bn' ? 'ওটিপি কপি' : 'Copy OTP'}</span>
+                                <span class="smart-line-badge">${lang === 'bn' ? 'ওটিপি কপি' : 'Copy Code'}</span>
                            </div>`
                         : '';
 
@@ -3641,7 +3643,7 @@
 
                     card.innerHTML = `
                         <div class="hm-res-top">
-                            <span class="hm-email-label">#${i + 1} ${escapeHtmlSafe(targetEmail)}</span>
+                            <span class="hm-email-label">#${i + 1}</span>
                             <span class="hm-status-pill hm-pill-ok">${data.messages.length} ${lang === 'bn' ? 'মেসেজ' : (data.messages.length === 1 ? 'MSG' : 'MSGS')}</span>
                         </div>
                         ${buildUsernameCopyBarHtml(targetEmail, lang)}
@@ -3650,16 +3652,16 @@
                     `;
                 } else if (data && data.status && data.code) {
                     card.className = 'hm-res-card success-card';
-                    const safeCode = escapeHtmlSafe(String(data.code));
+                    const safeCode = escapeHtmlSafe(String(data.code)).replace(/'/g, "\\'");
                     card.innerHTML = `
                         <div class="hm-res-top">
-                            <span class="hm-email-label">#${i + 1} ${escapeHtmlSafe(targetEmail)}</span>
+                            <span class="hm-email-label">#${i + 1}</span>
                             <span class="hm-status-pill hm-pill-ok">CODE FOUND</span>
                         </div>
                         ${buildUsernameCopyBarHtml(targetEmail, lang)}
                         <div class="hm-otp-box" onclick="copyHotmailText('${safeCode}', this)">
-                            <span class="hm-otp-code">${safeCode}</span>
-                            <span class="smart-line-badge">${lang === 'bn' ? 'ওটিপি কপি' : 'Copy OTP'}</span>
+                            <span class="hm-otp-code">${escapeHtmlSafe(String(data.code))}</span>
+                            <span class="smart-line-badge">${lang === 'bn' ? 'ওটিপি কপি' : 'Copy Code'}</span>
                         </div>
                     `;
                 } else {
@@ -3667,7 +3669,7 @@
                     card.className = 'hm-res-card error-card';
                     card.innerHTML = `
                         <div class="hm-res-top">
-                            <span class="hm-email-label">#${i + 1} ${escapeHtmlSafe(targetEmail)}</span>
+                            <span class="hm-email-label">#${i + 1}</span>
                             <span class="hm-status-pill hm-pill-err">${escapeHtmlSafe(errCode)}</span>
                         </div>
                         ${buildUsernameCopyBarHtml(targetEmail, lang)}
@@ -3678,7 +3680,7 @@
                 card.className = 'hm-res-card error-card';
                 card.innerHTML = `
                     <div class="hm-res-top">
-                        <span class="hm-email-label">#${i + 1} ${escapeHtmlSafe(parsed.email)}</span>
+                        <span class="hm-email-label">#${i + 1}</span>
                         <span class="hm-status-pill hm-pill-err">CONNECTION ERROR</span>
                     </div>
                     ${buildUsernameCopyBarHtml(parsed.email, lang)}
@@ -3713,7 +3715,7 @@
             badge.style.backgroundColor = '#10b981';
             badge.style.color = '#ffffff';
             setTimeout(() => {
-                badge.innerText = lang === 'bn' ? 'ওটিপি কপি' : 'Copy OTP';
+                badge.innerText = lang === 'bn' ? 'ওটিপি কপি' : 'Copy Code';
                 badge.style.backgroundColor = '';
                 badge.style.color = '';
             }, 1400);
@@ -3746,7 +3748,7 @@
         if (input) input.value = '';
         updateHotmailLineCount();
         if (listEl) {
-            listEl.innerHTML = `<div class="smart-empty-placeholder">${lang === 'bn' ? 'উপরে ক্রেডেনশিয়াল পেস্ট করে Get Code বাটনে ক্লিক করুন।' : 'Paste credentials above and click Get Code to copy username, view OTP codes, and read full messages.'}</div>`;
+            listEl.innerHTML = `<div class="smart-empty-placeholder">${lang === 'bn' ? 'উপরে ক্রেডেনশিয়াল পেস্ট করে Get Code বাটনে ক্লিক করুন।' : 'Paste credentials above and click Get Code to copy original email, view OTP codes, and read full messages.'}</div>`;
         }
         if (input) input.focus();
     }
@@ -4948,12 +4950,12 @@
             setTxt('btnClearFbText', 'ক্লিয়ার');
             setTxt('labelFbResults', 'লাইভ / ডেড ফলাফল (কপি করতে যেকোনো আইটেমে ট্যাপ করুন)');
             setTxt('titleHotmailCode', 'হটমেইল / আউটলুক কোড');
-            setHtml('descHotmailCode', 'এক বা একাধিক লাইনে <b>email|password|token|client_id</b> পেস্ট করে <b>Get Code</b> চাপলে ইউজারনেম কপি, ওটিপি ও সম্পূর্ণ মেসেজ দেখাবে।');
+            setHtml('descHotmailCode', 'এক বা একাধিক লাইনে <b>email|password|token|client_id</b> পেস্ট করে <b>Get Code</b> চাপলে অরিজিনাল ইমেইল কপি, ওটিপি ও সম্পূর্ণ মেসেজ দেখাবে।');
             setTxt('labelHotmailInput', 'ক্রেডেনশিয়ালস (প্রতি লাইনে একটি)');
             setTxt('hmSupportedHint', '@hotmail, @outlook, @live সাপোর্টেড');
             setTxt('btnGetHotmailCodeText', 'গেট কোড');
             setTxt('btnClearHotmailText', 'ক্লিয়ার');
-            setTxt('labelHotmailResults', 'ইউজারনেম, ওটিপি ও ফুল মেসেজ (কপি করতে ট্যাপ করুন)');
+            setTxt('labelHotmailResults', 'অরিজিনাল ইমেইল, ওটিপি ও ফুল মেসেজ (কপি করতে ট্যাপ করুন)');
             setTxt('studioNavText', 'থিম');
             setTxt('studioModalTitle', 'থিম ও ট্যাব কোয়ান্টিটি');
             setTxt('studioColorTitle', 'কালার প্যালেট');
@@ -5021,11 +5023,8 @@
             setTxt('confirmTitleText', 'নোট মুছে ফেলতে চান?');
             setTxt('confirmMsgText', 'আপনি কি নিশ্চিত যে আপনি নোটপ্যাডের লেখা মুছে ফেলতে চান?');
             setTxt('confirmCancelBtnText', 'বাতিল');
-            setTxt('confirmOkBtnText', 'সব মুছুন');
-            setTxt('themeAlertOkBtnText', 'ঠিক আছে');
-            document.getElementById('secret').placeholder = 'এখানে আপনার সিক্রেট কি পেস্ট করুন...';
-            document.getElementById('noteArea').placeholder = 'এখানে আপনার নোট লিখুন বা পেস্ট করুন...';
-            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> মেইল ওটিপি, ২এফএ, এফবি চেক, আইজি চেক, আইডেন্টিটি ও নোট টুলস।');
+            setTxt('confirmOkBtnText', 'মুছে ফেলুন');
+            setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> এর মেইল ওটিপি, ২এফএ, এফবি চেক, আইজি চেক, আইডেন্টিটি ও নোটপ্যাড টুলস।');
         } else {
             setTxt('tabTextCode', 'Mail OTP');
             setTxt('tabText2fa', '2FA Key');
@@ -5050,12 +5049,12 @@
             setTxt('btnClearFbText', 'Clear');
             setTxt('labelFbResults', 'Live / Dead Results (Tap Any Item to Copy)');
             setTxt('titleHotmailCode', 'Hotmail / Outlook Code');
-            setHtml('descHotmailCode', 'Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to copy username, view OTP, and read full messages.');
+            setHtml('descHotmailCode', 'Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to copy original email, view OTP, and read full messages.');
             setTxt('labelHotmailInput', 'Credentials (One Per Line)');
             setTxt('hmSupportedHint', 'Supports @hotmail, @outlook, @live');
             setTxt('btnGetHotmailCodeText', 'Get Code');
             setTxt('btnClearHotmailText', 'Clear');
-            setTxt('labelHotmailResults', 'Username, OTP & Full Messages (Tap to Copy)');
+            setTxt('labelHotmailResults', 'Original Email, OTP & Full Messages (Tap to Copy)');
             setTxt('studioNavText', 'Theme');
             setTxt('studioModalTitle', 'Theme & Tab Quantity');
             setTxt('studioColorTitle', 'Color Palette');
@@ -5124,263 +5123,324 @@
             setTxt('confirmMsgText', 'Are you sure you want to clear all text from the notepad?');
             setTxt('confirmCancelBtnText', 'Cancel');
             setTxt('confirmOkBtnText', 'Clear All');
-            setTxt('themeAlertOkBtnText', 'OK');
-            document.getElementById('secret').placeholder = 'Paste your Secret Key here...';
-            document.getElementById('noteArea').placeholder = 'Paste or type your notes here...';
             setHtml('footerText', '<a href="https://fastmailshop.com" target="_blank">fastmailshop.com</a> workspace tools for Mail OTP, 2FA, FB Check, IG Check, identity & notes.');
         }
 
+        updateHotmailLineCount();
+        updateFbUidCount();
+        updateIgUserCount();
+        updateFbStats(latestFbResults);
+        updateIgStats(latestIgResults);
         updateNoteStats();
         updateSmartAccountCounter(latestFormattedLines.length);
         updateTokenCounter(latestExtractedTokens.length);
         updatePipeRowCounter(latestPipeRows.length);
-        updateFbUidCount();
-        updateFbStats(latestFbResults);
-        updateIgUserCount();
-        updateIgStats(latestIgResults);
-        updateHotmailLineCount();
     }
 
     let totpInterval = null;
-    let currentSecret = "";
 
     function start2FA() {
-        const inputVal = document.getElementById("secret").value.trim().replace(/\s+/g, "").toUpperCase();
-        const lang = document.getElementById("langSelect").value;
-        if (!inputVal) {
-            showThemeAlert(lang === "bn" ? "আগে আপনার 2FA Secret Key পেস্ট করুন!" : "Please enter your Secret Key first!", lang === "bn" ? "সিক্রেট কি প্রয়োজন" : "Secret Key Required");
+        const secretEl = document.getElementById('secret');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const secret = secretEl ? secretEl.value.replace(/\s+/g, '').toUpperCase() : '';
+        if (!secret) {
+            showThemeAlert(
+                lang === 'bn' ? 'আগে আপনার 2FA সিক্রেট কি পেস্ট করুন!' : 'Please paste your Secret Key first!',
+                lang === 'bn' ? 'সিক্রেট কি প্রয়োজন' : 'Secret Key Required'
+            );
             return;
         }
-        currentSecret = inputVal;
-        if (totpInterval) clearInterval(totpInterval);
-        document.getElementById("progressContainer").style.display = "block";
-        update2FACode();
-        totpInterval = setInterval(update2FACode, 1000);
+        try {
+            if (!window.OTPAuth || !OTPAuth.TOTP) {
+                throw new Error('OTP library not loaded');
+            }
+            const totp = new OTPAuth.TOTP({ algorithm: 'SHA1', digits: 6, period: 30, secret: OTPAuth.Secret.fromBase32(secret) });
+            const pCont = document.getElementById('progressContainer');
+            if (pCont) pCont.style.display = 'block';
+            if (totpInterval) clearInterval(totpInterval);
+
+            const updateToken = () => {
+                const token = totp.generate();
+                const remaining = 30 - (Math.floor(Date.now() / 1000) % 30);
+                const codeEl = document.getElementById('code-display');
+                const timerEl = document.getElementById('timer-display');
+                const barEl = document.getElementById('progressBar');
+                if (codeEl) codeEl.innerText = token;
+                if (timerEl) timerEl.innerText = remaining + 's';
+                if (barEl) barEl.style.width = ((remaining / 30) * 100) + '%';
+            };
+            updateToken();
+            totpInterval = setInterval(updateToken, 1000);
+        } catch (err) {
+            showThemeAlert(
+                lang === 'bn' ? '2FA সিক্রেট কি সঠিক নয়!' : 'Invalid Secret Key format!',
+                lang === 'bn' ? 'ভুল সিক্রেট কি' : 'Invalid Secret Key'
+            );
+        }
     }
 
-    function update2FACode() {
-        const lang = document.getElementById("langSelect").value;
-        try {
-            const totp = new OTPAuth.TOTP({ algorithm: "SHA1", digits: 6, period: 30, secret: OTPAuth.Secret.fromBase32(currentSecret) });
-            const code = totp.generate();
-            const secondsRemaining = 30 - (Math.floor(Date.now() / 1000) % 30);
-            document.getElementById("code-display").innerText = code;
-            document.getElementById("timer-display").innerText = lang === "bn" ? `${secondsRemaining}সে` : `${secondsRemaining}s`;
-            document.getElementById("progressBar").style.width = `${(secondsRemaining / 30) * 100}%`;
-        } catch (err) {
-            document.getElementById("code-display").innerText = "INVALID";
-            document.getElementById("timer-display").innerText = "0s";
-            document.getElementById("progressContainer").style.display = "none";
-            if (totpInterval) clearInterval(totpInterval);
+    async function copyCode() {
+        const codeEl = document.getElementById('code-display');
+        const copySpan = document.getElementById('copyText');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const code = codeEl ? codeEl.innerText : '';
+        if (!code || code === '000000') return;
+        await safeCopyToClipboard(code);
+        if (copySpan) {
+            copySpan.innerText = lang === 'bn' ? 'কপি হয়েছে!' : 'Copied!';
+            setTimeout(() => { copySpan.innerText = lang === 'bn' ? 'কোড কপি করুন' : 'Copy Code'; }, 1500);
         }
     }
 
     function clear2FA() {
         if (totpInterval) clearInterval(totpInterval);
-        currentSecret = "";
-        document.getElementById("secret").value = "";
-        document.getElementById("code-display").innerText = "000000";
-        document.getElementById("timer-display").innerText = "15s";
-        document.getElementById("progressContainer").style.display = "none";
+        const sEl = document.getElementById('secret');
+        const cEl = document.getElementById('code-display');
+        const tEl = document.getElementById('timer-display');
+        const pEl = document.getElementById('progressContainer');
+        if (sEl) sEl.value = '';
+        if (cEl) cEl.innerText = '000000';
+        if (tEl) tEl.innerText = '15s';
+        if (pEl) pEl.style.display = 'none';
     }
 
-    async function copyCode() {
-        const code = document.getElementById("code-display").innerText;
-        const lang = document.getElementById("langSelect").value;
-        if (!code || code === "000000" || code === "INVALID") return;
-        await safeCopyToClipboard(code);
-        const copyText = document.getElementById("copyText");
-        const orig = copyText.innerText;
-        copyText.innerText = lang === "bn" ? "কপি হয়েছে!" : "Copied!";
-        setTimeout(() => { copyText.innerText = orig; }, 1500);
-    }
-
-    const identityData = {
-        maleFirstNames: ["James", "John", "Robert", "Michael", "William", "David", "Richard", "Joseph", "Thomas", "Charles", "Christopher", "Daniel", "Matthew", "Anthony", "Mark", "Donald", "Steven", "Paul", "Andrew", "Joshua"],
-        femaleFirstNames: ["Mary", "Patricia", "Jennifer", "Linda", "Elizabeth", "Barbara", "Susan", "Jessica", "Sarah", "Karen", "Nancy", "Lisa", "Betty", "Margaret", "Sandra", "Ashley", "Kimberly", "Emily", "Donna", "Michelle"],
-        lastNames: ["Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez", "Wilson", "Anderson", "Thomas", "Taylor", "Moore", "Jackson", "Martin"],
-        maleAvatars: [
-            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"
-        ],
-        femaleAvatars: [
-            "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80",
-            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
-        ],
-        months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-        locations: {
-            "United States": [
-                { street: "1483 Better Street", city: "Overland Park", state: "Kansas (KS)", zip: "66210", lat: "38.9822", lng: "-94.6708", code: "+1" },
-                { street: "742 Evergreen Terrace", city: "Springfield", state: "Illinois (IL)", zip: "62704", lat: "39.7817", lng: "-89.6501", code: "+1" },
-                { street: "221B Baker Lane", city: "Austin", state: "Texas (TX)", zip: "78701", lat: "30.2672", lng: "-97.7431", code: "+1" }
-            ],
-            "United Kingdom": [{ street: "10 Downing Street", city: "London", state: "England", zip: "SW1A 2AA", lat: "51.5034", lng: "-0.1276", code: "+44" }],
-            "Canada": [{ street: "24 Sussex Drive", city: "Ottawa", state: "Ontario (ON)", zip: "K1M 1M4", lat: "45.4447", lng: "-75.6956", code: "+1" }],
-            "Australia": [{ street: "1 Macquarie Street", city: "Sydney", state: "New South Wales (NSW)", zip: "2000", lat: "-33.8688", lng: "151.2093", code: "+61" }],
-            "Germany": [{ street: "Unter den Linden 77", city: "Berlin", state: "Berlin", zip: "10117", lat: "52.5170", lng: "13.3888", code: "+49" }],
-            "France": [{ street: "16 Rue de Rivoli", city: "Paris", state: "Île-de-France", zip: "75004", lat: "48.8566", lng: "2.3522", code: "+33" }],
-            "Japan": [{ street: "1-1 Chiyoda", city: "Tokyo", state: "Kanto", zip: "100-0001", lat: "35.6895", lng: "139.6917", code: "+81" }],
-            "India": [{ street: "MG Road 42", city: "Bengaluru", state: "Karnataka", zip: "560001", lat: "12.9716", lng: "77.5946", code: "+91" }],
-            "Bangladesh": [{ street: "House 12, Road 5, Dhanmondi", city: "Dhaka", state: "Dhaka Division", zip: "1205", lat: "23.7461", lng: "90.3742", code: "+880" }]
-        }
+    const MALE_AVATARS = [
+        'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
+        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+        'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80'
+    ];
+    const FEMALE_AVATARS = [
+        'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
+        'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+        'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80'
+    ];
+    const NAME_SETS = {
+        american: { male: ['Liam', 'Noah', 'Oliver', 'James', 'William', 'Henry'], female: ['Olivia', 'Emma', 'Charlotte', 'Amelia', 'Sophia', 'Mary'], last: ['Smith', 'Johnson', 'Brown', 'Davis', 'Miller', 'Wilson', 'Taylor'] },
+        british: { male: ['Harry', 'George', 'Jack', 'Charlie', 'Thomas', 'Arthur'], female: ['Poppy', 'Isla', 'Grace', 'Freya', 'Millie', 'Sophie'], last: ['Davies', 'Evans', 'Roberts', 'Walker', 'Wright', 'Thompson'] },
+        australian: { male: ['Lachlan', 'Cooper', 'Harrison', 'Finn', 'Xavier', 'Archer'], female: ['Ruby', 'Chloe', 'Harper', 'Zoe', 'Sienna', 'Evie'], last: ['Anderson', 'Harris', 'Martin', 'Jackson', 'White', 'Lee'] },
+        canadian: { male: ['Ethan', 'Jacob', 'Logan', 'Lucas', 'Jackson', 'Mason'], female: ['Emma', 'Chloe', 'Ella', 'Lea', 'Maya', 'Hannah'], last: ['Roy', 'Tremblay', 'Gagnon', 'Cote', 'Bouchard', 'Gauthier'] },
+        german: { male: ['Ben', 'Jonas', 'Leon', 'Finn', 'Noah', 'Elias'], female: ['Mia', 'Hannah', 'Emilia', 'Sophia', 'Emma', 'Lina'], last: ['Muller', 'Schmidt', 'Schneider', 'Fischer', 'Weber', 'Meyer'] },
+        french: { male: ['Lucas', 'Leo', 'Gabriel', 'Raphael', 'Arthur', 'Louis'], female: ['Emma', 'Jade', 'Louise', 'Alice', 'Chloe', 'Lina'], last: ['Martin', 'Bernard', 'Thomas', 'Petit', 'Robert', 'Richard'] },
+        japanese: { male: ['Haruto', 'Ren', 'Sota', 'Yuto', 'Riku', 'Hinata'], female: ['Himari', 'Hina', 'Yui', 'Sakura', 'Aoi', 'Mei'], last: ['Sato', 'Suzuki', 'Takahashi', 'Tanaka', 'Watanabe', 'Ito'] },
+        indian: { male: ['Aarav', 'Vivaan', 'Aditya', 'Vihaan', 'Arjun', 'Rohan'], female: ['Diya', 'Ananya', 'Aadhya', 'Pari', 'Myra', 'Riya'], last: ['Sharma', 'Verma', 'Patel', 'Reddy', 'Nair', 'Gupta'] },
+        bangladeshi: { male: ['Rafi', 'Tanvir', 'Nabil', 'Sabbir', 'Arif', 'Fahim'], female: ['Nusrat', 'Mim', 'Tanjina', 'Farhana', 'Maliha', 'Sadia'], last: ['Rahman', 'Islam', 'Ahmed', 'Hossain', 'Khan', 'Chowdhury'] }
     };
+    const COUNTRY_DATA = {
+        'United States': { streets: ['Better Street', 'Maple Avenue', 'Oak Lane', 'Cedar Drive'], cities: ['Overland Park', 'Austin', 'Denver', 'Columbus'], states: ['Kansas (KS)', 'Texas (TX)', 'Colorado (CO)', 'Ohio (OH)'], zips: ['66210', '78701', '80202', '43215'], phonePrefix: '+1', latRange: [30.0, 44.0], lngRange: [-110.0, -76.0] },
+        'United Kingdom': { streets: ['High Street', 'Victoria Road', 'Church Lane', 'King Street'], cities: ['London', 'Manchester', 'Birmingham', 'Leeds'], states: ['Greater London', 'Greater Manchester', 'West Midlands', 'West Yorkshire'], zips: ['SW1A 1AA', 'M1 1AE', 'B1 1BB', 'LS1 1UR'], phonePrefix: '+44', latRange: [51.3, 53.9], lngRange: [-2.3, 0.2] },
+        'Canada': { streets: ['Queen Street', 'Yonge Street', 'King Street', 'Main Street'], cities: ['Toronto', 'Vancouver', 'Calgary', 'Montreal'], states: ['Ontario (ON)', 'British Columbia (BC)', 'Alberta (AB)', 'Quebec (QC)'], zips: ['M5H 2N2', 'V6B 1A1', 'T2P 1J9', 'H2Y 1C6'], phonePrefix: '+1', latRange: [43.6, 51.0], lngRange: [-114.1, -73.5] },
+        'Australia': { streets: ['George Street', 'Collins Street', 'Elizabeth Street', 'Pitt Street'], cities: ['Sydney', 'Melbourne', 'Brisbane', 'Perth'], states: ['NSW', 'VIC', 'QLD', 'WA'], zips: ['2000', '3000', '4000', '6000'], phonePrefix: '+61', latRange: [-37.8, -27.4], lngRange: [115.8, 153.0] },
+        'Germany': { streets: ['Hauptstrasse', 'Bahnhofstrasse', 'Gartenstrasse', 'Berliner Strasse'], cities: ['Berlin', 'Munich', 'Hamburg', 'Frankfurt'], states: ['Berlin', 'Bavaria', 'Hamburg', 'Hesse'], zips: ['10115', '80331', '20095', '60311'], phonePrefix: '+49', latRange: [48.1, 53.5], lngRange: [8.6, 13.4] },
+        'France': { streets: ['Rue de Rivoli', 'Avenue des Champs', 'Rue de la Paix', 'Boulevard Haussmann'], cities: ['Paris', 'Lyon', 'Marseille', 'Nice'], states: ['Ile-de-France', 'Auvergne-Rhone-Alpes', 'Provence-Alpes', 'PACA'], zips: ['75001', '69001', '13001', '06000'], phonePrefix: '+33', latRange: [43.2, 48.8], lngRange: [2.3, 7.2] },
+        'Japan': { streets: ['Shibuya Dori', 'Ginza Street', 'Sakura Avenue', 'Meiji Street'], cities: ['Tokyo', 'Osaka', 'Kyoto', 'Yokohama'], states: ['Tokyo', 'Osaka', 'Kyoto', 'Kanagawa'], zips: ['150-0002', '530-0001', '600-8216', '220-0012'], phonePrefix: '+81', latRange: [34.6, 35.6], lngRange: [135.5, 139.7] },
+        'India': { streets: ['MG Road', 'Park Street', 'Brigade Road', 'Connaught Place'], cities: ['Mumbai', 'Bengaluru', 'New Delhi', 'Kolkata'], states: ['Maharashtra', 'Karnataka', 'Delhi', 'West Bengal'], zips: ['400001', '560001', '110001', '700001'], phonePrefix: '+91', latRange: [12.9, 28.6], lngRange: [72.8, 88.3] },
+        'Bangladesh': { streets: ['Gulshan Avenue', 'Banani Road', 'Dhanmondi Road', 'Uttara Sector'], cities: ['Dhaka', 'Chattogram', 'Sylhet', 'Rajshahi'], states: ['Dhaka Division', 'Chattogram Division', 'Sylhet Division', 'Rajshahi Division'], zips: ['1212', '4000', '3100', '6000'], phonePrefix: '+880', latRange: [22.3, 24.9], lngRange: [88.6, 91.9] }
+    };
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-    function randItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
     function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function randItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
     function generateFakeIdentity() {
-        let gender = document.getElementById("fakeGender").value;
-        if (gender === "random") gender = Math.random() < 0.5 ? "male" : "female";
-        const country = document.getElementById("fakeCountry").value;
-        const firstName = gender === "male" ? randItem(identityData.maleFirstNames) : randItem(identityData.femaleFirstNames);
-        const lastName = randItem(identityData.lastNames);
-        const fullName = `${firstName} ${lastName}`;
-        const avatarImg = document.getElementById("fakeAvatarImg");
-        if (avatarImg) avatarImg.src = gender === "male" ? randItem(identityData.maleAvatars) : randItem(identityData.femaleAvatars);
-        const dob = `${randInt(1, 28)} ${randItem(identityData.months)} ${randInt(1982, 2003)}`;
-        const loc = randItem(identityData.locations[country] || identityData.locations["United States"]);
-        const phone = `${loc.code} ${randInt(200, 999)}-${randInt(100, 999)}-${randInt(1000, 9999)}`;
+        const gSel = document.getElementById('fakeGender').value;
+        const nSet = document.getElementById('fakeNameSet').value;
+        const cKey = document.getElementById('fakeCountry').value;
+        const gender = gSel === 'random' ? (Math.random() > 0.5 ? 'male' : 'female') : gSel;
+        const setObj = NAME_SETS[nSet] || NAME_SETS.american;
+        const cObj = COUNTRY_DATA[cKey] || COUNTRY_DATA['United States'];
 
-        document.getElementById("resName").innerText = fullName;
-        document.getElementById("resDob").innerText = dob;
-        document.getElementById("resStreet").innerText = loc.street;
-        document.getElementById("resCity").innerText = loc.city;
-        document.getElementById("resState").innerText = loc.state;
-        document.getElementById("resZip").innerText = loc.zip;
-        document.getElementById("resPhone").innerText = phone;
-        document.getElementById("resCountry").innerText = country;
-        document.getElementById("resLat").innerText = loc.lat;
-        document.getElementById("resLng").innerText = loc.lng;
+        const firstName = randItem(gender === 'male' ? setObj.male : setObj.female);
+        const lastName = randItem(setObj.last);
+        const idx = randInt(0, cObj.cities.length - 1);
+        const streetNum = randInt(100, 9999);
+        const dob = `${randInt(1, 28)} ${randItem(MONTHS)} ${randInt(1982, 2003)}`;
+        const phone = `${cObj.phonePrefix} ${randInt(200, 999)}-${randInt(200, 999)}-${randInt(1000, 9999)}`;
+        const lat = (cObj.latRange[0] + Math.random() * (cObj.latRange[1] - cObj.latRange[0])).toFixed(4);
+        const lng = (cObj.lngRange[0] + Math.random() * (cObj.lngRange[1] - cObj.lngRange[0])).toFixed(4);
+
+        const avatarImg = document.getElementById('fakeAvatarImg');
+        if (avatarImg) avatarImg.src = randItem(gender === 'male' ? MALE_AVATARS : FEMALE_AVATARS);
+
+        document.getElementById('resName').innerText = `${firstName} ${lastName}`;
+        document.getElementById('resDob').innerText = dob;
+        document.getElementById('resStreet').innerText = `${streetNum} ${cObj.streets[idx]}`;
+        document.getElementById('resCity').innerText = cObj.cities[idx];
+        document.getElementById('resState').innerText = cObj.states[idx];
+        document.getElementById('resZip').innerText = cObj.zips[idx];
+        document.getElementById('resPhone').innerText = phone;
+        document.getElementById('resCountry').innerText = cKey;
+        document.getElementById('resLat').innerText = lat;
+        document.getElementById('resLng').innerText = lng;
     }
 
     async function copyFakeText(elementId, btnElement) {
-        const text = document.getElementById(elementId).innerText;
-        const lang = document.getElementById("langSelect").value;
-        await safeCopyToClipboard(text);
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        await safeCopyToClipboard(el.innerText);
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
         const fieldBox = btnElement.closest('.field-box');
-        btnElement.classList.add('copied-success');
+
         if (fieldBox) fieldBox.classList.add('copied-highlight');
-        if (btnElement.classList.contains('copy-sm-btn')) {
-            const origText = btnElement.innerText;
-            btnElement.innerText = lang === "bn" ? "কপিড" : "Copied";
-            setTimeout(() => { btnElement.innerText = origText; btnElement.classList.remove('copied-success'); if (fieldBox) fieldBox.classList.remove('copied-highlight'); }, 1400);
+        if (btnElement.classList.contains('copy-icon-btn')) {
+            btnElement.classList.add('copied-success');
+            setTimeout(() => {
+                btnElement.classList.remove('copied-success');
+                if (fieldBox) fieldBox.classList.remove('copied-highlight');
+            }, 1400);
         } else {
-            setTimeout(() => { btnElement.classList.remove('copied-success'); if (fieldBox) fieldBox.classList.remove('copied-highlight'); }, 1400);
+            const orig = btnElement.innerText;
+            btnElement.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
+            btnElement.classList.add('copied-success');
+            setTimeout(() => {
+                btnElement.innerText = orig;
+                btnElement.classList.remove('copied-success');
+                if (fieldBox) fieldBox.classList.remove('copied-highlight');
+            }, 1400);
         }
     }
 
-    let pendingConfirmCallback = null;
+    function updateNoteStats() {
+        const noteArea = document.getElementById('noteArea');
+        const wordCountEl = document.getElementById('wordCount');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!noteArea || !wordCountEl) return;
+        const len = noteArea.value.length;
+        wordCountEl.innerText = lang === 'bn' ? `${len} অক্ষর` : `${len} Characters`;
+        try {
+            if (len <= 500000) localStorage.setItem('smart_notepad_content', noteArea.value);
+        } catch (_) {}
+    }
 
-    function openCustomConfirm(title, message, okBtnText, onConfirm) {
-        document.getElementById("confirmTitleText").innerText = title;
-        document.getElementById("confirmMsgText").innerText = message;
-        document.getElementById("confirmOkBtnText").innerText = okBtnText;
-        pendingConfirmCallback = onConfirm;
-        document.getElementById("customConfirmModal").style.display = "flex";
+    let pendingConfirmAction = null;
+
+    function openCustomConfirm(title, message, onConfirm) {
+        document.getElementById('confirmTitleText').innerText = title;
+        document.getElementById('confirmMsgText').innerText = message;
+        pendingConfirmAction = onConfirm;
+        document.getElementById('customConfirmModal').style.display = 'flex';
     }
 
     function closeCustomConfirm(confirmed) {
-        document.getElementById("customConfirmModal").style.display = "none";
-        if (confirmed && typeof pendingConfirmCallback === "function") pendingConfirmCallback();
-        pendingConfirmCallback = null;
-    }
-
-    function updateNoteStats() {
-        const noteArea = document.getElementById("noteArea");
-        const lang = document.getElementById("langSelect").value;
-        const len = noteArea.value.length;
-        document.getElementById("wordCount").innerText = lang === "bn" ? `${len}টি অক্ষর` : `${len} Characters`;
-        try { if (noteArea.value.length <= 500000) localStorage.setItem("smart_notepad_saved_text", noteArea.value); } catch (_) {}
+        document.getElementById('customConfirmModal').style.display = 'none';
+        if (confirmed && typeof pendingConfirmAction === 'function') pendingConfirmAction();
+        pendingConfirmAction = null;
     }
 
     function clearNote() {
-        const noteArea = document.getElementById("noteArea");
-        const lang = document.getElementById("langSelect").value;
-        if (!noteArea.value.trim()) return;
+        const noteArea = document.getElementById('noteArea');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        if (!noteArea || !noteArea.value.trim()) return;
         openCustomConfirm(
-            lang === "bn" ? "নোট মুছে ফেলতে চান?" : "Clear Notes?",
-            lang === "bn" ? "আপনি কি নিশ্চিত যে আপনি নোটপ্যাডের লেখা মুছে ফেলতে চান?" : "Are you sure you want to clear all text from the notepad?",
-            lang === "bn" ? "সব মুছুন" : "Clear All",
-            () => { noteArea.value = ""; updateNoteStats(); }
+            lang === 'bn' ? 'নোট মুছে ফেলতে চান?' : 'Clear Notes?',
+            lang === 'bn' ? 'আপনি কি নিশ্চিত যে আপনি নোটপ্যাডের লেখা মুছে ফেলতে চান?' : 'Are you sure you want to clear all text from the notepad?',
+            () => { noteArea.value = ''; updateNoteStats(); }
         );
     }
 
     function downloadNoteFile() {
-        const text = document.getElementById("noteArea").value;
-        const lang = document.getElementById("langSelect").value;
-        if (!text.trim()) {
-            showThemeAlert(lang === "bn" ? "ডাউনলোড করার আগে নোটপ্যাডে কিছু লিখুন!" : "Please write or paste some text in the notepad before downloading!", lang === "bn" ? "নোট খালি" : "Empty Note");
+        const noteArea = document.getElementById('noteArea');
+        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
+        const content = noteArea ? noteArea.value : '';
+        if (!content.trim()) {
+            showThemeAlert(
+                lang === 'bn' ? 'আগে নোটপ্যাডে কিছু লিখুন বা পেস্ট করুন!' : 'Please write or paste some text first!',
+                lang === 'bn' ? 'নোট খালি' : 'Empty Note'
+            );
             return;
         }
-        const selectedFormat = document.querySelector('input[name="fileFormat"]:checked').value;
-        const fileName = `Note_${new Date().toISOString().slice(0, 10)}`;
-        if (selectedFormat === "txt") {
-            const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-            triggerDownload(URL.createObjectURL(blob), `${fileName}.txt`);
-        } else if (selectedFormat === "pdf") {
-            if (window.jspdf && window.jspdf.jsPDF) {
-                const doc = new window.jspdf.jsPDF();
-                const lines = doc.splitTextToSize(text, 180);
-                doc.setFontSize(12);
-                doc.text(lines, 15, 20);
-                doc.save(`${fileName}.pdf`);
-            } else {
-                const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-                triggerDownload(URL.createObjectURL(blob), `${fileName}.txt`);
+        const selected = document.querySelector('input[name="fileFormat"]:checked');
+        const format = selected ? selected.value : 'txt';
+        const fileName = `Notepad_${new Date().toISOString().slice(0, 10)}.${format}`;
+
+        if (format === 'txt') {
+            triggerDownload(URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' })), fileName);
+        } else if (format === 'docx') {
+            const esc = content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body><p style="font-family:Calibri,sans-serif;font-size:12pt;">${esc}</p></body></html>`;
+            triggerDownload(URL.createObjectURL(new Blob(['\ufeff', docHtml], { type: 'application/msword' })), fileName);
+        } else if (format === 'pdf') {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showThemeAlert('PDF library failed to load.', 'Error');
+                return;
             }
-        } else if (selectedFormat === "docx") {
-            const escapedText = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
-            const htmlDocx = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body><p style="font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;">${escapedText}</p></body></html>`;
-            const blob = new Blob(['\ufeff', htmlDocx], { type: "application/msword" });
-            triggerDownload(URL.createObjectURL(blob), `${fileName}.doc`);
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+            const lines = doc.splitTextToSize(content, 515);
+            let y = 45;
+            doc.setFontSize(11);
+            for (let i = 0; i < lines.length; i++) {
+                if (y > 780) { doc.addPage(); y = 45; }
+                doc.text(lines[i], 40, y);
+                y += 16;
+            }
+            doc.save(fileName);
         }
     }
 
-    function triggerDownload(url, filename) {
-        const a = document.createElement("a");
+    function triggerDownload(url, fileName) {
+        const a = document.createElement('a');
         a.href = url;
-        a.download = filename;
+        a.download = fileName;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    window.onload = function () {
-        const savedText = localStorage.getItem("smart_notepad_saved_text");
-        if (savedText) document.getElementById("noteArea").value = savedText;
+    window.onload = () => {
+        const savedNote = localStorage.getItem('smart_notepad_content');
+        if (savedNote) document.getElementById('noteArea').value = savedNote;
         updateNoteStats();
 
-        const savedCredRaw = localStorage.getItem("smart_notepad_cred_raw");
-        const savedCredClean = localStorage.getItem("smart_notepad_cred_clean");
-        if (savedCredRaw) document.getElementById("credRawInput").value = savedCredRaw;
-        if (savedCredClean) document.getElementById("credCleanOutput").value = savedCredClean;
+        const savedCredRaw = localStorage.getItem('smart_notepad_cred_raw');
+        const savedCredClean = localStorage.getItem('smart_notepad_cred_clean');
+        if (savedCredRaw) document.getElementById('credRawInput').value = savedCredRaw;
+        if (savedCredClean) document.getElementById('credCleanOutput').value = savedCredClean;
 
-        const savedSmartRaw = localStorage.getItem("smart_acct_extractor_raw");
+        const savedSmartRaw = localStorage.getItem('smart_acct_extractor_raw');
+        const savedSmartOut = localStorage.getItem('smart_acct_extractor_out');
         if (savedSmartRaw) {
-            document.getElementById("smartAcctRawInput").value = savedSmartRaw;
-            runSmartAccountFormatter(true);
+            document.getElementById('smartAcctRawInput').value = savedSmartRaw;
+            if (savedSmartOut) {
+                const lines = savedSmartOut.split(/\r?\n/).filter(Boolean);
+                renderSmartFormattedList(lines);
+                updateSmartAccountCounter(lines.length);
+            } else {
+                runSmartAccountFormatter(true);
+            }
         }
 
-        const savedTokenRaw = localStorage.getItem("hotmail_token_raw");
+        const savedTokenRaw = localStorage.getItem('hotmail_token_raw');
+        const savedTokenExtracted = localStorage.getItem('hotmail_token_extracted');
         if (savedTokenRaw) {
-            document.getElementById("tokenRawInput").value = savedTokenRaw;
-            runHotmailTokenExtractor(true);
+            document.getElementById('tokenRawInput').value = savedTokenRaw;
+            if (savedTokenExtracted) {
+                try {
+                    const parsed = JSON.parse(savedTokenExtracted);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        renderExtractedTokenList(parsed);
+                        updateTokenCounter(parsed.length);
+                    }
+                } catch (_) {
+                    runHotmailTokenExtractor(true);
+                }
+            } else {
+                runHotmailTokenExtractor(true);
+            }
         }
 
-        const savedPipeRaw = localStorage.getItem("pipe_splitter_raw");
+        const savedPipeRaw = localStorage.getItem('pipe_splitter_raw');
         if (savedPipeRaw) {
-            document.getElementById("pipeRawInput").value = savedPipeRaw;
+            document.getElementById('pipeRawInput').value = savedPipeRaw;
             runPipeColumnSplitter(true);
         }
 
+        updateHotmailLineCount();
         updateFbUidCount();
         updateIgUserCount();
-        updateHotmailLineCount();
+        updateFbStats([]);
+        updateIgStats([]);
+        updateSoundIconUI();
     };
 </script>
 </body>
