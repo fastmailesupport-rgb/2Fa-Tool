@@ -158,19 +158,19 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .brand-container {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             cursor: pointer;
             text-decoration: none;
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
             border-bottom: 3px solid var(--border-bottom-3d);
-            padding: 6px 12px 6px 8px;
+            padding: 6px 10px 6px 7px;
             border-radius: 12px;
             box-shadow: var(--subcard-shadow-3d);
             flex-shrink: 0;
@@ -184,8 +184,8 @@
         .brand-logo {
             background: linear-gradient(145deg, var(--primary), var(--primary-dark));
             color: #ffffff;
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             border-radius: 8px;
             display: flex;
             align-items: center;
@@ -194,7 +194,7 @@
         }
 
         .brand-name {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 800;
             letter-spacing: -0.2px;
             color: var(--text-main);
@@ -203,7 +203,7 @@
         .nav-controls {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .nav-pill {
@@ -211,13 +211,13 @@
             border: 1px solid var(--border-color);
             border-bottom: 3px solid var(--border-bottom-3d);
             border-radius: 10px;
-            height: 34px;
-            padding: 0 9px;
+            height: 33px;
+            padding: 0 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
-            font-size: 0.74rem;
+            gap: 4px;
+            font-size: 0.72rem;
             font-weight: 700;
             color: var(--text-main);
             box-shadow: var(--subcard-shadow-3d);
@@ -231,7 +231,7 @@
         }
 
         .nav-circle {
-            width: 34px;
+            width: 33px;
             padding: 0;
         }
 
@@ -240,7 +240,7 @@
             border: none;
             color: var(--text-main);
             font-weight: 700;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             outline: none;
             cursor: pointer;
         }
@@ -1509,7 +1509,7 @@
         <a href="https://fastmailshop.com" target="_blank" class="brand-container" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-mail-pop')">
             <div class="brand-logo">
                 <span class="anim-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 2L2 7l10 5 10-5-10-5z"/>
                         <path d="M2 17l10 5 10-5"/>
                         <path d="M2 12l10 5 10-5"/>
@@ -1522,16 +1522,26 @@
         <div class="nav-controls">
             <div class="nav-pill" title="Active Users" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-user-pop')">
                 <span class="anim-icon" style="color: var(--primary);">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </span>
                 <span id="active-users" style="color: var(--text-muted);">26052</span>
             </div>
 
             <button class="nav-pill" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-key-pop'); openStudioModal()" id="studioNavBtn" title="Color & Tab Quantity">
                 <span class="anim-icon" style="color: var(--primary);">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 </span>
                 <span id="studioNavText">Theme</span>
+            </button>
+
+            <button class="nav-pill nav-circle" id="soundToggleBtn" onclick="toggleTapSound()" title="Toggle Soft Tap Sound">
+                <span class="anim-icon" style="color: var(--primary);">
+                    <svg id="soundIconSvg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                </span>
             </button>
 
             <div class="nav-pill">
@@ -1543,7 +1553,7 @@
 
             <button class="nav-pill nav-circle" onclick="triggerIconMotion(this.querySelector('.anim-icon'), 'anim-key-pop'); toggleDarkMode()" title="Toggle Dark Mode">
                 <span class="anim-icon">
-                    <svg id="moonIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: var(--text-muted);">
+                    <svg id="moonIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="color: var(--text-muted);">
                         <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
                     </svg>
                 </span>
@@ -2134,6 +2144,129 @@
     </div>
 
 <script>
+    /* =========================================================================
+       PLEASANT SOFT TACTILE TAP SOUND ENGINE (Web Audio API - Zero External Files)
+       ========================================================================= */
+    let tapSoundEnabled = true;
+    let sharedAudioCtx = null;
+
+    function getAudioContext() {
+        if (!sharedAudioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+                sharedAudioCtx = new AudioCtx();
+            }
+        }
+        if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+            sharedAudioCtx.resume().catch(() => {});
+        }
+        return sharedAudioCtx;
+    }
+
+    function playSoftTapSound(type = 'tap') {
+        if (!tapSoundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        try {
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            // Soft low-pass filter so the sound feels warm & velvety, never harsh
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1400, now);
+
+            osc.type = 'sine';
+
+            if (type === 'tab') {
+                // Smooth warm marimba/bubble pop for tab switches
+                osc.frequency.setValueAtTime(420, now);
+                osc.frequency.exponentialRampToValueAtTime(640, now + 0.055);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.055, now + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'copy') {
+                // Gentle pleasant chime for copy/success actions
+                osc.frequency.setValueAtTime(560, now);
+                osc.frequency.exponentialRampToValueAtTime(840, now + 0.065);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.048, now + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            } else {
+                // Ultra-soft droplet tap for buttons & cards
+                osc.frequency.setValueAtTime(480, now);
+                osc.frequency.exponentialRampToValueAtTime(310, now + 0.045);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.045, now + 0.006);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.06);
+            }
+        } catch (_) {}
+    }
+
+    function updateSoundIconUI() {
+        const svg = document.getElementById('soundIconSvg');
+        const btn = document.getElementById('soundToggleBtn');
+        if (!svg) return;
+        if (tapSoundEnabled) {
+            svg.style.color = 'var(--primary)';
+            svg.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+            if (btn) btn.style.opacity = '1';
+        } else {
+            svg.style.color = 'var(--text-muted)';
+            svg.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+            if (btn) btn.style.opacity = '0.75';
+        }
+    }
+
+    function toggleTapSound() {
+        tapSoundEnabled = !tapSoundEnabled;
+        updateSoundIconUI();
+        if (tapSoundEnabled) {
+            playSoftTapSound('tab');
+        }
+        try { localStorage.setItem('fms_tap_sound', tapSoundEnabled ? '1' : '0'); } catch (_) {}
+    }
+
+    // Global delegated listener so every tap on buttons, tabs, cards, cells, and options plays a soft sound
+    document.addEventListener('pointerdown', (e) => {
+        const target = e.target;
+        if (!target) return;
+
+        // Skip sound toggle button itself (it handles its own feedback)
+        if (target.closest('#soundToggleBtn')) return;
+
+        if (target.closest('.tab-btn, .note-mode-btn')) {
+            playSoftTapSound('tab');
+            return;
+        }
+
+        if (target.closest('.copy-btn, .copy-icon-btn, .copy-sm-btn, .hm-otp-box, .smart-line-card, .pipe-col-table td, .fmt-btn-copy, .smart-btn-copy-all, .token-btn-sheet')) {
+            playSoftTapSound('copy');
+            return;
+        }
+
+        if (target.closest('button, .brand-container, .nav-pill, .header-icon, .format-option, select')) {
+            playSoftTapSound('tap');
+        }
+    }, { passive: true });
+
     let latestFormattedLines = [];
     let latestExtractedTokens = [];
     let latestPipeRows = [];
@@ -3615,6 +3748,12 @@
 
             const savedCompact = localStorage.getItem('fms_compact_btns');
             if (savedCompact === '1') setButtonDensity(true);
+
+            const savedSound = localStorage.getItem('fms_tap_sound');
+            if (savedSound === '0') {
+                tapSoundEnabled = false;
+                updateSoundIconUI();
+            }
         } catch (_) {}
     });
 
