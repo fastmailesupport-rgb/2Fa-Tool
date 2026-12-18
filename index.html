@@ -99,9 +99,35 @@
             --shadow-lg: 0 26px 56px rgba(0, 0, 0, 0.82);
         }
 
-        /* =====================================================================
-           UNIQUE 3D ENTRY SPLASH ANIMATION OVERLAY
-           ===================================================================== */
+        /* SOFT TAP RIPPLE & AMBIENT GLOW EFFECT */
+        button, .tab-btn, .note-mode-btn, .icon-pill, .provider-accordion-head {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tap-ripple {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99998;
+            width: 14px;
+            height: 14px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.48) 0%, rgba(29, 78, 216, 0.16) 55%, transparent 72%);
+            transform: translate(-50%, -50%) scale(0.4);
+            animation: softTapBurst 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes softTapBurst {
+            0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.4); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(7.5); }
+        }
+
+        @keyframes ambientPulse {
+            0%, 100% { box-shadow: var(--shadow-3d-panel), var(--3d-rim); }
+            50% { box-shadow: var(--shadow-3d-panel), 0 0 28px var(--accent-glow), var(--3d-rim); }
+        }
+
+        /* UNIQUE 3D ENTRY SPLASH ANIMATION OVERLAY */
         #fmsEntrySplash {
             position: fixed;
             inset: 0;
@@ -132,173 +158,28 @@
             pointer-events: none;
         }
 
-        .splash-stage {
-            position: relative;
-            width: 100%;
-            max-width: 360px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .splash-orbit-ring {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 240px;
-            height: 240px;
-            margin-top: -150px;
-            margin-left: -120px;
-            border-radius: 999px;
-            border: 1.5px dashed rgba(15, 118, 110, 0.26);
-            animation: splashSpinRing 11s linear infinite;
-            pointer-events: none;
-        }
-
-        body.dark-mode .splash-orbit-ring {
-            border-color: rgba(20, 184, 166, 0.28);
-        }
-
-        @keyframes splashSpinRing {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .splash-float-tile {
-            position: absolute;
-            width: 44px;
-            height: 44px;
-            border-radius: 13px;
-            background: linear-gradient(145deg, var(--bg-surface), var(--bg-subtle));
-            border: 1px solid var(--border-strong);
-            color: var(--accent);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 0 var(--border-strong), 0 10px 20px rgba(15, 23, 42, 0.1), var(--3d-rim);
-            z-index: 2;
-        }
-
+        .splash-stage { position: relative; width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .splash-orbit-ring { position: absolute; top: 50%; left: 50%; width: 240px; height: 240px; margin-top: -150px; margin-left: -120px; border-radius: 999px; border: 1.5px dashed rgba(15, 118, 110, 0.26); animation: splashSpinRing 11s linear infinite; pointer-events: none; }
+        body.dark-mode .splash-orbit-ring { border-color: rgba(20, 184, 166, 0.28); }
+        @keyframes splashSpinRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .splash-float-tile { position: absolute; width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(145deg, var(--bg-surface), var(--bg-subtle)); border: 1px solid var(--border-strong); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 var(--border-strong), 0 10px 20px rgba(15, 23, 42, 0.1), var(--3d-rim); z-index: 2; }
         .splash-float-tile.tile-tl { top: -14px; left: 14px; color: #0284c7; animation: splashFloatA 3.2s ease-in-out infinite; }
         .splash-float-tile.tile-tr { top: 10px; right: 12px; color: #d97706; animation: splashFloatB 3.6s ease-in-out infinite; }
         .splash-float-tile.tile-bl { bottom: 104px; left: 8px; color: #2563eb; animation: splashFloatB 3.4s ease-in-out infinite; }
         .splash-float-tile.tile-br { bottom: 94px; right: 14px; color: #e11d48; animation: splashFloatA 3.8s ease-in-out infinite; }
-
-        @keyframes splashFloatA {
-            0%, 100% { transform: translateY(0px) rotate(-4deg); }
-            50% { transform: translateY(-7px) rotate(3deg); }
-        }
-
-        @keyframes splashFloatB {
-            0%, 100% { transform: translateY(0px) rotate(4deg); }
-            50% { transform: translateY(-6px) rotate(-3deg); }
-        }
-
-        .splash-center-cube {
-            position: relative;
-            z-index: 3;
-            width: 96px;
-            height: 96px;
-            border-radius: 26px;
-            background: linear-gradient(145deg, var(--brand-teal-light), var(--brand-teal), var(--brand-teal-dark));
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid rgba(255, 255, 255, 0.55);
-            box-shadow:
-                0 8px 0 var(--brand-3d-blue),
-                0 18px 34px rgba(15, 118, 110, 0.35),
-                0 0 28px var(--accent-glow),
-                inset 0 2px 0 rgba(255, 255, 255, 0.5);
-            animation: splashCubePop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-        }
-
-        .splash-center-cube svg { width: 42px; height: 42px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22)); }
-
-        @keyframes splashCubePop {
-            0% { opacity: 0; transform: scale(0.55) translateY(14px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .splash-brand-title {
-            margin-top: 22px;
-            font-size: 1.55rem;
-            font-weight: 900;
-            letter-spacing: -0.025em;
-            color: var(--text-primary);
-            animation: splashFadeUp 0.65s ease 0.12s both;
-        }
-
-        .splash-brand-title span {
-            background: linear-gradient(135deg, var(--brand-teal-light), var(--brand-3d-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .splash-brand-sub {
-            margin-top: 4px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            animation: splashFadeUp 0.65s ease 0.22s both;
-        }
-
-        .splash-status-wrap {
-            margin-top: 26px;
-            width: 100%;
-            max-width: 240px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 9px;
-            animation: splashFadeUp 0.65s ease 0.3s both;
-        }
-
-        .splash-status-row {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent);
-        }
-
-        .splash-spinner-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 999px;
-            border: 2px solid var(--accent);
-            border-top-color: transparent;
-            animation: splashSpinRing 0.75s linear infinite;
-        }
-
-        .splash-bar-track {
-            width: 100%;
-            height: 6px;
-            border-radius: 999px;
-            background: rgba(15, 118, 110, 0.14);
-            border: 1px solid var(--border-strong);
-            overflow: hidden;
-        }
-
-        .splash-bar-fill {
-            width: 0%;
-            height: 100%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--brand-teal-light), var(--accent), var(--brand-3d-blue));
-            transition: width 0.22s ease;
-        }
-
-        @keyframes splashFadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes splashFloatA { 0%, 100% { transform: translateY(0px) rotate(-4deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+        @keyframes splashFloatB { 0%, 100% { transform: translateY(0px) rotate(4deg); } 50% { transform: translateY(-6px) rotate(-3deg); } }
+        .splash-center-cube { position: relative; z-index: 3; width: 96px; height: 96px; border-radius: 26px; background: linear-gradient(145deg, var(--brand-teal-light), var(--brand-teal), var(--brand-teal-dark)); color: #ffffff; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255, 255, 255, 0.55); box-shadow: 0 8px 0 var(--brand-3d-blue), 0 18px 34px rgba(15, 118, 110, 0.35), 0 0 28px var(--accent-glow), inset 0 2px 0 rgba(255, 255, 255, 0.5); animation: splashCubePop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+        .splash-center-cube svg { width: 42px; height: 42px; }
+        @keyframes splashCubePop { 0% { opacity: 0; transform: scale(0.55) translateY(14px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+        .splash-brand-title { margin-top: 22px; font-size: 1.55rem; font-weight: 900; letter-spacing: -0.025em; color: var(--text-primary); }
+        .splash-brand-title span { background: linear-gradient(135deg, var(--brand-teal-light), var(--brand-3d-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .splash-brand-sub { margin-top: 4px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+        .splash-status-wrap { margin-top: 26px; width: 100%; max-width: 240px; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+        .splash-status-row { display: inline-flex; align-items: center; gap: 7px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+        .splash-spinner-dot { width: 12px; height: 12px; border-radius: 999px; border: 2px solid var(--accent); border-top-color: transparent; animation: splashSpinRing 0.75s linear infinite; }
+        .splash-bar-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(15, 118, 110, 0.14); border: 1px solid var(--border-strong); overflow: hidden; }
+        .splash-bar-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand-teal-light), var(--accent), var(--brand-3d-blue)); transition: width 0.22s ease; }
 
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
@@ -317,499 +198,209 @@
             overflow-x: hidden;
         }
 
-        .ui-ico {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-            display: inline-block;
-            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
-            transform-origin: center;
-        }
-
-        button:hover .ui-ico, .tab-btn:hover .ui-ico, .note-mode-btn:hover .ui-ico, .icon-pill:hover .ui-ico {
-            transform: translateY(-2px) scale(1.14) rotate(-5deg);
-            filter: drop-shadow(0 3px 5px var(--accent-glow));
-        }
-
-        button:active .ui-ico, .tab-btn:active .ui-ico, .note-mode-btn:active .ui-ico, .icon-pill:active .ui-ico, .ui-ico.ico-pop {
-            animation: icoTapBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
+        .ui-ico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease; transform-origin: center; }
+        button:hover .ui-ico, .tab-btn:hover .ui-ico, .note-mode-btn:hover .ui-ico, .icon-pill:hover .ui-ico { transform: translateY(-2px) scale(1.14) rotate(-5deg); filter: drop-shadow(0 3px 5px var(--accent-glow)); }
+        button:active .ui-ico, .tab-btn:active .ui-ico, .ui-ico.ico-pop { animation: icoTapBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .tab-btn.active .ui-ico { transform: scale(1.1); filter: drop-shadow(0 3px 6px var(--accent-glow)); }
 
-        @keyframes icoTapBounce {
-            0% { transform: scale(1) rotate(0deg); }
-            35% { transform: scale(1.3) rotate(9deg) translateY(-2px); }
-            70% { transform: scale(0.92) rotate(-5deg); }
-            100% { transform: scale(1.1) rotate(0deg); }
-        }
-
-        @keyframes copyHitPulse {
-            0% { transform: scale(1); }
-            35% { transform: scale(1.08) translateY(-1px); box-shadow: 0 0 18px rgba(5, 150, 105, 0.55); }
-            70% { transform: scale(0.96); }
-            100% { transform: scale(1); }
-        }
-
-        @keyframes deleteHitShake {
-            0% { transform: translateX(0) scale(1); }
-            20% { transform: translateX(-4px) scale(0.96); box-shadow: 0 0 18px rgba(220, 38, 38, 0.55); }
-            45% { transform: translateX(4px) scale(0.96); }
-            70% { transform: translateX(-2px) scale(0.98); }
-            100% { transform: translateX(0) scale(1); }
-        }
-
+        @keyframes icoTapBounce { 0% { transform: scale(1) rotate(0deg); } 35% { transform: scale(1.3) rotate(9deg) translateY(-2px); } 70% { transform: scale(0.92) rotate(-5deg); } 100% { transform: scale(1.1) rotate(0deg); } }
+        @keyframes copyHitPulse { 0% { transform: scale(1); } 35% { transform: scale(1.08) translateY(-1px); box-shadow: 0 0 18px rgba(5, 150, 105, 0.55); } 70% { transform: scale(0.96); } 100% { transform: scale(1); } }
+        @keyframes deleteHitShake { 0% { transform: translateX(0) scale(1); } 20% { transform: translateX(-4px) scale(0.96); box-shadow: 0 0 18px rgba(220, 38, 38, 0.55); } 45% { transform: translateX(4px) scale(0.96); } 70% { transform: translateX(-2px) scale(0.98); } 100% { transform: translateX(0) scale(1); } }
         .copy-hit-effect { animation: copyHitPulse 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
         .delete-hit-effect { animation: deleteHitShake 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
 
-        .app-topbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            width: 100%;
-            background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
-            border-bottom: 1px solid var(--border-hairline);
-            box-shadow: 0 4px 0 var(--border-strong), 0 10px 24px rgba(15, 23, 42, 0.08), 0 0 16px var(--accent-soft);
-        }
-
-        .app-topbar-inner {
-            max-width: 1040px;
-            margin: 0 auto;
-            padding: 10px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .shop-brand-box {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            height: 36px;
-            padding: 0 10px;
-            border-radius: 10px;
-            background: linear-gradient(145deg, var(--brand-teal-light), var(--brand-teal), var(--brand-teal-dark));
-            color: #ffffff;
-            text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            box-shadow:
-                0 3.5px 0 var(--brand-3d-blue),
-                0 6px 14px rgba(15, 118, 110, 0.28),
-                0 0 12px var(--brand-3d-blue-soft),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
-            flex-shrink: 0;
-            transition: transform 0.14s ease, box-shadow 0.14s ease;
-        }
-
-        .shop-brand-box:hover { transform: translateY(-1px); }
-        .shop-brand-box:active { transform: translateY(2px); box-shadow: 0 1.5px 0 var(--brand-3d-blue), 0 0 8px var(--brand-3d-blue-soft); }
-        .shop-brand-box svg { width: 15px; height: 15px; flex-shrink: 0; }
-        .shop-brand-label { font-size: 0.74rem; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; line-height: 1; }
-
+        .app-topbar { position: sticky; top: 0; z-index: 100; width: 100%; background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); border-bottom: 1px solid var(--border-hairline); box-shadow: 0 4px 0 var(--border-strong), 0 10px 24px rgba(15, 23, 42, 0.08), 0 0 16px var(--accent-soft); }
+        .app-topbar-inner { max-width: 1040px; margin: 0 auto; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .shop-brand-box { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 10px; background: linear-gradient(145deg, var(--brand-teal-light), var(--brand-teal), var(--brand-teal-dark)); color: #ffffff; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: 0 3.5px 0 var(--brand-3d-blue), 0 6px 14px rgba(15, 118, 110, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.45); flex-shrink: 0; }
+        .shop-brand-box svg { width: 15px; height: 15px; }
+        .shop-brand-label { font-size: 0.74rem; font-weight: 800; white-space: nowrap; }
         .topbar-icon-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-        .user-count-3d {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            height: 34px;
-            padding: 0 8px;
-            border-radius: var(--radius-sm);
-            background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
-            border: 1px solid var(--border-strong);
-            color: var(--text-primary);
-            font-size: 0.72rem;
-            font-weight: 800;
-            box-shadow: 0 3px 0 var(--border-strong), 0 0 10px var(--accent-soft), var(--3d-rim);
-            white-space: nowrap;
-        }
-
-        .icon-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            padding: 0;
-            border-radius: var(--radius-sm);
-            background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
-            border: 1px solid var(--border-strong);
-            color: var(--text-primary);
-            cursor: pointer;
-            box-shadow: 0 3px 0 var(--border-strong), 0 0 12px var(--accent-soft), var(--3d-rim);
-            transition: transform 0.13s ease, box-shadow 0.13s ease, border-color 0.15s ease;
-            position: relative;
-        }
-
-        .icon-pill:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 4px 0 var(--border-strong), 0 0 16px var(--accent-glow), var(--3d-rim); }
-        .icon-pill:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-strong), 0 0 8px var(--accent-soft); }
+        .user-count-3d { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 8px; border-radius: var(--radius-sm); background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); border: 1px solid var(--border-strong); color: var(--text-primary); font-size: 0.72rem; font-weight: 800; box-shadow: 0 3px 0 var(--border-strong), var(--3d-rim); }
+        .icon-pill { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border-radius: var(--radius-sm); background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); border: 1px solid var(--border-strong); color: var(--text-primary); cursor: pointer; box-shadow: 0 3px 0 var(--border-strong), var(--3d-rim); }
         .lang-icon-pill { width: auto; padding: 0 7px; gap: 3px; }
-        .lang-select { background: transparent; border: none; color: var(--text-primary); font-size: 0.71rem; font-weight: 800; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; }
-        .lang-select option { background-color: var(--bg-surface); color: var(--text-primary); }
+        .lang-select { background: transparent; border: none; color: var(--text-primary); font-size: 0.71rem; font-weight: 800; cursor: pointer; outline: none; appearance: none; }
 
+        /* MAIN APP SHELL & 2-PART (3 + 3) NAVIGATION GRID */
         .app-shell {
             max-width: 1040px;
             margin: 0 auto;
-            padding: 20px 16px 42px 16px;
+            padding: 18px 14px 42px 14px;
             display: grid;
-            grid-template-columns: 234px minmax(0, 1fr);
-            gap: 22px;
+            grid-template-columns: 256px minmax(0, 1fr);
+            gap: 20px;
             align-items: start;
-            perspective: 1200px;
-        }
-
-        @media (max-width: 820px) {
-            .app-shell { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 36px 12px; gap: 14px; }
         }
 
         .nav-rail {
             background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
             border: 1px solid var(--border-strong);
             border-radius: var(--radius-lg);
-            padding: 9px;
+            padding: 10px;
             box-shadow: var(--shadow-3d-panel), var(--3d-rim);
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 7px;
             position: sticky;
             top: 74px;
-        }
-
-        @media (max-width: 820px) {
-            .nav-rail { position: static; flex-direction: row; overflow-x: auto; scrollbar-width: none; padding: 8px; gap: 7px; }
-            .nav-rail::-webkit-scrollbar { display: none; }
+            animation: ambientPulse 6s ease-in-out infinite;
         }
 
         .tab-btn {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
+            gap: 5px;
             width: 100%;
-            padding: 10px 12px;
+            padding: 10px 6px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border-hairline);
             background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
             color: var(--text-secondary);
-            font-size: 0.82rem;
+            font-size: 0.72rem;
             font-weight: 700;
             cursor: pointer;
-            text-align: left;
+            text-align: center;
             white-space: nowrap;
-            box-shadow: 0 3px 0 var(--border-strong), 0 0 10px var(--accent-soft), var(--3d-rim);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 3px 0 var(--border-strong), 0 0 8px var(--accent-soft), var(--3d-rim);
             transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
 
-        @media (max-width: 820px) {
-            .tab-btn { width: auto; flex: 0 0 auto; padding: 8px 12px; font-size: 0.78rem; }
+        .tab-btn.tab-span-full {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            padding: 9px 12px;
+            font-size: 0.78rem;
         }
 
-        .tab-btn:hover { border-color: var(--accent); color: var(--text-primary); transform: translateY(-1.5px); box-shadow: 0 4.5px 0 var(--border-strong), 0 0 16px var(--accent-glow), var(--3d-rim); }
-        .tab-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-strong), 0 0 10px var(--accent-soft); }
+        @media (max-width: 820px) {
+            .app-shell { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 36px 12px; gap: 14px; }
+            .nav-rail { position: static; }
+        }
+
+        .tab-btn:hover { border-color: var(--accent); color: var(--text-primary); transform: translateY(-1.5px); box-shadow: 0 4.5px 0 var(--border-strong), 0 0 14px var(--accent-glow), var(--3d-rim); }
+        .tab-btn:active { transform: translateY(2px); }
         .tab-btn.active { background: linear-gradient(145deg, var(--accent-hover), var(--accent), var(--accent-deep)); color: #ffffff; border-color: var(--accent-hover); box-shadow: var(--shadow-3d-btn); font-weight: 800; }
-        .tab-btn.active .ui-ico { color: #ffffff; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28)); }
+        .tab-btn.active .ui-ico { color: #ffffff; }
 
         .workspace-panel {
             background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle) 120%);
             border: 1px solid var(--border-strong);
             border-radius: var(--radius-lg);
-            padding: 22px;
+            padding: 20px;
             box-shadow: var(--shadow-3d-panel), var(--3d-rim);
             min-width: 0;
         }
 
         @media (max-width: 540px) {
-            .workspace-panel { padding: 15px; border-radius: var(--radius-md); }
+            .workspace-panel { padding: 14px; border-radius: var(--radius-md); }
         }
 
         .tab-content { display: none; }
-        .tab-content.active { display: block; animation: panel3DFade 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+        .tab-content.active { display: block; animation: panel3DFade 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
 
         @keyframes panel3DFade {
-            from { opacity: 0; transform: translateY(6px) scale(0.992); }
+            from { opacity: 0; transform: translateY(8px) scale(0.99); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        .section-head {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-            padding-bottom: 14px;
-            margin-bottom: 16px;
-            border-bottom: 1px solid var(--border-hairline);
-        }
-
-        .section-head h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.015em; color: var(--text-primary); }
+        .section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border-hairline); }
+        .section-head h2 { font-size: 1.15rem; font-weight: 800; color: var(--text-primary); }
         .section-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; }
-
-        .meta-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: var(--accent);
-            background: linear-gradient(180deg, var(--bg-surface), var(--accent-soft));
-            border: 1px solid var(--accent-glow);
-            padding: 4px 11px;
-            border-radius: 999px;
-            white-space: nowrap;
-            box-shadow: 0 2px 0 var(--border-strong), 0 0 10px var(--accent-soft);
-        }
+        .meta-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 800; color: var(--accent); background: linear-gradient(180deg, var(--bg-surface), var(--accent-soft)); border: 1px solid var(--accent-glow); padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
 
         .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
         .field-label-text { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
 
         textarea.app-textarea, input.app-input, select.app-select {
-            width: 100%;
-            background-color: var(--bg-input);
-            color: var(--text-primary);
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius-sm);
-            padding: 10px 12px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.8rem;
-            line-height: 1.5;
-            box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.07), 0 0 10px var(--accent-soft);
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            width: 100%; background-color: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm); padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem;
+            box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.07), 0 0 8px var(--accent-soft);
         }
-
-        textarea.app-textarea:focus, input.app-input:focus, select.app-select:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05), 0 0 0 3px var(--accent-soft), 0 0 16px var(--accent-glow);
-        }
-
-        textarea.tall-editor { min-height: 132px; resize: vertical; }
+        textarea.app-textarea:focus, input.app-input:focus, select.app-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), 0 0 14px var(--accent-glow); }
+        textarea.tall-editor { min-height: 118px; resize: vertical; }
         textarea.note-editor { min-height: 190px; resize: vertical; font-family: inherit; font-size: 0.86rem; }
 
         .utility-bar { display: flex; align-items: center; gap: 8px; margin: 10px 0 14px 0; flex-wrap: wrap; }
-        .utility-bar .app-input { flex: 1 1 160px; padding: 7px 10px; font-size: 0.78rem; font-family: inherit; }
-
-        .btn-soft {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 12px;
-            border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
-            background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); color: var(--text-primary);
-            font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-            box-shadow: 0 3px 0 var(--border-strong), 0 0 10px var(--accent-soft), var(--3d-rim);
-            transition: transform 0.13s ease, box-shadow 0.13s ease, border-color 0.15s ease, color 0.15s ease;
-        }
-
-        .btn-soft:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-        .btn-soft:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-strong); }
-
-        .action-toolbar { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; flex-wrap: wrap; }
-
-        .btn-primary {
-            flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px;
-            border-radius: var(--radius-sm); border: 1px solid var(--accent-hover);
-            background: linear-gradient(145deg, var(--accent-hover), var(--accent), var(--accent-deep));
-            color: #ffffff; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-            box-shadow: var(--shadow-3d-btn); transition: transform 0.13s ease, box-shadow 0.13s ease, filter 0.15s ease;
-        }
-
-        .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1.5px); }
-        .btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-deep); }
-        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-        .btn-secondary {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 13px;
-            border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
-            background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); color: var(--text-primary);
-            font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-            box-shadow: 0 3.5px 0 var(--border-strong), 0 0 12px var(--accent-soft), var(--3d-rim);
-            transition: transform 0.13s ease, box-shadow 0.13s ease, border-color 0.15s ease, color 0.15s ease;
-        }
-
-        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-        .btn-secondary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-strong); }
-
-        .btn-danger-outline {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 13px;
-            border-radius: var(--radius-sm); border: 1px solid rgba(220, 38, 38, 0.38);
-            background: linear-gradient(180deg, var(--bg-surface), var(--danger-soft)); color: var(--danger);
-            font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-            box-shadow: 0 3.5px 0 rgba(220, 38, 38, 0.28), 0 0 12px rgba(220, 38, 38, 0.12), var(--3d-rim);
-            transition: transform 0.13s ease, box-shadow 0.13s ease;
-        }
-
-        .btn-danger-outline:hover { transform: translateY(-1px); }
-        .btn-danger-outline:active { transform: translateY(2px); }
-
-        .btn-copy-inline {
-            display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 12px;
-            border-radius: 9px; border: 1px solid var(--border-strong);
-            background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); color: var(--accent);
-            font-size: 0.75rem; font-weight: 800; cursor: pointer; flex-shrink: 0;
-            box-shadow: 0 2.5px 0 var(--border-strong), 0 0 10px var(--accent-soft), var(--3d-rim);
-            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, color 0.15s ease;
-        }
-
-        .btn-copy-inline:hover { background: linear-gradient(145deg, var(--accent-hover), var(--accent)); color: #ffffff; border-color: var(--accent); transform: translateY(-1px); }
+        .btn-soft { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); color: var(--text-primary); font-size: 0.76rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 var(--border-strong), var(--3d-rim); }
+        .action-toolbar { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-primary { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: var(--radius-sm); border: 1px solid var(--accent-hover); background: linear-gradient(145deg, var(--accent-hover), var(--accent), var(--accent-deep)); color: #ffffff; font-size: 0.82rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-3d-btn); }
+        .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 13px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); color: var(--text-primary); font-size: 0.8rem; font-weight: 700; cursor: pointer; box-shadow: 0 3.5px 0 var(--border-strong), var(--3d-rim); }
+        .btn-danger-outline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 13px; border-radius: var(--radius-sm); border: 1px solid rgba(220, 38, 38, 0.38); background: linear-gradient(180deg, var(--bg-surface), var(--danger-soft)); color: var(--danger); font-size: 0.8rem; font-weight: 700; cursor: pointer; box-shadow: 0 3.5px 0 rgba(220, 38, 38, 0.28), var(--3d-rim); }
+        .btn-copy-inline { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); color: var(--accent); font-size: 0.75rem; font-weight: 800; cursor: pointer; box-shadow: 0 2.5px 0 var(--border-strong), var(--3d-rim); }
         .btn-copy-inline.copied { background: linear-gradient(145deg, #10b981, var(--success)); border-color: var(--success); color: #ffffff; }
 
-        .official-copy-strip {
-            display: none; align-items: center; justify-content: space-between; gap: 10px;
-            padding: 10px 12px; margin-top: 8px; border-radius: var(--radius-sm);
-            background: linear-gradient(180deg, var(--bg-surface), var(--success-soft));
-            border: 1px solid rgba(5, 150, 105, 0.34); border-left: 4px solid var(--success);
-        }
-
+        .official-copy-strip { display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; margin-top: 8px; border-radius: var(--radius-sm); background: linear-gradient(180deg, var(--bg-surface), var(--success-soft)); border: 1px solid rgba(5, 150, 105, 0.34); border-left: 4px solid var(--success); }
         .official-copy-strip.visible { display: flex; }
-        .official-copy-value { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.84rem; font-weight: 800; color: var(--text-primary); word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; flex: 1; min-width: 0; }
+        .official-copy-value { font-family: ui-monospace, monospace; font-size: 0.84rem; font-weight: 800; color: var(--text-primary); word-break: break-all; flex: 1; }
 
-        /* Proxy Provider Selector Cards */
-        .provider-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .provider-card {
+        /* INLINE ACCORDION PROXY CHECKER STYLES */
+        .provider-accordion-list {
             display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 12px;
-            border-radius: var(--radius-md);
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .provider-accordion-item {
             border: 1.5px solid var(--border-strong);
-            background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
-            cursor: pointer;
-            text-align: left;
-            box-shadow: var(--shadow-3d-card), var(--3d-rim);
-            transition: transform 0.13s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .provider-card:hover { transform: translateY(-1px); border-color: var(--accent); }
-        .provider-card.active {
-            border-color: var(--accent);
-            background: linear-gradient(145deg, rgba(20, 184, 166, 0.14), var(--bg-surface));
-            box-shadow: 0 4px 0 var(--accent-deep), 0 0 18px var(--accent-glow);
-        }
-
-        .provider-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: linear-gradient(145deg, var(--brand-teal-light), var(--brand-3d-blue));
-            color: #ffffff;
-            font-weight: 900;
-            font-size: 0.85rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .provider-name { font-size: 0.86rem; font-weight: 800; color: var(--text-primary); line-height: 1.2; }
-        .provider-tagline { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
-
-        .proxy-result-card {
-            border: 1px solid var(--border-strong);
             border-radius: var(--radius-md);
-            background: var(--bg-surface);
-            padding: 14px;
-            margin-bottom: 12px;
-            box-shadow: var(--shadow-3d-card);
+            background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle));
+            box-shadow: var(--shadow-3d-card), var(--3d-rim);
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .proxy-result-top {
+        .provider-accordion-item.open {
+            border-color: var(--accent);
+            box-shadow: 0 5px 0 var(--accent-deep), 0 0 20px var(--accent-glow), var(--3d-rim);
+        }
+
+        .provider-accordion-head {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 10px;
+            gap: 12px;
+            padding: 13px 14px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            color: var(--text-primary);
         }
 
-        .proxy-stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
-            gap: 8px;
-            margin-top: 10px;
+        .provider-head-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+        .provider-avatar { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(145deg, var(--brand-teal-light), var(--brand-3d-blue)); color: #ffffff; font-weight: 900; font-size: 0.82rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 3px 0 rgba(15, 23, 42, 0.2); }
+        .provider-name { font-size: 0.92rem; font-weight: 800; color: var(--text-primary); line-height: 1.2; }
+        .provider-tagline { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+        .provider-chevron { font-size: 0.9rem; font-weight: 900; color: var(--accent); transition: transform 0.25s ease; }
+        .provider-accordion-item.open .provider-chevron { transform: rotate(180deg); }
+
+        .provider-accordion-body {
+            display: none;
+            padding: 14px;
+            border-top: 1px solid var(--border-hairline);
+            background: var(--bg-surface);
+            animation: panel3DFade 0.24s ease;
         }
 
-        .proxy-stat-chip {
-            padding: 8px 10px;
-            border-radius: 10px;
-            background: var(--bg-subtle);
-            border: 1px solid var(--border-hairline);
+        .provider-accordion-item.open .provider-accordion-body {
+            display: block;
         }
 
-        .proxy-stat-lbl { font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
-        .proxy-stat-val { font-size: 0.92rem; font-weight: 800; color: var(--text-primary); margin-top: 2px; }
+        .proxy-result-card { border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--bg-subtle); padding: 13px; margin-top: 10px; }
+        .proxy-result-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .proxy-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; margin-top: 10px; }
+        .proxy-stat-chip { padding: 8px 10px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-hairline); }
+        .proxy-stat-lbl { font-size: 0.66rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+        .proxy-stat-val { font-size: 0.88rem; font-weight: 800; color: var(--text-primary); margin-top: 2px; }
+        .proxy-bar-wrap { width: 100%; height: 7px; border-radius: 999px; background: var(--border-hairline); overflow: hidden; margin-top: 10px; }
+        .proxy-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0f766e); transition: width 0.25s ease; }
 
-        .proxy-bar-wrap {
-            width: 100%;
-            height: 7px;
-            border-radius: 999px;
-            background: var(--border-hairline);
-            overflow: hidden;
-            margin-top: 10px;
-        }
-
-        .proxy-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #10b981, #0f766e);
-            transition: width 0.25s ease;
-        }
-
-        /* Keep existing showcase & inbox styles */
-        .latest-code-showcase { padding: 14px 14px 8px 14px; background: var(--bg-surface); }
-        .latest-code-box-card { background: #e9f8f1; border: 1.5px solid #9bd8bd; border-radius: 16px; padding: 16px 14px 18px 14px; cursor: pointer; }
-        body.dark-mode .latest-code-box-card { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.35); }
-        .latest-code-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding-left: 2px; }
-        .latest-code-shield { width: 20px; height: 20px; border-radius: 999px; border: 1.5px solid #059669; color: #059669; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; }
-        .latest-code-title { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #475569; }
-        body.dark-mode .latest-code-title { color: var(--text-secondary); }
-        .otp-digit-tiles { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: nowrap; }
-        .otp-digit-tile { flex: 1 1 0; min-width: 0; max-width: 66px; height: 70px; border-radius: 14px; background: #daf3e8; border: 1.5px solid #8fd2b5; display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: #047857; }
-        body.dark-mode .otp-digit-tile { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #34d399; }
-        .latest-code-action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-        .code-action-pill-btn { height: 44px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #1e293b; font-size: 0.92rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; }
-        body.dark-mode .code-action-pill-btn { background: var(--bg-subtle); border-color: var(--border-strong); color: var(--text-primary); }
-        .code-action-pill-btn.copied { background: #059669; border-color: #059669; color: #ffffff; }
-        .code-action-pill-btn.delete-pill { color: #dc2626; }
-
-        .inbox-section-wrapper { padding: 10px 14px 16px 14px; background: var(--bg-surface); display: flex; flex-direction: column; gap: 14px; }
-        .inbox-top-bar { display: flex; align-items: center; gap: 10px; padding: 2px 2px; }
-        .inbox-top-title { display: inline-flex; align-items: center; gap: 7px; font-size: 0.86rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #334155; }
-        .inbox-count-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 24px; padding: 0 9px; border-radius: 999px; background: #e2e8f0; color: #1e293b; font-size: 0.78rem; font-weight: 800; }
-        .inbox-card-v2 { position: relative; background: var(--bg-surface); border: 1px solid #dbe4ea; border-radius: 16px; padding: 16px 16px 14px 20px; overflow: hidden; }
-        body.dark-mode .inbox-card-v2 { background: var(--bg-subtle); border-color: var(--border-strong); }
-        .inbox-card-v2::before { content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, #10b981, #059669); }
-        .inbox-v2-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-        .inbox-v2-sender-group { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
-        .inbox-v2-avatar { width: 44px; height: 44px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 800; flex-shrink: 0; }
-        .inbox-v2-sender-name { font-size: 1rem; font-weight: 800; color: var(--text-primary); }
-        .inbox-v2-sender-email { font-size: 0.8rem; color: var(--text-muted); }
-        .inbox-v2-time { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; color: var(--text-muted); }
-        .inbox-v2-subject { font-size: 0.96rem; font-weight: 800; color: var(--text-primary); margin-bottom: 5px; }
-        .inbox-v2-snippet { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
-        .inbox-v2-otp-row { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
-        .inbox-v2-digit-box { flex: 1 1 0; max-width: 48px; height: 46px; border-radius: 11px; background: #eefaf4; border: 1.5px solid #a7dec6; color: #059669; font-size: 1.25rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-        .inbox-v2-copy-dashed-btn { width: 48px; height: 46px; border-radius: 11px; border: 1.5px dashed #10b981; background: #f4fbf7; color: #059669; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-        .inbox-v2-divider { height: 1px; background: var(--border-hairline); margin-bottom: 12px; }
-        .inbox-v2-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .inbox-v2-msg-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-muted); }
-        .inbox-v2-view-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: var(--bg-surface); color: var(--text-primary); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
-
-        .grouped-results-stack { background: transparent !important; border: none !important; box-shadow: none !important; display: flex; flex-direction: column; gap: 16px; }
-        .result-group-card { background: var(--bg-surface); border: 1px solid #dbe4ea; border-radius: 16px; padding: 16px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05); }
-        body.dark-mode .result-group-card { background: var(--bg-subtle); border-color: var(--border-strong); }
-        .result-group-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-        .result-group-title-wrap { display: flex; align-items: center; gap: 8px; }
-        .result-group-label { font-size: 1rem; font-weight: 800; color: var(--text-primary); }
-        .result-group-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 24px; padding: 0 9px; border-radius: 999px; background: #e2e8f0; color: #1e293b; font-size: 0.78rem; font-weight: 800; }
-        .result-group-list-box { border: 1px solid #e2e8f0; border-radius: 12px; background: var(--bg-surface); padding: 12px 14px; max-height: 260px; overflow: auto; font-family: ui-monospace, monospace; font-size: 0.85rem; font-weight: 600; color: var(--text-primary); line-height: 1.75; }
-        body.dark-mode .result-group-list-box { background: var(--bg-input); border-color: var(--border-hairline); }
-        .result-group-line { white-space: pre; }
-        .result-group-empty { color: var(--text-muted); font-family: inherit; font-size: 0.8rem; }
-
-        .results-feed { background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-3d-card), var(--3d-rim); }
-        .feed-placeholder { padding: 18px 14px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.55; }
-        .feed-summary-bar { padding: 8px 14px; background: linear-gradient(90deg, var(--accent-soft), transparent); border-bottom: 1px solid var(--border-hairline); font-size: 0.74rem; font-weight: 800; color: var(--accent); }
+        .results-feed { background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-3d-card); }
+        .feed-placeholder { padding: 16px 14px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
         .feed-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background-color: var(--bg-surface); border-bottom: 1px solid var(--border-hairline); }
         .feed-row:last-child { border-bottom: none; }
         .feed-row-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
@@ -827,7 +418,7 @@
         .stat-box.dead { color: var(--danger); }
         .stat-box.total { color: var(--accent); }
 
-        .progress-panel { display: none; padding: 10px 12px; margin-bottom: 14px; border-radius: var(--radius-sm); background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); border: 1px solid var(--border-strong); }
+        .progress-panel { display: none; padding: 10px 12px; margin-bottom: 12px; border-radius: var(--radius-sm); background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); border: 1px solid var(--border-strong); }
         .progress-panel.active { display: block; }
         .progress-meta { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
         .progress-track { width: 100%; height: 6px; border-radius: 999px; background-color: var(--border-hairline); overflow: hidden; }
@@ -841,7 +432,6 @@
 
         .fake-controls-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
         @media (max-width: 540px) { .fake-controls-grid { grid-template-columns: 1fr; } }
-
         .identity-header-row { display: flex; align-items: center; gap: 12px; padding: 12px; margin: 14px 0 10px 0; border-radius: var(--radius-md); background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); border: 1px solid var(--border-strong); }
         .identity-avatar-badge { width: 52px; height: 52px; border-radius: 15px; background: linear-gradient(145deg, var(--brand-teal-light), var(--brand-teal), var(--brand-teal-dark)); color: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .identity-avatar-badge svg { width: 24px; height: 24px; }
@@ -852,32 +442,22 @@
         .note-mode-btn.active { background: linear-gradient(145deg, var(--accent-hover), var(--accent)); color: #ffffff; font-weight: 800; }
         .note-sub-view { display: none; }
         .note-sub-view.active { display: block; }
-
         .format-radio-row { display: flex; gap: 8px; margin: 10px 0 14px 0; }
         .format-radio-item { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
         .smart-warning-box { display: none; margin-top: 10px; padding: 9px 12px; border-radius: var(--radius-sm); background-color: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #b45309; font-size: 0.74rem; white-space: pre-line; }
-
         .table-scroll-box { max-height: 260px; overflow: auto; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background-color: var(--bg-surface); }
         .data-grid-table { width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 0.74rem; }
-        .data-grid-table th { position: sticky; top: 0; background-color: var(--bg-subtle); color: var(--text-secondary); font-weight: 700; padding: 7px 10px; border-bottom: 1px solid var(--border-strong); border-right: 1px solid var(--border-hairline); text-align: left; }
-        .data-grid-table td { padding: 7px 10px; border-bottom: 1px solid var(--border-hairline); border-right: 1px solid var(--border-hairline); color: var(--text-primary); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
-        .data-grid-table td.cell-copied { background-color: var(--success) !important; color: #ffffff !important; }
-
+        .data-grid-table td { padding: 7px 10px; border-bottom: 1px solid var(--border-hairline); border-right: 1px solid var(--border-hairline); color: var(--text-primary); cursor: pointer; }
         .app-footer { max-width: 1040px; margin: 0 auto 28px auto; padding: 0 16px; font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
         .app-footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
-
         .modal-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background-color: rgba(15, 23, 42, 0.58); backdrop-filter: blur(3px); align-items: center; justify-content: center; padding: 16px; }
         .modal-card { width: 100%; max-width: 420px; max-height: 84vh; background: linear-gradient(180deg, var(--bg-surface), var(--bg-subtle)); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
         .modal-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border-hairline); }
-        .modal-title { font-size: 0.96rem; font-weight: 700; }
         .modal-close-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font-weight: 700; cursor: pointer; }
-        .modal-body-scroll { overflow-y: auto; font-size: 0.82rem; line-height: 1.55; white-space: pre-line; word-break: break-word; }
-        .modal-code-box { margin: 10px 0; padding: 10px 12px; border-radius: var(--radius-sm); background-color: var(--bg-subtle); border-left: 3px solid var(--accent); font-family: ui-monospace, monospace; font-size: 1.15rem; font-weight: 800; color: var(--accent); }
     </style>
 </head>
 <body>
 
-    <!-- UNIQUE 3D WORKSPACE ENTRY SPLASH -->
     <div id="fmsEntrySplash" aria-hidden="true">
         <div class="splash-stage">
             <div class="splash-orbit-ring"></div>
@@ -915,11 +495,6 @@
         <symbol id="ico-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
         <symbol id="ico-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></symbol>
         <symbol id="ico-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18"/></symbol>
-        <symbol id="ico-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
-        <symbol id="ico-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
-        <symbol id="ico-funnel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
-        <symbol id="ico-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
-        <symbol id="ico-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol>
     </svg>
 
     <header class="app-topbar">
@@ -935,7 +510,7 @@
                     <span id="active-users">26204</span>
                 </div>
                 <button type="button" class="icon-pill" id="soundToggleBtn" onclick="toggleTapSound()" aria-label="Toggle Sound">
-                    <span id="soundStatusGlyph" class="ui-ico" style="display:inline-flex;align-items:center;justify-content:center;">🔊</span>
+                    <span id="soundStatusGlyph" class="ui-ico">🔊</span>
                 </button>
                 <div class="icon-pill lang-icon-pill" aria-label="Language">
                     <svg class="ui-ico" style="width:13px;height:13px;"><use href="#ico-globe"></use></svg>
@@ -945,41 +520,42 @@
                     </select>
                 </div>
                 <button type="button" class="icon-pill" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode">
-                    <span id="moonIcon" class="ui-ico" style="display:inline-flex;align-items:center;justify-content:center;">🌙</span>
+                    <span id="moonIcon" class="ui-ico">🌙</span>
                 </button>
             </div>
         </div>
     </header>
 
     <div class="app-shell">
+        <!-- 2-PART (3 TOP + 3 BOTTOM) NAVIGATION GRID -->
         <nav class="nav-rail" id="mainTabWrapper" aria-label="Workspace Modules">
             <button type="button" class="tab-btn active" id="tabBtnCode" onclick="switchTab('code')">
                 <svg class="ui-ico"><use href="#ico-mail"></use></svg>
-                <span id="tabTextCode">Mail OTP</span>
+                <span id="tabCode">Mail OTP</span>
             </button>
             <button type="button" class="tab-btn" id="tabBtn2fa" onclick="switchTab('2fa')">
                 <svg class="ui-ico"><use href="#ico-key"></use></svg>
-                <span id="tabText2fa">2FA Key</span>
+                <span id="tab2fa">2FA Key</span>
             </button>
             <button type="button" class="tab-btn" id="tabBtnFb" onclick="switchTab('fb')">
                 <svg class="ui-ico"><use href="#ico-fb"></use></svg>
-                <span id="tabTextFb">FB Check</span>
+                <span id="tabFb">FB Check</span>
             </button>
             <button type="button" class="tab-btn" id="tabBtnIg" onclick="switchTab('ig')">
                 <svg class="ui-ico"><use href="#ico-ig"></use></svg>
-                <span id="tabTextIg">IG Check</span>
+                <span id="tabIg">IG Check</span>
             </button>
             <button type="button" class="tab-btn" id="tabBtnMb" onclick="switchTab('mb')">
                 <svg class="ui-ico"><use href="#ico-proxy"></use></svg>
-                <span id="tabTextMb">MB Check</span>
+                <span id="tabMb">MB Check</span>
             </button>
             <button type="button" class="tab-btn" id="tabBtnFake" onclick="switchTab('fake')">
                 <svg class="ui-ico"><use href="#ico-user"></use></svg>
-                <span id="tabTextFake">Fake Name</span>
+                <span id="tabFake">Fake Name</span>
             </button>
-            <button type="button" class="tab-btn" id="tabBtnNote" onclick="switchTab('note')">
+            <button type="button" class="tab-btn tab-span-full" id="tabBtnNote" onclick="switchTab('note')">
                 <svg class="ui-ico"><use href="#ico-note"></use></svg>
-                <span id="tabTextNote">Note</span>
+                <span id="tabNote">Note & Tools</span>
             </button>
         </nav>
 
@@ -989,327 +565,134 @@
             <section id="sectionCode" class="tab-content active">
                 <div class="section-head">
                     <div>
-                        <h2 id="titleHotmailCode">Hotmail / Outlook Code</h2>
-                        <p class="section-desc" id="descHotmailCode">Paste one or multiple lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b> to copy email, read OTP, and view messages.</p>
+                        <h2>Hotmail / Outlook Code</h2>
+                        <p class="section-desc">Paste lines in <b>email|password|token|client_id</b> format and click <b>Get Code</b>.</p>
                     </div>
                     <span class="meta-tag" id="hotmailCountText">0 Lines</span>
                 </div>
                 <div class="field-label-row">
-                    <label class="field-label-text" for="hotmailCredInput" id="labelHotmailInput">Credentials (One Per Line)</label>
-                    <button type="button" class="btn-soft" onclick="triggerBulkFileUpload('hotmailCredInput', () => onHotmailCredInputChange())">
-                        <svg class="ui-ico"><use href="#ico-upload"></use></svg>
-                        <span>Import File</span>
-                    </button>
+                    <label class="field-label-text" for="hotmailCredInput">Credentials (One Per Line)</label>
+                    <button type="button" class="btn-soft" onclick="triggerBulkFileUpload('hotmailCredInput', () => onHotmailCredInputChange())"><svg class="ui-ico"><use href="#ico-upload"></use></svg><span>Import File</span></button>
                 </div>
-                <textarea id="hotmailCredInput" class="app-textarea tall-editor" oninput="onHotmailCredInputChange()" placeholder="email|password|token|client_id&#10;email|password|token|client_id|recovery@optional.com"></textarea>
+                <textarea id="hotmailCredInput" class="app-textarea tall-editor" oninput="onHotmailCredInputChange()" placeholder="email|password|token|client_id"></textarea>
                 <div id="liveDetectedUsernameBar" class="official-copy-strip">
                     <span class="official-copy-value" id="liveDetectedUsernameText"></span>
-                    <button type="button" class="btn-copy-inline" id="btnCopyLiveDetectedUser" onclick="copyLiveDetectedUsername(this)">
-                        <svg class="ui-ico"><use href="#ico-copy"></use></svg>
-                        <span>Copy Email</span>
-                    </button>
+                    <button type="button" class="btn-copy-inline" onclick="copyLiveDetectedUsername(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy Email</span></button>
                 </div>
                 <div class="action-toolbar" style="margin-top: 12px;">
-                    <button type="button" class="btn-primary" id="btnFetchHotmailCode" onclick="fetchHotmailOtpCodes()">
-                        <svg class="ui-ico"><use href="#ico-bolt"></use></svg>
-                        <span id="btnGetHotmailCodeText">Get Code</span>
-                    </button>
-                    <button type="button" class="btn-danger-outline" id="btnClearHotmailAction" onclick="clearHotmailCodeChecker(this)">
-                        <svg class="ui-ico"><use href="#ico-trash"></use></svg>
-                        <span id="btnClearHotmailText">Clear</span>
-                    </button>
+                    <button type="button" class="btn-primary" onclick="fetchHotmailOtpCodes()"><svg class="ui-ico"><use href="#ico-bolt"></use></svg><span>Get Code</span></button>
+                    <button type="button" class="btn-danger-outline" onclick="clearHotmailCodeChecker(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span>Clear</span></button>
                 </div>
-                <div class="field-label-row">
-                    <span class="field-label-text" id="labelHotmailResults">Latest Code & Inbox</span>
-                    <span style="font-size: 0.72rem; color: var(--text-muted);" id="hmSupportedHint">@hotmail / @outlook / @live</span>
-                </div>
-                <div id="hotmailCodeResultList" class="results-feed">
-                    <div class="feed-placeholder" id="hotmailEmptyHint">Paste credentials above and click Get Code to view the latest OTP code and inbox messages.</div>
-                </div>
+                <div id="hotmailCodeResultList" class="results-feed"><div class="feed-placeholder">Paste credentials above and click Get Code.</div></div>
             </section>
 
-            <!-- 2. 2FA KEY GENERATOR -->
+            <!-- 2. 2FA KEY -->
             <section id="section2fa" class="tab-content">
                 <div class="section-head">
-                    <div>
-                        <h2 id="title2fa">2FA Secret Key</h2>
-                        <p class="section-desc" id="desc2fa">Enter a Base32 secret key and click Get Code to generate a live 6-digit authenticator token.</p>
-                    </div>
+                    <div><h2>2FA Secret Key</h2><p class="section-desc">Enter a Base32 secret key to generate a live 6-digit authenticator token.</p></div>
                     <span id="timer-display" class="timer-pill">30s</span>
                 </div>
-                <div class="field-label-row"><label class="field-label-text" for="secret">Base32 Secret Key</label></div>
                 <textarea id="secret" class="app-textarea" style="min-height: 92px; margin-bottom: 12px;" placeholder="Paste your Secret Key here..."></textarea>
                 <div class="action-toolbar">
-                    <button type="button" class="btn-primary" onclick="start2FA()"><svg class="ui-ico"><use href="#ico-key"></use></svg><span id="btn2fa">Get Code</span></button>
-                    <button type="button" class="btn-secondary" id="btn2faFbCheck" onclick="openFbCheckFrom2fa()"><svg class="ui-ico"><use href="#ico-fb"></use></svg><span id="btn2faFbCheckText">FB Check</span></button>
-                    <button type="button" class="btn-secondary" id="btn2faIgCheck" onclick="openIgCheckFrom2fa()"><svg class="ui-ico"><use href="#ico-ig"></use></svg><span id="btn2faIgCheckText">IG Check</span></button>
-                    <button type="button" class="btn-danger-outline" id="btnClear2faAction" onclick="clear2FA(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span id="btnClear">Clear</span></button>
+                    <button type="button" class="btn-primary" onclick="start2FA()"><svg class="ui-ico"><use href="#ico-key"></use></svg><span>Get Code</span></button>
+                    <button type="button" class="btn-secondary" onclick="switchTab('fb')"><svg class="ui-ico"><use href="#ico-fb"></use></svg><span>FB Check</span></button>
+                    <button type="button" class="btn-secondary" onclick="switchTab('ig')"><svg class="ui-ico"><use href="#ico-ig"></use></svg><span>IG Check</span></button>
+                    <button type="button" class="btn-danger-outline" onclick="clear2FA(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span>Clear</span></button>
                 </div>
                 <div class="progress-container" id="progressContainer"><div class="progress-bar" id="progressBar"></div></div>
                 <div class="otp-display-box">
-                    <div>
-                        <div class="field-label-text" id="activeTokenText" style="margin-bottom: 2px;">Active Token</div>
-                        <div id="code-display">000000</div>
-                    </div>
-                    <button type="button" class="btn-primary" style="flex: 0 0 auto;" id="btnCopy2faCode" onclick="copyCode(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span id="copyText">Copy Code</span></button>
+                    <div><div class="field-label-text">Active Token</div><div id="code-display">000000</div></div>
+                    <button type="button" class="btn-primary" style="flex:0 0 auto;" onclick="copyCode(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy Code</span></button>
                 </div>
             </section>
 
-            <!-- 3. FACEBOOK UID LIVE CHECKER -->
+            <!-- 3. FB CHECK -->
             <section id="sectionFb" class="tab-content">
                 <div class="section-head">
-                    <div>
-                        <h2 id="titleFbCheck">FB UID Live Check</h2>
-                        <p class="section-desc" id="descFbCheck">Paste <b>UID\tPass\t2FA</b>, <b>UID|Pass|2FA</b>, <b>UID|Pass|Cookie</b>, or <b>c_user=...</b> lines and click <b>FB Check</b>.</p>
-                    </div>
+                    <div><h2>FB UID Live Check</h2><p class="section-desc">Paste UID, <b>UID|Pass|2FA</b>, or <b>c_user=...</b> lines and click <b>FB Check</b>.</p></div>
                     <span class="meta-tag" id="fbUidCountText">0 Accounts</span>
                 </div>
-                <div class="field-label-row"><label class="field-label-text" for="fbUidInput" id="labelFbInput">Accounts / UIDs / Cookies (One Per Line)</label></div>
                 <textarea id="fbUidInput" class="app-textarea tall-editor" style="margin-bottom: 14px;" oninput="updateFbUidCount()" placeholder="61597108994352	afsana@10	XXQDVMPL6ZZ4Q3RJ"></textarea>
-                <div class="stats-strip">
-                    <div class="stat-box total" id="fbStatTotal">Total: 0</div>
-                    <div class="stat-box live" id="fbStatLive">Live: 0</div>
-                    <div class="stat-box dead" id="fbStatDead">Dead: 0</div>
-                </div>
+                <div class="stats-strip"><div class="stat-box total" id="fbStatTotal">Total: 0</div><div class="stat-box live" id="fbStatLive">Live: 0</div><div class="stat-box dead" id="fbStatDead">Dead: 0</div></div>
                 <div class="action-toolbar">
-                    <button type="button" class="btn-primary" id="btnRunFbCheck" onclick="runFacebookUidCheck()"><svg class="ui-ico"><use href="#ico-fb"></use></svg><span id="btnFbCheckText">FB Check</span></button>
-                    <button type="button" class="btn-secondary" id="btnCopyLiveFb" onclick="copyAllLiveFbUids(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span id="btnCopyLiveFbText">Copy Live</span></button>
-                    <button type="button" class="btn-danger-outline" id="btnClearFbAction" onclick="clearFbChecker(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span id="btnClearFbText">Clear</span></button>
+                    <button type="button" class="btn-primary" id="btnRunFbCheck" onclick="runFacebookUidCheck()"><svg class="ui-ico"><use href="#ico-fb"></use></svg><span>FB Check</span></button>
+                    <button type="button" class="btn-secondary" onclick="copyAllLiveFbUids(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy Live</span></button>
+                    <button type="button" class="btn-danger-outline" onclick="clearFbChecker(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span>Clear</span></button>
                 </div>
-                <div id="fbTurnProgressBox" class="progress-panel">
-                    <div class="progress-meta"><span id="fbTurnLabel">Checking Facebook accounts...</span><span id="fbTurnPct">1%</span></div>
-                    <div class="progress-track"><div class="progress-bar-fill" id="fbTurnFill" style="width: 1%;"></div></div>
-                </div>
-                <div class="field-label-row"><span class="field-label-text" id="labelFbResults">Verification Results</span></div>
-                <div id="fbCheckResultList" class="results-feed grouped-results-stack"><div class="feed-placeholder" id="fbEmptyHint">Paste accounts or UIDs above and click FB Check to verify profile status.</div></div>
+                <div id="fbTurnProgressBox" class="progress-panel"><div class="progress-meta"><span id="fbTurnLabel">Checking...</span><span id="fbTurnPct">1%</span></div><div class="progress-track"><div class="progress-bar-fill" id="fbTurnFill"></div></div></div>
+                <div id="fbCheckResultList" class="results-feed"><div class="feed-placeholder">Paste accounts or UIDs above and click FB Check.</div></div>
             </section>
 
-            <!-- 4. INSTAGRAM USERNAME CHECKER -->
+            <!-- 4. IG CHECK -->
             <section id="sectionIg" class="tab-content">
                 <div class="section-head">
-                    <div>
-                        <h2 id="titleIgCheck">IG Username Check</h2>
-                        <p class="section-desc" id="descIgCheck">Paste <b>User\tPass\t2FA</b>, <b>User|Pass|2FA</b>, <b>User|Pass|Cookie</b>, or usernames (one per line) and click <b>IG Check</b>.</p>
-                    </div>
+                    <div><h2>IG Username Check</h2><p class="section-desc">Paste usernames or <b>User|Pass|2FA</b> lines and click <b>IG Check</b>.</p></div>
                     <span class="meta-tag" id="igUserCountText">0 Accounts</span>
                 </div>
-                <div class="field-label-row"><label class="field-label-text" for="igUserInput" id="labelIgInput">Accounts / Usernames / Cookies (One Per Line)</label></div>
                 <textarea id="igUserInput" class="app-textarea tall-editor" style="margin-bottom: 14px;" oninput="updateIgUserCount()" placeholder="instagram	pass123	2FAKEY"></textarea>
-                <div class="stats-strip">
-                    <div class="stat-box total" id="igStatTotal">Total: 0</div>
-                    <div class="stat-box live" id="igStatLive">Active: 0</div>
-                    <div class="stat-box dead" id="igStatDead">Not Found: 0</div>
-                </div>
+                <div class="stats-strip"><div class="stat-box total" id="igStatTotal">Total: 0</div><div class="stat-box live" id="igStatLive">Active: 0</div><div class="stat-box dead" id="igStatDead">Not Found: 0</div></div>
                 <div class="action-toolbar">
-                    <button type="button" class="btn-primary" id="btnRunIgCheck" onclick="runInstagramUsernameCheck()"><svg class="ui-ico"><use href="#ico-ig"></use></svg><span id="btnIgCheckText">IG Check</span></button>
-                    <button type="button" class="btn-secondary" id="btnCopyActiveIg" onclick="copyAllActiveIgUsers(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span id="btnCopyActiveIgText">Copy Active</span></button>
-                    <button type="button" class="btn-danger-outline" id="btnClearIgAction" onclick="clearIgChecker(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span id="btnClearIgText">Clear</span></button>
+                    <button type="button" class="btn-primary" id="btnRunIgCheck" onclick="runInstagramUsernameCheck()"><svg class="ui-ico"><use href="#ico-ig"></use></svg><span>IG Check</span></button>
+                    <button type="button" class="btn-secondary" onclick="copyAllActiveIgUsers(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy Active</span></button>
+                    <button type="button" class="btn-danger-outline" onclick="clearIgChecker(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span>Clear</span></button>
                 </div>
-                <div id="igTurnProgressBox" class="progress-panel">
-                    <div class="progress-meta"><span id="igTurnLabel">Checking Instagram accounts...</span><span id="igTurnPct">1%</span></div>
-                    <div class="progress-track"><div class="progress-bar-fill" id="igTurnFill" style="width: 1%;"></div></div>
-                </div>
-                <div class="field-label-row"><span class="field-label-text" id="labelIgResults">Username Check Results</span></div>
-                <div id="igCheckResultList" class="results-feed grouped-results-stack"><div class="feed-placeholder" id="igEmptyHint">Paste accounts or usernames above and click IG Check to verify accounts.</div></div>
+                <div id="igTurnProgressBox" class="progress-panel"><div class="progress-meta"><span id="igTurnLabel">Checking...</span><span id="igTurnPct">1%</span></div><div class="progress-track"><div class="progress-bar-fill" id="igTurnFill"></div></div></div>
+                <div id="igCheckResultList" class="results-feed"><div class="feed-placeholder">Paste accounts or usernames above and click IG Check.</div></div>
             </section>
 
-            <!-- 5. PROXY / MB CHECKER (H143 & 9PROXY) -->
+            <!-- 5. INLINE ACCORDION MB / PROXY CHECKER -->
             <section id="sectionMb" class="tab-content">
                 <div class="section-head">
                     <div>
                         <h2 id="titleMbCheck">MB / Proxy Checker</h2>
-                        <p class="section-desc" id="descMbCheck">Select a provider (<b>H143 Proxy</b> or <b>9Proxy</b>) and check residential traffic balance, MB used, and remaining MB.</p>
+                        <p class="section-desc" id="descMbCheck">Tap any proxy provider below — its MB checker opens right underneath it.</p>
                     </div>
-                    <span class="meta-tag" id="mbCountText">0 Proxies</span>
-                </div>
-
-                <div class="field-label-row">
-                    <span class="field-label-text" id="labelMbProvider">Select Provider</span>
                     <button type="button" class="btn-soft" onclick="loadMbCheckers(true)">
                         <svg class="ui-ico"><use href="#ico-refresh"></use></svg>
                         <span id="btnReloadProviders">Refresh</span>
                     </button>
                 </div>
 
-                <div class="provider-grid" id="mbProviderGrid">
-                    <button type="button" class="provider-card active" data-provider="h143" onclick="selectMbProvider('h143')">
-                        <span class="provider-avatar">H143</span>
-                        <div>
-                            <div class="provider-name">H143 Proxy</div>
-                            <div class="provider-tagline">Residential traffic balance</div>
-                        </div>
-                    </button>
-                    <button type="button" class="provider-card" data-provider="9proxy" onclick="selectMbProvider('9proxy')">
-                        <span class="provider-avatar">9P</span>
-                        <div>
-                            <div class="provider-name">9Proxy</div>
-                            <div class="provider-tagline">User-pass traffic usage</div>
-                        </div>
-                    </button>
-                </div>
-
-                <div class="field-label-row">
-                    <label class="field-label-text" for="mbProxyInput" id="labelMbInput">Proxies / Usernames (One Per Line)</label>
-                    <button type="button" class="btn-soft" onclick="triggerBulkFileUpload('mbProxyInput', () => updateMbProxyCount())">
-                        <svg class="ui-ico"><use href="#ico-upload"></use></svg>
-                        <span>Import File</span>
-                    </button>
-                </div>
-                <textarea id="mbProxyInput" class="app-textarea tall-editor" style="margin-bottom: 12px;" oninput="updateMbProxyCount()" placeholder="username123&#10;server.com:8000:user1:pass1&#10;user2:pass2"></textarea>
-
-                <div class="action-toolbar">
-                    <button type="button" class="btn-primary" id="btnRunMbCheck" onclick="runMbProxyCheck()">
-                        <svg class="ui-ico"><use href="#ico-proxy"></use></svg>
-                        <span id="btnMbCheckText">MB Check</span>
-                    </button>
-                    <button type="button" class="btn-secondary" id="btnCopyMbSummary" onclick="copyAllMbResults(this)">
-                        <svg class="ui-ico"><use href="#ico-copy"></use></svg>
-                        <span id="btnCopyMbSummaryText">Copy Summary</span>
-                    </button>
-                    <button type="button" class="btn-danger-outline" id="btnClearMbAction" onclick="clearMbChecker(this)">
-                        <svg class="ui-ico"><use href="#ico-trash"></use></svg>
-                        <span id="btnClearMbText">Clear</span>
-                    </button>
-                </div>
-
-                <div id="mbTurnProgressBox" class="progress-panel">
-                    <div class="progress-meta"><span id="mbTurnLabel">Checking proxy MB balance...</span><span id="mbTurnPct">1%</span></div>
-                    <div class="progress-track"><div class="progress-bar-fill" id="mbTurnFill" style="width: 1%;"></div></div>
-                </div>
-
-                <div class="field-label-row">
-                    <span class="field-label-text" id="labelMbResults">Traffic & MB Balance Results</span>
-                </div>
-                <div id="mbCheckResultList" class="results-feed grouped-results-stack">
-                    <div class="feed-placeholder" id="mbEmptyHint">Paste usernames or proxy lines above and click MB Check to view remaining traffic balance.</div>
-                </div>
+                <!-- Accordion cards generated dynamically so every provider opens right in place -->
+                <div class="provider-accordion-list" id="mbAccordionList"></div>
             </section>
 
-            <!-- 6. FAKE IDENTITY GENERATOR -->
+            <!-- 6. FAKE NAME -->
             <section id="sectionFake" class="tab-content">
-                <div class="section-head">
-                    <div>
-                        <h2 id="titleFake">Fake Identity Generator</h2>
-                        <p class="section-desc" id="descFake">Generate clean profile records, dates of birth, and addresses for testing.</p>
-                    </div>
-                    <span class="meta-tag" id="resIdentityTitle">Profile Record</span>
-                </div>
-                <div class="fake-controls-grid">
-                    <div><label class="field-label-text" for="fakeGender" id="labelGender" style="display:block; margin-bottom:4px;">Gender</label><select class="app-select" id="fakeGender"><option value="random">Random</option><option value="male">Male</option><option value="female" selected>Female</option></select></div>
-                    <div><label class="field-label-text" for="fakeNameSet" id="labelNameSet" style="display:block; margin-bottom:4px;">Name Set</label><select class="app-select" id="fakeNameSet"><option value="american" selected>American</option><option value="british">British</option><option value="australian">Australian</option><option value="canadian">Canadian</option><option value="german">German</option><option value="french">French</option><option value="japanese">Japanese</option><option value="indian">Indian</option><option value="bangladeshi">Bangladeshi</option></select></div>
-                    <div><label class="field-label-text" for="fakeCountry" id="labelCountry" style="display:block; margin-bottom:4px;">Country</label><select class="app-select" id="fakeCountry"><option value="United States" selected>USA</option><option value="United Kingdom">UK</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="Germany">Germany</option><option value="France">France</option><option value="Japan">Japan</option><option value="India">India</option><option value="Bangladesh">Bangladesh</option></select></div>
-                </div>
-                <div class="action-toolbar" style="margin-top: 12px;"><button type="button" class="btn-primary" onclick="generateFakeIdentity()"><svg class="ui-ico"><use href="#ico-user"></use></svg><span id="btnGenerateFake">Generate Identity</span></button></div>
+                <div class="section-head"><div><h2>Fake Identity Generator</h2><p class="section-desc">Generate clean profile records and addresses for testing.</p></div></div>
+                <div class="action-toolbar"><button type="button" class="btn-primary" onclick="generateFakeIdentity()"><svg class="ui-ico"><use href="#ico-user"></use></svg><span>Generate Identity</span></button></div>
                 <div class="identity-header-row">
-                    <div class="identity-avatar-badge" aria-hidden="true"><svg><use href="#ico-user"></use></svg></div>
-                    <div style="flex:1; min-width:0;"><div class="field-label-text" id="resLabelName">Full Name</div><div class="identity-name-large" id="resName">Mary Davis</div></div>
+                    <div class="identity-avatar-badge"><svg><use href="#ico-user"></use></svg></div>
+                    <div style="flex:1;"><div class="field-label-text">Full Name</div><div class="identity-name-large" id="resName">Mary Davis</div></div>
                     <button type="button" class="btn-copy-inline" onclick="copyFakeText('resName', this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy</span></button>
                 </div>
-                <div class="results-feed" id="fakeResultCard">
-                    <div class="feed-row"><div style="min-width:0; flex:1;"><div class="field-label-text" id="resLabelDob">Date of Birth</div><div class="row-text" id="resDob">15 July 1995</div></div><button type="button" class="btn-copy-inline" onclick="copyFakeText('resDob', this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy</span></button></div>
-                    <div class="feed-row"><div style="min-width:0; flex:1;"><div class="field-label-text">Street</div><div class="row-text" id="resStreet">1483 Better Street</div></div><button type="button" class="btn-copy-inline" onclick="copyFakeText('resStreet', this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy</span></button></div>
-                    <div class="feed-row"><div style="min-width:0; flex:1;"><div class="field-label-text">City / Town</div><div class="row-text" id="resCity">Overland Park</div></div><button type="button" class="btn-copy-inline" onclick="copyFakeText('resCity', this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy</span></button></div>
-                    <div class="feed-row"><div style="min-width:0; flex:1;"><div class="field-label-text">State / Province / Region</div><div class="row-text" id="resState">Kansas (KS)</div></div><button type="button" class="btn-copy-inline" onclick="copyFakeText('resState', this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy</span></button></div>
-                    <div class="feed-row"><div style="min-width:0; flex:1;"><div class="field-label-text">Zip / Postal Code</div><div class="row-text" id="resZip">66210</div></div><button type="button" class="btn-copy-inline" onclick="copyFakeText('resZip', this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy</span></button></div>
-                    <div class="feed-row"><div style="min-width:0; flex:1;"><div class="field-label-text">Phone Number</div><div class="row-text" id="resPhone">+1 913-555-0148</div></div><button type="button" class="btn-copy-inline" onclick="copyFakeText('resPhone', this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy</span></button></div>
-                    <div class="feed-row"><div style="min-width:0; flex:1;"><div class="field-label-text">Country</div><div class="row-text" id="resCountry">United States</div></div><button type="button" class="btn-copy-inline" onclick="copyFakeText('resCountry', this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy</span></button></div>
-                    <div class="feed-row"><div style="min-width:0; flex:1;"><div class="field-label-text">Latitude</div><div class="row-text" id="resLat">38.9822</div></div><button type="button" class="btn-copy-inline" onclick="copyFakeText('resLat', this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy</span></button></div>
-                    <div class="feed-row"><div style="min-width:0; flex:1;"><div class="field-label-text">Longitude</div><div class="row-text" id="resLng">-94.6708</div></div><button type="button" class="btn-copy-inline" onclick="copyFakeText('resLng', this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span>Copy</span></button></div>
-                </div>
             </section>
 
-            <!-- 7. SMART NOTEPAD & DATA TOOLS -->
+            <!-- 7. NOTE & TOOLS -->
             <section id="sectionNote" class="tab-content">
-                <div class="section-head"><div><h2 id="titleNote">Smart Notepad</h2><p class="section-desc">Notes, column formatting, account extraction, token parsing, and CSV/Sheet column splitting.</p></div></div>
+                <div class="section-head"><div><h2>Smart Notepad & Tools</h2><p class="section-desc">Notes, column formatting, token parsing, and pipe splitting.</p></div></div>
                 <div class="subtab-strip">
-                    <button type="button" class="note-mode-btn active" id="btnInterfaceText" onclick="switchNoteInterface('text')"><svg class="ui-ico"><use href="#ico-note"></use></svg><span id="txtModeLabel">Text</span></button>
-                    <button type="button" class="note-mode-btn" id="btnInterfaceFormat" onclick="switchNoteInterface('format')"><svg class="ui-ico"><use href="#ico-bolt"></use></svg><span id="fmtModeLabel">Post</span></button>
-                    <button type="button" class="note-mode-btn" id="btnInterfaceFormatMode" onclick="switchNoteInterface('smartfmt')"><svg class="ui-ico"><use href="#ico-mail"></use></svg><span id="smartFmtTabLabel">Format</span></button>
-                    <button type="button" class="note-mode-btn" id="btnInterfaceTokenExtractor" onclick="switchNoteInterface('tokenext')"><svg class="ui-ico"><use href="#ico-key"></use></svg><span id="tokenExtTabLabel">Tokens</span></button>
-                    <button type="button" class="note-mode-btn" id="btnInterfacePipeSplit" onclick="switchNoteInterface('pipesplit')"><svg class="ui-ico"><use href="#ico-split"></use></svg><span id="pipeSplitTabLabel">Pipe Split</span></button>
+                    <button type="button" class="note-mode-btn active" onclick="switchNoteInterface('text')"><svg class="ui-ico"><use href="#ico-note"></use></svg><span>Text</span></button>
+                    <button type="button" class="note-mode-btn" onclick="switchNoteInterface('format')"><svg class="ui-ico"><use href="#ico-bolt"></use></svg><span>Post</span></button>
+                    <button type="button" class="note-mode-btn" onclick="switchNoteInterface('pipesplit')"><svg class="ui-ico"><use href="#ico-split"></use></svg><span>Pipe Split</span></button>
                 </div>
                 <div id="noteInterfaceText" class="note-sub-view active">
-                    <p class="section-desc" id="descNote" style="margin-bottom: 12px;">Write or paste notes and export as TXT, PDF, or DOCX.</p>
                     <div class="field-label-row"><label class="field-label-text" for="noteArea">Note Content</label><span id="wordCount" class="meta-tag">0 Characters</span></div>
                     <textarea id="noteArea" class="app-textarea note-editor" oninput="updateNoteStats()" placeholder="Paste or type your notes here..."></textarea>
-                    <span class="field-label-text" id="formatLabel" style="display:block; margin-top: 10px;">Select File Format:</span>
-                    <div class="format-radio-row">
-                        <label class="format-radio-item"><input type="radio" name="fileFormat" value="txt" checked> TXT</label>
-                        <label class="format-radio-item"><input type="radio" name="fileFormat" value="pdf"> PDF</label>
-                        <label class="format-radio-item"><input type="radio" name="fileFormat" value="docx"> DOCX</label>
-                    </div>
-                    <div class="action-toolbar">
-                        <button type="button" class="btn-primary" onclick="downloadNoteFile()"><svg class="ui-ico"><use href="#ico-download"></use></svg><span id="btnDownload">Download</span></button>
-                        <button type="button" class="btn-danger-outline" id="btnClearNoteAction" onclick="clearNote(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span id="btnClearNote">Clear</span></button>
+                    <div class="action-toolbar" style="margin-top:10px;">
+                        <button type="button" class="btn-primary" onclick="downloadNoteFile()"><svg class="ui-ico"><use href="#ico-download"></use></svg><span>Download</span></button>
+                        <button type="button" class="btn-danger-outline" onclick="clearNote(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span>Clear</span></button>
                     </div>
                 </div>
                 <div id="noteInterfaceFormat" class="note-sub-view">
-                    <p class="section-desc" id="descFormatInterface" style="margin-bottom: 12px;">Paste columns from Google Sheet and click <b>Post</b> to remove inner spaces and join with <b>:</b>.</p>
-                    <textarea id="credRawInput" class="app-textarea" style="min-height: 110px; margin-bottom: 10px;" placeholder="mail@example.com	Pass#123	MH5B ENNW FHXJ W5SL"></textarea>
-                    <div class="action-toolbar">
-                        <button type="button" class="btn-primary" id="btnPostFormat" onclick="postFormattedData()"><svg class="ui-ico"><use href="#ico-bolt"></use></svg><span id="btnPostLabel">Post</span></button>
-                        <button type="button" class="btn-secondary" id="btnToggleSep" onclick="toggleMiddleSymbol()"><span>:</span><span id="sepToggleText">Symbol: On</span></button>
-                    </div>
-                    <textarea id="credCleanOutput" class="app-textarea" style="min-height: 120px; margin-bottom: 10px;" readonly placeholder="mail@example.com:Pass#123:MH5BENNWFHXJW5SL"></textarea>
-                    <div class="action-toolbar">
-                        <button type="button" class="btn-secondary" style="flex:1;" onclick="copyCleanFormat(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span id="btnCopyFormat">Copy</span></button>
-                        <button type="button" class="btn-secondary" style="flex:1;" onclick="downloadCleanFormatTxt()"><svg class="ui-ico"><use href="#ico-download"></use></svg><span id="btnDownloadFormat">Download</span></button>
-                        <button type="button" class="btn-danger-outline" style="flex:1;" id="btnDeleteFormatAction" onclick="deleteFormattedData(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span id="btnDeleteFormat">Delete</span></button>
-                    </div>
-                </div>
-                <div id="noteInterfaceSmartFmt" class="note-sub-view">
-                    <p class="section-desc" id="descSmartExtractor" style="margin-bottom: 12px;">Paste order messages or account posts and click <b>Format All</b> to extract <b>mail:password</b> lines.</p>
-                    <div class="field-label-row"><label class="field-label-text" for="smartAcctRawInput" id="labelSmartRawInput">Paste Order / Account Post</label><span class="meta-tag" id="smartAccountCountText">0 Accounts</span></div>
-                    <textarea id="smartAcctRawInput" class="app-textarea tall-editor" placeholder="Paste DELIVERY SUCCESSFUL!, Purchase Successful!, or Order Delivery here..."></textarea>
-                    <div class="utility-bar">
-                        <button type="button" class="btn-soft" onclick="triggerBulkFileUpload('smartAcctRawInput', () => runSmartAccountFormatter(false))"><svg class="ui-ico"><use href="#ico-upload"></use></svg><span>Import File</span></button>
-                        <input type="text" id="smartFilterInput" class="app-input" placeholder="Filter mail/pass..." oninput="renderSmartFormattedList(latestFormattedLines)">
-                        <button type="button" class="btn-soft" onclick="dedupeSmartAccounts()">Dedupe</button>
-                    </div>
-                    <div class="action-toolbar"><button type="button" class="btn-primary" id="btnSmartFormat" onclick="runSmartAccountFormatter()"><svg class="ui-ico"><use href="#ico-bolt"></use></svg><span id="btnSmartFormatText">Format All</span></button></div>
-                    <div id="smartAcctOutputList" class="results-feed" style="max-height: 240px; overflow-y: auto; margin-bottom: 12px;"><div class="feed-placeholder" id="smartEmptyHint">example@gmail.com:Password123 — Tap any row to copy or click Copy All / Download.</div></div>
-                    <div class="action-toolbar">
-                        <button type="button" class="btn-secondary" style="flex:1;" id="btnSmartCopyAll" onclick="copyAllSmartAccounts(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span id="btnSmartCopyAllText">Copy All</span></button>
-                        <button type="button" class="btn-secondary" style="flex:1;" id="btnSmartDownload" onclick="downloadSmartAccountsTxt()"><svg class="ui-ico"><use href="#ico-download"></use></svg><span id="btnSmartDownloadText">Download</span></button>
-                        <button type="button" class="btn-danger-outline" style="flex:1;" id="btnSmartClear" onclick="clearSmartAccounts(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span id="btnSmartClearText">Clear</span></button>
-                    </div>
-                    <div id="smartAccountWarning" class="smart-warning-box"></div>
-                </div>
-                <div id="noteInterfaceTokenExtractor" class="note-sub-view">
-                    <p class="section-desc" id="descTokenExtractor" style="margin-bottom: 12px;">Paste Hotmail/Outlook tokens to extract rows into <b>Col A: Email</b>, <b>Col B: Password</b> & <b>Col C: Recovery</b>.</p>
-                    <div class="field-label-row"><label class="field-label-text" for="tokenRawInput" id="labelTokenRawInput">Paste Hotmail / Outlook Tokens</label><span class="meta-tag" id="tokenAccountCountText">0 Tokens</span></div>
-                    <textarea id="tokenRawInput" class="app-textarea tall-editor" placeholder="user@hotmail.com:Pass123:token"></textarea>
-                    <div class="utility-bar">
-                        <button type="button" class="btn-soft" onclick="triggerBulkFileUpload('tokenRawInput', () => runHotmailTokenExtractor(false))"><svg class="ui-ico"><use href="#ico-upload"></use></svg><span>Import File</span></button>
-                        <input type="text" id="tokenFilterInput" class="app-input" placeholder="Filter email/recovery..." oninput="renderExtractedTokenList(latestExtractedTokens)">
-                        <button type="button" class="btn-soft" onclick="dedupeExtractedTokens()">Dedupe</button>
-                    </div>
-                    <div class="action-toolbar"><button type="button" class="btn-primary" id="btnRunTokenExtract" onclick="runHotmailTokenExtractor()"><svg class="ui-ico"><use href="#ico-key"></use></svg><span id="btnRunTokenExtractText">Extract All Tokens</span></button></div>
-                    <div id="tokenOutputList" class="results-feed" style="max-height: 240px; overflow-y: auto; margin-bottom: 12px;"><div class="feed-placeholder" id="tokenEmptyHint">Extracted rows appear here.</div></div>
-                    <div class="action-toolbar">
-                        <button type="button" class="btn-secondary" style="flex:1;" id="btnTokenCopyAll" onclick="copyAllExtractedTokens(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span id="btnTokenCopyAllText">Copy All</span></button>
-                        <button type="button" class="btn-secondary" style="flex:1;" id="btnTokenDownloadCsv" onclick="downloadExtractedTokensCsv()"><svg class="ui-ico"><use href="#ico-download"></use></svg><span id="btnTokenDownloadCsvText">Download CSV</span></button>
-                        <button type="button" class="btn-secondary" style="flex:1;" id="btnTokenDownloadTxt" onclick="downloadExtractedTokensTxt()"><svg class="ui-ico"><use href="#ico-download"></use></svg><span id="btnTokenDownloadTxtText">Download TXT</span></button>
-                        <button type="button" class="btn-danger-outline" id="btnTokenClear" onclick="clearExtractedTokens(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span id="btnTokenClearText">Clear</span></button>
-                    </div>
-                    <div class="action-toolbar"><button type="button" class="btn-primary" id="btnTokenCopySheet" onclick="copyExtractedTokensForSheet(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span id="btnTokenCopySheetText">Copy for Sheet (Col A / B / C)</span></button></div>
+                    <textarea id="credRawInput" class="app-textarea" style="min-height:110px;margin-bottom:10px;" placeholder="mail@example.com	Pass#123	2FA"></textarea>
+                    <div class="action-toolbar"><button type="button" class="btn-primary" onclick="postFormattedData()"><svg class="ui-ico"><use href="#ico-bolt"></use></svg><span>Post</span></button></div>
+                    <textarea id="credCleanOutput" class="app-textarea" style="min-height:110px;" readonly></textarea>
                 </div>
                 <div id="noteInterfacePipeSplit" class="note-sub-view">
-                    <p class="section-desc" id="descPipe" style="margin-bottom: 12px;">Paste accounts separated by <b>|</b> to split every row into <b>Col A, Col B, Col C...</b>.</p>
-                    <div class="field-label-row"><label class="field-label-text" for="pipeRawInput" id="labelPipeRawInput">Paste Pipe (|) Separated Data</label><span class="meta-tag" id="pipeRowCountText">0 Rows</span></div>
-                    <textarea id="pipeRawInput" class="app-textarea tall-editor" placeholder="mail@example.com|Pass#123|2FAKEY"></textarea>
-                    <div class="utility-bar">
-                        <button type="button" class="btn-soft" onclick="triggerBulkFileUpload('pipeRawInput', () => runPipeColumnSplitter(false))"><svg class="ui-ico"><use href="#ico-upload"></use></svg><span>Import File</span></button>
-                        <input type="text" id="pipeFilterInput" class="app-input" placeholder="Search any row..." oninput="renderPipeColumnTable(latestPipeRows, latestPipeMaxCols)">
-                        <button type="button" class="btn-soft" onclick="dedupePipeRows()">Dedupe</button>
-                    </div>
-                    <div class="action-toolbar"><button type="button" class="btn-primary" id="btnRunPipeSplit" onclick="runPipeColumnSplitter()"><svg class="ui-ico"><use href="#ico-split"></use></svg><span id="btnRunPipeSplitText">Split All Rows (A, B, C...)</span></button></div>
-                    <div id="pipePreviewContainer" class="table-scroll-box" style="margin-bottom: 12px;"><div class="feed-placeholder" id="pipeEmptyHint">Paste pipe-separated rows above and click Split to inspect columns.</div></div>
-                    <div class="action-toolbar">
-                        <button type="button" class="btn-secondary" style="flex:1;" id="btnPipeDownloadCsv" onclick="downloadPipeCsv()"><svg class="ui-ico"><use href="#ico-download"></use></svg><span id="btnPipeDownloadCsvText">Download CSV</span></button>
-                        <button type="button" class="btn-danger-outline" id="btnPipeClear" onclick="clearPipeData(this)"><svg class="ui-ico"><use href="#ico-trash"></use></svg><span id="btnPipeClearText">Clear</span></button>
-                    </div>
-                    <div class="action-toolbar"><button type="button" class="btn-primary" id="btnPipeCopySheet" onclick="copyPipeForGoogleSheet(this)"><svg class="ui-ico"><use href="#ico-copy"></use></svg><span id="btnPipeCopySheetText">Copy for Google Sheet (Col A, B, C...)</span></button></div>
+                    <textarea id="pipeRawInput" class="app-textarea tall-editor" style="margin-bottom:10px;" placeholder="mail@example.com|Pass#123|2FA"></textarea>
+                    <div class="action-toolbar"><button type="button" class="btn-primary" onclick="runPipeColumnSplitter()"><svg class="ui-ico"><use href="#ico-split"></use></svg><span>Split</span></button></div>
+                    <div id="pipePreviewContainer" class="table-scroll-box"></div>
                 </div>
             </section>
 
@@ -1317,51 +700,110 @@
     </div>
 
     <footer class="app-footer">
-        <span id="footerText"><a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> workspace suite for Mail OTP, 2FA, FB Check, IG Check, MB Check, identity & notes.</span>
-        <span>Tip: Add to Home Screen to install as an app</span>
+        <span><a href="https://fastmailshop.com" target="_blank" rel="noopener noreferrer">fastmailshop.com</a> workspace suite.</span>
+        <span>Tip: Add to Home Screen</span>
     </footer>
-
-    <div id="mcEmailViewModal" class="modal-overlay" onclick="if(event.target===this) closeMcEmailModal()">
-        <div class="modal-card">
-            <div class="modal-header">
-                <span class="modal-title" id="mcEmailModalTitle">Email View</span>
-                <button type="button" class="modal-close-btn" onclick="closeMcEmailModal()">✕</button>
-            </div>
-            <div id="mcEmailModalBody" class="modal-body-scroll"></div>
-        </div>
-    </div>
 
 <script>
     /* =========================================================================
-       PROXY / MB CHECKER (H143 & 9PROXY)
+       GLOBAL SOFT TAP RIPPLE EFFECT
+       ========================================================================= */
+    document.addEventListener('pointerdown', (e) => {
+        const hit = e.target.closest('button, .tab-btn, .note-mode-btn, .icon-pill, .provider-accordion-head');
+        if (!hit) return;
+        const ripple = document.createElement('span');
+        ripple.className = 'tap-ripple';
+        ripple.style.left = `${e.clientX}px`;
+        ripple.style.top = `${e.clientY}px`;
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+
+        if (!hit.closest('#soundToggleBtn')) {
+            triggerIconTapPop(hit);
+            playSoftTapSound(hit.closest('.tab-btn, .note-mode-btn') ? 'tab' : 'tap');
+        }
+    }, { passive: true });
+
+    /* =========================================================================
+       INLINE ACCORDION PROXY / MB CHECKER
        ========================================================================= */
     const MB_API_BASE = 'https://gshopt.com/api.php';
     const MB_API_KEY = 'mbk_fedabfc2f7db1a28ad0f127fc8de1ae099bdf185';
 
-    let selectedMbProvider = 'h143';
-    let latestMbResults = [];
     let mbProvidersList = [
         { id: 'h143', name: 'H143 Proxy', domain: 'h143.xyz', tagline: 'Residential traffic balance' },
         { id: '9proxy', name: '9Proxy', domain: '9proxy.com', tagline: 'User-pass traffic usage' }
     ];
+    let openProviderId = '9proxy';
+    const mbResultsByProvider = {};
 
-    function renderMbProvidersGrid() {
-        const grid = document.getElementById('mbProviderGrid');
-        if (!grid) return;
+    function renderMbAccordion() {
+        const list = document.getElementById('mbAccordionList');
+        const lang = document.getElementById('langSelect')?.value || 'en';
+        if (!list) return;
 
-        grid.innerHTML = mbProvidersList.map(p => {
-            const isActive = p.id === selectedMbProvider;
+        list.innerHTML = mbProvidersList.map(p => {
+            const isOpen = p.id === openProviderId;
+            const safeId = escapeHtmlSafe(p.id);
             const badge = p.id === '9proxy' ? '9P' : String(p.id || 'P').toUpperCase().slice(0, 4);
             return `
-                <button type="button" class="provider-card ${isActive ? 'active' : ''}" data-provider="${escapeHtmlSafe(p.id)}" onclick="selectMbProvider('${escapeJsSingleQuote(p.id)}')">
-                    <span class="provider-avatar">${escapeHtmlSafe(badge)}</span>
-                    <div>
-                        <div class="provider-name">${escapeHtmlSafe(p.name || p.id)}</div>
-                        <div class="provider-tagline">${escapeHtmlSafe(p.tagline || p.domain || '')}</div>
+                <div class="provider-accordion-item ${isOpen ? 'open' : ''}" id="acc-item-${safeId}">
+                    <button type="button" class="provider-accordion-head" onclick="toggleMbAccordion('${escapeJsSingleQuote(p.id)}')">
+                        <div class="provider-head-left">
+                            <span class="provider-avatar">${escapeHtmlSafe(badge)}</span>
+                            <div>
+                                <div class="provider-name">${escapeHtmlSafe(p.name || p.id)}</div>
+                                <div class="provider-tagline">${escapeHtmlSafe(p.tagline || p.domain || '')}</div>
+                            </div>
+                        </div>
+                        <span class="provider-chevron">▼</span>
+                    </button>
+                    <div class="provider-accordion-body">
+                        <div class="field-label-row">
+                            <label class="field-label-text" for="mbInput-${safeId}">${lang === 'bn' ? 'প্রক্সি / ইউজারনেম' : 'Proxies / Usernames'}</label>
+                            <span class="meta-tag" id="mbCount-${safeId}">0 Proxies</span>
+                        </div>
+                        <textarea id="mbInput-${safeId}" class="app-textarea" style="min-height:92px;margin-bottom:10px;" oninput="updateProviderCount('${escapeJsSingleQuote(p.id)}')" placeholder="username123&#10;server:port:user:pass"></textarea>
+                        <div class="action-toolbar">
+                            <button type="button" class="btn-primary" id="btnCheck-${safeId}" onclick="runMbProxyCheckFor('${escapeJsSingleQuote(p.id)}')">
+                                <svg class="ui-ico"><use href="#ico-proxy"></use></svg>
+                                <span>${lang === 'bn' ? `${escapeHtmlSafe(p.name)} চেক` : `Check ${escapeHtmlSafe(p.name)}`}</span>
+                            </button>
+                            <button type="button" class="btn-secondary" onclick="copyProviderResults('${escapeJsSingleQuote(p.id)}', this)">
+                                <svg class="ui-ico"><use href="#ico-copy"></use></svg>
+                                <span>${lang === 'bn' ? 'কপি' : 'Copy'}</span>
+                            </button>
+                            <button type="button" class="btn-danger-outline" onclick="clearProviderChecker('${escapeJsSingleQuote(p.id)}', this)">
+                                <svg class="ui-ico"><use href="#ico-trash"></use></svg>
+                                <span>${lang === 'bn' ? 'ক্লিয়ার' : 'Clear'}</span>
+                            </button>
+                        </div>
+                        <div id="mbProg-${safeId}" class="progress-panel">
+                            <div class="progress-meta"><span id="mbProgLbl-${safeId}">Checking...</span><span id="mbProgPct-${safeId}">25%</span></div>
+                            <div class="progress-track"><div class="progress-bar-fill" id="mbProgFill-${safeId}" style="width:25%;"></div></div>
+                        </div>
+                        <div id="mbRes-${safeId}">
+                            <div class="feed-placeholder" style="padding:10px 4px 2px 4px;">${lang === 'bn' ? 'এখানে রেজাল্ট দেখাবে।' : 'Results will appear right here.'}</div>
+                        </div>
                     </div>
-                </button>
+                </div>
             `;
         }).join('');
+    }
+
+    function toggleMbAccordion(providerId) {
+        openProviderId = (openProviderId === providerId) ? null : providerId;
+        document.querySelectorAll('.provider-accordion-item').forEach(el => {
+            el.classList.toggle('open', el.id === `acc-item-${openProviderId}`);
+        });
+    }
+
+    function updateProviderCount(providerId) {
+        const el = document.getElementById(`mbInput-${providerId}`);
+        const countEl = document.getElementById(`mbCount-${providerId}`);
+        if (!el || !countEl) return;
+        const n = String(el.value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).length;
+        countEl.innerText = `${n} ${n === 1 ? 'Proxy' : 'Proxies'}`;
     }
 
     async function loadMbCheckers(showStatus = false) {
@@ -1370,703 +812,250 @@
             const data = await resp.json();
             if (data && data.ok && Array.isArray(data.checkers) && data.checkers.length > 0) {
                 mbProvidersList = data.checkers;
-                if (!mbProvidersList.some(c => c.id === selectedMbProvider)) {
-                    selectedMbProvider = mbProvidersList[0].id;
-                }
-                renderMbProvidersGrid();
-                if (showStatus) {
-                    setTurnLineProgress('mb', 100, 'Providers refreshed');
-                    hideTurnLineProgress('mb', 800);
+                if (!mbProvidersList.some(c => c.id === openProviderId)) {
+                    openProviderId = mbProvidersList[0].id;
                 }
             }
-        } catch (_) {
-            renderMbProvidersGrid();
+        } catch (_) {}
+        renderMbAccordion();
+        if (showStatus) {
+            const btn = document.getElementById('btnReloadProviders');
+            if (btn) { const o = btn.innerText; btn.innerText = 'Updated!'; setTimeout(() => btn.innerText = o, 1200); }
         }
     }
 
-    function selectMbProvider(providerId) {
-        selectedMbProvider = providerId;
-        renderMbProvidersGrid();
-    }
+    async function runMbProxyCheckFor(providerId) {
+        const input = document.getElementById(`mbInput-${providerId}`);
+        const resEl = document.getElementById(`mbRes-${providerId}`);
+        const btn = document.getElementById(`btnCheck-${providerId}`);
+        const prog = document.getElementById(`mbProg-${providerId}`);
+        const fill = document.getElementById(`mbProgFill-${providerId}`);
+        const pct = document.getElementById(`mbProgPct-${providerId}`);
+        const lang = document.getElementById('langSelect')?.value || 'en';
+        if (!input || !resEl) return;
 
-    function parseMbProxyLines(rawText) {
-        return String(rawText || '')
-            .split(/\r?\n/)
-            .map(l => l.trim())
-            .filter(Boolean);
-    }
-
-    function updateMbProxyCount() {
-        const input = document.getElementById('mbProxyInput');
-        const countEl = document.getElementById('mbCountText');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!input || !countEl) return;
-        const lines = parseMbProxyLines(input.value);
-        countEl.innerText = lang === 'bn' ? `${lines.length}টি প্রক্সি` : `${lines.length} ${lines.length === 1 ? 'Proxy' : 'Proxies'}`;
-    }
-
-    function renderMbResults(results, providerId) {
-        latestMbResults = Array.isArray(results) ? results : [];
-        const listEl = document.getElementById('mbCheckResultList');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!listEl) return;
-
-        if (!latestMbResults.length) {
-            listEl.innerHTML = `<div class="feed-placeholder">${lang === 'bn' ? 'উপরে ইউজারনেম বা প্রক্সি পেস্ট করে এমবি চেক বাটনে ক্লিক করুন।' : 'Paste usernames or proxy lines above and click MB Check to view remaining traffic balance.'}</div>`;
-            return;
-        }
-
-        const providerObj = mbProvidersList.find(p => p.id === providerId);
-        const providerName = providerObj ? providerObj.name : providerId;
-
-        listEl.innerHTML = latestMbResults.map((item, idx) => {
-            const stats = item && item.stats ? item.stats : null;
-            const isOk = item && item.ok === true && stats;
-            const statusText = stats?.status || (isOk ? 'Active' : 'Error');
-            const purchased = stats ? Number(stats.mb_purchased ?? 0) : 0;
-            const used = stats ? Number(stats.mb_used ?? 0) : 0;
-            const remaining = stats ? Number(stats.mb_remaining ?? 0) : 0;
-            const remPct = stats ? Math.max(0, Math.min(100, Number(stats.mb_remaining_percentage ?? (purchased > 0 ? (remaining / purchased) * 100 : 0)))) : 0;
-
-            const summaryLine = isOk
-                ? `${item.input} | ${providerName} | ${statusText} | Rem: ${remaining} MB (${remPct}%)`
-                : `${item?.input || ''} | Error: ${item?.error || 'Check failed'}`;
-
-            return `
-                <div class="proxy-result-card">
-                    <div class="proxy-result-top">
-                        <div class="feed-row-main">
-                            <span class="row-index">#${idx + 1}</span>
-                            <div>
-                                <div class="row-text">${escapeHtmlSafe(item?.input || '')}</div>
-                                <div class="row-sub">${escapeHtmlSafe(providerName)} • ${escapeHtmlSafe(item?.format || 'proxy')}</div>
-                            </div>
-                        </div>
-                        <div style="display:flex;align-items:center;gap:8px;">
-                            <span class="status-tag ${isOk ? 'ok' : 'err'}">${escapeHtmlSafe(statusText)}</span>
-                            <button type="button" class="btn-copy-inline" onclick="copyHotmailText('${escapeJsSingleQuote(summaryLine)}', this)">
-                                ${renderCopyIconHtml()}
-                                <span>${lang === 'bn' ? 'কপি' : 'Copy'}</span>
-                            </button>
-                        </div>
-                    </div>
-                    ${isOk ? `
-                        <div class="proxy-stats-grid">
-                            <div class="proxy-stat-chip"><div class="proxy-stat-lbl">${lang === 'bn' ? 'কেনা MB' : 'Purchased'}</div><div class="proxy-stat-val">${purchased} MB</div></div>
-                            <div class="proxy-stat-chip"><div class="proxy-stat-lbl">${lang === 'bn' ? 'ব্যবহৃত MB' : 'Used'}</div><div class="proxy-stat-val">${used} MB</div></div>
-                            <div class="proxy-stat-chip"><div class="proxy-stat-lbl">${lang === 'bn' ? 'বাকি MB' : 'Remaining'}</div><div class="proxy-stat-val" style="color:var(--success);">${remaining} MB</div></div>
-                            <div class="proxy-stat-chip"><div class="proxy-stat-lbl">${lang === 'bn' ? 'বাকি %' : 'Rem %'}</div><div class="proxy-stat-val">${remPct}%</div></div>
-                        </div>
-                        <div class="proxy-bar-wrap"><div class="proxy-bar-fill" style="width:${remPct}%;"></div></div>
-                    ` : `
-                        <div class="row-sub" style="color:var(--danger);">${escapeHtmlSafe(item?.error || 'Could not retrieve traffic stats.')}</div>
-                    `}
-                </div>
-            `;
-        }).join('');
-    }
-
-    async function runMbProxyCheck() {
-        const input = document.getElementById('mbProxyInput');
-        const listEl = document.getElementById('mbCheckResultList');
-        const btn = document.getElementById('btnRunMbCheck');
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!input || !listEl) return;
-
-        const proxies = parseMbProxyLines(input.value);
+        const proxies = String(input.value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
         if (!proxies.length) return;
 
         if (btn) btn.disabled = true;
-        setTurnLineProgress('mb', 20, lang === 'bn' ? `${selectedMbProvider} দিয়ে চেক হচ্ছে...` : `Checking with ${selectedMbProvider}...`);
-        listEl.innerHTML = `<div class="feed-row"><span class="row-text">${lang === 'bn' ? 'প্রক্সি MB ব্যালেন্স চেক চলছে...' : 'Checking proxy MB balance...'}</span><span class="status-tag wait">20%</span></div>`;
+        if (prog) prog.classList.add('active');
+        if (fill) fill.style.width = '30%';
+        if (pct) pct.innerText = '30%';
 
         try {
             const resp = await fetch(`${MB_API_BASE}?action=check`, {
                 method: 'POST',
-                headers: {
-                    'X-API-Key': MB_API_KEY,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    provider: selectedMbProvider,
-                    proxies
-                })
+                headers: { 'X-API-Key': MB_API_KEY, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ provider: providerId, proxies })
             });
             const data = await resp.json();
-            setTurnLineProgress('mb', 100, lang === 'bn' ? 'সম্পন্ন (১০০%)' : 'Completed (100%)');
+            if (fill) fill.style.width = '100%';
+            if (pct) pct.innerText = '100%';
 
             if (data && data.ok && Array.isArray(data.results)) {
-                renderMbResults(data.results, data.provider || selectedMbProvider);
+                mbResultsByProvider[providerId] = data.results;
+                resEl.innerHTML = data.results.map((item, idx) => {
+                    const st = item?.stats;
+                    const ok = item?.ok && st;
+                    const purchased = ok ? Number(st.mb_purchased ?? 0) : 0;
+                    const used = ok ? Number(st.mb_used ?? 0) : 0;
+                    const rem = ok ? Number(st.mb_remaining ?? 0) : 0;
+                    const remPct = ok ? Math.max(0, Math.min(100, Number(st.mb_remaining_percentage ?? (purchased > 0 ? (rem / purchased) * 100 : 0)))) : 0;
+                    return `
+                        <div class="proxy-result-card">
+                            <div class="proxy-result-top">
+                                <div class="feed-row-main"><span class="row-index">#${idx + 1}</span><span class="row-text">${escapeHtmlSafe(item?.input || '')}</span></div>
+                                <span class="status-tag ${ok ? 'ok' : 'err'}">${escapeHtmlSafe(ok ? (st.status || 'Active') : 'Error')}</span>
+                            </div>
+                            ${ok ? `
+                                <div class="proxy-stats-grid">
+                                    <div class="proxy-stat-chip"><div class="proxy-stat-lbl">${lang === 'bn' ? 'কেনা MB' : 'Purchased'}</div><div class="proxy-stat-val">${purchased} MB</div></div>
+                                    <div class="proxy-stat-chip"><div class="proxy-stat-lbl">${lang === 'bn' ? 'ব্যবহৃত' : 'Used'}</div><div class="proxy-stat-val">${used} MB</div></div>
+                                    <div class="proxy-stat-chip"><div class="proxy-stat-lbl">${lang === 'bn' ? 'বাকি MB' : 'Remaining'}</div><div class="proxy-stat-val" style="color:var(--success);">${rem} MB</div></div>
+                                    <div class="proxy-stat-chip"><div class="proxy-stat-lbl">${lang === 'bn' ? 'বাকি %' : 'Rem %'}</div><div class="proxy-stat-val">${remPct}%</div></div>
+                                </div>
+                                <div class="proxy-bar-wrap"><div class="proxy-bar-fill" style="width:${remPct}%;"></div></div>
+                            ` : `<div class="row-sub" style="color:var(--danger);margin-top:6px;">${escapeHtmlSafe(item?.error || 'Check failed')}</div>`}
+                        </div>
+                    `;
+                }).join('');
             } else {
-                const errMsg = data?.error || data?.message || 'API returned an error';
-                listEl.innerHTML = `<div class="feed-row"><span class="row-text">${escapeHtmlSafe(errMsg)}</span><span class="status-tag err">ERROR</span></div>`;
+                resEl.innerHTML = `<div class="feed-row"><span class="row-text">${escapeHtmlSafe(data?.error || 'API Error')}</span><span class="status-tag err">ERROR</span></div>`;
             }
-            hideTurnLineProgress('mb', 1000);
         } catch (err) {
-            setTurnLineProgress('mb', 100, lang === 'bn' ? 'সংযোগ ব্যর্থ' : 'Request failed');
-            hideTurnLineProgress('mb', 1100);
-            listEl.innerHTML = `<div class="feed-row"><span class="row-text">${escapeHtmlSafe(err?.message || 'Unable to reach proxy checker API.')}</span><span class="status-tag err">FAILED</span></div>`;
+            resEl.innerHTML = `<div class="feed-row"><span class="row-text">${escapeHtmlSafe(err?.message || 'Request failed')}</span><span class="status-tag err">FAILED</span></div>`;
         }
 
+        setTimeout(() => { if (prog) prog.classList.remove('active'); }, 900);
         if (btn) btn.disabled = false;
     }
 
-    async function copyAllMbResults(btnEl) {
-        const lang = document.getElementById('langSelect') ? document.getElementById('langSelect').value : 'en';
-        if (!latestMbResults.length) return;
-        const lines = latestMbResults.map(r => {
-            const st = r?.stats;
-            if (r?.ok && st) {
-                return `${r.input} | ${st.status || 'Active'} | Rem: ${st.mb_remaining} MB (${st.mb_remaining_percentage ?? 0}%)`;
-            }
-            return `${r?.input || ''} | Error: ${r?.error || 'Failed'}`;
-        });
+    async function copyProviderResults(providerId, btnEl) {
+        const list = mbResultsByProvider[providerId] || [];
+        if (!list.length) return;
+        const lines = list.map(r => (r?.ok && r?.stats)
+            ? `${r.input} | ${r.stats.status || 'Active'} | Rem: ${r.stats.mb_remaining} MB (${r.stats.mb_remaining_percentage ?? 0}%)`
+            : `${r?.input || ''} | Error: ${r?.error || 'Failed'}`);
         await safeCopyToClipboard(lines.join('\n'));
         playCopyHitEffect(btnEl);
-        const span = btnEl ? btnEl.querySelector('span') : null;
-        const orig = span ? span.innerText : 'Copy Summary';
-        if (btnEl) btnEl.classList.add('copied');
-        if (span) span.innerText = lang === 'bn' ? 'কপিড!' : 'Copied!';
-        setTimeout(() => {
-            if (btnEl) btnEl.classList.remove('copied');
-            if (span) span.innerText = orig;
-        }, 1500);
     }
 
-    function clearMbChecker(btnEl) {
-        playDeleteHitEffect(btnEl || document.getElementById('btnClearMbAction'));
-        const input = document.getElementById('mbProxyInput');
+    function clearProviderChecker(providerId, btnEl) {
+        playDeleteHitEffect(btnEl);
+        const input = document.getElementById(`mbInput-${providerId}`);
+        const resEl = document.getElementById(`mbRes-${providerId}`);
         if (input) input.value = '';
-        latestMbResults = [];
-        const box = document.getElementById('mbTurnProgressBox');
-        if (box) box.classList.remove('active');
-        updateMbProxyCount();
-        renderMbResults([], selectedMbProvider);
-        if (input) input.focus();
+        mbResultsByProvider[providerId] = [];
+        updateProviderCount(providerId);
+        if (resEl) resEl.innerHTML = `<div class="feed-placeholder" style="padding:10px 4px 2px 4px;">Results will appear right here.</div>`;
     }
 
     /* =========================================================================
-       UNIQUE 3D WORKSPACE ENTRY SPLASH CONTROLLER
+       CORE WORKSPACE FUNCTIONS
        ========================================================================= */
     function runWorkspaceEntrySplash(lang = 'en') {
-        const splash = document.getElementById('fmsEntrySplash');
-        const fill = document.getElementById('splashProgressBar');
-        const label = document.getElementById('splashStatusLabel');
+        const splash = document.getElementById('fmsEntrySplash'), fill = document.getElementById('splashProgressBar'), label = document.getElementById('splashStatusLabel');
         if (!splash) return;
         if (label) label.innerText = lang === 'bn' ? 'কানেক্টিং...' : 'CONNECTING...';
-        [{ pct: 28, delay: 80 }, { pct: 64, delay: 320 }, { pct: 92, delay: 620 }, { pct: 100, delay: 880 }].forEach(st => {
-            setTimeout(() => { if (fill) fill.style.width = `${st.pct}%`; }, st.delay);
-        });
-        setTimeout(() => {
-            if (label) label.innerText = lang === 'bn' ? 'রেডি!' : 'READY';
-            splash.classList.add('splash-exit');
-            setTimeout(() => { if (splash && splash.parentNode) splash.style.display = 'none'; }, 600);
-        }, 1150);
+        [{ pct: 35, delay: 80 }, { pct: 75, delay: 340 }, { pct: 100, delay: 680 }].forEach(st => setTimeout(() => { if (fill) fill.style.width = `${st.pct}%`; }, st.delay));
+        setTimeout(() => { splash.classList.add('splash-exit'); setTimeout(() => { splash.style.display = 'none'; }, 580); }, 950);
     }
 
-    function renderCopyIconHtml() { return `<svg class="ui-ico"><use href="#ico-copy"></use></svg>`; }
-    function renderRefreshIconHtml() { return `<svg class="ui-ico"><use href="#ico-refresh"></use></svg>`; }
-    function renderTrashIconHtml() { return `<svg class="ui-ico"><use href="#ico-trash"></use></svg>`; }
+    function triggerIconTapPop(el) { const ico = el?.querySelector('.ui-ico'); if (!ico) return; ico.classList.remove('ico-pop'); void ico.offsetWidth; ico.classList.add('ico-pop'); }
+    function playCopyHitEffect(el) { if (!el) return; el.classList.remove('copy-hit-effect'); void el.offsetWidth; el.classList.add('copy-hit-effect'); setTimeout(() => el.classList.remove('copy-hit-effect'), 420); }
+    function playDeleteHitEffect(el) { if (!el) return; el.classList.remove('delete-hit-effect'); void el.offsetWidth; el.classList.add('delete-hit-effect'); setTimeout(() => el.classList.remove('delete-hit-effect'), 420); }
 
-    function triggerIconTapPop(el) {
-        if (!el) return;
-        const ico = el.querySelector('.ui-ico');
-        if (!ico) return;
-        ico.classList.remove('ico-pop');
-        void ico.offsetWidth;
-        ico.classList.add('ico-pop');
-    }
-
-    function playCopyHitEffect(el) {
-        if (!el) return;
-        el.classList.remove('copy-hit-effect');
-        void el.offsetWidth;
-        el.classList.add('copy-hit-effect');
-        setTimeout(() => el.classList.remove('copy-hit-effect'), 420);
-    }
-
-    function playDeleteHitEffect(el) {
-        if (!el) return;
-        el.classList.remove('delete-hit-effect');
-        void el.offsetWidth;
-        el.classList.add('delete-hit-effect');
-        setTimeout(() => el.classList.remove('delete-hit-effect'), 420);
-    }
-
-    let tapSoundEnabled = true;
-    let sharedAudioCtx = null;
-
-    function getAudioContext() {
-        if (!sharedAudioCtx) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) sharedAudioCtx = new AudioCtx();
-        }
-        if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
-        return sharedAudioCtx;
-    }
-
+    let tapSoundEnabled = true, sharedAudioCtx = null;
     function playSoftTapSound(type = 'tap') {
         if (!tapSoundEnabled) return;
-        const ctx = getAudioContext();
-        if (!ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
         try {
-            const now = ctx.currentTime;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(type === 'tab' ? 420 : 520, now);
-            gain.gain.setValueAtTime(0.03, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.065);
+            const osc = sharedAudioCtx.createOscillator(), gain = sharedAudioCtx.createGain(), now = sharedAudioCtx.currentTime;
+            osc.type = 'sine'; osc.frequency.setValueAtTime(type === 'tab' ? 430 : 520, now);
+            gain.gain.setValueAtTime(0.025, now); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+            osc.connect(gain); gain.connect(sharedAudioCtx.destination); osc.start(now); osc.stop(now + 0.06);
         } catch (_) {}
     }
+    function toggleTapSound() { tapSoundEnabled = !tapSoundEnabled; document.getElementById('soundStatusGlyph').innerText = tapSoundEnabled ? '🔊' : '🔇'; }
 
-    function updateSoundIconUI() {
-        const glyph = document.getElementById('soundStatusGlyph');
-        if (glyph) glyph.innerText = tapSoundEnabled ? '🔊' : '🔇';
-    }
-
-    function toggleTapSound() {
-        tapSoundEnabled = !tapSoundEnabled;
-        updateSoundIconUI();
-        if (tapSoundEnabled) playSoftTapSound('tab');
-        try { localStorage.setItem('fms_tap_sound', tapSoundEnabled ? '1' : '0'); } catch (_) {}
-    }
-
-    document.addEventListener('pointerdown', (e) => {
-        const target = e.target;
-        if (!target || target.closest('#soundToggleBtn')) return;
-        const btn = target.closest('button');
-        if (btn) triggerIconTapPop(btn);
-        if (target.closest('.tab-btn, .note-mode-btn')) playSoftTapSound('tab');
-        else if (target.closest('button, select')) playSoftTapSound('tap');
-    }, { passive: true });
-
-    let latestFormattedLines = [];
-    let latestExtractedTokens = [];
-    let latestPipeRows = [];
-    let latestPipeMaxCols = 0;
-    let latestFbResults = [];
-    let latestIgResults = [];
-    let latestHotmailStore = {};
-    let activeFileTargetId = null;
-    let activeFileCallback = null;
-
-    function triggerBulkFileUpload(targetTextareaId, afterLoadCb = null) {
-        activeFileTargetId = targetTextareaId;
-        activeFileCallback = afterLoadCb;
-        const uploader = document.getElementById('bulkFileUploader');
-        if (uploader) { uploader.value = ''; uploader.click(); }
-    }
-
-    function handleBulkFileUpload(event) {
-        const file = event.target && event.target.files && event.target.files[0];
-        if (!file || !activeFileTargetId) return;
+    let activeFileTargetId = null, activeFileCallback = null;
+    function triggerBulkFileUpload(id, cb) { activeFileTargetId = id; activeFileCallback = cb; document.getElementById('bulkFileUploader').click(); }
+    function handleBulkFileUpload(e) {
+        const file = e.target.files?.[0]; if (!file || !activeFileTargetId) return;
         const reader = new FileReader();
-        reader.onload = (e) => {
-            const targetEl = document.getElementById(activeFileTargetId);
-            if (targetEl) {
-                targetEl.value = e.target && e.target.result ? String(e.target.result) : '';
-                if (typeof activeFileCallback === 'function') activeFileCallback();
-            }
-        };
+        reader.onload = ev => { document.getElementById(activeFileTargetId).value = String(ev.target.result || ''); if (activeFileCallback) activeFileCallback(); };
         reader.readAsText(file, 'utf-8');
     }
 
     function switchTab(tab) {
         ['code', '2fa', 'fb', 'ig', 'mb', 'fake', 'note'].forEach(t => {
             const cap = t.charAt(0).toUpperCase() + t.slice(1);
-            const btn = document.getElementById(`tabBtn${cap}`);
-            const sec = document.getElementById(`section${cap}`);
-            if (btn) btn.classList.remove('active');
-            if (sec) sec.classList.remove('active');
+            document.getElementById(`tabBtn${cap}`)?.classList.remove('active');
+            document.getElementById(`section${cap}`)?.classList.remove('active');
         });
-        const activeCap = tab.charAt(0).toUpperCase() + tab.slice(1);
-        const activeBtn = document.getElementById(`tabBtn${activeCap}`);
-        const activeSec = document.getElementById(`section${activeCap}`);
-        if (activeBtn) { activeBtn.classList.add('active'); triggerIconTapPop(activeBtn); }
-        if (activeSec) activeSec.classList.add('active');
+        const cap = tab.charAt(0).toUpperCase() + tab.slice(1);
+        document.getElementById(`tabBtn${cap}`)?.classList.add('active');
+        document.getElementById(`section${cap}`)?.classList.add('active');
     }
 
-    function setTurnLineProgress(prefix, pct, labelText = null) {
-        const box = document.getElementById(`${prefix}TurnProgressBox`);
-        const fill = document.getElementById(`${prefix}TurnFill`);
-        const pctEl = document.getElementById(`${prefix}TurnPct`);
-        const lblEl = document.getElementById(`${prefix}TurnLabel`);
-        const clamped = Math.max(1, Math.min(100, Math.round(pct)));
-        if (box) box.classList.add('active');
-        if (fill) fill.style.width = `${clamped}%`;
-        if (pctEl) pctEl.innerText = `${clamped}%`;
-        if (lblEl && labelText) lblEl.innerText = labelText;
-    }
+    function escapeJsSingleQuote(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\r/g, '\\r').replace(/\n/g, '\\n'); }
+    function escapeHtmlSafe(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+    async function safeCopyToClipboard(t) { try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); return true; } } catch (_) {} const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); return true; }
 
-    function hideTurnLineProgress(prefix, delayMs = 900) {
-        setTimeout(() => {
-            const box = document.getElementById(`${prefix}TurnProgressBox`);
-            if (box) box.classList.remove('active');
-        }, delayMs);
-    }
-
-    function escapeJsSingleQuote(str) {
-        return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\r/g, '\\r').replace(/\n/g, '\\n');
-    }
-
-    function escapeHtmlSafe(str) {
-        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    /* Keep existing FB, IG, Hotmail, 2FA, Fake, Note functions intact */
-    const IG_API_BASE = 'https://ig.yamin.bd';
-    function openIgCheckFrom2fa() { switchTab('ig'); }
-    function extractIgUsernameFromLine(rawLine) {
-        let s = String(rawLine || '').trim();
-        const urlMatch = s.match(/https?:\/\/(?:www\.)?instagram\.com\/([A-Za-z0-9._]+)/i);
-        if (urlMatch && urlMatch[1]) return urlMatch[1].replace(/^@+/, '').trim();
-        return s.split(/[\t|]/)[0].replace(/^https?:\/\/(?:www\.)?instagram\.com\//i, '').split(/[/?;\s]/)[0].replace(/^@+/, '').trim();
-    }
-    function parseIgInputEntries(rawText) {
-        return String(rawText || '').trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(raw => ({ raw, username: extractIgUsernameFromLine(raw) })).filter(e => e.username);
-    }
-    function updateIgUserCount() {
-        const input = document.getElementById('igUserInput');
-        const countEl = document.getElementById('igUserCountText');
-        const lang = document.getElementById('langSelect')?.value || 'en';
-        if (!input || !countEl) return;
-        const n = parseIgInputEntries(input.value).length;
-        countEl.innerText = lang === 'bn' ? `${n}টি অ্যাকাউন্ট` : `${n} ${n === 1 ? 'Account' : 'Accounts'}`;
-    }
-    function updateIgStats(results) {
-        const lang = document.getElementById('langSelect')?.value || 'en';
-        const total = results.length, active = results.filter(r => r.isActive).length, dead = total - active;
-        const t = document.getElementById('igStatTotal'), l = document.getElementById('igStatLive'), d = document.getElementById('igStatDead');
-        if (t) t.innerText = lang === 'bn' ? `মোট: ${total}` : `Total: ${total}`;
-        if (l) l.innerText = lang === 'bn' ? `অ্যাক্টিভ: ${active}` : `Active: ${active}`;
-        if (d) d.innerText = lang === 'bn' ? `নেই/ডেড: ${dead}` : `Not Found: ${dead}`;
-    }
-    async function runInstagramUsernameCheck() {
-        const input = document.getElementById('igUserInput'), listEl = document.getElementById('igCheckResultList'), btn = document.getElementById('btnRunIgCheck');
-        const entries = parseIgInputEntries(input?.value || '');
-        if (!entries.length || !listEl) return;
-        if (btn) btn.disabled = true;
-        setTurnLineProgress('ig', 50, 'Checking Instagram accounts...');
-        try {
-            const resp = entries.length === 1
-                ? await fetch(`${IG_API_BASE}/api/check?username=${encodeURIComponent(entries[0].username)}`)
-                : await fetch(`${IG_API_BASE}/api/check-batch`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usernames: entries.map(e => e.username) }) });
-            const data = await resp.json();
-            const arr = Array.isArray(data?.results) ? data.results : (Array.isArray(data) ? data : [data?.result || data]);
-            latestIgResults = entries.map((e, i) => {
-                const item = arr[i] || {};
-                const isActive = item.exists === true || item.active === true || item.live === true || String(item.status || '').toLowerCase() === 'live';
-                return { raw: e.raw, username: e.username, isActive };
-            });
-            updateIgStats(latestIgResults);
-            listEl.innerHTML = latestIgResults.map((r, idx) => `<div class="feed-row"><div class="feed-row-main"><span class="row-index">#${idx + 1}</span><span class="row-text">${escapeHtmlSafe(r.raw)}</span></div><span class="status-tag ${r.isActive ? 'ok' : 'err'}">${r.isActive ? 'ACTIVE' : 'NOT FOUND'}</span></div>`).join('');
-            setTurnLineProgress('ig', 100, 'Completed');
-            hideTurnLineProgress('ig', 900);
-        } catch (err) {
-            listEl.innerHTML = `<div class="feed-row"><span class="row-text">${escapeHtmlSafe(err.message)}</span><span class="status-tag err">ERROR</span></div>`;
-        }
-        if (btn) btn.disabled = false;
-    }
-    async function copyAllActiveIgUsers(btnEl) {
-        const vals = latestIgResults.filter(r => r.isActive).map(r => r.raw);
-        if (vals.length) { await safeCopyToClipboard(vals.join('\n')); playCopyHitEffect(btnEl); }
-    }
-    function clearIgChecker(btnEl) {
-        playDeleteHitEffect(btnEl);
-        const input = document.getElementById('igUserInput'); if (input) input.value = '';
-        latestIgResults = []; updateIgUserCount(); updateIgStats([]);
-        const listEl = document.getElementById('igCheckResultList');
-        if (listEl) listEl.innerHTML = `<div class="feed-placeholder">Paste accounts or usernames above and click IG Check to verify accounts.</div>`;
-    }
-
-    const FB_LIVE_API_BASE = 'https://live.yamin.bd';
-    function openFbCheckFrom2fa() { switchTab('fb'); }
-    function parseFbInputEntries(rawText) {
-        return String(rawText || '').trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(raw => {
-            const m = raw.match(/c_user=(\d+)/i) || raw.match(/^(\d{4,})/) || raw.match(/(\d{4,})/);
-            return { raw, uid: m ? m[1] : raw };
-        });
-    }
-    function updateFbUidCount() {
-        const input = document.getElementById('fbUidInput'), countEl = document.getElementById('fbUidCountText');
-        const lang = document.getElementById('langSelect')?.value || 'en';
-        if (!input || !countEl) return;
-        const n = parseFbInputEntries(input.value).length;
-        countEl.innerText = lang === 'bn' ? `${n}টি অ্যাকাউন্ট` : `${n} ${n === 1 ? 'Account' : 'Accounts'}`;
-    }
-    function updateFbStats(results) {
-        const lang = document.getElementById('langSelect')?.value || 'en';
-        const total = results.length, live = results.filter(r => r.isLive).length, dead = total - live;
-        const t = document.getElementById('fbStatTotal'), l = document.getElementById('fbStatLive'), d = document.getElementById('fbStatDead');
-        if (t) t.innerText = lang === 'bn' ? `মোট: ${total}` : `Total: ${total}`;
-        if (l) l.innerText = lang === 'bn' ? `লাইভ: ${live}` : `Live: ${live}`;
-        if (d) d.innerText = lang === 'bn' ? `ডেড: ${dead}` : `Dead: ${dead}`;
-    }
-    async function runFacebookUidCheck() {
-        const input = document.getElementById('fbUidInput'), listEl = document.getElementById('fbCheckResultList'), btn = document.getElementById('btnRunFbCheck');
-        const entries = parseFbInputEntries(input?.value || '');
-        if (!entries.length || !listEl) return;
-        if (btn) btn.disabled = true;
-        setTurnLineProgress('fb', 50, 'Checking Facebook accounts...');
-        try {
-            const resp = entries.length === 1
-                ? await fetch(`${FB_LIVE_API_BASE}/api/check?uid=${encodeURIComponent(entries[0].uid)}`)
-                : await fetch(`${FB_LIVE_API_BASE}/api/check-batch`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uids: entries.map(e => e.uid) }) });
-            const data = await resp.json();
-            const arr = Array.isArray(data?.results) ? data.results : (Array.isArray(data) ? data : [data]);
-            latestFbResults = entries.map((e, i) => {
-                const item = arr[i] || {};
-                const isLive = item.live === true || item.is_live === true || String(item.status || '').toLowerCase() === 'live';
-                return { raw: e.raw, uid: e.uid, isLive };
-            });
-            updateFbStats(latestFbResults);
-            listEl.innerHTML = latestFbResults.map((r, idx) => `<div class="feed-row"><div class="feed-row-main"><span class="row-index">#${idx + 1}</span><span class="row-text">${escapeHtmlSafe(r.raw)}</span></div><span class="status-tag ${r.isLive ? 'ok' : 'err'}">${r.isLive ? 'LIVE' : 'DEAD'}</span></div>`).join('');
-            setTurnLineProgress('fb', 100, 'Completed');
-            hideTurnLineProgress('fb', 900);
-        } catch (err) {
-            listEl.innerHTML = `<div class="feed-row"><span class="row-text">${escapeHtmlSafe(err.message)}</span><span class="status-tag err">ERROR</span></div>`;
-        }
-        if (btn) btn.disabled = false;
-    }
-    async function copyAllLiveFbUids(btnEl) {
-        const vals = latestFbResults.filter(r => r.isLive).map(r => r.raw);
-        if (vals.length) { await safeCopyToClipboard(vals.join('\n')); playCopyHitEffect(btnEl); }
-    }
-    function clearFbChecker(btnEl) {
-        playDeleteHitEffect(btnEl);
-        const input = document.getElementById('fbUidInput'); if (input) input.value = '';
-        latestFbResults = []; updateFbUidCount(); updateFbStats([]);
-        const listEl = document.getElementById('fbCheckResultList');
-        if (listEl) listEl.innerHTML = `<div class="feed-placeholder">Paste accounts or UIDs above and click FB Check to verify profile status.</div>`;
-    }
-
-    function detectUsernameFromRawText(rawText) {
-        const m = String(rawText || '').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
-        return m ? m[0] : '';
-    }
     function onHotmailCredInputChange() {
-        updateHotmailLineCount();
-        const input = document.getElementById('hotmailCredInput'), bar = document.getElementById('liveDetectedUsernameBar'), txtEl = document.getElementById('liveDetectedUsernameText');
-        const detected = detectUsernameFromRawText(input?.value || '');
-        if (detected && bar && txtEl) { txtEl.innerText = detected; bar.classList.add('visible'); }
-        else if (bar) bar.classList.remove('visible');
+        const val = document.getElementById('hotmailCredInput')?.value || '';
+        document.getElementById('hotmailCountText').innerText = `${val.split(/\r?\n/).filter(l => l.trim()).length} Lines`;
+        const m = val.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+        const bar = document.getElementById('liveDetectedUsernameBar');
+        if (m) { document.getElementById('liveDetectedUsernameText').innerText = m[0]; bar.classList.add('visible'); } else bar.classList.remove('visible');
     }
-    async function copyLiveDetectedUsername(btnEl) {
-        const val = document.getElementById('liveDetectedUsernameText')?.innerText.trim();
-        if (val) { await safeCopyToClipboard(val); playCopyHitEffect(btnEl); }
-    }
-    function updateHotmailLineCount() {
-        const input = document.getElementById('hotmailCredInput'), countEl = document.getElementById('hotmailCountText');
-        const lang = document.getElementById('langSelect')?.value || 'en';
-        if (!input || !countEl) return;
-        const n = input.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean).length;
-        countEl.innerText = lang === 'bn' ? `${n}টি লাইন` : `${n} ${n === 1 ? 'Line' : 'Lines'}`;
-    }
-    function parseHotmailCredentialLine(line) {
-        const parts = line.split(line.includes('|') ? '|' : (line.includes(':') ? ':' : '\t')).map(p => p.trim());
-        if (parts.length < 4) return null;
-        return { email: parts[0], password: parts[1], refresh_token: parts[2], client_id: parts[3] };
-    }
+    async function copyLiveDetectedUsername(b) { await safeCopyToClipboard(document.getElementById('liveDetectedUsernameText').innerText); playCopyHitEffect(b); }
     async function fetchHotmailOtpCodes() {
-        const input = document.getElementById('hotmailCredInput'), listEl = document.getElementById('hotmailCodeResultList');
-        const lines = (input?.value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-        if (!lines.length || !listEl) return;
-        listEl.innerHTML = '';
+        const lines = (document.getElementById('hotmailCredInput')?.value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const listEl = document.getElementById('hotmailCodeResultList'); listEl.innerHTML = '';
         for (let i = 0; i < lines.length; i++) {
-            const parsed = parseHotmailCredentialLine(lines[i]);
-            if (!parsed) continue;
+            const p = lines[i].split(lines[i].includes('|') ? '|' : (lines[i].includes(':') ? ':' : '\t'));
+            if (p.length < 4) continue;
             try {
-                const resp = await fetch('https://code.yamin.bd/api.php?action=fetch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(parsed) });
-                const data = await resp.json();
-                listEl.innerHTML += `<div class="feed-row"><div class="feed-row-main"><span class="row-index">#${i + 1}</span><div><div class="row-text">${escapeHtmlSafe(parsed.email)}</div><div class="row-sub">Code: ${escapeHtmlSafe(data?.code || 'N/A')}</div></div></div><button type="button" class="btn-copy-inline" onclick="copyHotmailText('${escapeJsSingleQuote(data?.code || '')}', this)">Copy</button></div>`;
+                const d = await (await fetch('https://code.yamin.bd/api.php?action=fetch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: p[0], password: p[1], refresh_token: p[2], client_id: p[3] }) })).json();
+                listEl.innerHTML += `<div class="feed-row"><div class="feed-row-main"><span class="row-index">#${i + 1}</span><div><div class="row-text">${escapeHtmlSafe(p[0])}</div><div class="row-sub">Code: ${escapeHtmlSafe(d?.code || 'N/A')}</div></div></div><button type="button" class="btn-copy-inline" onclick="safeCopyToClipboard('${escapeJsSingleQuote(d?.code || '')}');playCopyHitEffect(this)">Copy</button></div>`;
             } catch (_) {}
         }
     }
-    async function copyHotmailText(textVal, triggerEl) {
-        if (!textVal) return;
-        await safeCopyToClipboard(textVal);
-        playCopyHitEffect(triggerEl);
-    }
-    function clearHotmailCodeChecker(btnEl) {
-        playDeleteHitEffect(btnEl);
-        const input = document.getElementById('hotmailCredInput'); if (input) input.value = '';
-        updateHotmailLineCount();
-        const listEl = document.getElementById('hotmailCodeResultList');
-        if (listEl) listEl.innerHTML = `<div class="feed-placeholder">Paste credentials above and click Get Code to view the latest OTP code and inbox messages.</div>`;
-    }
-    function closeMcEmailModal() { const m = document.getElementById('mcEmailViewModal'); if (m) m.style.display = 'none'; }
-
-    async function safeCopyToClipboard(text) {
-        try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (_) {}
-        try {
-            const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
-            document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
-        } catch (_) { return false; }
-    }
+    function clearHotmailCodeChecker(b) { playDeleteHitEffect(b); document.getElementById('hotmailCredInput').value = ''; onHotmailCredInputChange(); document.getElementById('hotmailCodeResultList').innerHTML = `<div class="feed-placeholder">Paste credentials above and click Get Code.</div>`; }
 
     let intervalId = null, currentSecret = '';
-    function updateUserCount() {
-        const now = new Date();
-        const seed = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 1000 / 3600);
-        const el = document.getElementById('active-users');
-        if (el) el.innerText = 26204 + (((seed * 37) % 19) - 9);
-    }
     function start2FA() {
-        const cleanSecret = (document.getElementById('secret')?.value || '').replace(/\s+/g, '').toUpperCase();
-        if (!cleanSecret) return;
-        currentSecret = cleanSecret;
-        if (intervalId) clearInterval(intervalId);
-        document.getElementById('progressContainer').style.display = 'block';
-        updateOTP();
-        intervalId = setInterval(updateOTP, 1000);
+        currentSecret = (document.getElementById('secret').value || '').replace(/\s+/g, '').toUpperCase(); if (!currentSecret) return;
+        if (intervalId) clearInterval(intervalId); document.getElementById('progressContainer').style.display = 'block';
+        const upd = () => { try { const totp = new OTPAuth.TOTP({ secret: OTPAuth.Secret.fromBase32(currentSecret), digits: 6, period: 30 }); const rem = 30 - (Math.floor(Date.now() / 1000) % 30); document.getElementById('code-display').innerText = totp.generate(); document.getElementById('timer-display').innerText = `${rem}s`; document.getElementById('progressBar').style.width = `${(rem / 30) * 100}%`; } catch (_) { document.getElementById('code-display').innerText = 'INVALID'; } };
+        upd(); intervalId = setInterval(upd, 1000);
     }
-    function updateOTP() {
-        if (!currentSecret) return;
-        try {
-            const totp = new OTPAuth.TOTP({ secret: OTPAuth.Secret.fromBase32(currentSecret), digits: 6, period: 30 });
-            const rem = 30 - (Math.floor(Date.now() / 1000) % 30);
-            document.getElementById('code-display').innerText = totp.generate();
-            document.getElementById('timer-display').innerText = `${rem}s`;
-            document.getElementById('progressBar').style.width = `${(rem / 30) * 100}%`;
-        } catch (_) { document.getElementById('code-display').innerText = 'INVALID'; }
-    }
-    async function copyCode(btnEl) {
-        const code = document.getElementById('code-display')?.innerText;
-        if (code && code !== '000000' && code !== 'INVALID') { await safeCopyToClipboard(code); playCopyHitEffect(btnEl); }
-    }
-    function clear2FA(btnEl) {
-        playDeleteHitEffect(btnEl);
-        if (intervalId) clearInterval(intervalId);
-        currentSecret = ''; document.getElementById('secret').value = ''; document.getElementById('code-display').innerText = '000000';
-    }
+    async function copyCode(b) { const c = document.getElementById('code-display').innerText; if (c !== '000000' && c !== 'INVALID') { await safeCopyToClipboard(c); playCopyHitEffect(b); } }
+    function clear2FA(b) { playDeleteHitEffect(b); if (intervalId) clearInterval(intervalId); document.getElementById('secret').value = ''; document.getElementById('code-display').innerText = '000000'; }
 
-    function switchNoteInterface(mode) {
-        const map = { text: 'noteInterfaceText', format: 'noteInterfaceFormat', smartfmt: 'noteInterfaceSmartFmt', tokenext: 'noteInterfaceTokenExtractor', pipesplit: 'noteInterfacePipeSplit' };
-        Object.values(map).forEach(id => document.getElementById(id)?.classList.remove('active'));
-        document.getElementById(map[mode])?.classList.add('active');
+    let latestFbResults = [], latestIgResults = [];
+    function updateFbUidCount() { const n = (document.getElementById('fbUidInput').value || '').split(/\r?\n/).filter(l => l.trim()).length; document.getElementById('fbUidCountText').innerText = `${n} Accounts`; }
+    async function runFacebookUidCheck() {
+        const lines = (document.getElementById('fbUidInput').value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean); if (!lines.length) return;
+        const uids = lines.map(r => (r.match(/c_user=(\d+)/i) || r.match(/(\d{4,})/) || [r, r])[1]);
+        const d = await (await fetch('https://live.yamin.bd/api/check-batch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uids }) })).json();
+        const arr = Array.isArray(d?.results) ? d.results : [d];
+        latestFbResults = lines.map((raw, i) => ({ raw, isLive: arr[i]?.live === true || String(arr[i]?.status || '').toLowerCase() === 'live' }));
+        document.getElementById('fbStatTotal').innerText = `Total: ${latestFbResults.length}`;
+        document.getElementById('fbStatLive').innerText = `Live: ${latestFbResults.filter(r => r.isLive).length}`;
+        document.getElementById('fbStatDead').innerText = `Dead: ${latestFbResults.filter(r => !r.isLive).length}`;
+        document.getElementById('fbCheckResultList').innerHTML = latestFbResults.map((r, i) => `<div class="feed-row"><span class="row-text">#${i + 1} ${escapeHtmlSafe(r.raw)}</span><span class="status-tag ${r.isLive ? 'ok' : 'err'}">${r.isLive ? 'LIVE' : 'DEAD'}</span></div>`).join('');
     }
-    function updateNoteStats() {
-        const text = document.getElementById('noteArea')?.value || '';
-        const lang = document.getElementById('langSelect')?.value || 'en';
-        localStorage.setItem('saved_note_text', text);
-        document.getElementById('wordCount').innerText = lang === 'bn' ? `${text.length}টি অক্ষর` : `${text.length} Characters`;
-    }
-    function clearNote(btnEl) { playDeleteHitEffect(btnEl); document.getElementById('noteArea').value = ''; updateNoteStats(); }
-    function downloadNoteFile() {
-        const text = document.getElementById('noteArea')?.value || '';
-        if (!text.trim()) return;
-        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Note_${new Date().toISOString().slice(0, 10)}.txt`; a.click();
-    }
-    let middleSymbolEnabled = true;
-    function toggleMiddleSymbol() { middleSymbolEnabled = !middleSymbolEnabled; postFormattedData(true); }
-    function postFormattedData() {
-        const raw = document.getElementById('credRawInput')?.value || '';
-        const sep = middleSymbolEnabled ? ':' : '';
-        document.getElementById('credCleanOutput').value = raw.split(/\r?\n/).map(l => l.split(/\t|\|/).map(c => c.replace(/\s+/g, '').trim()).filter(Boolean).join(sep)).filter(Boolean).join('\n');
-    }
-    async function copyCleanFormat(btnEl) { await safeCopyToClipboard(document.getElementById('credCleanOutput')?.value || ''); playCopyHitEffect(btnEl); }
-    function downloadCleanFormatTxt() {
-        const txt = document.getElementById('credCleanOutput')?.value || '';
-        if (!txt) return;
-        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = 'Formatted_Credentials.txt'; a.click();
-    }
-    function deleteFormattedData(btnEl) { playDeleteHitEffect(btnEl); document.getElementById('credRawInput').value = ''; document.getElementById('credCleanOutput').value = ''; }
-    function runSmartAccountFormatter() {
-        const lines = (document.getElementById('smartAcctRawInput')?.value || '').split(/\r?\n/).map(l => l.trim()).filter(l => l.includes('@') && l.includes(':'));
-        latestFormattedLines = lines;
-        document.getElementById('smartAcctOutputList').innerHTML = lines.map((l, i) => `<div class="feed-row"><span class="row-text">#${i + 1} ${escapeHtmlSafe(l)}</span><button type="button" class="btn-copy-inline" onclick="copyHotmailText('${escapeJsSingleQuote(l)}', this)">Copy</button></div>`).join('');
-    }
-    function dedupeSmartAccounts() { latestFormattedLines = Array.from(new Set(latestFormattedLines)); }
-    async function copyAllSmartAccounts(btnEl) { await safeCopyToClipboard(latestFormattedLines.join('\n')); playCopyHitEffect(btnEl); }
-    function downloadSmartAccountsTxt() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([latestFormattedLines.join('\n')])); a.download = 'Accounts.txt'; a.click(); }
-    function clearSmartAccounts(btnEl) { playDeleteHitEffect(btnEl); latestFormattedLines = []; document.getElementById('smartAcctRawInput').value = ''; document.getElementById('smartAcctOutputList').innerHTML = ''; }
-    function runHotmailTokenExtractor() {
-        const rows = (document.getElementById('tokenRawInput')?.value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-        latestExtractedTokens = rows.map(r => { const p = r.split(/[:|]/); return { email: p[0] || '', password: p[1] || '', recovery: p[2] || '' }; });
-        document.getElementById('tokenOutputList').innerHTML = latestExtractedTokens.map((t, i) => `<div class="feed-row"><span class="row-text">#${i + 1} ${escapeHtmlSafe(t.email)}:${escapeHtmlSafe(t.password)}</span></div>`).join('');
-    }
-    function dedupeExtractedTokens() {}
-    async function copyAllExtractedTokens(btnEl) { await safeCopyToClipboard(latestExtractedTokens.map(t => `${t.email}:${t.password}`).join('\n')); playCopyHitEffect(btnEl); }
-    async function copyExtractedTokensForSheet(btnEl) { await safeCopyToClipboard(latestExtractedTokens.map(t => `${t.email}\t${t.password}\t${t.recovery}`).join('\n')); playCopyHitEffect(btnEl); }
-    function downloadExtractedTokensCsv() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([latestExtractedTokens.map(t => `${t.email},${t.password},${t.recovery}`).join('\n')])); a.download = 'Tokens.csv'; a.click(); }
-    function downloadExtractedTokensTxt() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([latestExtractedTokens.map(t => `${t.email}:${t.password}`).join('\n')])); a.download = 'Tokens.txt'; a.click(); }
-    function clearExtractedTokens(btnEl) { playDeleteHitEffect(btnEl); latestExtractedTokens = []; document.getElementById('tokenRawInput').value = ''; document.getElementById('tokenOutputList').innerHTML = ''; }
-    function runPipeColumnSplitter() {
-        const rows = (document.getElementById('pipeRawInput')?.value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => l.split('|'));
-        latestPipeRows = rows;
-        latestPipeMaxCols = rows.reduce((m, r) => Math.max(m, r.length), 0);
-        renderPipeColumnTable(rows, latestPipeMaxCols);
-    }
-    function renderPipeColumnTable(rows, maxCols) {
-        const c = document.getElementById('pipePreviewContainer');
-        if (!c || !rows.length) return;
-        c.innerHTML = `<table class="data-grid-table"><tbody>${rows.map(r => `<tr>${r.map(cell => `<td onclick="copyHotmailText('${escapeJsSingleQuote(cell)}', this)">${escapeHtmlSafe(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    }
-    function dedupePipeRows() {}
-    function downloadPipeCsv() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([latestPipeRows.map(r => r.join(',')).join('\n')])); a.download = 'Pipe.csv'; a.click(); }
-    async function copyPipeForGoogleSheet(btnEl) { await safeCopyToClipboard(latestPipeRows.map(r => r.join('\t')).join('\n')); playCopyHitEffect(btnEl); }
-    function clearPipeData(btnEl) { playDeleteHitEffect(btnEl); latestPipeRows = []; document.getElementById('pipeRawInput').value = ''; document.getElementById('pipePreviewContainer').innerHTML = ''; }
+    async function copyAllLiveFbUids(b) { await safeCopyToClipboard(latestFbResults.filter(r => r.isLive).map(r => r.raw).join('\n')); playCopyHitEffect(b); }
+    function clearFbChecker(b) { playDeleteHitEffect(b); document.getElementById('fbUidInput').value = ''; updateFbUidCount(); document.getElementById('fbCheckResultList').innerHTML = ''; }
 
-    function generateFakeIdentity() {
-        const names = ['Mary Davis', 'John Smith', 'Nusrat Rahman', 'Oliver Wilson', 'Sophia Brown'];
-        document.getElementById('resName').innerText = names[Math.floor(Math.random() * names.length)];
+    function updateIgUserCount() { const n = (document.getElementById('igUserInput').value || '').split(/\r?\n/).filter(l => l.trim()).length; document.getElementById('igUserCountText').innerText = `${n} Accounts`; }
+    async function runInstagramUsernameCheck() {
+        const lines = (document.getElementById('igUserInput').value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean); if (!lines.length) return;
+        const usernames = lines.map(r => r.split(/[\t|]/)[0].replace(/^@/, '').trim());
+        const d = await (await fetch('https://ig.yamin.bd/api/check-batch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usernames }) })).json();
+        const arr = Array.isArray(d?.results) ? d.results : [d];
+        latestIgResults = lines.map((raw, i) => ({ raw, isActive: arr[i]?.exists === true || arr[i]?.active === true || arr[i]?.live === true }));
+        document.getElementById('igStatTotal').innerText = `Total: ${latestIgResults.length}`;
+        document.getElementById('igStatLive').innerText = `Active: ${latestIgResults.filter(r => r.isActive).length}`;
+        document.getElementById('igStatDead').innerText = `Not Found: ${latestIgResults.filter(r => !r.isActive).length}`;
+        document.getElementById('igCheckResultList').innerHTML = latestIgResults.map((r, i) => `<div class="feed-row"><span class="row-text">#${i + 1} ${escapeHtmlSafe(r.raw)}</span><span class="status-tag ${r.isActive ? 'ok' : 'err'}">${r.isActive ? 'ACTIVE' : 'NOT FOUND'}</span></div>`).join('');
     }
-    async function copyFakeText(id, btnEl) { await safeCopyToClipboard(document.getElementById(id)?.innerText || ''); playCopyHitEffect(btnEl); }
+    async function copyAllActiveIgUsers(b) { await safeCopyToClipboard(latestIgResults.filter(r => r.isActive).map(r => r.raw).join('\n')); playCopyHitEffect(b); }
+    function clearIgChecker(b) { playDeleteHitEffect(b); document.getElementById('igUserInput').value = ''; updateIgUserCount(); document.getElementById('igCheckResultList').innerHTML = ''; }
 
-    function toggleDarkMode() {
-        document.body.classList.toggle('dark-mode');
-        const isDark = document.body.classList.contains('dark-mode');
-        localStorage.setItem('theme_mode', isDark ? 'dark' : 'light');
-        document.getElementById('moonIcon').innerText = isDark ? '☀️' : '🌙';
-    }
+    function generateFakeIdentity() { const n = ['Mary Davis', 'John Smith', 'Nusrat Rahman', 'Oliver Wilson', 'Sophia Brown']; document.getElementById('resName').innerText = n[Math.floor(Math.random() * n.length)]; }
+    async function copyFakeText(id, b) { await safeCopyToClipboard(document.getElementById(id).innerText); playCopyHitEffect(b); }
+    function switchNoteInterface(mode) { document.querySelectorAll('.note-sub-view').forEach(el => el.classList.remove('active')); document.getElementById(mode === 'text' ? 'noteInterfaceText' : mode === 'format' ? 'noteInterfaceFormat' : 'noteInterfacePipeSplit').classList.add('active'); }
+    function updateNoteStats() { const t = document.getElementById('noteArea').value; document.getElementById('wordCount').innerText = `${t.length} Characters`; localStorage.setItem('saved_note_text', t); }
+    function downloadNoteFile() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([document.getElementById('noteArea').value])); a.download = 'Note.txt'; a.click(); }
+    function clearNote(b) { playDeleteHitEffect(b); document.getElementById('noteArea').value = ''; updateNoteStats(); }
+    function postFormattedData() { document.getElementById('credCleanOutput').value = (document.getElementById('credRawInput').value || '').split(/\r?\n/).map(l => l.split(/\t|\|/).map(c => c.replace(/\s+/g, '')).filter(Boolean).join(':')).filter(Boolean).join('\n'); }
+    function runPipeColumnSplitter() { const rows = (document.getElementById('pipeRawInput').value || '').split(/\r?\n/).filter(Boolean).map(l => l.split('|')); document.getElementById('pipePreviewContainer').innerHTML = `<table class="data-grid-table"><tbody>${rows.map(r => `<tr>${r.map(c => `<td onclick="safeCopyToClipboard('${escapeJsSingleQuote(c)}');playCopyHitEffect(this)">${escapeHtmlSafe(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; }
+
+    function toggleDarkMode() { document.body.classList.toggle('dark-mode'); const d = document.body.classList.contains('dark-mode'); localStorage.setItem('theme_mode', d ? 'dark' : 'light'); document.getElementById('moonIcon').innerText = d ? '☀️' : '🌙'; }
 
     const i18n = {
-        en: {
-            tabCode: "Mail OTP", tab2fa: "2FA Key", tabFb: "FB Check", tabIg: "IG Check", tabMb: "MB Check", tabFake: "Fake Name", tabNote: "Note",
-            titleMbCheck: "MB / Proxy Checker",
-            descMbCheck: "Select a provider (<b>H143 Proxy</b> or <b>9Proxy</b>) and check residential traffic balance, MB used, and remaining MB.",
-            labelMbProvider: "Select Provider", btnReloadProviders: "Refresh", labelMbInput: "Proxies / Usernames (One Per Line)",
-            btnMbCheckText: "MB Check", btnCopyMbSummaryText: "Copy Summary", btnClearMbText: "Clear", labelMbResults: "Traffic & MB Balance Results"
-        },
-        bn: {
-            tabCode: "মেইল ওটিপি", tab2fa: "২এফএ কোড", tabFb: "এফবি চেক", tabIg: "আইজি চেক", tabMb: "এমবি চেক", tabFake: "ফেইক নাম", tabNote: "নোট",
-            titleMbCheck: "এমবি / প্রক্সি চেকার",
-            descMbCheck: "প্রোভাইডার (<b>H143 Proxy</b> বা <b>9Proxy</b>) সিলেক্ট করে কেনা MB, ব্যবহৃত MB এবং বাকি ট্রাফিক ব্যালেন্স চেক করুন।",
-            labelMbProvider: "প্রোভাইডার নির্বাচন করুন", btnReloadProviders: "রিফ্রেশ", labelMbInput: "প্রক্সি / ইউজারনেম (প্রতি লাইনে একটি)",
-            btnMbCheckText: "এমবি চেক", btnCopyMbSummaryText: "সামারি কপি", btnClearMbText: "ক্লিয়ার", labelMbResults: "ট্রাফিক ও MB ব্যালেন্স রেজাল্ট"
-        }
+        en: { tabCode: "Mail OTP", tab2fa: "2FA Key", tabFb: "FB Check", tabIg: "IG Check", tabMb: "MB Check", tabFake: "Fake Name", tabNote: "Note & Tools", titleMbCheck: "MB / Proxy Checker", descMbCheck: "Tap any proxy provider below — its MB checker opens right underneath it." },
+        bn: { tabCode: "মেইল ওটিপি", tab2fa: "২এফএ কোড", tabFb: "এফবি চেক", tabIg: "আইজি চেক", tabMb: "এমবি চেক", tabFake: "ফেইক নাম", tabNote: "নোট ও টুলস", titleMbCheck: "এমবি / প্রক্সি চেকার", descMbCheck: "যেকোনো প্রক্সি প্রোভাইডারে ট্যাপ করুন — ঠিক তার নিচেই এমবি চেকের অপশন ওপেন হবে।" }
     };
 
     function changeLanguage() {
         const lang = document.getElementById('langSelect').value;
         localStorage.setItem('selected_lang', lang);
-        const t = i18n[lang];
-        if (!t) return;
-        Object.keys(t).forEach(k => {
-            const el = document.getElementById(k);
-            if (!el) return;
-            if (k.startsWith('desc')) el.innerHTML = t[k];
-            else el.innerText = t[k];
-        });
-        updateMbProxyCount();
+        Object.entries(i18n[lang] || {}).forEach(([k, v]) => { const el = document.getElementById(k); if (el) el.innerText = v; });
+        renderMbAccordion();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-        if (localStorage.getItem('theme_mode') === 'dark') {
-            document.body.classList.add('dark-mode');
-            document.getElementById('moonIcon').innerText = '☀️';
-        }
+        if (localStorage.getItem('theme_mode') === 'dark') { document.body.classList.add('dark-mode'); document.getElementById('moonIcon').innerText = '☀️'; }
         const lang = localStorage.getItem('selected_lang') || 'en';
         document.getElementById('langSelect').value = lang;
         runWorkspaceEntrySplash(lang);
         changeLanguage();
-        updateUserCount();
         loadMbCheckers(false);
     });
 </script>
